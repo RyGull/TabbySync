@@ -117,3 +117,16 @@ test('nothing points at sections that no longer exist', () => {
     assert.doesNotMatch(src, /More options|Advanced and delete options|Back up these settings|in step 4|Step 2 below/, f);
   }
 });
+
+test('a second computer can skip making the server file, without carrying a new code into it', () => {
+  // The way out sits on the self-host step itself, before "Make my file".
+  assert.ok(html.indexOf('id="gen-skip"') > html.indexOf('id="selfhostCard"'));
+  assert.ok(html.indexOf('id="gen-skip"') < html.indexOf('id="gen-download"'));
+  assert.match(html, /<code>const TOKEN = '…';<\/code>/);
+  assert.match(read('shared/server-files.js'), /"const TOKEN = '" \+ token \+ "';\\n"/, 'the hint names a line the file no longer has');
+  // Only the code this computer just made is cleared, never one typed in.
+  assert.match(js, /if \(\$\('srv-token'\)\.value && \$\('srv-token'\)\.value === \$\('gen-token'\)\.value\) \$\('srv-token'\)\.value = '';/);
+  assert.match(js, /if \(document\.body\.classList\.contains\('wizard-mode'\)\) \{ \$\('wizardNext'\)\.click\(\); return; \}/);
+  // And the code can be read off the computer that already works.
+  assert.match(html, /id="srv-token-show" type="button" aria-pressed="false"/);
+});

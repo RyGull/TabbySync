@@ -288,6 +288,21 @@
                 <p class="say">TabbySync writes it for you, with a fresh access code already inside. Takes about
                   three minutes, and you only do it once.</p>
 
+                <!-- A second computer (or a reinstall) has nothing to upload:
+                     the file is already on the server. Making a new one here
+                     would also make a new access code, which the file on the
+                     server wouldn't accept. -->
+                <div class="callout already" id="gen-already">
+                  <b>Already uploaded it from another computer?</b> Skip this step and use the same web address,
+                  access code and profile name as that computer. Don't make a new file — it would come with a
+                  different access code. The code is in <code>tabbysync.php</code> on your server, on the line
+                  <code>const TOKEN = '…';</code>, or under Sync on the other computer (click <b>Show</b> next
+                  to Access code).
+                  <div class="row">
+                    <button class="btn outline" id="gen-skip" type="button">Skip — it's already on my server</button>
+                  </div>
+                </div>
+
                 <ol class="howto">
                   <li>
                     <b>Download it.</b>
@@ -335,7 +350,10 @@
                     <code>http://</code> address would expose it to anyone on the network (<code>localhost</code> excepted).</p>
 
                   <label class="field" for="srv-token" id="srv-token-label">Access code</label>
-                  <input type="password" id="srv-token" placeholder="the code inside tabbysync.php" spellcheck="false" autocomplete="off">
+                  <div class="pass-row">
+                    <input type="password" id="srv-token" placeholder="the code inside tabbysync.php" spellcheck="false" autocomplete="off">
+                    <button class="btn outline" id="srv-token-show" type="button" aria-pressed="false" aria-label="Show the access code">Show</button>
+                  </div>
                   <p class="hint" id="srv-token-hint">Stored on this computer only.</p>
 
                   <label class="field" for="srv-profile-label" id="srv-profile-label-label">Profile name</label>

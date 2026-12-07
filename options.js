@@ -937,6 +937,26 @@ $('gen-download').addEventListener('click', async () => {
   } catch (e) { flash('gen-status', 'Could not build the bundle: ' + e.message, 'bad'); }
 });
 
+// Already on the server (a second computer, a reinstall): skip making the
+// file and go to the boxes. A code "Fill in my access code" put there would be
+// this computer's new one, which the file on the server won't accept — clear
+// it rather than leave it to fail later as "access code rejected".
+$('gen-skip').addEventListener('click', () => {
+  if ($('srv-token').value && $('srv-token').value === $('gen-token').value) $('srv-token').value = '';
+  if (document.body.classList.contains('wizard-mode')) { $('wizardNext').click(); return; }
+  $('serverFieldsCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('srv-url').focus({ preventScroll: true });
+});
+
+// Show the access code — mostly so it can be read off a computer that already
+// works and typed into a new one.
+$('srv-token-show').addEventListener('click', () => {
+  const show = $('srv-token').type === 'password';
+  $('srv-token').type = show ? 'text' : 'password';
+  $('srv-token-show').textContent = show ? 'Hide' : 'Show';
+  $('srv-token-show').setAttribute('aria-pressed', String(show));
+});
+
 $('gen-use').addEventListener('click', async () => {
   const t = $('gen-token').value.trim();
   if (!t) { flash('gen-status', 'Generate a token first.', 'bad'); return; }

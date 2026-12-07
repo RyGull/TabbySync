@@ -41,6 +41,12 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
     during it now comes back to the same step instead of dropping you on the
     full settings page, and the "keep TabbySync where you can see it" tip
     stays until you click Done.
+  - Setting up a second computer on your own website no longer pushes you
+    to make the server file again. "Already uploaded it from another
+    computer?" skips that step and says where the existing access code is;
+    making a new file would have come with a different code the server
+    rejects. The access code box has a Show button, so it can be read off a
+    computer that already works.
 - **Easier to get started.**
   - Installing TabbySync now opens the guided setup, with a tip on pinning
     its icon to the toolbar (both browsers hide new extensions behind a

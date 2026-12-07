@@ -362,6 +362,10 @@ body:not(.wizard-mode) #whatCard, body:not(.wizard-mode) .step-n { display:none;
   100% { transform:translate(var(--dx), 105vh) rotate(var(--rot)); opacity:.85; }
 }
 .callout.warn b, .callout.warn i { color:var(--err); }
+/* "Already uploaded it?" on the self-host step: the way out for a second
+   computer, so it reads as a choice, not a warning. */
+.callout.already { margin:0 0 6px; border-color:color-mix(in srgb, var(--host) 40%, var(--line)); }
+.callout.already .row { margin-top:10px; }
 
 /* Password box with its Show button beside it. */
 .pass-row { display: flex; gap: 8px; align-items: center; }
