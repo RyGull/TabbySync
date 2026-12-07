@@ -831,6 +831,46 @@
 
     </div>
   </dialog>
+
+  <!-- Start fresh: replace a locked copy nobody can open with this browser's
+       data, keeping the connection (address, access code, profile name).
+       Offered only after the third wrong password, or when "Turn the lock off"
+       is refused. The way that loses nothing comes first; the replace is
+       behind typing REPLACE, because it can't be undone. -->
+  <dialog id="freshDialog" class="guide fresh" aria-labelledby="fresh-title">
+    <div class="guide-head">
+      <h2 id="fresh-title">Start fresh?</h2>
+      <button class="btn" id="fresh-close" type="button" aria-label="Close">Close</button>
+    </div>
+    <div class="guide-body">
+      <div class="callout">
+        <b>Is another computer still syncing this profile?</b> Then you don't need this, and nothing is lost:
+        on that computer, open TabbySync's settings and go to Sync. Press <b>Show</b> to read the password,
+        or save a new one there, then type it here.
+      </div>
+      <p class="say"><b>Starting fresh anyway?</b> If another computer has these bookmarks, save a backup there
+        first (Backups → Save a backup). When you type the new password on it later, its bookmarks and tab lists
+        are added back in — nothing on it is deleted.</p>
+      <div class="callout warn" id="fresh-warning">
+        <b>This permanently replaces</b> the <span id="fresh-what">bookmarks and tab lists</span> stored on
+        <span id="fresh-where">your own website</span><span id="fresh-profile"></span> with this browser's.
+        What's there now will be gone for good, even if you find the password later. <b>There is no undo.</b>
+        Your address, access code and profile name stay as they are.
+      </div>
+      <label class="field" for="fresh-pass">New password <span class="opt">— leave empty to start without the lock</span></label>
+      <input type="password" id="fresh-pass" placeholder="a phrase only you know" spellcheck="false" autocomplete="new-password">
+      <label class="field" for="fresh-pass2">Type it again</label>
+      <input type="password" id="fresh-pass2" placeholder="the same password again" spellcheck="false" autocomplete="new-password">
+      <p class="hint" id="fresh-nolock" hidden></p>
+      <label class="field" for="fresh-confirm">Type <code>REPLACE</code> to continue</label>
+      <input type="text" id="fresh-confirm" placeholder="REPLACE" spellcheck="false" autocomplete="off">
+      <div class="status" id="fresh-status"></div>
+      <div class="row fresh-buttons">
+        <button class="btn outline" id="fresh-cancel" type="button">Keep the locked copy</button>
+        <button class="btn danger solid" id="fresh-go" type="button" disabled>Replace it and start fresh</button>
+      </div>
+    </div>
+  </dialog>
   <!-- Guided setup only: a brief confetti burst when the last step finishes.
        Populated and cleared by options.js's launchConfetti() — nothing here
        until then. -->

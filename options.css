@@ -304,6 +304,10 @@ dialog.guide::backdrop { background:rgba(10,13,18,.55); }
 .guide-body .howto { padding-left:22px; }
 .guide-body ul.howto { list-style:disc; }
 .callout.warn { border-color:var(--err); color:var(--err); }
+.fresh .guide-body > .callout + .say { margin-top:14px; }
+.fresh #fresh-warning { margin-top:14px; }
+.fresh .fresh-buttons { display:flex; justify-content:space-between; gap:12px; margin-top:16px; }
+#enc-status .btn { margin-top:10px; display:inline-block; }
 
 /* ---- guided setup (wizard mode) ------------------------------------------
    Turned on by options.js when the page loads with ?wizard=1 (the popup's

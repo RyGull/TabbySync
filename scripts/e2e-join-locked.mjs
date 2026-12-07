@@ -90,10 +90,9 @@ const countBm = (p) => p.evaluate(async () => {
   return n;
 });
 const send = (p, m) => p.evaluate((m) => new Promise((r) => chrome.runtime.sendMessage(m, r)), m);
-const settled = (p) => p.waitForFunction(() => {
-  const t = document.getElementById('enc-status').textContent;
-  return t && !/…$/.test(t);
-}, null, { timeout: 30000 });
+// Done once the status is marked ok or bad; "Saving…" and "Checking…" are neither.
+const settled = (p) => p.waitForFunction(() => /\b(ok|bad)\b/.test(document.getElementById('enc-status').className),
+  null, { timeout: 30000 });
 async function savePassword(p, pw) {
   await p.fill('#enc-pass', pw);
   if (await p.isVisible('#enc-pass2')) await p.fill('#enc-pass2', pw);
@@ -158,8 +157,8 @@ console.log('--- the server copy is locked ---');
   const m2 = await savePassword(p, 'wrong two');
   check(/case-sensitive, so check Caps Lock/.test(m2), 'second wrong try: check Caps Lock');
   const m3 = await savePassword(p, 'wrong three');
-  check(/That's 3 tries, so this is probably not the right password/.test(m3) && /press Show next to the password/.test(m3) &&
-    await p.isVisible('#enc-status a'), 'third: probably the wrong password, where to read it, how to start over');
+  check(/That's 3 tries, so this is probably not the right password/.test(m3) && /press Show to read the password, or save a new one there/.test(m3) &&
+    await p.isVisible('#fresh-open'), 'third: probably the wrong password, read or change it on another computer, or start fresh');
   check(!requests.some((r) => r.startsWith('B PUT')), 'nothing written to the server by the wrong tries');
   check((await p.evaluate(() => self.TabbySyncConfig.getConfig())).passphrase === '', 'no wrong password saved');
 
@@ -192,6 +191,7 @@ console.log('--- the server copy is locked ---');
   const off = await pc.textContent('#enc-status');
   check(/would replace it with this browser's data/.test(off) && !requests.some((r) => r.startsWith('C PUT')),
     'turning the lock off with a password that doesn\'t open the copy: refused, nothing written');
+  check(await pc.isVisible('#fresh-open'), 'and Start fresh is offered there too');
   check((await pc.evaluate(() => self.TabbySyncConfig.getConfig())).passphrase === 'stale old one' &&
     await pc.inputValue('#enc-pass') === 'stale old one', 'computer C keeps its password');
 
@@ -203,6 +203,65 @@ console.log('--- the server copy is locked ---');
   const rb = await send(p, { type: 'syncNow' });
   check(!rb.ok && /Wrong password/.test(rb.message) && await countBm(p) === 3,
     'computer B, still on the old password, refuses to sync and keeps its bookmarks');
+}
+
+for (const c of open.splice(0)) await c.close();
+stored.clear();
+
+console.log('\n--- nobody has the password: start fresh ---');
+{
+  const { A, pa } = await firstComputer(true);
+  const { B, p } = await joinThroughSetup();
+  // B has one bookmark of its own, which the fresh copy starts from.
+  await p.evaluate(async () => {
+    const bar = (await chrome.bookmarks.getTree())[0].children[0];
+    await chrome.bookmarks.create({ parentId: bar.id, title: 'Mine', url: 'https://mine.example/' });
+  });
+  for (const pw of ['nope 1', 'nope 2']) await savePassword(p, pw);
+  check(!await p.isVisible('#fresh-open'), 'Start fresh is not offered before the third try');
+  await savePassword(p, 'nope 3');
+  await p.click('#fresh-open');
+  await p.waitForSelector('#freshDialog[open]');
+  const text = await p.textContent('#freshDialog');
+  check(/Is another computer still syncing this profile\?/.test(text) && /save a backup there/.test(text) &&
+    /There is no undo\./.test(text), 'the dialog: the way that loses nothing, a backup, then the warning');
+  check(/replaces the bookmarks and tab lists stored on your own website for the profile “home” with this browser's/.test(text.replace(/\s+/g, ' ')),
+    'it names what, where and which profile');
+  const disabled = () => p.isDisabled('#fresh-go');
+  const NEW = 'a brand new start';
+  await p.fill('#fresh-pass', NEW); await p.fill('#fresh-pass2', NEW + 'x');
+  await p.fill('#fresh-confirm', 'REPLACE');
+  check(await disabled(), 'not with passwords that don\'t match');
+  await p.fill('#fresh-pass2', NEW); await p.fill('#fresh-confirm', 'replac');
+  check(await disabled(), 'not until REPLACE is typed');
+  requests.length = 0;
+  await p.click('#fresh-cancel');
+  check(!await p.isVisible('#freshDialog') && !requests.some((r) => r.startsWith('B PUT')), 'Keep the locked copy closes it, nothing written');
+
+  await p.click('#fresh-open');
+  await p.fill('#fresh-pass', NEW); await p.fill('#fresh-pass2', NEW); await p.fill('#fresh-confirm', 'REPLACE');
+  check(!await disabled(), 'REPLACE and matching passwords switch it on');
+  await p.click('#fresh-go');
+  await p.waitForFunction(() => /Started fresh/.test(document.getElementById('enc-status').textContent), null, { timeout: 30000 });
+  const cfgB = await p.evaluate(() => self.TabbySyncConfig.getConfig());
+  check(cfgB.passphrase === NEW && cfgB.serverUrl === SERVER && cfgB.token === 'token-b' && cfgB.syncName === 'home',
+    'started fresh: new password, same address, access code and profile name');
+  check(/"enc":true/.test(stored.get('bookmarks-home.json')), 'the server copy is locked with the new password');
+
+  // Computer A, still on the old password: stops, keeps its bookmarks.
+  const ra = await send(pa, { type: 'syncNow' });
+  check(!ra.ok && /Wrong password/.test(ra.message) && await countBm(pa) === 3, 'computer A refuses the new copy and keeps its 3');
+
+  // A types the new password: its 3 are added to the fresh copy, nothing deleted.
+  const pa2 = await A.page('#sync');
+  await pa2.waitForTimeout(2000);
+  check(/already a copy on your own website locked/.test(await pa2.textContent('#enc-recommend')), 'computer A is told the copy is locked');
+  const joined = await savePassword(pa2, NEW);
+  check(/That opens it/.test(joined), 'computer A joins with the new password');
+  await pa2.waitForTimeout(800);
+  check(await countBm(pa2) === 4, 'computer A has its 3 plus the new copy\'s 1 — nothing deleted');
+  const rb = await send(p, { type: 'syncNow' });
+  check(rb.ok && await countBm(p) === 4, 'computer B gets all 4');
 }
 
 for (const c of open.splice(0)) await c.close();

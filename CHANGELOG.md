@@ -27,6 +27,20 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
   The lock step says when the server already holds a locked copy, and the
   Bookmarks count reads "not synced yet" until the first sync instead of
   "0 bookmarks".
+- **Start fresh, when nobody has the password.** From the third wrong
+  password (or when turning the lock off is refused), the message first
+  says how to read or change the password on a computer that still syncs,
+  then offers **Start fresh**. It replaces the locked copy with this
+  browser's bookmarks and tab lists, locked with a new password or none,
+  and keeps the address, access code and profile name. It warns that the
+  old copy is gone for good, suggests a backup on any other computer first,
+  and only runs once `REPLACE` is typed.
+- **A computer joining a copy it couldn't read keeps all its bookmarks.**
+  Typing the password for a copy locked elsewhere — a changed password, or
+  one that was started fresh — now merges like a first sync: everything on
+  both sides is kept and nothing is deleted. Before, anything this
+  computer had last synced that wasn't in the new copy was taken as deleted
+  on another computer, and removed here too.
 - **Tab backups are real files now.** "Save a backup…" on the tab list (for
   every list, or one list from its ⋯ menu) saves a `.json` file to your
   downloads, or `.enc.json` when it's locked with your password. "Restore

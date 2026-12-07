@@ -866,6 +866,13 @@ async function applyPassphrase(newPass) {
     if (err) throw new Error(`Nothing was changed: the ${ENGINE_WORD[p.engine]} couldn't sync first (${err}). Try again.`);
   }
 
+  // Joining a copy this computer couldn't read: merge it as a first sync, so
+  // nothing missing from it is taken as deleted (see 'bmForgetBase'). Done
+  // before the password is saved — a background sync with the new password
+  // could otherwise get in first and merge against the old base. Re-saving
+  // the same password is not a join.
+  if (newPass !== oldPass && plan.some((p) => p.join && p.engine === 'bm')) await send({ type: 'bmForgetBase' });
+
   // Passphrase is per-provider (like the token/sync name) — include the
   // active provider so it lands in THIS provider's own slot.
   await SL.setConfig({ passphrase: newPass, provider: c.provider });
@@ -907,42 +914,113 @@ async function checkServerLock() {
 
 // A refused password says where the locked copy is and that it's untouched,
 // then more each time: a wrong password tried over and over is far likelier
-// than a broken lock.
+// than a broken lock. From the third try — and when turning the lock off is
+// refused — "Start fresh" is offered, after the way that loses nothing.
 let wrongTries = 0;
+const ON_ANOTHER_COMPUTER = 'On a computer where sync still works, open TabbySync\'s settings and go to Sync: ' +
+  'press Show to read the password, or save a new one there and type that here.';
 function showLockRefused(kind) {
   const where = DEST_NAME[currentProvider()] || DEST_NAME.custom;
   const safe = `Nothing was changed: the locked copy is still on ${where}, safe, and opens whenever the right password is typed.`;
   const el = $('enc-status');
   el.className = 'status bad';
+  let offer = true;
   if (kind === 'off') {
     el.textContent = `The password on this computer doesn't open the copy on ${where}, so turning the lock off ` +
       `would replace it with this browser's data. It was probably changed on another computer. ${safe} ` +
-      'Type the current password and save it. To start over from this browser instead, ';
+      `${ON_ANOTHER_COMPUTER} If no computer has it any more, you can start fresh instead.`;
   } else {
     wrongTries++;
-    let msg = `That password doesn't open the copy already on ${where}. ${safe} Use the password from your other computers.`;
-    if (wrongTries === 2) {
-      msg += ' Passwords are case-sensitive, so check Caps Lock — and if it was ever changed, use the newest one.';
-    } else if (wrongTries >= 3) {
-      msg = `That's ${wrongTries} tries, so this is probably not the right password. ${safe} ` +
-        'To read it: on a computer where sync still works, open TabbySync\'s settings, go to Sync, and press ' +
-        'Show next to the password. If no computer has it any more, nobody can open that copy. ' +
-        'To start over from this browser instead, ';
+    if (wrongTries >= 3) {
+      el.textContent = `That's ${wrongTries} tries, so this is probably not the right password. ${safe} ` +
+        `${ON_ANOTHER_COMPUTER} If no computer has it any more, you can start fresh instead.`;
+    } else {
+      offer = false;
+      el.textContent = `That password doesn't open the copy already on ${where}. ${safe} Use the password from your other computers.` +
+        (wrongTries === 2 ? ' Passwords are case-sensitive, so check Caps Lock — and if it was ever changed, use the newest one.' : '');
     }
-    el.textContent = msg;
-    if (wrongTries < 3) return;
   }
-  const a = document.createElement('a');
-  a.href = '#advanced';
-  a.textContent = 'delete the server copy under Advanced';
-  a.addEventListener('click', (e) => {
-    e.preventDefault();
-    // Advanced is hidden for as long as guided setup is on.
-    if (document.body.classList.contains('wizard-mode')) $('wizardFinish').click();
-    goSection('advanced');
-  });
-  el.append(a, '.');
+  if (!offer) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'btn danger';
+  b.id = 'fresh-open';
+  b.textContent = 'Start fresh instead…';
+  b.addEventListener('click', openFresh);
+  el.append(document.createElement('br'), b);
 }
+
+// ---- Start fresh -------------------------------------------------------------
+// Replaces the locked copy with this browser's bookmarks and tab lists, locked
+// with a new password (or none). Address, access code and profile name stay.
+// Only the engines that are switched on are replaced; a switched-off one keeps
+// its old file, and offers this again if it's ever switched on.
+async function startFresh(newPass) {
+  const c = await SL.getConfig();
+  await SL.setConfig({ passphrase: newPass, provider: c.provider });
+  lastConfig = await SL.getConfig();
+  const failed = [];
+  for (const engine of lockEngines(c)) {
+    const err = await overwriteEngine(engine);
+    if (err) failed.push(`${ENGINE_WORD[engine]}: ${err}`);
+  }
+  if (failed.length) throw new Error(`The new password is saved, but ${failed.join('; ')}. Try Start fresh again.`);
+}
+
+async function openFresh() {
+  const c = await SL.getConfig();
+  const words = lockEngines(c).map((e) => ENGINE_WORD[e]);
+  $('fresh-what').textContent = words.length ? words.join(' and ') : 'bookmarks and tab lists';
+  $('fresh-where').textContent = DEST_NAME[c.provider] || DEST_NAME.custom;
+  $('fresh-profile').textContent = c.syncName ? ` for the profile “${c.syncName}”` : '';
+  ['fresh-pass', 'fresh-pass2', 'fresh-confirm'].forEach((id) => { $(id).value = ''; });
+  $('fresh-status').textContent = '';
+  freshReady();
+  const dlg = $('freshDialog');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  $('fresh-pass').focus();
+}
+function closeFresh() {
+  const dlg = $('freshDialog');
+  if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+}
+
+// The button only wakes up once REPLACE is typed and the passwords match.
+function freshReady() {
+  const pass = $('fresh-pass').value;
+  const match = pass === $('fresh-pass2').value;
+  const advice = !pass && LOCK_ADVICE[currentProvider()];
+  $('fresh-nolock').textContent = advice ? 'Without a password: ' + advice : '';
+  $('fresh-nolock').hidden = !advice;
+  $('fresh-go').disabled = !(match && $('fresh-confirm').value.trim().toUpperCase() === 'REPLACE');
+  status('fresh-status', pass && $('fresh-pass2').value && !match ? "The two passwords don't match." : '', 'bad');
+}
+['fresh-pass', 'fresh-pass2', 'fresh-confirm'].forEach((id) => $(id).addEventListener('input', freshReady));
+$('fresh-cancel').addEventListener('click', closeFresh);
+$('fresh-close').addEventListener('click', closeFresh);
+$('fresh-go').addEventListener('click', async () => {
+  const pass = $('fresh-pass').value;
+  $('fresh-go').disabled = true;
+  status('fresh-status', 'Replacing the copy on the server…');
+  try {
+    await startFresh(pass);
+    savedPassphrase = pass;
+    $('enc-pass').value = pass;
+    wrongTries = 0;
+    serverLocked = false;
+    syncConfirmField();
+    updateEncryptionUI();
+    closeFresh();
+    status('enc-status', (pass
+      ? 'Started fresh, locked with your new password. '
+      : 'Started fresh, without a password lock. ') +
+      'On your other computers, type the new password under Password lock: their bookmarks and tab lists are added in, nothing is deleted.', 'ok');
+    refreshBand();
+  } catch (e) {
+    status('fresh-status', 'Error: ' + e.message, 'bad');
+    freshReady();
+  }
+});
 
 // The switch is the visible state; the passphrase field and its two buttons
 // are what actually do the work. Turning it ON just opens the field (there is

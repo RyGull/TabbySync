@@ -9,7 +9,7 @@
 // driving the toolbar icon directly, since the tabs engine shares that icon.
 
 import { runSync, isSuppressed } from './lib/engine.js';
-import { getConfig, getState } from './lib/config.js';
+import { getConfig, getState, setState } from './lib/config.js';
 import { readBrowserTree } from './lib/browser.js';
 import { putRemote } from './lib/sync.js';
 import { stats } from './lib/tree.js';
@@ -153,6 +153,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse({ ok: false, message: e.message || String(e) });
       }
     })();
+    return true;
+  }
+  // Before joining a server copy this computer couldn't read (locked with a
+  // password it didn't have): its last-synced copy is of something else —
+  // an older copy, or one replaced by "Start fresh" — and merging against it
+  // would read everything missing from the new copy as deleted elsewhere.
+  // Dropping the key makes the next sync a first sync: union, nothing deleted.
+  if (msg && msg.type === 'bmForgetBase') {
+    setState({ cacheKey: '' }).then(() => sendResponse({ ok: true }));
     return true;
   }
   if (msg && msg.type === 'getStatus') {
