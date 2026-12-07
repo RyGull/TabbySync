@@ -21,6 +21,23 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
   if messages would make it taller than the 600px browsers allow, it leaves
   out the Windows app card, then a card's "Saved" line and subtitle, then
   the profile row, before shortening any message.
+- **The settings page is in sections.** A list on the left — Sync,
+  Bookmarks, Tabs, Notifications & shortcuts, Backups, Advanced — and one
+  section at a time, instead of one long page with options folded behind
+  "More options". No option was removed. Each setting is one row, what it
+  does on the left and its control on the right, and every checkbox is now a
+  switch.
+  - Sync opens with what's saved: where it syncs, the profile name, the
+    files, whether the password lock is on, and "Check it works". Changing
+    the destination is folded away underneath once it's set up.
+  - Backups has one password box for every kind of backup file, with a
+    switch for a different password for each. Bookmarks and Tabs each have
+    one "Save a backup" and one "Restore…": the file is locked when there's a
+    password and plain otherwise, and Restore works out which kind of file
+    it was given. The backup password is remembered the way the tab one
+    always was, on this computer only, and goes into a settings backup only
+    inside a locked file.
+  - Guided setup works the same, one step at a time.
 - **Easier to get started.**
   - Installing TabbySync now opens the guided setup, with a tip on pinning
     its icon to the toolbar (both browsers hide new extensions behind a

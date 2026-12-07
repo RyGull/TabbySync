@@ -37,7 +37,7 @@ body { margin:0; background:var(--bg); color:var(--text);
    pinned to the same color so a clicked link doesn't revert to default purple. */
 a, a:visited { color:var(--gold); text-decoration:none; }
 a:hover { text-decoration:underline; }
-.wrap { max-width:920px; margin:0 auto; padding:26px 20px 60px; }
+.wrap { max-width:1120px; margin:0 auto; padding:24px 24px 60px; }
 
 .top { display:flex; align-items:center; gap:11px; margin-bottom:6px; }
 .top .lock { font-size:24px; }
@@ -117,8 +117,6 @@ a:hover { text-decoration:underline; }
 .card h3 { font-size:14.5px; margin:18px 0 6px; text-transform:uppercase;
   letter-spacing:.4px; color:var(--muted); }
 .card p { color:var(--muted); margin:6px 0; font-size:14px; }
-.engine.off .engine-what, .engine.off details.more { opacity:.5; }
-.engine.off details.more { pointer-events:none; }
 
 label.field { display:block; margin:14px 0 4px; font-weight:600; font-size:14px; }
 .hint { color:var(--muted); font-size:13px; margin:3px 0 0; font-weight:400; }
@@ -128,9 +126,6 @@ input[type=text], input[type=password], input[type=number], input[type=url], sel
 input[type=number] { width:110px; }
 textarea { resize:vertical; min-height:72px; line-height:1.5; }
 .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; align-items:center; }
-.switchline { display:flex; align-items:center; gap:11px; margin:6px 0; }
-.check { display:flex; align-items:center; gap:9px; margin:10px 0; font-size:14px; cursor:pointer; }
-.check input { width:17px; height:17px; }
 code { background:var(--field); padding:1px 5px; border-radius:4px; font-size:13px; }
 .preview { font-size:13px; color:var(--muted); word-break:break-all; margin-top:10px;
   background:var(--field); border:1px solid var(--line); border-radius:7px; padding:9px 11px; }
@@ -140,14 +135,19 @@ code { background:var(--field); padding:1px 5px; border-radius:4px; font-size:13
 details summary { cursor:pointer; color:var(--accent); font-size:14px; margin-top:8px; }
 .status { font-size:14px; margin-top:11px; min-height:18px; }
 .status.ok { color:var(--ok); } .status.bad { color:var(--err); }
+/* Nothing to say yet: no blank line at the bottom of the card. */
+.status:empty { min-height:0; margin-top:0; }
 
 /* header toggle switch */
 .sw { position:relative; width:40px; height:23px; flex:0 0 auto; }
 .sw input { opacity:0; width:0; height:0; }
-.sw .track { position:absolute; inset:0; border-radius:23px; background:#c3c8d0; transition:.15s; }
+.sw .track { position:absolute; inset:0; border-radius:23px; background:#c3c8d0; transition:.15s; cursor:pointer; }
+.sw input:focus-visible + .track { outline:2px solid var(--accent); outline-offset:2px; }
 .sw input:checked + .track { background:var(--accent); }
 .engine.bm .sw input:checked + .track { background:var(--bm); }
 .engine.tab .sw input:checked + .track { background:var(--tab); }
+.tint-bm .sw input:checked + .track { background:var(--bm); }
+.tint-tab .sw input:checked + .track { background:var(--tab); }
 .enc-row .sw input:checked + .track { background:var(--gold); }
 .sw .track::before { content:""; position:absolute; width:19px; height:19px; left:2px; top:2px;
   background:#fff; border-radius:50%; transition:.15s; }
@@ -169,23 +169,13 @@ input[type=file] { display:none; }
 .card.brake h2 { color: var(--err); }
 .card.brake h2 .ic { background: rgba(220,38,38,.14); }
 
-/* danger zone — a closed disclosure, so the most destructive thing on the
-   page isn't sitting open while someone is still setting up. The border and
-   summary text stay red even collapsed so it still reads as the one section
-   on this page that can permanently delete data. */
-.card.danger { border:2px solid var(--err); background:transparent; padding:0;
-  box-shadow: 0 0 0 4px rgba(220,38,38,.10); }
-.card.danger > summary { list-style:none; cursor:pointer; padding:14px 18px;
-  font-size:15px; font-weight:700; color:var(--err); display:flex; align-items:center; gap:9px; }
-.card.danger > summary::-webkit-details-marker { display:none; }
-.card.danger > summary::after { content:"›"; margin-left:auto; font-size:17px; transition:transform .15s; }
-.card.danger[open] > summary { border-bottom:1px solid var(--err); }
-.card.danger[open] > summary::after { transform:rotate(90deg); }
-.card.danger > summary:hover { color:#b91c1c; }
-.danger-inner { padding:4px 18px 18px; }
-.danger-inner p { color:var(--muted); }
-.card.danger h3 { color:var(--err); }
-#danger-unlock { border-color:var(--err); }
+/* Advanced: the one section that can permanently delete data, so its card
+   keeps a red edge and red headings even though it is no longer a disclosure
+   of its own — it already sits behind its own entry in the section list. */
+.danger-card { border-color:color-mix(in srgb, var(--err) 45%, var(--line)); }
+.card.danger-card h2 { color:var(--err); }
+.card .danger-what { margin:14px 0 4px; }
+#danger-unlock { border-color:var(--err); width:160px; }
 .btn.danger { background:transparent; color:var(--err); border-color:var(--err); }
 .btn.danger:hover:not(:disabled) { background:rgba(220,38,38,.08); }
 .btn.danger:disabled { opacity:.45; cursor:not-allowed; }
@@ -193,8 +183,9 @@ input[type=file] { display:none; }
 .btn.danger.solid:hover:not(:disabled) { background:#b91c1c; border-color:#b91c1c; }
 
 /* ===========================================================================
-   The simplified layout: a status band, four numbered steps, and everything
-   past the four decisions folded behind a disclosure.
+   The layout: a status band, then a list of sections on the left and one
+   section at a time on the right. Guided setup reuses the same cards — see
+   "guided setup" further down.
    =========================================================================== */
 
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
@@ -264,18 +255,22 @@ input[type=file] { display:none; }
   font-weight:700; font-size:13px; line-height:26px; text-align:center;
 }
 
-/* ---- engines: a switch, a sentence, and everything else folded away ----- */
+/* ---- Bookmarks and Tabs: the card with the on/off switch ----------------- */
 .engine { border:1px solid var(--line); border-left:4px solid var(--edge, var(--line));
-  border-radius:11px; background:var(--field); padding:13px 15px; }
-.engine + .engine { margin-top:10px; }
+  border-radius:12px; padding:14px 16px; }
 .engine.bm { --edge:var(--bm); }
 .engine.tab { --edge:var(--tab); }
-.enc-row { --edge:var(--gold); }
-.engine-top { display:flex; align-items:center; gap:11px; }
-.engine-name { font-weight:700; font-size:15px; }
-.engine-count { margin-left:auto; font-size:13px; color:var(--muted); white-space:nowrap; }
-.engine-what { color:var(--muted); font-size:14px; margin:7px 0 0; max-width:60ch; }
-.engine .field { margin-top:12px; }
+.engine-top { display:flex; align-items:center; gap:12px; }
+.eng-ic { width:36px; height:36px; border-radius:9px; display:grid; place-items:center;
+  font-size:18px; flex:0 0 auto; }
+.engine.bm .eng-ic { background:var(--bm-soft); }
+.engine.tab .eng-ic { background:var(--tab-soft); }
+.eng-t { min-width:0; flex:1 1 auto; display:flex; flex-direction:column; }
+.engine-name { font-weight:700; font-size:15.5px; }
+.engine-count { font-size:13px; color:var(--muted); white-space:nowrap; text-align:right; }
+.engine-what { color:var(--muted); font-size:13.5px; margin:1px 0 0; max-width:62ch; }
+/* Switched off: its settings still work, they just read as not in use. */
+.card.opts.off { opacity:.55; }
 
 details.more { margin-top:10px; }
 details.more > summary { list-style:none; cursor:pointer; font-size:14px; font-weight:600;
@@ -293,13 +288,6 @@ details.more .inner h3:first-child { margin-top:6px; }
 .quick-restore > summary { margin:0; }
 .quick-restore .inner { margin-top:8px; }
 
-.mini { display:flex; align-items:center; gap:8px; font-size:14px; flex-wrap:wrap; margin:10px 0; }
-.mini label { font-weight:600; }
-.mini input[type=number] { width:82px; }
-.mini select { width:auto; min-width:220px; }
-.check .sub { display:block; color:var(--muted); font-size:13px; font-weight:400; margin-top:2px; }
-.check { align-items:flex-start; }
-.check input { margin-top:1px; flex:0 0 auto; }
 label.field .opt { font-weight:400; color:var(--muted); font-size:13px; margin-left:4px; }
 
 .footnote { color:var(--muted); font-size:13px; text-align:center; margin:22px 0 0; }
@@ -328,6 +316,19 @@ dialog.guide::backdrop { background:rgba(10,13,18,.55); }
    adds the Back/Next bar below, so there is exactly one place that knows how
    to save a provider or a password, not two. */
 body.wizard-mode { padding-bottom:64px; }
+/* One step at a time: no section list, no section headings, and of the cards
+   in the sections only the setup steps (.wiz-step), which initWizard() shows
+   one by one through their own hidden attribute. */
+body.wizard-mode .wrap { max-width:920px; }
+body.wizard-mode .layout { display:block; }
+body.wizard-mode .side, body.wizard-mode .sec-head, body.wizard-mode .sec-note,
+body.wizard-mode .change-toggle { display:none; }
+body.wizard-mode main > section.sec { display:block !important; }
+body.wizard-mode main > section.sec > .card:not(.wiz-step) { display:none !important; }
+body.wizard-mode .card.change { background:none; border:0; padding:0; margin:0; }
+body.wizard-mode .change .change-body { display:block; }
+body:not(.wizard-mode) #whatCard, body:not(.wizard-mode) .step-n { display:none; }
+.what-slot .card.engine { margin:0 0 10px; }
 .wizardNav {
   position:fixed; left:0; right:0; bottom:0; z-index:40;
   display:flex; align-items:center; gap:16px;
@@ -368,3 +369,86 @@ body.wizard-mode { padding-bottom:64px; }
 .pass-row { display: flex; gap: 8px; align-items: center; }
 .pass-row input { flex: 1 1 auto; min-width: 0; }
 .pass-row .btn { flex: 0 0 auto; }
+
+/* ---- the section list ----------------------------------------------------- */
+.layout { display:grid; grid-template-columns:236px minmax(0, 1fr); gap:28px; align-items:start; }
+main { min-width:0; }
+.side { position:sticky; top:16px; display:flex; flex-direction:column; gap:2px; }
+.side a, .side a:visited { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:9px;
+  color:var(--text); font-weight:600; font-size:14.5px; }
+.side a:hover { background:var(--panel); text-decoration:none; }
+.side a.on { background:var(--bm-soft); color:var(--accent); }
+.side .ic { width:22px; text-align:center; }
+.side .tag { margin-left:auto; font-size:11px; font-weight:700; border-radius:20px; padding:1px 7px;
+  color:var(--muted); border:1px solid var(--line); }
+.side .tag.warn { background:var(--gold-glow); color:var(--gold); border-color:transparent; }
+.side .sep { height:1px; background:var(--line); margin:8px 6px; }
+.side .navfoot { font-size:12.5px; color:var(--muted); padding:6px 12px; margin:0; }
+.side .navfoot a, .side .navfoot a:visited { display:inline; padding:0; color:var(--gold); font-size:12.5px; }
+.side .navfoot a:hover { background:none; text-decoration:underline; }
+
+/* ---- one section ---------------------------------------------------------- */
+.sec { display:flex; flex-direction:column; }
+.sec-head h1 { font-size:22px; margin:2px 0 14px; display:flex; align-items:center; gap:10px; }
+.sec-head h1:has(+ .lede) { margin-bottom:4px; }
+.sec-head .lede { color:var(--muted); margin:0 0 16px; max-width:70ch; font-size:14.5px; }
+.sec-note { color:var(--muted); font-size:13.5px; margin:0 0 16px; }
+/* Nothing set up yet: where it syncs comes first, the lock after it. */
+#sec-sync.unset > .sec-head { order:-2; }
+#sec-sync.unset > #changeDest { order:-1; }
+
+/* ---- settings as rows: what it is on the left, the control on the right --- */
+.card.opts { padding:4px 18px; }
+.card.opts h2 { display:block; font-size:15px; margin:16px 0 2px; }
+.card.opts h2 small { font-weight:500; color:var(--muted); font-size:13px; margin-left:6px; }
+.opt-row { display:flex; align-items:center; justify-content:space-between; gap:28px;
+  padding:13px 0; border-top:1px solid var(--line); }
+.card.opts > .opt-row:first-child, .card.opts > h2 + .opt-row, .opt-row.sep-pass,
+.card.opts > h2 + .opt-row[hidden] + .opt-row { border-top:0; }
+.opt-row.sep-pass { padding-top:0; }
+.opt-row .lab { min-width:0; flex:1 1 auto; }
+.opt-row .lab > label, .opt-row .lab > b { display:block; font-weight:600; font-size:14.5px; color:var(--text); }
+.opt-row .lab .hint { display:block; max-width:64ch; margin-top:1px; }
+.opt-row .ctl { flex:0 0 auto; display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); }
+.opt-row.stack { flex-direction:column; align-items:stretch; gap:8px; }
+.opt-row .ctl input[type=number] { width:82px; }
+.opt-row .ctl select { width:auto; min-width:240px; }
+input.wide { width:300px; max-width:100%; }
+.backup-row .ctl { flex-wrap:wrap; justify-content:flex-end; }
+.card.opts .status:empty { display:none; }
+.card.opts > .status { margin:0 0 12px; }
+.opt-row .lab .status { margin-top:4px; }
+
+/* ---- Sync: what is saved, at a glance ------------------------------------- */
+.card.summary { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; gap:14px; align-items:center; }
+.sum-ic { width:44px; height:44px; border-radius:11px; display:grid; place-items:center; font-size:22px;
+  background:var(--bm-soft); }
+.sum-title { font-weight:700; font-size:15.5px; margin-bottom:3px; }
+.facts { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; color:var(--muted); }
+.facts b { color:var(--text); font-weight:600; overflow-wrap:anywhere; }
+.card.summary .status:empty { display:none; }
+.chip { display:inline-flex; align-items:center; gap:5px; border-radius:20px; padding:1px 9px;
+  font-size:12.5px; font-weight:700; color:var(--muted); border:1px solid var(--line); }
+.chip.ok { color:var(--ok); border-color:transparent; background:color-mix(in srgb, var(--ok) 14%, transparent); }
+.chip.warn { color:var(--gold); border-color:transparent; background:var(--gold-glow); }
+.card.enc { border-top:3px solid var(--gold); }
+.enc-row .engine-body { margin-top:4px; }
+
+/* ---- Sync: where it syncs, folded away once it is set up ------------------ */
+.change-toggle { font:inherit; font-size:14.5px; font-weight:600; color:var(--accent); background:none;
+  border:0; padding:0; cursor:pointer; display:flex; align-items:center; gap:7px; }
+.change-toggle::before { content:"›"; font-size:16px; transition:transform .15s; display:inline-block; }
+.change:not(.collapsed) .change-toggle::before { transform:rotate(90deg); }
+.change.collapsed .change-body { display:none; }
+body:not(.wizard-mode) .change .card.inset { background:transparent; border:0; border-top:1px solid var(--line);
+  border-radius:0; padding:16px 0 4px; margin:14px 0 0; }
+.change-toggle[hidden] + .change-body > .card.inset:first-child { border-top:0; margin-top:0; padding-top:2px; }
+
+@media (max-width:760px) {
+  .layout { grid-template-columns:1fr; gap:12px; }
+  .side { position:static; flex-direction:row; flex-wrap:wrap; }
+  .side .sep { display:none; }
+  .opt-row { flex-direction:column; align-items:stretch; gap:8px; }
+  .card.summary { grid-template-columns:auto minmax(0, 1fr); }
+  #sum-test { grid-column:1 / -1; justify-self:start; }
+}

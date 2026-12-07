@@ -49,7 +49,7 @@
       tokenPlaceholder: "the token inside tabbysync.php",
       needsUrl: true,
       needsSyncName: true,
-      setupHint: "Your own web space. Don't have the file yet? Step 2 below makes it for you.",
+      setupHint: "Your own web space. Don't have the file yet? TabbySync makes it for you, just below.",
       disclaimer: ""
     },
     gist: {

@@ -3,7 +3,7 @@
 
 // notify.js — desktop notifications for sync failures.
 //
-// Off by default per engine (Options > Bookmarks/Tabs > More options): the
+// Off by default per engine (Options > Notifications & shortcuts): the
 // popup's badge dot already shows an error, this is only for someone who
 // doesn't have the popup open. Each engine calls syncError() itself, gated
 // on its own "notifyErrors" setting, only when a sync transitions INTO an

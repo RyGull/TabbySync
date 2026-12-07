@@ -27,9 +27,9 @@
     </div>
 
     <!-- ================= STATUS BAND =================
-         The one thing this page never used to answer: is it working right
-         now? Filled in by refreshBand() in options.js from the same status
-         messages the popup uses. -->
+         Is it working right now? Filled in by refreshBand() in options.js
+         from the same status messages the popup uses. Above the sections, so
+         it answers that whichever one is open. -->
     <div class="band" id="statusBand">
       <span class="band-mark" id="bandMark">·</span>
       <span class="band-text">
@@ -38,33 +38,10 @@
       </span>
     </div>
 
-    <!-- Windows only; options.js unhides it. Right under the status band so
-         it is seen before anyone reaches step 1, without being a step
-         itself — it never blocks or asks for anything, it is just visible
-         early rather than found only after scrolling past the danger card. -->
-    <section class="card desktop-app" id="desktopCard" hidden>
-      <div class="card-cols">
-        <div class="card-main">
-          <h2><span class="ic">🖥️</span> <span id="desktopName"></span></h2>
-          <p class="say" id="desktopPitch"></p>
-          <p><button class="btn" id="desktopBtn" type="button">Get it from GitHub Releases</button></p>
-          <p class="hint" id="desktopWhich"></p>
-        </div>
-        <div class="card-aside">
-          <!-- Swaps with the effective theme, same pattern as the header
-               logo (.olo-light/.olo-dark) — see options.css. -->
-          <img class="card-aside-shot cp-light" src="icons/control-panel-preview-light.png"
-            alt="TabbySync Control Panel, showing a profile's bookmarks">
-          <img class="card-aside-shot cp-dark" src="icons/control-panel-preview-dark.png"
-            alt="TabbySync Control Panel, showing a profile's bookmarks">
-        </div>
-      </div>
-    </section>
-
     <!-- ================= SAFETY BRAKE =================
          Only ever visible when a sync was stopped because it would have
-         deleted most of the bookmarks in this browser. It asks the one
-         question the extension cannot answer for you: which copy is right? -->
+         deleted most of the bookmarks in this browser. Above the sections for
+         the same reason as the band: it needs answering wherever you are. -->
     <section class="card brake" id="brakeCard" hidden>
       <h2><span class="ic">🛑</span> A sync was stopped to protect your bookmarks</h2>
       <p class="say" id="brakeWhat"></p>
@@ -92,392 +69,626 @@
       </div>
     </section>
 
-    <!-- Guided setup only, and only before anything is set up: one plain
-         question that decides which of the three choices below to start on.
-         "My own website" needs web hosting and an upload; most people have
-         neither, and shouldn't have to work that out from the card text. -->
-    <section class="card server" id="hostQuestionCard" hidden>
-      <h2><span class="ic">🏠</span> Do you have your own website?</h2>
-      <p class="say">Somewhere you can upload files, like web hosting with cPanel or FTP. If you're not
-        sure, you don't — and that's fine: there's a free option that works just as well.</p>
-      <div class="choices" id="hostChoices" role="group" aria-label="Do you have your own website?">
-        <button type="button" class="choice own" id="hostYes">
-          <span class="t">Yes, I have web hosting</span>
-          <span class="d">Your data stays on your own website. Nobody else can read it.</span>
-        </button>
-        <button type="button" class="choice gh" id="hostNo">
-          <span class="t">No, or I'm not sure</span>
-          <span class="d">Use a free GitHub account instead. You'll lock it with a password so GitHub
-            can't read it.</span>
-        </button>
-      </div>
-    </section>
+    <!-- The page is a list of sections on the left and one section at a
+         time on the right. Every setting the page has always had is still
+         here; they are grouped by what they are about instead of sitting in
+         one long column. Guided setup (?wizard=1) hides the list and steps
+         through the setup cards one at a time — see options.css. -->
+    <div class="layout">
+      <nav class="side" id="sideNav" aria-label="Settings sections">
+        <a href="#sync" data-sec-link="sync"><span class="ic">🔄</span> Sync <span class="tag warn" id="navTagSync" hidden></span></a>
+        <a href="#bookmarks" data-sec-link="bookmarks"><span class="ic">📑</span> Bookmarks <span class="tag" id="navTagBm" hidden>off</span></a>
+        <a href="#tabs" data-sec-link="tabs"><span class="ic">🗂️</span> Tabs <span class="tag" id="navTagTab" hidden>off</span></a>
+        <a href="#alerts" data-sec-link="alerts"><span class="ic">🔔</span> Notifications &amp; shortcuts</a>
+        <a href="#backups" data-sec-link="backups"><span class="ic">💾</span> Backups</a>
+        <div class="sep" role="presentation"></div>
+        <a href="#advanced" data-sec-link="advanced"><span class="ic">⚠️</span> Advanced</a>
+        <p class="navfoot">Need a hand? <a href="options.html?wizard=1" id="nav-wizard">Run guided setup</a></p>
+      </nav>
 
-    <!-- ================= 1. WHERE THE DATA LIVES ================= -->
-    <section class="card server" id="serverCard">
-      <h2><span class="step-n">1</span> Where should your bookmarks and tabs live?</h2>
-      <p class="say">TabbySync keeps no copy of its own and runs no server. You pick the destination,
-        and your data goes only there. <a href="privacy.html" target="_blank" rel="noopener">Read the privacy policy →</a></p>
-
-      <!-- A shortcut around the whole wizard for a second (or third) computer:
-           a "Save settings and credentials" file from another install already
-           has everything the steps below would ask for. Restoring here writes
-           it straight to storage and reloads — no need to walk through
-           providers, self-hosting or the password lock by hand again. -->
-      <details class="more quick-restore" id="quickRestoreDetails">
-        <summary>Already set up on another computer? Restore your backup instead</summary>
-        <div class="inner">
-          <p class="hint">From “Save settings and credentials” on that computer's settings page. Skips
-            everything below — paste in its passphrase, pick the file, and you're syncing.</p>
-          <label class="field" for="qr-pass">Passphrase</label>
-          <input type="password" id="qr-pass" placeholder="the backup's passphrase" spellcheck="false" autocomplete="off">
-          <div class="row">
-            <button class="btn primary" id="qr-restore" type="button">Restore from a file…</button>
+      <main>
+        <!-- Guided setup only: shown once the wizard's last step is done. The
+             other sections (backups, the Control Panel, Advanced) are real
+             settings, not filler, so this points at them by name rather than
+             implying setup is fully "finished". -->
+        <section class="card wizard-done" id="wizardDoneCard" hidden>
+          <div class="card-cols">
+            <div class="card-main">
+              <h2><span class="ic">🎉</span> You're all set</h2>
+              <p class="say">TabbySync is syncing. Take a look at the rest of the settings whenever you like — a
+                password lock if you skipped it, backups, and (on Windows) the Control Panel app for juggling
+                more than one profile. None of it is required.</p>
+              <p class="say"><b>Setting up another computer next?</b> “Save everything” under Backups makes one
+                locked file with your access code, profile name and password lock already in it — restore it at
+                the start of the next computer's setup and there's nothing left to retype.</p>
+              <div class="row">
+                <button class="btn primary" id="wizardFinish" type="button">Show me the rest of the settings</button>
+                <button class="btn outline" id="wizardSaveBackup" type="button">Save settings for my next computer</button>
+              </div>
+            </div>
+            <div class="card-aside" aria-hidden="true">
+              <!-- Confetti + a checkmark badge, drawn in the page's own palette
+                   rather than a stock image, so it always matches the theme. -->
+              <svg class="congrats-svg" viewBox="0 0 220 170">
+                <rect class="c c1" x="18" y="28" width="10" height="10" rx="2" transform="rotate(18 23 33)"/>
+                <rect class="c c2" x="182" y="20" width="9" height="9" rx="2" transform="rotate(-24 186 24)"/>
+                <circle class="c c3" cx="40" cy="122" r="6"/>
+                <circle class="c c4" cx="188" cy="118" r="5.5"/>
+                <rect class="c c1" x="60" y="14" width="8" height="8" rx="2" transform="rotate(40 64 18)"/>
+                <rect class="c c2" x="150" y="132" width="9" height="9" rx="2" transform="rotate(12 154 136)"/>
+                <circle class="c c4" cx="28" cy="72" r="4.5"/>
+                <circle class="c c3" cx="196" cy="70" r="4.5"/>
+                <rect class="c c3" x="100" y="8" width="7" height="7" rx="2" transform="rotate(-14 103 11)"/>
+                <circle class="badge-ring" cx="110" cy="86" r="46"/>
+                <path class="badge-check" d="M90 87 L104 101 L133 70" fill="none" stroke-width="9"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
           </div>
-          <input type="file" id="qr-file" accept=".json,application/json">
-          <div class="status" id="qr-status"></div>
-        </div>
-      </details>
+        </section>
 
-      <!-- The real control is the <select>; the cards below drive it. Keeping
-           the select means every provider lookup, save path and test path in
-           options.js reads exactly the same value it always did — the cards
-           are a nicer way to set it, not a second source of truth. -->
-      <label class="sr-only" for="sync-provider">Sync method</label>
-      <select id="sync-provider" class="sr-only" tabindex="-1" aria-hidden="true"></select>
-
-      <div class="choices" id="providerChoices" role="group" aria-label="Where your data is stored">
-        <button type="button" class="choice own" data-provider="custom" aria-pressed="false">
-          <span class="t"><span class="tick">✓</span> My own website</span>
-          <span class="d">You upload one small file to your web space. Nobody else can read your data —
-            not even us.</span>
-          <span class="tagline">Most private · recommended</span>
-        </button>
-        <button type="button" class="choice gh" data-provider="gist" aria-pressed="false">
-          <span class="t"><span class="tick">✓</span> My GitHub account</span>
-          <span class="d">Free, no server needed. GitHub holds the file, so turn on the password
-            lock below.</span>
-          <span class="tagline">Free · less private</span>
-        </button>
-        <button type="button" class="choice easy" data-provider="jsonbin" aria-pressed="false">
-          <span class="t"><span class="tick">✓</span> Just get me going</span>
-          <span class="d">A free storage service holds it. Quickest to set up, least private of the
-            three — use the password lock.</span>
-          <span class="tagline">Easiest · least private</span>
-        </button>
-      </div>
-
-      <div class="callout" id="provider-disclaimer" hidden></div>
-      <div class="hint" id="provider-hint"></div>
-      <div class="row" id="guide-row" hidden>
-        <button class="btn primary" id="guide-open" type="button">Show me how, step by step →</button>
-      </div>
-    </section>
-
-    <!-- ================= 2. SELF-HOSTING (only for "my own website") =======
-         Comes before the connection fields below on purpose: for this
-         provider the access code and web address don't exist yet, so this
-         card creates them first. Nothing here needs anyone to jump back to
-         an earlier card — the fields card right after already picks up
-         what this one just made. -->
-    <section class="card selfhost" id="selfhostCard">
-      <h2><span class="step-n">2</span> Don't have that file yet?</h2>
-      <p class="say">TabbySync writes it for you, with a fresh access code already inside. Takes about
-        three minutes, and you only do it once.</p>
-
-      <ol class="howto">
-        <li>
-          <b>Download it.</b>
-          <div class="row">
-            <button class="btn primary" id="gen-download" type="button">Make my file →</button>
+        <!-- ============================ SYNC ============================ -->
+        <section class="sec" data-sec="sync" id="sec-sync">
+          <div class="sec-head">
+            <h1>🔄 Sync</h1>
+            <p class="lede">Where your bookmarks and tabs are kept, and the password that locks them.</p>
           </div>
-        </li>
-        <li><b>Upload the whole <code>tabbysync</code> folder</b> to your web space — the same place your
-          website's pages live (on cPanel that's usually <code>public_html/</code>). Your web address must
-          start with <code>https://</code>.</li>
-        <li><b>Fill in the access code below</b> — it's already generated, just needs copying into the
-          next card.
-          <div class="row">
-            <button class="btn" id="gen-use" type="button">Fill in my access code</button>
+
+          <!-- Guided setup only, and only before anything is set up: one plain
+               question that decides which of the three choices to start on.
+               "My own website" needs web hosting and an upload; most people
+               have neither, and shouldn't have to work that out from the card
+               text. -->
+          <section class="card server wiz-step" id="hostQuestionCard" hidden>
+            <h2><span class="ic">🏠</span> Do you have your own website?</h2>
+            <p class="say">Somewhere you can upload files, like web hosting with cPanel or FTP. If you're not
+              sure, you don't — and that's fine: there's a free option that works just as well.</p>
+            <div class="choices" id="hostChoices" role="group" aria-label="Do you have your own website?">
+              <button type="button" class="choice own" id="hostYes">
+                <span class="t">Yes, I have web hosting</span>
+                <span class="d">Your data stays on your own website. Nobody else can read it.</span>
+              </button>
+              <button type="button" class="choice gh" id="hostNo">
+                <span class="t">No, or I'm not sure</span>
+                <span class="d">Use a free GitHub account instead. You'll lock it with a password so GitHub
+                  can't read it.</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- What is saved, in one card, once there is something saved.
+               Filled in by drawSyncSummary() from storage, never from the
+               boxes below: those can hold unsaved edits. -->
+          <div class="card summary" id="syncSummary" hidden>
+            <span class="sum-ic" id="sum-icon" aria-hidden="true">🔄</span>
+            <div class="sum-main">
+              <div class="sum-title" id="sum-title">Connected</div>
+              <div class="facts">
+                <span>Profile name <b id="sum-profile"></b></span>
+                <span>Files <b id="sum-files"></b></span>
+                <span>Password lock <span class="chip" id="sum-lock"></span></span>
+              </div>
+              <div class="status" id="sum-status"></div>
+            </div>
+            <button class="btn" id="sum-test" type="button">Check it works</button>
           </div>
-        </li>
-        <li>Then, on the next card: paste the web address you uploaded to, and click <b>“Save and
-          connect”</b>, then <b>“Check it works”</b>. Repeat the same address, code and profile name on
-          your other computers.</li>
-      </ol>
 
-      <details class="more">
-        <summary>The access code TabbySync generated</summary>
-        <div class="inner">
-          <p class="hint">This is baked into the file you download. Generating a new one means uploading the
-            file again.</p>
-          <div class="row">
-            <input type="text" id="gen-token" spellcheck="false" autocomplete="off" readonly style="flex:1;min-width:220px">
-            <button class="btn" id="gen-regen" type="button">Make a new one</button>
+          <!-- ================= PASSWORD LOCK ================= -->
+          <section class="card enc wiz-step" id="encCard">
+            <h2><span class="step-n">3</span> Lock it with a password</h2>
+            <p class="say">Scrambles your data on this computer <b>before</b> it's sent, so whoever stores it
+              can't read it. Type the same password on your other computers.</p>
+
+            <div class="enc-row">
+              <div class="engine-top">
+                <label class="sw" title="Lock my data with a password">
+                  <input type="checkbox" id="enc-switch" aria-label="Password lock"><span class="track"></span>
+                </label>
+                <span class="engine-name" id="enc-state">Password lock is off</span>
+              </div>
+              <div class="engine-body" id="enc-body">
+                <div class="callout" id="enc-recommend" hidden></div>
+                <label class="field" for="enc-pass">Password</label>
+                <div class="pass-row">
+                  <input type="password" id="enc-pass" placeholder="a phrase only you know" spellcheck="false" autocomplete="new-password">
+                  <button class="btn outline" id="enc-show" type="button" aria-pressed="false">Show</button>
+                </div>
+                <!-- There's no reset, so a new password is typed twice: one typo
+                     otherwise becomes a lock nobody can open. Hidden until the box
+                     above holds something other than the password already saved. -->
+                <label class="field" for="enc-pass2" id="enc-pass2-label" hidden>Type it again</label>
+                <input type="password" id="enc-pass2" placeholder="the same password again" spellcheck="false" autocomplete="new-password" hidden>
+                <p class="hint"><b>There is no reset.</b> This password never leaves this computer, so if you
+                  forget it, the locked data can't be recovered by anyone — including us. Write it down somewhere safe.</p>
+                <div class="row">
+                  <button class="btn primary" id="enc-save">Save password</button>
+                  <button class="btn outline" id="enc-clear">Turn the lock off</button>
+                </div>
+              </div>
+            </div>
+            <div class="status" id="enc-status"></div>
+          </section>
+
+          <!-- ================= WHERE IT SYNCS =================
+               Folded away once it is set up: it is filled in once per
+               computer and then left alone. Open (and moved above the lock)
+               while nothing is set up yet. Guided setup shows each of the
+               three cards inside as a step of its own. -->
+          <div class="card change wiz-step collapsed" id="changeDest">
+            <button class="change-toggle" id="changeToggle" type="button" aria-expanded="false" aria-controls="changeBody">
+              Change where it syncs, or the profile name</button>
+            <div class="change-body" id="changeBody">
+
+              <!-- ---------- 1. where the data lives ---------- -->
+              <section class="card inset server wiz-step" id="serverCard">
+                <h2><span class="step-n">1</span> Where should your bookmarks and tabs live?</h2>
+                <p class="say">TabbySync keeps no copy of its own and runs no server. You pick the destination,
+                  and your data goes only there. <a href="privacy.html" target="_blank" rel="noopener">Read the privacy policy →</a></p>
+
+                <!-- A shortcut around all of this for a second (or third)
+                     computer: a "Save everything" file from another install
+                     already has everything below. Restoring writes it straight
+                     to storage and reloads. -->
+                <details class="more quick-restore" id="quickRestoreDetails">
+                  <summary>Already set up on another computer? Restore your backup instead</summary>
+                  <div class="inner">
+                    <p class="hint">From “Save everything” under Backups on that computer. Skips everything
+                      below — type the backup's password, pick the file, and you're syncing.</p>
+                    <label class="field" for="qr-pass">Backup password</label>
+                    <input type="password" id="qr-pass" placeholder="the backup's password" spellcheck="false" autocomplete="off">
+                    <div class="row">
+                      <button class="btn primary" id="qr-restore" type="button">Restore from a file…</button>
+                    </div>
+                    <input type="file" id="qr-file" accept=".json,application/json">
+                    <div class="status" id="qr-status"></div>
+                  </div>
+                </details>
+
+                <!-- The real control is the <select>; the cards below drive it.
+                     Keeping the select means every provider lookup, save path
+                     and test path in options.js reads exactly the same value it
+                     always did. -->
+                <label class="sr-only" for="sync-provider">Sync method</label>
+                <select id="sync-provider" class="sr-only" tabindex="-1" aria-hidden="true"></select>
+
+                <div class="choices" id="providerChoices" role="group" aria-label="Where your data is stored">
+                  <button type="button" class="choice own" data-provider="custom" aria-pressed="false">
+                    <span class="t"><span class="tick">✓</span> My own website</span>
+                    <span class="d">You upload one small file to your web space. Nobody else can read your data —
+                      not even us.</span>
+                    <span class="tagline">Most private · recommended</span>
+                  </button>
+                  <button type="button" class="choice gh" data-provider="gist" aria-pressed="false">
+                    <span class="t"><span class="tick">✓</span> My GitHub account</span>
+                    <span class="d">Free, no server needed. GitHub holds the file, so turn on the password
+                      lock.</span>
+                    <span class="tagline">Free · less private</span>
+                  </button>
+                  <button type="button" class="choice easy" data-provider="jsonbin" aria-pressed="false">
+                    <span class="t"><span class="tick">✓</span> Just get me going</span>
+                    <span class="d">A free storage service holds it. Quickest to set up, least private of the
+                      three — use the password lock.</span>
+                    <span class="tagline">Easiest · least private</span>
+                  </button>
+                </div>
+
+                <div class="callout" id="provider-disclaimer" hidden></div>
+                <div class="hint" id="provider-hint"></div>
+                <div class="row" id="guide-row" hidden>
+                  <button class="btn primary" id="guide-open" type="button">Show me how, step by step →</button>
+                </div>
+              </section>
+
+              <!-- ---------- 2. self-hosting (only for "my own website") ----------
+                   Before the connection fields on purpose: for this provider
+                   the access code and web address don't exist yet, so this
+                   card creates them first. -->
+              <section class="card inset selfhost wiz-step" id="selfhostCard">
+                <h2><span class="step-n">2</span> Don't have that file yet?</h2>
+                <p class="say">TabbySync writes it for you, with a fresh access code already inside. Takes about
+                  three minutes, and you only do it once.</p>
+
+                <ol class="howto">
+                  <li>
+                    <b>Download it.</b>
+                    <div class="row">
+                      <button class="btn primary" id="gen-download" type="button">Make my file →</button>
+                    </div>
+                  </li>
+                  <li><b>Upload the whole <code>tabbysync</code> folder</b> to your web space — the same place your
+                    website's pages live (on cPanel that's usually <code>public_html/</code>). Your web address must
+                    start with <code>https://</code>.</li>
+                  <li><b>Fill in the access code</b> — it's already generated, just needs copying into the
+                    boxes below.
+                    <div class="row">
+                      <button class="btn" id="gen-use" type="button">Fill in my access code</button>
+                    </div>
+                  </li>
+                  <li>Then, below: paste the web address you uploaded to, and click <b>“Save and
+                    connect”</b>, then <b>“Check it works”</b>. Repeat the same address, code and profile name on
+                    your other computers.</li>
+                </ol>
+
+                <details class="more">
+                  <summary>The access code TabbySync generated</summary>
+                  <div class="inner">
+                    <p class="hint">This is baked into the file you download. Generating a new one means uploading the
+                      file again.</p>
+                    <div class="row">
+                      <input type="text" id="gen-token" spellcheck="false" autocomplete="off" readonly style="flex:1;min-width:220px">
+                      <button class="btn" id="gen-regen" type="button">Make a new one</button>
+                    </div>
+                  </div>
+                </details>
+                <div class="status" id="gen-status"></div>
+              </section>
+
+              <!-- ---------- connect to it ---------- -->
+              <section class="card inset server-fields wiz-step" id="serverFieldsCard">
+                <h2><span class="step-n">2</span> Connect to it</h2>
+
+                <div class="fields">
+                  <label class="field" for="srv-url" id="srv-url-label">Web address of the file you uploaded</label>
+                  <input type="url" id="srv-url" placeholder="https://example.com/tabbysync/tabbysync.php" spellcheck="false">
+                  <p class="hint" id="srv-url-hint">It ends in <code>tabbysync.php</code>. It must start with
+                    <code>https://</code>: your access code is sent with every request, so a plain
+                    <code>http://</code> address would expose it to anyone on the network (<code>localhost</code> excepted).</p>
+
+                  <label class="field" for="srv-token" id="srv-token-label">Access code</label>
+                  <input type="password" id="srv-token" placeholder="the code inside tabbysync.php" spellcheck="false" autocomplete="off">
+                  <p class="hint" id="srv-token-hint">Stored on this computer only.</p>
+
+                  <label class="field" for="srv-profile-label" id="srv-profile-label-label">Profile name</label>
+                  <input type="text" id="srv-profile-label" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="60">
+                  <p class="hint" id="srv-profile-label-hint">Just a label for you, shown in the popup and here. It's
+                    never sent anywhere and doesn't affect where your data goes — this method keys everything off the
+                    API key above, so it can only hold one profile.</p>
+
+                  <label class="field" for="srv-name" id="srv-name-label">Profile name</label>
+                  <input type="text" id="srv-name" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="40">
+                  <p class="hint" id="srv-name-hint">Type the same word on every computer you want to share with —
+                    <code>work</code>, <code>home</code>, <code>laptops</code>. A different word keeps them separate.
+                    Letters, numbers, dots, dashes and underscores only.</p>
+                </div>
+
+                <div class="preview" id="srv-preview">Fill in the boxes above to see where your files will go.</div>
+
+                <div class="row">
+                  <button class="btn primary" id="srv-save">Save and connect</button>
+                  <button class="btn" id="srv-test">Check it works</button>
+                </div>
+                <div class="status" id="srv-status"></div>
+              </section>
+            </div>
           </div>
-        </div>
-      </details>
-      <div class="status" id="gen-status"></div>
-    </section>
 
-    <!-- ================= CONNECT TO IT ================= -->
-    <section class="card server-fields" id="serverFieldsCard">
-      <h2><span class="step-n">2</span> Connect to it</h2>
+          <!-- Guided setup only: its last step, "what to sync". The two
+               switches live in the Bookmarks and Tabs sections; options.js
+               moves those same two cards in here for the step and back out
+               at Finish, so there is one switch each, not two. -->
+          <section class="card what wiz-step" id="whatCard">
+            <h2><span class="step-n">4</span> What should it keep in sync?</h2>
+            <p class="say">Use one, or both. They share everything you set before this.</p>
+            <div class="what-slot" id="whatSlot"></div>
+          </section>
 
-      <div class="fields">
-        <label class="field" for="srv-url" id="srv-url-label">Web address of the file you uploaded</label>
-        <input type="url" id="srv-url" placeholder="https://example.com/tabbysync/tabbysync.php" spellcheck="false">
-        <p class="hint" id="srv-url-hint">It ends in <code>tabbysync.php</code> — the file from step 2 above.
-          It must start with <code>https://</code>: your access code is sent with every request, so a plain
-          <code>http://</code> address would expose it to anyone on the network (<code>localhost</code> excepted).</p>
+          <p class="sec-note">Setting up another computer?
+            <a href="#backups" data-go="backups">Restore your settings from a backup file →</a></p>
 
-        <label class="field" for="srv-token" id="srv-token-label">Access code</label>
-        <input type="password" id="srv-token" placeholder="the code inside tabbysync.php" spellcheck="false" autocomplete="off">
-        <p class="hint" id="srv-token-hint">Stored on this computer only.</p>
+          <!-- Windows only; options.js unhides it. On the section the page
+               opens on, so it is seen without being a setting of its own. -->
+          <section class="card desktop-app" id="desktopCard" hidden>
+            <div class="card-cols">
+              <div class="card-main">
+                <h2><span class="ic">🖥️</span> <span id="desktopName"></span></h2>
+                <p class="say" id="desktopPitch"></p>
+                <p><button class="btn" id="desktopBtn" type="button">Get it from GitHub Releases</button></p>
+                <p class="hint" id="desktopWhich"></p>
+              </div>
+              <div class="card-aside">
+                <!-- Swaps with the effective theme, same pattern as the header
+                     logo (.olo-light/.olo-dark) — see options.css. -->
+                <img class="card-aside-shot cp-light" src="icons/control-panel-preview-light.png"
+                  alt="TabbySync Control Panel, showing a profile's bookmarks">
+                <img class="card-aside-shot cp-dark" src="icons/control-panel-preview-dark.png"
+                  alt="TabbySync Control Panel, showing a profile's bookmarks">
+              </div>
+            </div>
+          </section>
+        </section>
 
-        <label class="field" for="srv-profile-label" id="srv-profile-label-label">Profile name</label>
-        <input type="text" id="srv-profile-label" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="60">
-        <p class="hint" id="srv-profile-label-hint">Just a label for you, shown in the popup and here. It's
-          never sent anywhere and doesn't affect where your data goes — this method keys everything off the
-          API key above, so it can only hold one profile.</p>
+        <!-- ========================== BOOKMARKS ========================== -->
+        <section class="sec" data-sec="bookmarks" id="sec-bookmarks" hidden>
+          <div class="sec-head"><h1>📑 Bookmarks</h1></div>
 
-        <label class="field" for="srv-name" id="srv-name-label">Profile name</label>
-        <input type="text" id="srv-name" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="40">
-        <p class="hint" id="srv-name-hint">Type the same word on every computer you want to share with —
-          <code>work</code>, <code>home</code>, <code>laptops</code>. A different word keeps them separate.
-          Letters, numbers, dots, dashes and underscores only.</p>
-      </div>
-
-      <div class="preview" id="srv-preview">Fill in the boxes above to see where your files will go.</div>
-
-      <div class="row">
-        <button class="btn primary" id="srv-save">Save and connect</button>
-        <button class="btn" id="srv-test">Check it works</button>
-      </div>
-      <div class="status" id="srv-status"></div>
-    </section>
-
-    <!-- ================= 3. PASSWORD LOCK ================= -->
-    <section class="card enc" id="encCard">
-      <h2><span class="step-n">3</span> Lock it with a password</h2>
-      <p class="say">Scrambles your data on this computer <b>before</b> it's sent, so whoever stores it
-        can't read it. Type the same password on your other computers.</p>
-
-      <div class="engine enc-row">
-        <div class="engine-top">
-          <label class="sw" title="Lock my data with a password">
-            <input type="checkbox" id="enc-switch"><span class="track"></span>
-          </label>
-          <span class="engine-name" id="enc-state">Password lock is off</span>
-        </div>
-        <div class="engine-body" id="enc-body">
-          <div class="callout" id="enc-recommend" hidden></div>
-          <label class="field" for="enc-pass">Password</label>
-          <div class="pass-row">
-            <input type="password" id="enc-pass" placeholder="a phrase only you know" spellcheck="false" autocomplete="new-password">
-            <button class="btn outline" id="enc-show" type="button" aria-pressed="false">Show</button>
+          <div class="card engine bm" id="bmCard">
+            <div class="engine-top">
+              <span class="eng-ic" aria-hidden="true">📑</span>
+              <span class="eng-t">
+                <span class="engine-name">Bookmarks</span>
+                <span class="engine-what">Keeps your bookmarks the same on every computer. Changes made in two
+                  places are combined, not overwritten, so nothing is quietly lost.</span>
+              </span>
+              <span class="engine-count" id="bm-summary"></span>
+              <label class="sw" title="Sync bookmarks">
+                <input type="checkbox" id="bm-enable" aria-label="Sync bookmarks"><span class="track"></span>
+              </label>
+            </div>
           </div>
-          <!-- There's no reset, so a new password is typed twice: one typo
-               otherwise becomes a lock nobody can open. Hidden until the box
-               above holds something other than the password already saved. -->
-          <label class="field" for="enc-pass2" id="enc-pass2-label" hidden>Type it again</label>
-          <input type="password" id="enc-pass2" placeholder="the same password again" spellcheck="false" autocomplete="new-password" hidden>
-          <div class="callout"><b>There is no reset.</b> This password never leaves this computer, so if you
-            forget it, the locked data can't be recovered by anyone — including us. Write it down somewhere safe.</div>
-          <div class="row">
-            <button class="btn primary" id="enc-save">Save password</button>
-            <button class="btn outline" id="enc-clear">Turn the lock off</button>
+
+          <div class="card opts tint-bm" id="bmOpts">
+            <h2>When it syncs</h2>
+            <div class="opt-row">
+              <span class="lab"><label for="bm-interval">Check for changes every</label>
+                <span class="hint">How often it looks for changes made on your other computers.</span></span>
+              <span class="ctl"><input type="number" id="bm-interval" min="1" max="1440" step="1" value="5"> minutes</span>
+            </div>
+            <div class="opt-row">
+              <span class="lab"><label for="bm-autosync">Sync right after I add or change a bookmark</label></span>
+              <span class="ctl"><label class="sw"><input type="checkbox" id="bm-autosync"><span class="track"></span></label></span>
+            </div>
+
+            <h2>When two computers disagree</h2>
+            <div class="opt-row">
+              <span class="lab"><label for="bm-deletewins">Deleted on one computer, edited on another: delete it</label>
+                <span class="hint">Off: the edit wins, so nothing disappears by surprise.</span></span>
+              <span class="ctl"><label class="sw"><input type="checkbox" id="bm-deletewins"><span class="track"></span></label></span>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="status" id="enc-status"></div>
-    </section>
+          <p class="sec-note">Bookmark backups are under <a href="#backups" data-go="backups">Backups</a>.
+            Notifications are under <a href="#alerts" data-go="alerts">Notifications &amp; shortcuts</a>.</p>
+        </section>
 
-    <!-- ================= 4. WHAT TO SYNC ================= -->
-    <section class="card what" id="whatCard">
-      <h2><span class="step-n">4</span> What should it keep in sync?</h2>
-      <p class="say">Use one, or both. They share everything you set above.</p>
+        <!-- ============================ TABS ============================ -->
+        <section class="sec" data-sec="tabs" id="sec-tabs" hidden>
+          <div class="sec-head"><h1>🗂️ Tabs</h1></div>
 
-      <!-- ---------------- bookmarks ---------------- -->
-      <div class="engine bm" id="bmCard">
-        <div class="engine-top">
-          <label class="sw" title="Sync bookmarks">
-            <input type="checkbox" id="bm-enable"><span class="track"></span>
-          </label>
-          <span class="engine-name">Bookmarks</span>
-          <span class="engine-count" id="bm-summary"></span>
-        </div>
-        <p class="engine-what">Keeps your bookmarks the same on every computer. Changes made in two places
-          are combined, not overwritten, so nothing is quietly lost.</p>
-
-        <details class="more">
-          <summary>More options</summary>
-          <div class="inner">
-            <div class="mini">
-              <label for="bm-interval">Check for changes every</label>
-              <input type="number" id="bm-interval" min="1" max="1440" step="1" value="5"> minutes
+          <div class="card engine tab" id="tabCard">
+            <div class="engine-top">
+              <span class="eng-ic" aria-hidden="true">🗂️</span>
+              <span class="eng-t">
+                <span class="engine-name">Tabs</span>
+                <span class="engine-what">Closes the tabs you're done with and saves them as a list you can reopen
+                  on any of your computers — one link, one list, or all of them.</span>
+              </span>
+              <span class="engine-count" id="tab-summary"></span>
+              <label class="sw" title="Sync tabs">
+                <input type="checkbox" id="tab-enable" aria-label="Sync tabs"><span class="track"></span>
+              </label>
             </div>
-            <label class="check"><input type="checkbox" id="bm-autosync">
-              <span>Sync right after I add or change a bookmark</span></label>
-            <label class="check"><input type="checkbox" id="bm-deletewins">
-              <span>If a bookmark is deleted on one computer and edited on another, delete it
-                <span class="sub">Off: the edit wins, so nothing disappears by surprise.</span></span></label>
-            <label class="check"><input type="checkbox" id="bm-notify-errors">
-              <span>Notify me if a sync fails
-                <span class="sub">A desktop notification, for when the popup isn't open to show it.</span></span></label>
-
-            <h3>Backups</h3>
-            <p class="hint">Restoring <b>merges</b> into your current bookmarks (matched by web address, no
-              duplicates) and then syncs. Nothing is replaced.</p>
-            <div class="row">
-              <button class="btn outline" id="bm-exp-html">Save a backup file</button>
-              <button class="btn outline" id="bm-imp-html">Restore from a file…</button>
-            </div>
-            <label class="field" for="bm-backup-pass">Password-protect the backup <span class="opt">optional</span></label>
-            <input type="password" id="bm-backup-pass" placeholder="a password for this backup file" spellcheck="false" autocomplete="new-password">
-            <p class="hint">Only for the buttons below — this is about the file you save to your computer,
-              not the password lock further up this page.</p>
-            <div class="row">
-              <button class="btn outline" id="bm-exp-enc">Save a locked backup</button>
-              <button class="btn outline" id="bm-imp-enc">Restore a locked backup…</button>
-            </div>
-            <input type="file" id="bm-file-html" accept=".html,text/html">
-            <input type="file" id="bm-file-enc" accept=".json,application/json">
-            <div class="status" id="bm-io-status"></div>
           </div>
-        </details>
-      </div>
 
-      <!-- ---------------- tabs ---------------- -->
-      <div class="engine tab" id="tabCard">
-        <div class="engine-top">
-          <label class="sw" title="Sync tabs">
-            <input type="checkbox" id="tab-enable"><span class="track"></span>
-          </label>
-          <span class="engine-name">Tabs</span>
-          <span class="engine-count" id="tab-summary"></span>
-        </div>
-        <p class="engine-what">Closes the tabs you're done with and saves them as a list you can reopen on
-          any of your computers — one link, one list, or all of them.</p>
-
-        <details class="more">
-          <summary>More options</summary>
-          <div class="inner">
-            <div class="mini">
-              <label for="tab-interval">Check for changes every</label>
-              <input type="number" id="tab-interval" min="0" max="1440" step="1" value="5"> minutes
+          <div class="card opts tint-tab" id="tabOpts">
+            <h2>When it syncs</h2>
+            <div class="opt-row">
+              <span class="lab"><label for="tab-interval">Check for changes every</label>
+                <span class="hint">0 stops checking in the background — you can still sync any time from the popup.</span></span>
+              <span class="ctl"><input type="number" id="tab-interval" min="0" max="1440" step="1" value="5"> minutes</span>
             </div>
-            <p class="hint">Set it to 0 to stop checking in the background — you can still sync any time
-              from the popup.</p>
 
-            <div class="mini">
-              <label for="tab-dedupe">If a tab is already saved</label>
-              <select id="tab-dedupe">
-                <option value="all">Don't save it twice</option>
-                <option value="group">Don't save it twice in the same action</option>
-                <option value="allow">Save it again anyway</option>
-              </select>
+            <h2>Saving</h2>
+            <div class="opt-row">
+              <span class="lab"><label for="tab-dedupe">If a tab is already saved</label>
+                <span class="hint">A skipped tab still closes — it just isn't saved twice. “Don't save it twice”
+                  checks everything already saved; “in the same action” only checks the tabs in that one save.</span></span>
+              <span class="ctl">
+                <select id="tab-dedupe">
+                  <option value="all">Don't save it twice</option>
+                  <option value="group">Don't save it twice in the same action</option>
+                  <option value="allow">Save it again anyway</option>
+                </select>
+              </span>
             </div>
-            <p class="hint">A skipped tab still closes in your window — it just isn't saved a second time.
-              "Don't save it twice" checks everything you've already saved, not just what you're saving right
-              now; the "in the same action" option only catches duplicates among the tabs in this one save.</p>
-            <div class="row">
-              <button class="btn" id="tab-dedupe-now">Clean up duplicates I already saved</button>
+            <div class="opt-row">
+              <span class="lab"><b>Duplicates already saved</b>
+                <span class="status" id="tab-dedupe-status"></span></span>
+              <span class="ctl"><button class="btn" id="tab-dedupe-now">Clean up duplicates</button></span>
             </div>
-            <div class="status" id="tab-dedupe-status"></div>
-            <label class="check"><input type="checkbox" id="tab-notify-errors">
-              <span>Notify me if a sync fails
-                <span class="sub">A desktop notification, for when the popup isn't open to show it.</span></span></label>
+            <div class="opt-row">
+              <span class="lab"><label for="tab-stash-warn">Ask before saving &amp; closing more than</label>
+                <span class="hint">0 never asks. The question shows on the saved-tabs page, so it works the same
+                  from the popup, the keyboard shortcut and the right-click menu.</span></span>
+              <span class="ctl"><input type="number" id="tab-stash-warn" min="0" max="9999" step="1" value="15"> tabs at once</span>
+            </div>
+            <div class="opt-row stack">
+              <span class="lab"><label for="tab-blocklist">Never save tabs from these sites</label>
+                <span class="hint">One site per line, or separated by commas. Covers its subdomains too. Those tabs
+                  are left exactly as they are — not saved, not closed.</span></span>
+              <textarea id="tab-blocklist" placeholder="example.com&#10;mail.example.com" spellcheck="false"></textarea>
+            </div>
 
-            <h3>Saving</h3>
-            <label class="field" for="tab-blocklist">Never save tabs from these sites <span class="opt">optional</span></label>
-            <textarea id="tab-blocklist" placeholder="example.com&#10;mail.example.com" spellcheck="false"></textarea>
-            <p class="hint">One site per line (or comma-separated). A site here also covers its
-              subdomains. These tabs are left exactly as they are — not saved, not closed.</p>
-            <div class="mini">
-              <label for="tab-stash-warn">Ask before saving &amp; closing more than</label>
-              <input type="number" id="tab-stash-warn" min="0" max="9999" step="1" value="15"> tabs at once
+            <h2>Reopening</h2>
+            <div class="opt-row">
+              <span class="lab"><label for="tab-restore-group">Reopen each list as a browser tab group</label></span>
+              <span class="ctl"><label class="sw"><input type="checkbox" id="tab-restore-group"><span class="track"></span></label></span>
             </div>
-            <p class="hint">On by default (15). 0 to never ask. Shows as a modal on the saved-tabs page
-              (which opens automatically either way) with a Save &amp; close / Cancel choice — never the
-              OS notification tray — so it works the same from the popup, the keyboard shortcut and the
-              right-click menu. Its own "Don't ask me again" checkbox turns this off from there too.</p>
-
-            <h3>Reopening</h3>
-            <label class="check"><input type="checkbox" id="tab-restore-group">
-              <span>Reopen each list as a browser tab group</span></label>
-            <label class="check"><input type="checkbox" id="tab-remove-restore">
-              <span>Remove links from the list once I reopen them
-                <span class="sub">Off: reopening leaves the list as it was.</span></span></label>
-            <label class="check"><input type="checkbox" id="tab-pin-list">
-              <span>Keep the saved-tabs page pinned</span></label>
-
-            <h3>Recently deleted</h3>
-            <div class="mini">
-              <label for="tab-trash-days">Keep a deleted list around for</label>
-              <input type="number" id="tab-trash-days" min="1" max="365" step="1" value="30"> days
+            <div class="opt-row">
+              <span class="lab"><label for="tab-remove-restore">Remove links from the list once I reopen them</label>
+                <span class="hint">Off: reopening leaves the list as it was.</span></span>
+              <span class="ctl"><label class="sw"><input type="checkbox" id="tab-remove-restore"><span class="track"></span></label></span>
             </div>
-            <p class="hint">How long "Recently deleted" on the saved-tabs page keeps something you
-              delete, before it's gone for good.</p>
-
-            <h3>Backups</h3>
-            <p class="hint">Restoring <b>merges</b> into your saved lists (matched by web address, no
-              duplicates) and then syncs. In a plain list of addresses, a blank line starts a new list.</p>
-            <div class="row">
-              <button class="btn outline" id="tab-exp">Save a backup file</button>
-              <button class="btn outline" id="tab-imp">Restore from a file…</button>
+            <div class="opt-row">
+              <span class="lab"><label for="tab-pin-list">Keep the saved-tabs page pinned</label></span>
+              <span class="ctl"><label class="sw"><input type="checkbox" id="tab-pin-list"><span class="track"></span></label></span>
             </div>
-            <label class="field" for="tab-backup-pass">Password-protect the backup <span class="opt">optional</span></label>
-            <input type="password" id="tab-backup-pass" placeholder="a password for this backup file" spellcheck="false" autocomplete="new-password">
-            <p class="hint">Only for the buttons below — this is about the file you save to your computer,
-              not the password lock further up this page.</p>
-            <div class="row">
-              <button class="btn outline" id="tab-exp-enc">Save a locked backup</button>
-              <button class="btn outline" id="tab-imp-enc">Restore a locked backup…</button>
-            </div>
-            <input type="file" id="tab-file" accept=".json,application/json">
-            <div class="status" id="tab-io-status"></div>
 
-            <h3>Keyboard shortcut</h3>
+            <h2>Recently deleted</h2>
+            <div class="opt-row">
+              <span class="lab"><label for="tab-trash-days">Keep a deleted list around for</label>
+                <span class="hint">After that it's gone for good.</span></span>
+              <span class="ctl"><input type="number" id="tab-trash-days" min="1" max="365" step="1" value="30"> days</span>
+            </div>
+          </div>
+          <p class="sec-note">Tab backups are under <a href="#backups" data-go="backups">Backups</a>. The keyboard
+            shortcut is under <a href="#alerts" data-go="alerts">Notifications &amp; shortcuts</a>.</p>
+        </section>
+
+        <!-- ================== NOTIFICATIONS & SHORTCUTS ================== -->
+        <section class="sec" data-sec="alerts" id="sec-alerts" hidden>
+          <div class="sec-head">
+            <h1>🔔 Notifications &amp; shortcuts</h1>
+            <p class="lede">The popup always shows when something's wrong. Notifications are for when it's closed.</p>
+          </div>
+          <div class="card opts">
+            <h2>Desktop notifications <small>only for problems that need you, never for being offline</small></h2>
+            <div class="opt-row tint-bm">
+              <span class="lab"><label for="bm-notify-errors">Notify me if bookmark sync fails</label></span>
+              <span class="ctl"><label class="sw"><input type="checkbox" id="bm-notify-errors"><span class="track"></span></label></span>
+            </div>
+            <div class="opt-row tint-tab">
+              <span class="lab"><label for="tab-notify-errors">Notify me if tab sync fails</label></span>
+              <span class="ctl"><label class="sw"><input type="checkbox" id="tab-notify-errors"><span class="track"></span></label></span>
+            </div>
+
+            <h2>Keyboard shortcut</h2>
             <!-- Filled in by options.js from the browser itself: the shortcut
                  that's really set, and where THIS browser lets you change it. -->
-            <p class="hint"><span id="shortcut-now">Alt+Shift+O saves every tab in the window.</span>
-              Right-click the toolbar icon for more (this tab, the others, the ones to the left or right).
-              Change it at <code id="shortcut-place">chrome://extensions/shortcuts</code>.</p>
+            <div class="opt-row">
+              <span class="lab"><b id="shortcut-now">Alt+Shift+O saves every tab in the window.</b>
+                <span class="hint">Right-click the toolbar icon for more (this tab, the others, the ones to the left
+                  or right). Change it at <code id="shortcut-place">chrome://extensions/shortcuts</code>.</span></span>
+            </div>
           </div>
-        </details>
-      </div>
-    </section>
+        </section>
 
-    <!-- ================= ADVANCED / DELETE ================= -->
-    <details class="card danger" id="dangerCard">
-      <summary><span class="ic">⚠️</span> Advanced and delete options</summary>
-      <div class="danger-inner">
-        <p><b>This permanently deletes your synced data from wherever it's stored</b> — your own website,
-          GitHub, or the free storage service. It does <b>not</b> touch the bookmarks and tabs in this
-          browser, only the copy TabbySync has been syncing to. There's no undo.</p>
+        <!-- ============================ BACKUPS ============================
+             One password box for every kind of backup file, unless "a
+             different password for each" is switched on — then each row gets
+             its own box. options.js keeps the three per-kind boxes filled
+             from the shared one while it is off, so every save and restore
+             below reads the same box it always did. -->
+        <section class="sec" data-sec="backups" id="sec-backups" hidden>
+          <div class="sec-head">
+            <h1>💾 Backups</h1>
+            <p class="lede">Files saved to your computer, separate from sync. Restoring <b>adds</b> to what you
+              have — it never replaces your bookmarks or saved tabs.</p>
+          </div>
 
-        <label class="field" for="danger-unlock">Type <code>DELETE</code> to switch the buttons on</label>
-        <input type="text" id="danger-unlock" placeholder="DELETE" spellcheck="false" autocomplete="off">
-        <p class="hint">Each button asks you to confirm as well — this just keeps a stray click from
-          getting that far.</p>
+          <div class="card opts">
+            <h2>Password for backup files <small>optional</small></h2>
+            <div class="opt-row" id="bk-pass-row">
+              <span class="lab"><label for="bk-pass">Lock the files below with a password</label>
+                <span class="hint">Only for these files, not the password lock under Sync. You'll need it again to
+                  restore them. Leave it empty for plain files.</span></span>
+              <span class="ctl"><input type="password" id="bk-pass" class="wide" placeholder="a password for backup files" spellcheck="false" autocomplete="new-password"></span>
+            </div>
+            <div class="opt-row">
+              <span class="lab"><label for="bk-separate">Use a different password for each kind of file</label>
+                <span class="hint">Off: one password for every kind of file.</span></span>
+              <span class="ctl"><label class="sw"><input type="checkbox" id="bk-separate"><span class="track"></span></label></span>
+            </div>
+          </div>
 
-        <div class="row">
-          <button class="btn danger" id="danger-custom" type="button" disabled>Delete what's on my website</button>
-          <button class="btn danger" id="danger-gist" type="button" disabled>Delete what's on GitHub</button>
-          <button class="btn danger" id="danger-jsonbin" type="button" disabled>Delete what's on JSONBin.io</button>
-        </div>
-        <div class="status" id="danger-status"></div>
+          <div class="card opts">
+            <div class="opt-row backup-row">
+              <span class="lab"><b>📑 Bookmarks</b>
+                <span class="hint">A file any browser can import. With a password, a locked file instead.
+                  Restoring merges by web address, with no duplicates, then syncs.</span></span>
+              <span class="ctl">
+                <button class="btn outline" id="bm-save" type="button">Save a backup</button>
+                <button class="btn outline" id="bm-restore" type="button">Restore…</button>
+              </span>
+            </div>
+            <div class="opt-row sep-pass" hidden>
+              <span class="lab"><label for="bm-backup-pass">Password for bookmark backups</label></span>
+              <span class="ctl"><input type="password" id="bm-backup-pass" class="wide" placeholder="empty for a plain file" spellcheck="false" autocomplete="new-password"></span>
+            </div>
+            <input type="file" id="bm-file" accept=".html,.htm,.json,text/html,application/json">
+            <div class="status" id="bm-io-status"></div>
 
-        <h3>Start over from scratch</h3>
-        <p>Deletes the synced data everywhere you've ever set up here, erases every TabbySync setting in
-          this browser, and starts fresh as if just installed. This does <b>not</b> uninstall the extension.</p>
-        <div class="row">
-          <button class="btn danger solid" id="danger-wipe-all" type="button" disabled>Delete everything and start over</button>
-        </div>
-        <div class="status" id="danger-wipe-status"></div>
-      </div>
-    </details>
+            <div class="opt-row backup-row">
+              <span class="lab"><b>🗂️ Tabs</b>
+                <span class="hint">Every saved list. Restoring merges by web address, then syncs. A plain list of
+                  web addresses works too — a blank line starts a new list.</span></span>
+              <span class="ctl">
+                <button class="btn outline" id="tab-save" type="button">Save a backup</button>
+                <button class="btn outline" id="tab-restore" type="button">Restore…</button>
+              </span>
+            </div>
+            <div class="opt-row sep-pass" hidden>
+              <span class="lab"><label for="tab-backup-pass">Password for tab backups</label></span>
+              <span class="ctl"><input type="password" id="tab-backup-pass" class="wide" placeholder="empty for a plain file" spellcheck="false" autocomplete="new-password"></span>
+            </div>
+            <input type="file" id="tab-file" accept=".json,.txt,application/json,text/plain">
+            <div class="status" id="tab-io-status"></div>
+
+            <!-- Settings live only in this browser: reinstalling, or moving
+                 from a hand-loaded copy to the store one, starts empty even
+                 though nothing on the server is touched. -->
+            <div class="opt-row backup-row" id="settingsIoCard">
+              <span class="lab"><b>⚙️ These settings</b>
+                <span class="hint">Where you sync, your profile name and every option on this page. No access code
+                  or password lock in it, so it's safe to keep anywhere — you type those two again after restoring.</span></span>
+              <span class="ctl">
+                <button class="btn outline" id="set-exp" type="button">Save settings</button>
+                <button class="btn outline" id="set-imp" type="button">Restore…</button>
+              </span>
+            </div>
+            <div class="opt-row backup-row">
+              <span class="lab"><b>🔐 Settings and sign-in details</b>
+                <span class="hint">Also your access code and password lock, so a new computer has nothing to
+                  retype. Always locked: needs a backup password of at least 8 characters. Restore it with
+                  “Restore…” above.</span></span>
+              <span class="ctl"><button class="btn outline" id="set-exp-enc" type="button">Save everything…</button></span>
+            </div>
+            <div class="opt-row sep-pass" hidden>
+              <span class="lab"><label for="set-backup-pass">Password for settings backups</label>
+                <span class="hint">At least 8 characters. Forget it and the file can't be opened — there's no reset.</span></span>
+              <span class="ctl"><input type="password" id="set-backup-pass" class="wide" placeholder="at least 8 characters" spellcheck="false" autocomplete="new-password"></span>
+            </div>
+            <input type="file" id="set-file" accept=".json,application/json">
+            <div class="status" id="set-io-status"></div>
+          </div>
+        </section>
+
+        <!-- =========================== ADVANCED =========================== -->
+        <section class="sec" data-sec="advanced" id="sec-advanced" hidden>
+          <div class="sec-head">
+            <h1>⚠️ Advanced</h1>
+            <p class="lede">Deleting synced data and starting over. Type <code>DELETE</code> to switch the buttons
+              on; each one asks again before it does anything.</p>
+          </div>
+          <div class="card opts danger-card" id="dangerCard">
+            <p class="danger-what"><b>This permanently deletes your synced data from wherever it's stored</b> —
+              your own website, GitHub, or the free storage service. It does <b>not</b> touch the bookmarks and
+              tabs in this browser, only the copy TabbySync has been syncing to. There's no undo.</p>
+            <div class="opt-row">
+              <span class="lab"><label for="danger-unlock">Type <code>DELETE</code> to switch the buttons on</label></span>
+              <span class="ctl"><input type="text" id="danger-unlock" placeholder="DELETE" spellcheck="false" autocomplete="off"></span>
+            </div>
+
+            <h2>Delete synced data</h2>
+            <div class="opt-row">
+              <span class="lab"><b>What's on my website</b></span>
+              <span class="ctl"><button class="btn danger" id="danger-custom" type="button" disabled>Delete what's on my website</button></span>
+            </div>
+            <div class="opt-row">
+              <span class="lab"><b>What's on GitHub</b></span>
+              <span class="ctl"><button class="btn danger" id="danger-gist" type="button" disabled>Delete what's on GitHub</button></span>
+            </div>
+            <div class="opt-row">
+              <span class="lab"><b>What's on JSONBin.io</b></span>
+              <span class="ctl"><button class="btn danger" id="danger-jsonbin" type="button" disabled>Delete what's on JSONBin.io</button></span>
+            </div>
+            <div class="status" id="danger-status"></div>
+
+            <h2>Start over from scratch</h2>
+            <div class="opt-row">
+              <span class="lab"><b>Delete everything and start over</b>
+                <span class="hint">Deletes the synced data everywhere you've ever set up here, erases every
+                  TabbySync setting in this browser, including the tab lists saved here, and starts fresh as if just
+                  installed. Your bookmarks and open tabs stay, and the extension isn't uninstalled.</span></span>
+              <span class="ctl"><button class="btn danger solid" id="danger-wipe-all" type="button" disabled>Start over</button></span>
+            </div>
+            <div class="status" id="danger-wipe-status"></div>
+          </div>
+        </section>
+
+        <p class="footnote">TabbySync collects no analytics and contacts no server of ours, ever.
+          <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+      </main>
+    </div>
+  </div>
 
   <!-- ================= SETUP GUIDES =================
        Long-form, click-by-click walk-throughs for the two destinations that
@@ -499,7 +710,7 @@
 
         <div class="callout warn"><b>Worth knowing first.</b> A private gist is <i>unlisted</i>, not truly
           locked: anyone who gets its direct link, or your token, can read it. GitHub can read it too.
-          That's why the password lock — the next step on the settings page — matters much more
+          That's why the password lock — under Sync on the settings page — matters much more
           here than it does on your own website. Turn it on.</div>
 
         <h3>Make the token</h3>
@@ -528,7 +739,7 @@
           <li>Back on this page, paste it into <b>GitHub access token</b>.</li>
           <li>Fill in <b>Profile name</b> — any word, e.g. <code>home</code>. Use the
             same word on your other computers to share the same data.</li>
-          <li>Turn on the <b>password lock</b> — the next step on the settings page — and pick a password.
+          <li>Turn on the <b>password lock</b> — under Sync on the settings page — and pick a password.
             GitHub then only ever stores scrambled text it cannot read.</li>
           <li>Click <b>Save and connect</b>, then <b>Check it works</b>. TabbySync creates the private gist
             the first time it saves — you don't need to make one yourself.</li>
@@ -540,7 +751,7 @@
             read-only. Make a new token with it set to <b>Read and write</b>.</li>
           <li><b>Sync stopped after a while</b> — the token expired. Make a new one and paste it in.</li>
           <li><b>You want it gone</b> — delete the token at github.com under the same Settings page, and
-            use <b>Advanced and delete options</b> at the bottom of this page to remove the data.</li>
+            use <b>Advanced</b>, in the list on the left of the settings page, to remove the data.</li>
         </ul>
       </div>
 
@@ -552,7 +763,7 @@
         <div class="callout warn"><b>Worth knowing first.</b> This is the least private of the three
           choices: your data sits on a free third-party service with no promises about how long it keeps
           things, and free bins can be rate-limited or reclaimed. Turn on the <b>password lock</b> —
-          the next step on the settings page — so JSONBin only ever holds scrambled text, and don't use
+          under Sync on the settings page — so JSONBin only ever holds scrambled text, and don't use
           this option for anything sensitive.</div>
 
         <h3>Get the key</h3>
@@ -570,7 +781,7 @@
           <li><b>Profile name</b> is only a label for you — it doesn't change where anything is
             stored. This method keys everything off the API key itself, so one key means one profile; use
             your own website or GitHub if you want separate <code>work</code> and <code>home</code> sets.</li>
-          <li>Turn on the <b>password lock</b> — the next step on the settings page — and pick a password.</li>
+          <li>Turn on the <b>password lock</b> — under Sync on the settings page — and pick a password.</li>
           <li>Click <b>Save and connect</b>. The bins are created the first time it saves, which is also
             when the key is really checked — so “Check it works” has nothing to test until then.</li>
         </ol>
@@ -580,98 +791,18 @@
           <li><b>Saving fails right after you paste the key</b> — the key is wrong, or it was copied with a
             space on the end. Copy it again from the API Keys page.</li>
           <li><b>It worked and then stopped</b> — free accounts have request limits. Raising the “check for
-            changes every” minutes in step 4 makes TabbySync ask far less often.</li>
+            changes every” minutes under Bookmarks and Tabs makes TabbySync ask far less often.</li>
         </ul>
       </div>
 
       <div class="guide-sec" data-guide="custom" hidden>
         <p class="say">Your own website is the most private choice: the data never touches anyone else's
-          computer. The full walk-through is on this page already — see <b>step 2</b>, which makes the file
-          for you with an access code already inside.</p>
+          computer. The full walk-through is on this page already — see <b>Don't have that file yet?</b>, which
+          makes the file for you with an access code already inside.</p>
       </div>
 
     </div>
   </dialog>
-
-    <!-- Settings, as a file. Sits after the setup steps because it is only
-         useful once there is something worth keeping, and before the danger
-         card's neighbours because it is the opposite of dangerous: it is what
-         makes the rest recoverable. -->
-    <section class="card settings-io" id="settingsIoCard">
-      <h2><span class="ic">💾</span> Back up these settings</h2>
-      <p class="say">Where you sync, your profile name and every option on this page, as one
-        file on your computer. Settings live only in this browser — reinstalling TabbySync,
-        or moving from a hand-loaded copy to the store one, starts you empty even though
-        nothing on your server is touched. This is the fast way back, and the fast way to
-        set up a second computer.</p>
-
-      <div class="row">
-        <button class="btn outline" id="set-exp">Save settings</button>
-        <button class="btn outline" id="set-exp-enc">Save settings and credentials…</button>
-      </div>
-      <p class="hint"><b>Save settings</b> leaves out your access code and your password lock
-        entirely — safe to email yourself or keep in cloud storage, and you re-enter those two
-        after restoring. <b>Save settings and credentials</b> restores as a working setup with
-        nothing to retype, so it is always encrypted with a passphrase you choose. There is no
-        option that writes a working access code to a file in the clear.</p>
-
-      <label class="field" for="set-backup-pass">Passphrase <span class="opt">for the credentials backup</span></label>
-      <input type="password" id="set-backup-pass" placeholder="at least 8 characters" spellcheck="false" autocomplete="new-password">
-      <p class="hint">Used for both saving and restoring a credentials backup. If you forget it
-        the file cannot be opened — there is no reset, by design.</p>
-
-      <div class="row">
-        <button class="btn outline" id="set-imp">Restore from a file…</button>
-      </div>
-      <input type="file" id="set-file" accept=".json,application/json">
-      <div class="status" id="set-io-status"></div>
-    </section>
-
-    <!-- Guided setup only: shown once the wizard's last step is done. The
-         normal page's own cards (backup, Control Panel, danger zone) are
-         real settings, not filler, so this points at them by name rather
-         than implying setup is fully "finished". -->
-    <section class="card wizard-done" id="wizardDoneCard" hidden>
-      <div class="card-cols">
-        <div class="card-main">
-          <h2><span class="ic">🎉</span> You're all set</h2>
-          <p class="say">TabbySync is syncing. Take a look at the rest of this page whenever you like — a
-            password lock if you skipped it, backups, and (on Windows) the Control Panel app for juggling
-            more than one profile. None of it is required.</p>
-          <p class="say"><b>Setting up another computer next?</b> Save settings and credentials below
-            (under “Back up these settings”) makes one encrypted file with your access code, profile name and
-            password lock already in it — open it on step 1 of the next computer's setup and there's
-            nothing left to retype.</p>
-          <div class="row">
-            <button class="btn primary" id="wizardFinish" type="button">Show me the rest of the page</button>
-            <button class="btn outline" id="wizardSaveBackup" type="button">Save settings for my next computer</button>
-          </div>
-        </div>
-        <div class="card-aside" aria-hidden="true">
-          <!-- Confetti + a checkmark badge, drawn in the page's own palette
-               rather than a stock image, so it always matches the theme. -->
-          <svg class="congrats-svg" viewBox="0 0 220 170">
-            <rect class="c c1" x="18" y="28" width="10" height="10" rx="2" transform="rotate(18 23 33)"/>
-            <rect class="c c2" x="182" y="20" width="9" height="9" rx="2" transform="rotate(-24 186 24)"/>
-            <circle class="c c3" cx="40" cy="122" r="6"/>
-            <circle class="c c4" cx="188" cy="118" r="5.5"/>
-            <rect class="c c1" x="60" y="14" width="8" height="8" rx="2" transform="rotate(40 64 18)"/>
-            <rect class="c c2" x="150" y="132" width="9" height="9" rx="2" transform="rotate(12 154 136)"/>
-            <circle class="c c4" cx="28" cy="72" r="4.5"/>
-            <circle class="c c3" cx="196" cy="70" r="4.5"/>
-            <rect class="c c3" x="100" y="8" width="7" height="7" rx="2" transform="rotate(-14 103 11)"/>
-            <circle class="badge-ring" cx="110" cy="86" r="46"/>
-            <path class="badge-check" d="M90 87 L104 101 L133 70" fill="none" stroke-width="9"
-              stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <p class="footnote">TabbySync collects no analytics and contacts no server of ours, ever.
-      <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
-  </div>
-
   <!-- Guided setup's Back/Next bar. Hidden outside wizard mode (see the
        "guided setup" block in options.js) and fixed to the bottom so it's
        reachable without scrolling past whichever step is showing. -->

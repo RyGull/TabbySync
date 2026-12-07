@@ -60,6 +60,7 @@ function todayStamp() {
 function slug(name) {
   return (name || '').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'profile';
 }
+function jsonOrNull(text) { try { return JSON.parse(String(text).trim()); } catch { return null; } }
 function safeOrigin(u) { try { return new URL(u).origin + '/*'; } catch { return ''; } }
 
 // A self-hosted destination must use HTTPS. The bearer token rides in an
@@ -143,9 +144,60 @@ function fileUrl(base, name) {
 // Load everything from the shared config
 // ---------------------------------------------------------------------------
 function updateCardsDisabled() {
-  $('bmCard').classList.toggle('off', !$('bm-enable').checked);
-  $('tabCard').classList.toggle('off', !$('tab-enable').checked);
+  const bmOn = $('bm-enable').checked;
+  const tabOn = $('tab-enable').checked;
+  $('bmCard').classList.toggle('off', !bmOn);
+  $('tabCard').classList.toggle('off', !tabOn);
+  $('bmOpts').classList.toggle('off', !bmOn);
+  $('tabOpts').classList.toggle('off', !tabOn);
+  $('navTagBm').hidden = bmOn;
+  $('navTagTab').hidden = tabOn;
 }
+
+// ---- sections ----------------------------------------------------------------
+// One section of the page at a time, chosen from the list on the left. The
+// address bar's #hash says which, so reloading or sharing the address lands on
+// the same one, and Back/Forward move between them.
+const SECTIONS = ['sync', 'bookmarks', 'tabs', 'alerts', 'backups', 'advanced'];
+
+function showSection(name) {
+  if (!SECTIONS.includes(name)) name = 'sync';
+  document.querySelectorAll('main > section.sec').forEach((sec) => {
+    sec.hidden = sec.dataset.sec !== name;
+  });
+  document.querySelectorAll('#sideNav a[data-sec-link]').forEach((a) => {
+    const on = a.dataset.secLink === name;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+function goSection(name) {
+  if (location.hash !== '#' + name) location.hash = name; // hashchange shows it
+  else showSection(name);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+window.addEventListener('hashchange', () => {
+  showSection(location.hash.slice(1));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+});
+// "… are under Backups" and the like, written as ordinary links in the page.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-go]');
+  if (!a) return;
+  e.preventDefault();
+  goSection(a.dataset.go);
+});
+showSection(location.hash.slice(1));
+
+// "Change where it syncs": folded once something is saved, open (and with no
+// way to fold it) while nothing is.
+function setChangeOpen(open) {
+  $('changeDest').classList.toggle('collapsed', !open);
+  $('changeToggle').setAttribute('aria-expanded', String(open));
+}
+$('changeToggle').addEventListener('click', () => {
+  setChangeOpen($('changeDest').classList.contains('collapsed'));
+});
 
 // ---- the status band -------------------------------------------------------
 // This page used to be the one place that never said whether any of this was
@@ -222,6 +274,7 @@ async function refreshBand() {
   ]);
   showBrake(bm && bm.blockedDeletion);
   const configured = SP.isConfigured({ ...cfg, baseUrl: cfg.serverUrl });
+  drawSyncSummary(cfg, configured);
   const anyOn = cfg.bookmarks.enabled || cfg.tabs.enabled;
   const where = DEST_NAME[cfg.provider] || DEST_NAME.custom;
   const shared = cfg.syncName ? ` · shared as “${cfg.syncName}”` : '';
@@ -240,12 +293,12 @@ async function refreshBand() {
 
   if (!configured) {
     setBand('setup', '!', 'Not set up yet — about two minutes to finish.',
-      'Answer step 1 below and TabbySync starts keeping your computers in step.');
+      'Choose where it syncs below, or use “Run guided setup” on the left to be walked through it.');
     return;
   }
   if (!anyOn) {
     setBand('setup', '!', 'Connected, but nothing is being synced.',
-      'Turn on Bookmarks, Tabs, or both in step 4.');
+      'Turn on Bookmarks, Tabs, or both — each has its own section in the list on the left.');
     return;
   }
 
@@ -270,6 +323,42 @@ async function refreshBand() {
   const last = Math.max(bm && bm.lastSync ? bm.lastSync : 0, tb && tb.lastAt ? tb.lastAt : 0);
   setBand('ok', '✓', 'Everything is syncing.',
     `Saved to ${where}${shared} · last synced ${fmtWhen(last)}`);
+}
+
+// ---- Sync: what is saved -----------------------------------------------------
+// Read from storage (refreshBand's cfg), never from the boxes in "Change where
+// it syncs": those can hold edits nobody has saved.
+const DEST_ICON = { custom: '🏠', gist: '🐙', jsonbin: '📦' };
+let summaryDrawn = false;
+
+function drawSyncSummary(cfg, configured) {
+  const p = cfg.provider;
+  $('sec-sync').classList.toggle('unset', !configured);
+  $('syncSummary').hidden = !configured;
+  $('changeToggle').hidden = !configured;
+  // Open while there is nothing saved; folded the first time there is. Not
+  // re-folded on later redraws, so saving doesn't snap it shut under you.
+  if (!configured) setChangeOpen(true);
+  else if (!summaryDrawn) setChangeOpen(false);
+  summaryDrawn = true;
+
+  const tag = $('navTagSync');
+  const noLock = configured && !cfg.passphrase && p !== 'custom';
+  tag.hidden = configured && !noLock;
+  tag.textContent = configured ? 'no lock' : 'set up';
+  if (!configured) return;
+
+  $('sum-icon').textContent = DEST_ICON[p] || DEST_ICON.custom;
+  $('sum-title').textContent = 'Connected to ' + (DEST_NAME[p] || DEST_NAME.custom);
+  const name = p === 'jsonbin' ? cfg.profileLabel : cfg.syncName;
+  $('sum-profile').textContent = name || '—';
+  const suffix = cfg.syncName ? '-' + cfg.syncName : '';
+  $('sum-files').textContent = p === 'jsonbin'
+    ? 'two bins on JSONBin.io'
+    : `bookmarks${suffix}.json, tabs${suffix}.json`;
+  const lock = $('sum-lock');
+  lock.textContent = cfg.passphrase ? '🔒 on' : (noLock ? '⚠ off' : 'off');
+  lock.className = 'chip' + (cfg.passphrase ? ' ok' : noLock ? ' warn' : '');
 }
 
 function currentProvider() { return $('sync-provider').value || 'custom'; }
@@ -396,13 +485,15 @@ $('sync-provider').addEventListener('change', updateProviderUI);
 // destinations, so the numbers are assigned to whatever is actually on screen
 // rather than baked into the markup — otherwise choosing GitHub leaves the
 // page counting 1, 3, 4.
+// The setup cards, in the order guided setup walks through them (and numbers
+// them in). Not page order: on the page the lock sits above where it syncs.
+const STEP_IDS = ['serverCard', 'selfhostCard', 'serverFieldsCard', 'encCard', 'whatCard'];
+
 function renumberSteps() {
   let n = 0;
-  document.querySelectorAll('.wrap > section.card').forEach((card) => {
-    const badge = card.querySelector('.step-n');
-    if (!badge) return;
-    if (card.hidden || card.offsetParent === null && card.id === 'selfhostCard') return;
-    badge.textContent = String(++n);
+  STEP_IDS.forEach((id) => {
+    if (id === 'selfhostCard' && currentProvider() !== 'custom') return;
+    $(id).querySelector('.step-n').textContent = String(++n);
   });
 }
 
@@ -499,6 +590,8 @@ async function load() {
   $('tab-remove-restore').checked = c.tabs.removeOnRestore;
   $('tab-pin-list').checked = c.tabs.pinList;
   $('tab-backup-pass').value = c.tabs.backupPass;
+  $('bk-pass').value = c.tabs.backupPass;
+  syncBackupPassUI();
   $('tab-notify-errors').checked = c.tabs.notifyErrors;
   $('tab-blocklist').value = c.tabs.blocklist;
   $('tab-stash-warn').value = c.tabs.stashWarnAt;
@@ -591,13 +684,24 @@ $('srv-save').addEventListener('click', async () => {
   if (lastConfig.bookmarks.enabled) send({ type: 'syncNow' });
   if (lastConfig.tabs.enabled) send({ type: 'tabbysync-sync' });
   preview();
+  refreshBand();
   status('srv-status', access.granted
     ? 'Saved — syncing the enabled tools now.'
     : `Saved, but ${accessProblem(access)} — sync will fail until you allow it.`,
     access.granted ? 'ok' : 'bad');
 });
 
+// "Check it works" is on the summary card as well as next to Save. Both run
+// this one handler; the summary's button only says where to write the answer.
+let testStatusId = 'srv-status';
+$('sum-test').addEventListener('click', () => {
+  testStatusId = 'sum-status';
+  $('srv-test').click(); // synchronous, so Firefox still sees the click
+});
+
 $('srv-test').addEventListener('click', async () => {
+  const out = testStatusId;
+  testStatusId = 'srv-status';
   const provider = currentProvider();
   const meta = SP.providerMeta(provider);
   const serverUrl = $('srv-url').value.trim().replace(/\/+$/, '');
@@ -605,32 +709,32 @@ $('srv-test').addEventListener('click', async () => {
   const syncName = SL.sanitizeSyncName($('srv-name').value);
   $('srv-name').value = syncName;
 
-  if (meta.needsUrl && !serverUrl) { status('srv-status', 'Fill in the Server URL first.', 'bad'); return; }
+  if (meta.needsUrl && !serverUrl) { status(out, 'Fill in the Server URL first.', 'bad'); return; }
   if (meta.needsUrl) {
     const problem = serverUrlProblem(serverUrl);
-    if (problem) { status('srv-status', problem, 'bad'); return; }
+    if (problem) { status(out, problem, 'bad'); return; }
   }
-  if (!token) { status('srv-status', `Fill in the ${meta.tokenLabel} first.`, 'bad'); return; }
+  if (!token) { status(out, `Fill in the ${meta.tokenLabel} first.`, 'bad'); return; }
 
   // Same rule as Save: the request has to reach the browser before this
   // handler awaits anything. See requestAccess().
   const origins = accessOrigins(provider, serverUrl);
   const access = await settleAccess(requestAccess(origins), origins);
   if (!access.granted) {
-    status('srv-status',
+    status(out,
       `Can't test — ${accessProblem(access)}. Click “Check it works” again and choose Allow.`, 'bad');
     return;
   }
-  status('srv-status', 'Testing…');
+  status(out, 'Testing…');
 
   if (provider === 'custom') {
     try {
       const res = await fetch(fileUrl(serverUrl, 'bookmarks-' + syncName + '.json'),
         { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
-      if (res.status === 404) status('srv-status', "Reachable — no data stored yet for this profile name (that's expected).", 'ok');
-      else if (res.status === 401 || res.status === 403) status('srv-status', 'Reached the server but the token was rejected (auth failed).', 'bad');
-      else if (res.ok) status('srv-status', 'Connected — existing data found for this profile name.', 'ok');
-      else status('srv-status', `Server responded HTTP ${res.status}.`, 'bad');
+      if (res.status === 404) status(out, "Reachable — no data stored yet for this profile name (that's expected).", 'ok');
+      else if (res.status === 401 || res.status === 403) status(out, 'Reached the server but the token was rejected (auth failed).', 'bad');
+      else if (res.ok) status(out, 'Connected — existing data found for this profile name.', 'ok');
+      else status(out, `Server responded HTTP ${res.status}.`, 'bad');
       // Working is not the same as private. Ask for INSTALL.txt and the data
       // files with no token, the way a stranger would — see
       // shared/server-exposure.js. A warning replaces the "connected" line,
@@ -638,25 +742,25 @@ $('srv-test').addEventListener('click', async () => {
       if (res.ok || res.status === 404) {
         const exposure = await self.TabbySyncServerExposure.checkServerExposure({ serverUrl, token, syncName });
         const warnings = self.TabbySyncServerExposure.describe(exposure, serverUrl);
-        if (warnings.length) status('srv-status', 'It works, but: ' + warnings.join(' '), 'bad');
+        if (warnings.length) status(out, 'It works, but: ' + warnings.join(' '), 'bad');
       }
     } catch (e) {
-      status('srv-status', `Could not reach server: ${e.message} (check URL, token, and that you granted access).`, 'bad');
+      status(out, `Could not reach server: ${e.message} (check URL, token, and that you granted access).`, 'bad');
     }
   } else if (provider === 'gist') {
     try {
       const res = await fetch('https://api.github.com/gists?per_page=1',
         { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } });
-      if (res.status === 401 || res.status === 403) status('srv-status', 'GitHub rejected the token — check it has the “Gists” scope.', 'bad');
-      else if (res.ok) status('srv-status', 'Token works. Save to create (or reuse) your TabbySync gist.', 'ok');
-      else status('srv-status', `GitHub responded HTTP ${res.status}.`, 'bad');
+      if (res.status === 401 || res.status === 403) status(out, 'GitHub rejected the token — check it has the “Gists” scope.', 'bad');
+      else if (res.ok) status(out, 'Token works. Save to create (or reuse) your TabbySync gist.', 'ok');
+      else status(out, `GitHub responded HTTP ${res.status}.`, 'bad');
     } catch (e) {
-      status('srv-status', `Could not reach GitHub: ${e.message}`, 'bad');
+      status(out, `Could not reach GitHub: ${e.message}`, 'bad');
     }
   } else if (provider === 'jsonbin') {
     // JSONBin has no side-effect-free "check this key" endpoint — the key is
     // actually verified the first time you Save (which creates the bins).
-    status('srv-status', 'Nothing to verify yet — click “Save & grant access”; the key is checked when your bins are created.', 'ok');
+    status(out, 'Nothing to verify yet — click “Save & grant access”; the key is checked when your bins are created.', 'ok');
   }
 });
 
@@ -749,6 +853,7 @@ async function turnEncryptionOff() {
     await applyPassphrase('');
     savedPassphrase = '';
     status('enc-status', 'Password lock is off.', 'ok');
+    refreshBand();
   } catch (e) { status('enc-status', 'Error: ' + e.message, 'bad'); }
   updateEncryptionUI();
 }
@@ -769,6 +874,7 @@ $('enc-save').addEventListener('click', async () => {
     savedPassphrase = p;
     syncConfirmField();
     status('enc-status', 'Password lock is on. Type the same password on your other computers.', 'ok');
+    refreshBand();
   } catch (e) { status('enc-status', 'Error: ' + e.message, 'bad'); }
   updateEncryptionUI();
 });
@@ -867,45 +973,87 @@ async function bmSlug() {
 }
 async function bmSyncAfterImport() { try { await send({ type: 'syncNow' }); } catch { /* ignore */ } }
 
-$('bm-exp-html').addEventListener('click', async () => {
+// ---------------------------------------------------------------------------
+// Backups: one password, unless each kind of file gets its own
+// ---------------------------------------------------------------------------
+//
+// Every save and restore below reads its own box — bm-backup-pass,
+// tab-backup-pass, set-backup-pass — exactly as it always did. While "a
+// different password for each" is off, those three are kept filled from the
+// one shared box and stay out of sight; switched on, the shared box goes and
+// the three appear, each starting from what the shared one held.
+//
+// The shared box is remembered the way the tab one always was (sl.tab.
+// backupPass, which a settings backup only ever writes inside a locked file).
+// The separate bookmark and settings ones never were, and still aren't.
+const BACKUP_PASS_IDS = ['bm-backup-pass', 'tab-backup-pass', 'set-backup-pass'];
+
+function syncBackupPassUI() {
+  const separate = $('bk-separate').checked;
+  $('bk-pass-row').hidden = separate;
+  document.querySelectorAll('.sep-pass').forEach((row) => { row.hidden = !separate; });
+  if (!separate) BACKUP_PASS_IDS.forEach((id) => { $(id).value = $('bk-pass').value; });
+}
+$('bk-pass').addEventListener('input', syncBackupPassUI);
+$('bk-pass').addEventListener('change', () =>
+  SL.setConfig({ tabs: { backupPass: $('bk-pass').value } }));
+$('bk-separate').addEventListener('change', async () => {
+  // Back to one password: the shared box (what was showing before the
+  // switch went on) wins, and becomes the remembered one again.
+  if (!$('bk-separate').checked) {
+    syncBackupPassUI();
+    await SL.setConfig({ tabs: { backupPass: $('bk-pass').value } });
+    return;
+  }
+  syncBackupPassUI();
+});
+
+const LOCKED_NEEDS_PASS = 'This backup is locked with a password. Type it under “Password for backup files” ' +
+  'at the top of this section, then choose Restore again.';
+
+// Save: a plain bookmarks file any browser can import, or — once a password is
+// set — a locked one only TabbySync can open.
+$('bm-save').addEventListener('click', async () => {
+  const pass = $('bm-backup-pass').value;
   try {
     const model = await readLiveModel();
-    download(`tabbysync-bookmarks-${await bmSlug()}-${todayStamp()}.html`, buildHtml(model), 'text/html');
-    flash('bm-io-status', 'Exported bookmarks as HTML.', 'ok');
-  } catch (e) { status('bm-io-status', 'Export failed: ' + e.message, 'bad'); }
-});
-$('bm-imp-html').addEventListener('click', async () => {
-  const file = await pickFile($('bm-file-html'));
-  if (!file) return;
-  if (!confirm(`Import bookmarks from "${file.name}"? They'll be merged into your current bookmarks (no duplicates) and synced.`)) return;
-  try {
-    status('bm-io-status', 'Importing…');
-    const roots = parseNetscape(await file.text());
-    const added = await importTopLevel(roots);
-    await bmSyncAfterImport();
-    flash('bm-io-status', `Imported — added ${added} new bookmark${added === 1 ? '' : 's'} and synced.`, 'ok');
-  } catch (e) { status('bm-io-status', 'Import failed: ' + e.message, 'bad'); }
-});
-$('bm-exp-enc').addEventListener('click', async () => {
-  const pass = $('bm-backup-pass').value;
-  if (!pass) { status('bm-io-status', 'Enter a backup passphrase first.', 'bad'); return; }
-  try {
-    const env = await encryptJSON(await readLiveModel(), pass);
-    download(`tabbysync-bookmarks-${await bmSlug()}-backup-${todayStamp()}.enc.json`, JSON.stringify(env), 'application/json');
-    flash('bm-io-status', 'Exported encrypted bookmark backup.', 'ok');
+    if (pass) {
+      const env = await encryptJSON(model, pass);
+      download(`tabbysync-bookmarks-${await bmSlug()}-backup-${todayStamp()}.enc.json`, JSON.stringify(env), 'application/json');
+      flash('bm-io-status', 'Saved a locked bookmark backup. You need its password to restore it.', 'ok');
+    } else {
+      download(`tabbysync-bookmarks-${await bmSlug()}-${todayStamp()}.html`, buildHtml(model), 'text/html');
+      flash('bm-io-status', 'Saved your bookmarks as a file any browser can import.', 'ok');
+    }
   } catch (e) { status('bm-io-status', 'Backup failed: ' + e.message, 'bad'); }
 });
-$('bm-imp-enc').addEventListener('click', async () => {
-  const pass = $('bm-backup-pass').value;
-  if (!pass) { status('bm-io-status', 'Enter the backup passphrase first.', 'bad'); return; }
-  const file = await pickFile($('bm-file-enc'));
+
+// Restore: whichever kind of file it is. A browser's bookmarks export is
+// HTML; TabbySync's own backups are JSON, locked or not.
+$('bm-restore').addEventListener('click', async () => {
+  const file = await pickFile($('bm-file'));
   if (!file) return;
-  if (!confirm(`Restore from "${file.name}"? It'll be merged into your current bookmarks (no duplicates) and synced.`)) return;
   try {
-    status('bm-io-status', 'Decrypting…');
-    const payload = JSON.parse(await file.text());
-    const model = isEncrypted(payload) ? await decryptJSON(payload, pass) : payload;
-    const added = await importTopLevel(model.children || model);
+    const text = (await file.text()).replace(/^﻿/, '');
+    let roots;
+    if (/^\s*</.test(text)) {
+      roots = () => parseNetscape(text);
+    } else {
+      const payload = jsonOrNull(text);
+      if (!payload || typeof payload !== 'object') {
+        status('bm-io-status', "That file isn't a bookmarks backup — choose a TabbySync backup or a browser's bookmarks export (.html).", 'bad');
+        return;
+      }
+      const pass = $('bm-backup-pass').value;
+      if (isEncrypted(payload) && !pass) { status('bm-io-status', LOCKED_NEEDS_PASS, 'bad'); return; }
+      roots = async () => {
+        const model = isEncrypted(payload) ? await decryptJSON(payload, pass) : payload;
+        return model.children || model;
+      };
+    }
+    if (!confirm(`Restore bookmarks from "${file.name}"? They'll be merged into your current bookmarks (no duplicates) and synced.`)) return;
+    status('bm-io-status', 'Restoring…');
+    const added = await importTopLevel(await roots());
     await bmSyncAfterImport();
     flash('bm-io-status', `Restored — added ${added} new bookmark${added === 1 ? '' : 's'} and synced.`, 'ok');
   } catch (e) { status('bm-io-status', 'Restore failed: ' + (e.message || e), 'bad'); }
@@ -967,44 +1115,43 @@ $('tab-dedupe-now').addEventListener('click', async () => {
   } catch (e) { status('tab-dedupe-status', 'Error: ' + e.message, 'bad'); }
 });
 
-async function tabExport(encrypted) {
-  const [settings, state] = await Promise.all([TabbySync.getSettings(), TabbySync.getState()]);
-  const name = TabbySync.slugify(settings.syncKey) || 'list';
-  const plaintext = TabbySync.exportJSON(settings, state);
-  if (encrypted) {
+// Save: locked when there is a password, plain otherwise — the same rule as
+// bookmarks above. Restore takes either, plus a plain list of addresses.
+$('tab-save').addEventListener('click', async () => {
+  try {
+    const [settings, state] = await Promise.all([TabbySync.getSettings(), TabbySync.getState()]);
+    const name = TabbySync.slugify(settings.syncKey) || 'list';
+    const plaintext = TabbySync.exportJSON(settings, state);
     const pass = $('tab-backup-pass').value;
-    if (!pass) { status('tab-io-status', 'Enter a backup passphrase first.', 'bad'); return; }
-    const env = await TabbySync.encryptString(pass, plaintext);
-    download(`tabbysync-tabs-${name}-backup-${todayStamp()}.enc.json`, JSON.stringify(env, null, 2), 'application/json');
-    flash('tab-io-status', 'Exported encrypted tab backup.', 'ok');
-  } else {
-    download(`tabbysync-tabs-${name}-${todayStamp()}.json`, plaintext, 'application/json');
-    flash('tab-io-status', 'Exported tabs as JSON.', 'ok');
-  }
-}
-$('tab-exp').addEventListener('click', () => tabExport(false));
-$('tab-exp-enc').addEventListener('click', () => tabExport(true));
-
-let tabImportEnc = false;
-$('tab-imp').addEventListener('click', () => { tabImportEnc = false; $('tab-file').click(); });
-$('tab-imp-enc').addEventListener('click', () => {
-  if (!$('tab-backup-pass').value) { status('tab-io-status', 'Enter the backup passphrase before importing an encrypted backup.', 'bad'); return; }
-  tabImportEnc = true; $('tab-file').click();
+    if (pass) {
+      const env = await TabbySync.encryptString(pass, plaintext);
+      download(`tabbysync-tabs-${name}-backup-${todayStamp()}.enc.json`, JSON.stringify(env, null, 2), 'application/json');
+      flash('tab-io-status', 'Saved a locked tab backup. You need its password to restore it.', 'ok');
+    } else {
+      download(`tabbysync-tabs-${name}-${todayStamp()}.json`, plaintext, 'application/json');
+      flash('tab-io-status', 'Saved your tab lists.', 'ok');
+    }
+  } catch (e) { status('tab-io-status', 'Backup failed: ' + e.message, 'bad'); }
 });
+
+$('tab-restore').addEventListener('click', () => $('tab-file').click());
 $('tab-file').addEventListener('change', async () => {
   const file = $('tab-file').files[0];
   if (!file) return;
-  const useEnc = tabImportEnc;
   try {
     const text = await file.text();
-    const state = await TabbySync.getState();
-    const pass = useEnc ? $('tab-backup-pass').value : '';
-    const res = await TabbySync.importBackupMerge(state, text, pass);
-    await TabbySync.saveState(state);
-    flash('tab-io-status',
-      `Imported ${res.added} link${res.added === 1 ? '' : 's'} into ${res.groups} list${res.groups === 1 ? '' : 's'}` +
-      (res.skipped ? ` · skipped ${res.skipped} duplicate${res.skipped === 1 ? '' : 's'}` : '') + '.', 'ok');
-  } catch (e) { status('tab-io-status', 'Import failed: ' + e.message, 'bad'); }
+    const pass = $('tab-backup-pass').value;
+    if (!pass && TabbySync.isEncrypted(jsonOrNull(text))) {
+      status('tab-io-status', LOCKED_NEEDS_PASS, 'bad');
+    } else {
+      const state = await TabbySync.getState();
+      const res = await TabbySync.importBackupMerge(state, text, pass);
+      await TabbySync.saveState(state);
+      flash('tab-io-status',
+        `Restored ${res.added} link${res.added === 1 ? '' : 's'} into ${res.groups} list${res.groups === 1 ? '' : 's'}` +
+        (res.skipped ? ` · skipped ${res.skipped} duplicate${res.skipped === 1 ? '' : 's'}` : '') + '.', 'ok');
+    }
+  } catch (e) { status('tab-io-status', 'Restore failed: ' + e.message, 'bad'); }
   $('tab-file').value = '';
 });
 
@@ -1317,15 +1464,18 @@ function initWizard() {
   // dedup ("don't save it twice") and "Clean up duplicates" never catch it.
   history.replaceState(null, '', location.pathname);
 
-  const STEP_IDS = ['serverCard', 'selfhostCard', 'serverFieldsCard', 'encCard', 'whatCard'];
   // Asked first, and only when nothing is set up yet: re-running the guide on
   // a working setup shouldn't start by second-guessing where it syncs.
   const QUESTION = 'hostQuestionCard';
   const askHosting = !SP.isConfigured({ ...lastConfig, baseUrl: lastConfig.serverUrl });
   let suggestLock = false;
-  // Real settings, not part of any step — out of the way until Finish so a
-  // first-time setup isn't nine cards deep before it needs to be.
-  const SIDELINED_IDS = ['statusBand', 'brakeCard', 'dangerCard', 'settingsIoCard', 'desktopCard'];
+  // Outside the sections, so options.css's wizard rules don't reach them —
+  // out of the way until Finish. Everything in the sections that isn't a step
+  // (.wiz-step) is hidden by options.css for as long as body.wizard-mode is on.
+  const SIDELINED_IDS = ['statusBand', 'brakeCard'];
+  // The "what to sync" step borrows the Bookmarks and Tabs switch cards from
+  // their own sections, and Finish puts them back where they came from.
+  const ENGINE_CARDS = ['bmCard', 'tabCard'].map((id) => ({ el: $(id), parent: $(id).parentNode, next: $(id).nextSibling }));
   const priorHidden = {};
   let stepIndex = 0;
 
@@ -1463,11 +1613,14 @@ function initWizard() {
   $('wizardFinish').addEventListener('click', () => {
     SIDELINED_IDS.forEach((id) => { $(id).hidden = priorHidden[id]; });
     STEP_IDS.forEach((id) => { $(id).hidden = false; });
+    $('selfhostCard').hidden = currentProvider() !== 'custom';
+    ENGINE_CARDS.forEach((c) => c.parent.insertBefore(c.el, c.next));
     $(QUESTION).hidden = true;
     $('wizardNext').hidden = false;
     $('wizardDoneCard').hidden = true;
     $('wizardNav').hidden = true;
     document.body.classList.remove('wizard-mode');
+    showSection('sync');
     // The band was last drawn at page load, before any step was saved, and
     // nothing in between repainted it while it sat hidden — without this it
     // would surface reading "Not set up yet" right under a page that just
@@ -1475,12 +1628,11 @@ function initWizard() {
     refreshBand();
   });
   $('wizardSaveBackup').addEventListener('click', () => {
-    // settingsIoCard is one of the SIDELINED_IDS — Finish's own click handler
-    // is what unhides it, so run that first rather than duplicating its logic
-    // here to reach a card that doesn't exist on screen yet.
+    // Backups is hidden for as long as guided setup is on — Finish is what
+    // turns it off, so run that first rather than duplicating its logic here.
     $('wizardFinish').click();
-    $('settingsIoCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    $('set-backup-pass').focus();
+    goSection('backups');
+    $($('bk-separate').checked ? 'set-backup-pass' : 'bk-pass').focus();
   });
   // Switching providers can add or drop step 2 — re-render so "Step X of N"
   // and Back/Next still match what's actually left to click through.
@@ -1488,6 +1640,7 @@ function initWizard() {
 
   document.body.classList.add('wizard-mode');
   SIDELINED_IDS.forEach((id) => { const el = $(id); priorHidden[id] = el.hidden; el.hidden = true; });
+  ENGINE_CARDS.forEach((c) => $('whatSlot').appendChild(c.el));
   render();
 }
 

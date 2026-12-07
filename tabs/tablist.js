@@ -276,7 +276,7 @@
   // ---- "save and close N tabs?" ---------------------------------------------
   //
   // Shown when the background worker's stash() is about to save+close more
-  // tabs than the configured threshold (Options > Tabs > More options,
+  // tabs than the configured threshold (Options > Tabs,
   // "Ask before saving & closing more than ___ tabs"). Triggered by the URL
   // this page was opened/updated with (?confirmId=...&count=...) rather than
   // a live runtime message — a freshly created tab's script hasn't
@@ -363,7 +363,7 @@
   // Default OFF (restoring keeps the link); toggled in the toolbar / Options.
   function removeOnRestore() { return !!(settings && settings.removeOnRestore); }
   // How long "Recently deleted" keeps a deleted list, for the copy that says
-  // so — Options > Tabs > More options, defaulting to 30 like the trash
+  // so — Options > Tabs, defaulting to 30 like the trash
   // pruning itself (TabbySync.trashAdd's own default) does before load.
   function trashDaysLabel() {
     var n = settings && settings.trashDays;

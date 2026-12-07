@@ -99,8 +99,8 @@ version lands.
 
 You host a tiny endpoint yourself — a single PHP file with a token you choose.
 
-1. TabbySync → **Settings** → step 1, choose **My own website** → step 2,
-   **Don't have that file yet?**
+1. TabbySync → **Settings** → **Sync**, choose **My own website**, then find
+   **Don't have that file yet?** just below it (or use **Run guided setup**).
 2. Click **Make my file →** — you get `tabbysync-server.zip`
    containing a `tabbysync/` folder (one `tabbysync.php` + two `.htaccess`
    guards) with a fresh random token already baked in.
@@ -109,19 +109,19 @@ You host a tiny endpoint yourself — a single PHP file with a token you choose.
    TabbySync will not save a plain `http://` server URL, because the bearer
    token is sent with every request and would otherwise cross the network in
    the clear. (`http://localhost` is the one exception, for local testing.)
-4. Back in step 1, set:
+4. Under **Connect to it**, set:
    - **Web address of the file you uploaded** — `https://YOURDOMAIN/tabbysync/tabbysync.php`
-   - **Access code** — click **Fill in my access code above** so it matches the script
-   - **Name for this group of computers** — e.g. `work` (the same word on every
-     computer you want to share with)
+   - **Access code** — click **Fill in my access code** so it matches the script
+   - **Profile name** — e.g. `work` (the same word on every computer you want
+     to share with)
 5. **Save and connect**, then **Check it works**. Repeat the same address, code
-   and group name on your other computers.
+   and profile name on your other computers.
 
 Prefer your own endpoint? Any server that answers `GET`/`PUT` on
 `?name=<file>.json` with `Authorization: Bearer <token>` works; the generated
 `tabbysync.php` shows the exact contract (it also honours `ETag` / `If-Match`
 for safe concurrent writes). It also answers `DELETE`, which Settings →
-**Advanced and delete options** uses — that part is optional, only needed if you
+**Advanced** uses — that part is optional, only needed if you
 want to use those buttons against your own endpoint.
 
 ## No server? Free alternatives
@@ -167,18 +167,17 @@ the sync destination when that happens — a first sync with no merge base
 unions rather than deletes (`bookmarks/lib/engine.js`) — but retyping a bearer
 token is not a recovery plan.
 
-**Settings → Back up these settings** writes them to a file, in one of two
-shapes. The rule is `shared/settings-backup.js`'s, and it is the same rule the
+**Settings → Backups** writes them to a file, in one of two shapes. The rule is `shared/settings-backup.js`'s, and it is the same rule the
 Control Panel enforces for the same secrets:
 
 | | Contains | Encrypted |
 |---|---|---|
 | **Save settings** | Everything except the access code and password lock | No — there is nothing sensitive in it |
-| **Save settings and credentials** | Everything | **Always**, with a passphrase you choose (min 8 chars) |
+| **Save everything** (settings and sign-in details) | Everything | **Always**, with a backup password you choose (min 8 chars) |
 
 There is deliberately no third option: a plaintext file holding a live bearer
 token is not a backup. Saved tab lists are *not* included — they have their own
-backup on the saved-tabs page, they are already synced, and restoring a stale
+backup (on the same Backups page, and on the saved-tabs page), they are already synced, and restoring a stale
 copy over a live sync can resurrect lists deleted on another machine.
 
 A restore is a partial write: anything the file does not mention is left alone,
@@ -187,7 +186,7 @@ token that install already has.
 
 ## Deleting your synced data
 
-Settings → **Advanced and delete options**, at the bottom of the page. Type `DELETE` to
+Settings → **Advanced**, the last section in the list on the left. Type `DELETE` to
 unlock the buttons (a plain click does nothing on its own), then confirm —
 each one still asks you to confirm again before it does anything. Per-provider
 buttons remove that provider's remote file(s)/gist/bins and clear its saved

@@ -153,8 +153,8 @@ const PAGES = [
   { name: 'popup', page: 'popup.html', viewport: { width: 460, height: 900 }, fitToBody: true },
   { name: 'tablist', page: 'tabs/tablist.html', viewport: { width: 1280, height: 800 } },
   { name: 'options', page: 'options.html', viewport: { width: 1280, height: 800 } },
-  // The bookmarks/tabs cards are below the fold on a 800px-tall options page.
-  { name: 'options-engines', page: 'options.html', viewport: { width: 1280, height: 800 }, scrollTo: '#bmCard' },
+  // Tabs is the section with the most settings on it.
+  { name: 'options-engines', page: 'options.html#tabs', viewport: { width: 1280, height: 800 } },
   // Guided setup only makes sense to show unconfigured — see capture()'s
   // handling of `unconfigured`, which clears storage for this one page and
   // restores it afterward so the pages after it in the loop stay seeded.
@@ -288,16 +288,16 @@ const COPY = {
     body: 'Saved lists you can name, pin, lock, search and reopen — one link, one list, or everything, on any of your computers. Anything you delete waits 30 days before it is really gone.',
   },
   options: {
-    title: 'Setup is four questions long',
-    body: 'Where your data lives, how to reach it, what to call this group of computers, and a password to lock it with. Your own website is the most private; GitHub or a free service work if you have no server.',
+    title: 'Settings that say what they are doing',
+    body: 'Where your data goes, its profile name and whether it is locked, at a glance. Sync, Bookmarks, Tabs, Notifications, Backups and Advanced each have their own page.',
   },
   'options-engines': {
-    title: 'Everything else, one click away',
-    body: 'Bookmarks and tabs each get a switch and a sentence. Intervals, duplicate handling, restore behaviour and backups are all still there, folded behind “More options”.',
+    title: 'Every option, none of the clutter',
+    body: 'One row per setting: what it does on the left, the switch or box on the right. Intervals, duplicates, blocked sites, reopening and backups are all still there.',
   },
   wizard: {
     title: 'Or let it walk you through it',
-    body: 'The same four questions, one at a time, with Back and Next — for anyone who’d rather be guided than scroll. Opens straight from the popup on a fresh install.',
+    body: 'The setup questions, one at a time, with Back and Next — for anyone who’d rather be guided than scroll. Opens straight from the popup on a fresh install.',
   },
 };
 

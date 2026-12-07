@@ -68,7 +68,7 @@ test('a fresh install opens guided setup with the pin tip', () => {
 test('guided setup asks about a website first, and only before anything is set up', () => {
   const js = read('options.js');
   const html = read('options.html');
-  assert.match(html, /<section class="card server" id="hostQuestionCard" hidden>/);
+  assert.match(html, /<section class="card server wiz-step" id="hostQuestionCard" hidden>/);
   assert.match(js, /const askHosting = !SP\.isConfigured\(/);
   assert.match(js, /return \(askHosting \? \[QUESTION\] : \[\]\)/);
   assert.match(js, /\$\('hostYes'\)\.addEventListener\('click', \(\) => answerHosting\('custom'\)\);/);
