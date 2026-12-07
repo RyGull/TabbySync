@@ -586,9 +586,24 @@
   var STATUS_KEY = "sl.tab.status";
   // `transient` marks an error that fixes itself (offline, a Wi-Fi sign-in
   // page; see shared/providers.js), so the next real error still notifies.
+  // `since` is when the current run of failures began: it stays put while
+  // retries keep failing, so a message the popup was told "Got it" about
+  // stays dismissed until something new happens. `okAt` is the last sync
+  // that worked; `at` is only the last attempt, failed or not.
   function setSyncStatus(status, error, transient) {
-    var o = {}; o[STATUS_KEY] = { status: status, error: error || "", transient: !!transient, at: Date.now() };
-    return chrome.storage.local.set(o);
+    return getSyncStatus().then(function (prev) {
+      var now = Date.now();
+      var o = {};
+      o[STATUS_KEY] = {
+        status: status,
+        error: error || "",
+        transient: !!transient,
+        at: now,
+        since: status === "error" ? ((prev.status === "error" && prev.since) || now) : 0,
+        okAt: status === "ok" ? now : (prev.okAt || (prev.status === "ok" ? prev.at : 0)),
+      };
+      return chrome.storage.local.set(o);
+    });
   }
   function getSyncStatus() {
     return chrome.storage.local.get(STATUS_KEY).then(function (r) {

@@ -9,7 +9,8 @@
 // Covers, in a real browser: the browser's own offline error becomes plain
 // words; a web page instead of data says so (with the password lock on too,
 // where it used to read as tampering); neither sends a desktop notification;
-// a real error afterwards still does; and the popup shows the plain message.
+// a real error afterwards still does; and the popup shows the message across
+// the card, amber or red, with a "Got it" that lasts until something new.
 // test/sync-errors.test.js covers the same rules without a browser.
 
 import { chromium } from 'playwright';
@@ -35,10 +36,12 @@ let failed = 0;
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) failed++; };
 
 const SIGN_IN_PAGE = '<!DOCTYPE html><html><head><title>Sign in to Wi-Fi</title></head><body>Welcome</body></html>';
-let githubAnswer = 'html'; // 'html' | 500
-await ctx.route('https://api.github.com/**', (route) => githubAnswer === 'html'
-  ? route.fulfill({ status: 200, contentType: 'text/html', body: SIGN_IN_PAGE })
-  : route.fulfill({ status: githubAnswer, contentType: 'application/json', body: '{"message":"Server Error"}' }));
+let githubAnswer = 'html'; // 'html' | 'ok' | an HTTP status
+await ctx.route('https://api.github.com/**', (route) => {
+  if (githubAnswer === 'html') return route.fulfill({ status: 200, contentType: 'text/html', body: SIGN_IN_PAGE });
+  if (githubAnswer === 'ok') return route.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"abc123","files":{}}' });
+  return route.fulfill({ status: githubAnswer, contentType: 'application/json', body: '{"message":"Server Error"}' });
+});
 
 // Gist destination, tabs sync on, notifications on.
 await sw.evaluate(async () => {
@@ -94,17 +97,46 @@ await syncTabs();
 const after = await shown();
 check(after.length === 1 && after[0].title === 'TabbySync — Tabs sync failed', `exactly one notification for the real error (${after.length})`);
 
-// 6. The popup shows the plain message
+// 6. The popup: the message across the card, amber for "will retry"
 githubAnswer = 'html';
 await syncTabs();
-await page.reload();
-await page.waitForTimeout(800);
-const shownInPopup = await page.evaluate(() => {
+await page.setViewportSize({ width: 320, height: 640 });
+const notice = () => page.evaluate(() => {
   const row = document.getElementById('tabErrRow');
-  return row && !row.hidden ? document.getElementById('tabErr').textContent : '';
+  return { shown: !row.hidden, wait: row.classList.contains('wait'),
+    title: document.getElementById('tabErrTitle').textContent, text: document.getElementById('tabErr').textContent,
+    width: row.getBoundingClientRect().width, card: document.getElementById('tabCard').clientWidth,
+    last: document.getElementById('tabLast').textContent };
 });
-check(/^Got a web page back instead of your synced data\./.test(shownInPopup), `popup shows it (${shownInPopup.slice(0, 60)}…)`);
-await page.screenshot({ path: path.join(dir, '..', 'tbs-offline-popup.png') }).catch(() => {});
+const reopen = async () => { await page.reload(); await page.waitForTimeout(700); return notice(); };
+let n = await reopen();
+check(n.shown && /^Got a web page back instead of your synced data\./.test(n.text), 'popup shows the message');
+check(n.wait && n.title === 'Not synced right now', 'in amber, as something that fixes itself');
+check(n.width >= n.card - 20, `across the card's width (${Math.round(n.width)} of ${n.card}px)`);
+check(n.last === 'never', `"Last sync" is the last one that worked, not the last attempt (${n.last})`);
+await page.screenshot({ path: path.join(os.tmpdir(), 'tbs-offline-popup.png') });
+
+// 7. "Got it" lasts through retries of the same problem
+await page.click('#tabErrOk');
+check(!(await notice()).shown, '"Got it" hides it');
+await syncTabs();
+check(!(await reopen()).shown, 'still hidden after another failed retry and reopening the popup');
+
+// 8. A different problem shows again, in red
+githubAnswer = 503;
+await syncTabs();
+n = await reopen();
+check(n.shown && !n.wait && n.title === 'Sync problem' && /\(error 503\)/.test(n.text), `a new problem shows again, in red (${n.title})`);
+await page.click('#tabErrOk');
+
+// 9. After a sync that works, the same problem shows again
+githubAnswer = 'ok';
+await syncTabs();
+n = await reopen();
+check(!n.shown && n.last !== 'never', `nothing shown after a good sync (last sync: ${n.last})`);
+githubAnswer = 503;
+await syncTabs();
+check((await reopen()).shown, 'the same problem later on is shown again');
 
 await ctx.close();
 fs.rmSync(dir, { recursive: true, force: true });

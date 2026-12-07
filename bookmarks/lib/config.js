@@ -89,6 +89,9 @@ const S = {
   // True when lastError fixes itself (offline, a Wi-Fi sign-in page): no
   // notification for it, and the next real error still gets one.
   lastErrorTransient: 'sl.bm.lastErrorTransient',
+  // When the current run of failures began; kept while retries keep
+  // failing, so the popup's "Got it" stays dismissed across them.
+  lastErrorSince: 'sl.bm.lastErrorSince',
   // Set when the safety brake stopped a sync; cleared by the next good one.
   // Options reads it to offer the choice the brake refused to make alone.
   blockedDeletion: 'sl.bm.blockedDeletion',
@@ -105,6 +108,7 @@ export async function getState() {
     lastError: s[S.lastError] || '',
     lastStatus: s[S.lastStatus] || 'never synced',
     lastErrorTransient: !!s[S.lastErrorTransient],
+    lastErrorSince: s[S.lastErrorSince] || 0,
     blockedDeletion: s[S.blockedDeletion] || null,
   };
 }

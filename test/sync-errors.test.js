@@ -258,8 +258,56 @@ test('tabs: offline sends no notification, a real error afterwards does', async 
 
 test('bookmarks: the engine keeps the flag the notification rule reads', async () => {
   const engine = (await import('node:fs')).readFileSync(new URL('../bookmarks/lib/engine.js', import.meta.url), 'utf8');
-  assert.match(engine, /const transient = !!\(e && e\.transient\);\s*await setState\(\{ lastStatus: 'error', lastError: e\.message \|\| String\(e\), lastErrorTransient: transient \}\);\s*return \{ ok: false, status: 'error', message: e\.message \|\| String\(e\), transient \};/);
+  assert.match(engine, /const transient = !!\(e && e\.transient\);\s*await setState\(\{\s*lastStatus: 'error', lastError: e\.message \|\| String\(e\), lastErrorTransient: transient,\s*lastErrorSince: errorSince\(await getState\(\)\),\s*\}\);\s*return \{ ok: false, status: 'error', message: e\.message \|\| String\(e\), transient \};/);
+  assert.match(engine, /lastErrorSince: errorSince\(state\),/, 'the deletion brake keeps the run start too');
+  assert.match(engine, /lastErrorTransient: false,\s*lastErrorSince: 0,/, 'a good sync clears it');
   assert.equal((engine.match(/lastErrorTransient: false/g) || []).length, 2, 'cleared on success and on the deletion brake');
   const bg = (await import('node:fs')).readFileSync(new URL('../bookmarks/background-core.js', import.meta.url), 'utf8');
   assert.match(bg, /self\.TabbySyncNotify\.shouldNotify\(prev\.lastStatus === 'error', prev\.lastErrorTransient, res && res\.transient\)/);
+});
+
+// ---------------------------------------------------------------------------
+// What the popup reads
+// ---------------------------------------------------------------------------
+
+test('tabs: a run of failures keeps its start time, and the last good sync is kept apart', async () => {
+  await chrome.storage.local.set({ 'sl.tab.status': undefined });
+  await withNetworkDown('Failed to fetch', async () => {
+    await TabbySync.syncNow(true).catch(() => {});
+    const first = await TabbySync.getSyncStatus();
+    await new Promise((r) => setTimeout(r, 5));
+    await TabbySync.syncNow(true).catch(() => {});
+    const second = await TabbySync.getSyncStatus();
+    assert.ok(first.since > 0);
+    assert.equal(second.since, first.since, 'retries of the same failure keep "since", so "Got it" lasts');
+    assert.ok(second.at > first.at, 'the attempt time still moves');
+    assert.equal(second.okAt, 0, 'no sync has worked yet');
+  });
+  await withFetch([reply({ body: '' }), reply({ status: 200, etag: '"x"' })], async () => {
+    await TabbySync.syncNow(true);
+  });
+  const ok = await TabbySync.getSyncStatus();
+  assert.equal(ok.status, 'ok');
+  assert.equal(ok.since, 0);
+  assert.ok(ok.okAt > 0);
+  await withNetworkDown('Failed to fetch', async () => { await TabbySync.syncNow(true).catch(() => {}); });
+  const again = await TabbySync.getSyncStatus();
+  assert.equal(again.okAt, ok.okAt, 'a failure keeps the last good sync time');
+  assert.ok(again.since > ok.okAt - 1, 'a failure after a good sync starts a new run');
+});
+
+test('the popup gives the message the card\'s width, with a "Got it"', async () => {
+  const fs = await import('node:fs');
+  const html = fs.readFileSync(new URL('../popup.html', import.meta.url), 'utf8');
+  const js = fs.readFileSync(new URL('../popup.js', import.meta.url), 'utf8');
+  for (const k of ['bm', 'tab']) {
+    // Outside .cardTop, so the hover panel can't cover the button.
+    assert.match(html, new RegExp(`</div>\\s*</div>\\s*<div class="notice" id="${k}ErrRow" role="status" hidden>[\\s\\S]*?id="${k}ErrOk"[\\s\\S]*?</div>\\s*</section>`));
+    assert.match(js, new RegExp(`await showMessage\\("${k}", s, `));
+  }
+  assert.match(html, /\.cardTop:hover \.cardReveal, \.cardTop:focus-within \.cardReveal/);
+  assert.doesNotMatch(html, /\.card:hover \.cardReveal/);
+  assert.match(js, /var key = String\(s\.lastErrorSince \|\| 0\) \+ "\|" \+ s\.lastError;/);
+  assert.match(js, /row\.classList\.toggle\("wait", !!s\.lastErrorTransient\);/);
+  assert.match(js, /fmtStamp\(s\.lastOkAt \|\| \(s\.lastStatus === "ok" \? s\.lastAt : 0\)\)/);
 });

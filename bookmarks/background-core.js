@@ -169,6 +169,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         lastSync: state.lastSync,
         lastStatus: state.lastStatus,
         lastError: state.lastError,
+        lastErrorTransient: state.lastErrorTransient,
+        lastErrorSince: state.lastErrorSince,
         blockedDeletion: state.blockedDeletion,
         bookmarks: s.bookmarks,
         folders: s.folders,

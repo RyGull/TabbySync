@@ -47,6 +47,13 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
     on its end… (error 502)", instead of "GitHub GET failed (HTTP 502)". A
     refused access code for your own website now says to check it against
     the one in `tabbysync.php`.
+  - In the popup, a sync message now spans the card instead of being
+    squeezed into a narrow column. It's amber when it will fix itself, like
+    being offline, and red when something needs a look. "Got it" hides it
+    until there's a different problem, or a new one after a sync that
+    worked. The dot stays red until a sync works.
+  - The tabs card's "Last sync" shows the last sync that worked. It used to
+    show the last attempt, so a day offline read as "Last sync: just now".
 
 Security fixes from an audit of the extension, the self-hosting bundle and the
 Control Panel.

@@ -12,6 +12,9 @@
       --bm:#2563eb; --bm-soft:#e8f0fe;      /* bookmarks = blue  */
       --tab:#ea580c; --tab-soft:#ffedd5;    /* tabs      = orange */
       --ok:#16a34a; --err:#dc2626; --busy:#eab308;
+      /* sync messages: a real problem, and one that fixes itself */
+      --err-bg:#fef2f2; --err-fg:#991b1b; --err-line:#fecaca;
+      --wait-bg:#fffbeb; --wait-fg:#854d0e; --wait-line:#fde68a;
     }
     /* dark palette — applied by the system default UNLESS the user forced light,
        and always when the user forces dark via the toggle.*/
@@ -23,11 +26,15 @@
       :root:not([data-theme="light"]) {
         --bg:#1e222a; --panel:#252a33; --line:#333a45; --text:#e8eaed; --muted:#9aa2af;
         --bm:#5b8def; --bm-soft:#1e2a44; --tab:#fb923c; --tab-soft:#4a2c12;
+        --err-bg:#3b1d21; --err-fg:#fecaca; --err-line:#6b2a31;
+        --wait-bg:#352b12; --wait-fg:#fde68a; --wait-line:#5c4a17;
       }
     }
     :root[data-theme="dark"] {
       --bg:#1e222a; --panel:#252a33; --line:#333a45; --text:#e8eaed; --muted:#9aa2af;
       --bm:#5b8def; --bm-soft:#1e2a44; --tab:#fb923c; --tab-soft:#4a2c12;
+      --err-bg:#3b1d21; --err-fg:#fecaca; --err-line:#6b2a31;
+      --wait-bg:#352b12; --wait-fg:#fde68a; --wait-line:#5c4a17;
     }
     * { box-sizing:border-box; }
     [hidden] { display:none !important; }
@@ -138,13 +145,14 @@
        a light blur — the same "blur what's behind, float a crisp card on
        top" move .setupOverlay above already uses for the fresh-install
        prompt, just scoped to one card and lighter. */
+    .cardTop { position:relative; }
     .cardBody { transition:filter .16s ease, opacity .16s ease; }
-    .card:hover .cardBody, .card:focus-within .cardBody { filter:blur(3px); opacity:.45; }
+    .cardTop:hover .cardBody, .cardTop:focus-within .cardBody { filter:blur(3px); opacity:.45; }
     .cardReveal { position:absolute; inset:5px; z-index:4; border-radius:9px; background:var(--bg);
       border:1px solid var(--line); box-shadow:0 10px 24px rgba(20,20,25,.18);
       display:flex; flex-direction:column; justify-content:center; gap:8px; padding:10px 12px;
       opacity:0; pointer-events:none; transition:opacity .16s ease; }
-    .card:hover .cardReveal, .card:focus-within .cardReveal { opacity:1; pointer-events:auto; }
+    .cardTop:hover .cardReveal, .cardTop:focus-within .cardReveal { opacity:1; pointer-events:auto; }
     .revealRow { display:flex; align-items:center; gap:9px; }
     .revealRow .revealLabel { font-size:11.5px; font-weight:600; color:var(--muted); }
     .cardReveal .acts { padding:0; }
@@ -173,6 +181,26 @@
     .sw input:checked + .track::before { transform:translateX(14px); }
 
     .rows { padding:2px 12px 4px; }
+
+    /* A sync message gets the card's full width, under the numbers and
+       outside the hover panel (which would cover its button). Amber for
+       "offline / will try again", red for something that needs a look.
+       "Got it" hides it until a different message, or a new failure after a
+       sync that worked; the dot stays red until a sync works. */
+    .notice { margin:2px 8px 8px; padding:8px 10px; border-radius:8px; border:1px solid var(--err-line);
+      background:var(--err-bg); color:var(--err-fg); }
+    .notice.wait { border-color:var(--wait-line); background:var(--wait-bg); color:var(--wait-fg); }
+    .noticeHead { display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; }
+    .noticeIcon { width:16px; height:16px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center;
+      font-size:11px; font-weight:800; line-height:1; background:currentColor; }
+    .noticeIcon::before { content:"!"; color:var(--err-bg); }
+    .notice.wait .noticeIcon::before { content:"↻"; color:var(--wait-bg); }
+    .noticeText { margin:4px 0 0; font-size:12px; line-height:1.45; font-weight:500; color:inherit; }
+    .noticeFoot { display:flex; justify-content:flex-end; margin-top:6px; }
+    .noticeOk { font:inherit; font-size:11.5px; font-weight:700; padding:3px 12px; border-radius:6px; cursor:pointer;
+      background:transparent; color:inherit; border:1px solid currentColor; }
+    .noticeOk:hover { background:rgba(127,127,127,.12); }
+    .noticeOk:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
     .kv { display:flex; justify-content:space-between; gap:10px; padding:3px 0; font-size:12px; }
     .kv span:first-child { color:var(--muted); }
     .kv .v { font-weight:600; text-align:right; word-break:break-word; }
@@ -310,6 +338,7 @@
     <div class="cards" id="cardsRow">
       <!-- Bookmarks -->
       <section class="card bm" id="bmCard">
+        <div class="cardTop">
         <div class="cardBody">
           <div class="card-h">
             <span class="badge">📑</span>
@@ -319,7 +348,6 @@
           <div class="rows" id="bmRows">
             <div class="kv"><span>Saved</span><span class="v" id="bmCount">—</span></div>
             <div class="kv"><span>Last sync</span><span class="v" id="bmLast">—</span></div>
-            <div class="kv" id="bmErrRow" hidden><span>Error</span><span class="v err" id="bmErr"></span></div>
           </div>
         </div>
         <div class="cardReveal">
@@ -333,10 +361,17 @@
             <button class="primary grow" id="bmSync">Sync Bookmarks</button>
           </div>
         </div>
+        </div>
+        <div class="notice" id="bmErrRow" role="status" hidden>
+          <div class="noticeHead"><span class="noticeIcon" aria-hidden="true"></span><span id="bmErrTitle">Sync problem</span></div>
+          <p class="noticeText" id="bmErr"></p>
+          <div class="noticeFoot"><button class="noticeOk" id="bmErrOk" type="button" aria-label="Got it — hide this bookmarks message">Got it</button></div>
+        </div>
       </section>
 
       <!-- Tabs -->
       <section class="card tab" id="tabCard">
+        <div class="cardTop">
         <div class="cardBody">
           <div class="card-h">
             <span class="badge">🗂️</span>
@@ -346,7 +381,6 @@
           <div class="rows" id="tabRows">
             <div class="kv"><span>Saved</span><span class="v" id="tabCount">—</span></div>
             <div class="kv"><span>Last sync</span><span class="v" id="tabLast">—</span></div>
-            <div class="kv" id="tabErrRow" hidden><span>Error</span><span class="v err" id="tabErr"></span></div>
           </div>
         </div>
         <div class="cardReveal">
@@ -361,6 +395,12 @@
             <button class="accent" id="tabOpen">My Tabs</button>
             <button class="outline" id="tabSync">Sync Tabs</button>
           </div>
+        </div>
+        </div>
+        <div class="notice" id="tabErrRow" role="status" hidden>
+          <div class="noticeHead"><span class="noticeIcon" aria-hidden="true"></span><span id="tabErrTitle">Sync problem</span></div>
+          <p class="noticeText" id="tabErr"></p>
+          <div class="noticeFoot"><button class="noticeOk" id="tabErrOk" type="button" aria-label="Got it — hide this tabs message">Got it</button></div>
         </div>
       </section>
     </div>

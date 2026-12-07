@@ -336,7 +336,10 @@
             links: links,
             lastStatus: status.status,
             lastError: status.error,
-            lastAt: status.at
+            lastErrorTransient: !!status.transient,
+            lastErrorSince: status.since || 0,
+            lastAt: status.at,
+            lastOkAt: status.okAt || 0
           });
         });
       return true;

@@ -38,6 +38,36 @@ function setDot(el, kind) {
 // ---- version (from the manifest) -------------------------------------------
 try { $("ver").textContent = "v" + chrome.runtime.getManifest().version; } catch (e) { /* ignore */ }
 
+// ---- sync messages ---------------------------------------------------------
+// A failed sync's message gets the card's full width. Amber when it fixes
+// itself (offline, a Wi-Fi sign-in page), red when it needs a look. "Got it"
+// hides it for this run of failures only: remembered per engine as
+// "<when the failures began>|<message>", so a different message, or a new
+// failure after a sync that worked, shows again. The dot stays red either
+// way, until a sync works.
+var DISMISSED_KEY = "sl.popup.dismissedErrors";
+function readDismissed() {
+  return chrome.storage.local.get(DISMISSED_KEY)
+    .then(function (r) { return r[DISMISSED_KEY] || {}; })
+    .catch(function () { return {}; });
+}
+async function showMessage(engine, s, show) {
+  var row = $(engine + "ErrRow");
+  if (!show) { row.hidden = true; return; }
+  var key = String(s.lastErrorSince || 0) + "|" + s.lastError;
+  if ((await readDismissed())[engine] === key) { row.hidden = true; return; }
+  row.classList.toggle("wait", !!s.lastErrorTransient);
+  $(engine + "ErrTitle").textContent = s.lastErrorTransient ? "Not synced right now" : "Sync problem";
+  $(engine + "Err").textContent = s.lastError;
+  $(engine + "ErrOk").onclick = async function () {
+    row.hidden = true;
+    var all = await readDismissed();
+    all[engine] = key;
+    await chrome.storage.local.set({ [DISMISSED_KEY]: all });
+  };
+  row.hidden = false;
+}
+
 // ---- bookmarks -------------------------------------------------------------
 
 async function refreshBookmarks() {
@@ -53,8 +83,7 @@ async function refreshBookmarks() {
   var kind = !s.enabled ? "" : s.lastStatus === "ok" ? "ok" : s.lastStatus === "error" ? "err" : "";
   setDot($("bmDot"), kind);
   setDot($("menuBmDot"), kind);
-  if (s.enabled && s.lastError) { $("bmErrRow").hidden = false; $("bmErr").textContent = s.lastError; }
-  else $("bmErrRow").hidden = true;
+  await showMessage("bm", s, !!(s.enabled && s.lastError));
   $("bmSync").disabled = !s.enabled || !s.configured;
   $("menuSyncBm").disabled = $("bmSync").disabled;
   return s;
@@ -70,14 +99,15 @@ async function refreshTabs() {
   $("tabCount").textContent = s.enabled
     ? (s.links + " link" + (s.links === 1 ? "" : "s") + " in " + s.groups + " list" + (s.groups === 1 ? "" : "s"))
     : "off";
-  $("tabLast").textContent = s.enabled ? fmtStamp(s.lastAt) : "off";
+  // The last sync that worked, not the last attempt: a day offline must not
+  // read as "Last sync: just now". (lastAt stands in for a status saved
+  // before lastOkAt existed, and only when that status was a success.)
+  $("tabLast").textContent = s.enabled ? fmtStamp(s.lastOkAt || (s.lastStatus === "ok" ? s.lastAt : 0)) : "off";
   var kind = !s.enabled || !s.configured ? ""
     : s.lastStatus === "error" ? "err" : "ok";
   setDot($("tabDot"), kind);
   setDot($("menuTabDot"), kind);
-  if (s.enabled && s.lastStatus === "error" && s.lastError) {
-    $("tabErrRow").hidden = false; $("tabErr").textContent = s.lastError;
-  } else $("tabErrRow").hidden = true;
+  await showMessage("tab", s, !!(s.enabled && s.lastStatus === "error" && s.lastError));
   $("stashAllTabs").disabled = !s.enabled;
   $("tabSync").disabled = !s.enabled || !s.configured;
   $("menuSaveTabs").disabled = $("stashAllTabs").disabled;
