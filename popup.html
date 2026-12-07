@@ -38,14 +38,17 @@
     }
     * { box-sizing:border-box; }
     [hidden] { display:none !important; }
-    body { width:320px; margin:0; background:var(--bg); color:var(--text);
+    /* 380px: wide enough that a sync message wraps to a few lines and the
+       tabs card's three buttons have room. Browsers allow up to 800 wide;
+       it's the 600px height limit that's tight (see fitPopup in popup.js). */
+    body { width:380px; margin:0; background:var(--bg); color:var(--text);
       font:13px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
     /* logo on the left, Options on the right — two columns in one bordered
        header section instead of stacking logo and actions in separate rows */
     .head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-bottom:1px solid var(--line); }
     /* Shorter than before (was 44px) — this row now shares its width with the
        Options button, and the logo's own aspect ratio (~6.2:1) means 44px
-       left no room for it in a 320px popup. */
+       left no room for it in the popup (then 320px wide). */
     .logo { height:32px; width:auto; flex:0 0 auto; display:none; }
     .head .opts { flex:0 0 auto; }
     .ver { font-size:11px; font-weight:600; color:var(--muted); align-self:flex-end; margin:0 0 6px 1px; }

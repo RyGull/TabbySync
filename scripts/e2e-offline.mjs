@@ -100,7 +100,7 @@ check(after.length === 1 && after[0].title === 'TabbySync — Tabs sync failed',
 // 6. The popup: the message across the card, amber for "will retry"
 githubAnswer = 'html';
 await syncTabs();
-await page.setViewportSize({ width: 320, height: 640 });
+await page.setViewportSize({ width: 380, height: 640 });
 const notice = () => page.evaluate(() => {
   const row = document.getElementById('tabErrRow');
   return { shown: !row.hidden, wait: row.classList.contains('wait'),
@@ -146,7 +146,7 @@ await sw.evaluate(() => chrome.storage.local.set({
     'Open Options to keep your bookmarks or accept the deletion.',
   'sl.popup.dismissedErrors': {},
 }));
-await page.setViewportSize({ width: 320, height: 1000 });
+await page.setViewportSize({ width: 380, height: 1000 });
 await reopen();
 const fit = await page.evaluate(() => {
   document.getElementById('deskOpen').hidden = false; // as on Windows

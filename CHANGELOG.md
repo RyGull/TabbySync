@@ -16,7 +16,8 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
   Sync Bookmarks and each card's on/off switch used to appear only while the
   pointer was over a card, with nothing to say they were there, and a
   touchscreen couldn't reach them at all. The switch is now in the card's
-  header and the buttons along its bottom. The popup still never scrolls:
+  header and the buttons along its bottom. The popup is also wider (380px,
+  was 320px), so messages wrap to fewer lines. The popup still never scrolls:
   if messages would make it taller than the 600px browsers allow, it leaves
   out the Windows app card, then a card's "Saved" line and subtitle, then
   the profile row, before shortening any message.
