@@ -70,11 +70,6 @@ a:hover { text-decoration:underline; }
 .card h2 { font-size:17px; margin:0 0 4px; display:flex; align-items:center; gap:9px; }
 .card h2 .ic { width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-size:17px; }
 
-/* The backup card has no aside — its text and full-width inputs fill the
-   card on their own, so the 62ch cap every other card's .say uses would
-   just leave the same empty strip this replaced. */
-.card.settings-io p.say { max-width:none; }
-
 /* desktop-app is short on text next to a wide card, so an actual screenshot
    of the app fills the space beside it instead of leaving it bare. */
 .card-cols { display:flex; gap:24px; align-items:center; }
@@ -213,7 +208,7 @@ input[type=file] { display:none; }
   display:grid; place-items:center; font-size:12.5px; font-weight:700;
   background:var(--field); border:1px solid var(--line); color:var(--muted); }
 .card h2 { align-items:center; }
-.card p.say { color:var(--muted); font-size:14px; margin:2px 0 14px; max-width:62ch; }
+.card p.say { color:var(--muted); font-size:14px; margin:2px 0 14px; }
 
 /* ---- the three destinations, as outcomes -------------------------------- */
 .choices { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:12px; }
@@ -235,6 +230,7 @@ input[type=file] { display:none; }
 .choice.easy { --pick:var(--tab); }
 
 .fields { margin-top:4px; }
+#provider-hint { margin-top:10px; }
 
 /* ---- self-hosting, as a numbered walk-through --------------------------- */
 .howto { margin:6px 0 0; padding-left:20px; color:var(--muted); font-size:14px; line-height:1.6; }
@@ -268,7 +264,7 @@ input[type=file] { display:none; }
 .eng-t { min-width:0; flex:1 1 auto; display:flex; flex-direction:column; }
 .engine-name { font-weight:700; font-size:15.5px; }
 .engine-count { font-size:13px; color:var(--muted); white-space:nowrap; text-align:right; }
-.engine-what { color:var(--muted); font-size:13.5px; margin:1px 0 0; max-width:62ch; }
+.engine-what { color:var(--muted); font-size:13.5px; margin:1px 0 0; }
 /* Switched off: its settings still work, they just read as not in use. */
 .card.opts.off { opacity:.55; }
 
@@ -320,7 +316,9 @@ body.wizard-mode { padding-bottom:64px; }
    in the sections only the setup steps (.wiz-step), which initWizard() shows
    one by one through their own hidden attribute. */
 body.wizard-mode .wrap { max-width:920px; }
-body.wizard-mode .layout { display:block; }
+/* The status band normally sits between the header and the cards; with it
+   hidden here, the step needs that space itself. */
+body.wizard-mode .layout { display:block; margin-top:18px; }
 body.wizard-mode .side, body.wizard-mode .sec-head, body.wizard-mode .sec-note,
 body.wizard-mode .change-toggle { display:none; }
 body.wizard-mode main > section.sec { display:block !important; }
@@ -391,7 +389,7 @@ main { min-width:0; }
 .sec { display:flex; flex-direction:column; }
 .sec-head h1 { font-size:22px; margin:2px 0 14px; display:flex; align-items:center; gap:10px; }
 .sec-head h1:has(+ .lede) { margin-bottom:4px; }
-.sec-head .lede { color:var(--muted); margin:0 0 16px; max-width:70ch; font-size:14.5px; }
+.sec-head .lede { color:var(--muted); margin:0 0 16px; font-size:14.5px; }
 .sec-note { color:var(--muted); font-size:13.5px; margin:0 0 16px; }
 /* Nothing set up yet: where it syncs comes first, the lock after it. */
 #sec-sync.unset > .sec-head { order:-2; }
@@ -408,7 +406,7 @@ main { min-width:0; }
 .opt-row.sep-pass { padding-top:0; }
 .opt-row .lab { min-width:0; flex:1 1 auto; }
 .opt-row .lab > label, .opt-row .lab > b { display:block; font-weight:600; font-size:14.5px; color:var(--text); }
-.opt-row .lab .hint { display:block; max-width:64ch; margin-top:1px; }
+.opt-row .lab .hint { display:block; margin-top:1px; }
 .opt-row .ctl { flex:0 0 auto; display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); }
 .opt-row.stack { flex-direction:column; align-items:stretch; gap:8px; }
 .opt-row .ctl input[type=number] { width:82px; }
@@ -442,7 +440,8 @@ input.wide { width:300px; max-width:100%; }
 .change.collapsed .change-body { display:none; }
 body:not(.wizard-mode) .change .card.inset { background:transparent; border:0; border-top:1px solid var(--line);
   border-radius:0; padding:16px 0 4px; margin:14px 0 0; }
-.change-toggle[hidden] + .change-body > .card.inset:first-child { border-top:0; margin-top:0; padding-top:2px; }
+body:not(.wizard-mode) .change-toggle[hidden] + .change-body > .card.inset:first-child {
+  border-top:0; margin-top:0; padding-top:2px; }
 
 @media (max-width:760px) {
   .layout { grid-template-columns:1fr; gap:12px; }

@@ -37,7 +37,10 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
     it was given. The backup password is remembered the way the tab one
     always was, on this computer only, and goes into a settings backup only
     inside a locked file.
-  - Guided setup works the same, one step at a time.
+  - Guided setup works the same, one step at a time. Refreshing the page
+    during it now comes back to the same step instead of dropping you on the
+    full settings page, and the "keep TabbySync where you can see it" tip
+    stays until you click Done.
 - **Easier to get started.**
   - Installing TabbySync now opens the guided setup, with a tip on pinning
     its icon to the toolbar (both browsers hide new extensions behind a

@@ -60,7 +60,7 @@ test('a fresh install opens guided setup with the pin tip', () => {
   const bg = read('background.js');
   assert.match(bg, /details\.reason === 'install'[\s\S]*chrome\.tabs\.create\(\{ url: chrome\.runtime\.getURL\('options\.html\?wizard=1&welcome=1'\) \}\)/);
   const js = read('options.js');
-  assert.match(js, /get\('welcome'\) === '1'\) \{\s*\$\('pinTipSteps'\)\.textContent = self\.TabbySyncBrowserHelp\.pinSteps\(\)/);
+  assert.match(js, /let welcome = new URLSearchParams\(location\.search\)\.get\('welcome'\) === '1';[\s\S]*?if \(welcome\) \{\s*\$\('pinTipSteps'\)\.textContent = self\.TabbySyncBrowserHelp\.pinSteps\(\)/);
   // Read before initWizard() wipes the query string.
   assert.ok(js.indexOf("get('welcome') === '1'") < js.indexOf('load().then(initWizard);'));
 });
@@ -69,7 +69,7 @@ test('guided setup asks about a website first, and only before anything is set u
   const js = read('options.js');
   const html = read('options.html');
   assert.match(html, /<section class="card server wiz-step" id="hostQuestionCard" hidden>/);
-  assert.match(js, /const askHosting = !SP\.isConfigured\(/);
+  assert.match(js, /const askHosting = resume \? !!resume\.askHosting : !SP\.isConfigured\(/);
   assert.match(js, /return \(askHosting \? \[QUESTION\] : \[\]\)/);
   assert.match(js, /\$\('hostYes'\)\.addEventListener\('click', \(\) => answerHosting\('custom'\)\);/);
   assert.match(js, /\$\('hostNo'\)\.addEventListener\('click', \(\) => answerHosting\('gist'\)\);/);
@@ -109,4 +109,19 @@ test('a new password lock is typed twice, and can be shown', () => {
   assert.match(js, /if \(p !== savedPassphrase && p !== \$\('enc-pass2'\)\.value\) \{/);
   assert.match(js, /savedPassphrase = p;/);
   assert.match(js, /savedPassphrase = f\.passphrase \|\| '';/);
+});
+
+test('a refresh during guided setup resumes it, in the same tab only', () => {
+  const js = read('options.js');
+  // Kept per tab, not in chrome.storage: it isn't a setting.
+  assert.match(js, /const WIZARD_KEY = 'tabbysync\.wizard';/);
+  assert.doesNotMatch(js, /chrome\.storage[^\n]*WIZARD_KEY/);
+  assert.match(js, /if \(new URLSearchParams\(location\.search\)\.get\('wizard'\) !== '1' && !resume\) return;/);
+  // Every step shown is remembered, Finish forgets it, and the confetti isn't replayed.
+  assert.match(js, /function render\(\) \{[\s\S]*?remember\(steps\[stepIndex\]\);/);
+  assert.match(js, /document\.body\.classList\.remove\('wizard-mode'\);\s*wizardRemember\(null\);/);
+  assert.match(js, /if \(resume\.step === 'done'\) \{ showDone\(true\); return; \}/);
+  assert.match(js, /if \(!again\) launchConfetti\(\);/);
+  // The pin tip lasts until Done, too.
+  assert.match(js, /else welcome = sessionStorage\.getItem\(WELCOME_KEY\) === '1';/);
 });

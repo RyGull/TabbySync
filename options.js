@@ -1455,20 +1455,40 @@ $('qr-file').addEventListener('change', () => {
 // Back/Next bar instead of a scrollbar. Two places that both know how to
 // save a provider is how they quietly disagree later; one page that can be
 // looked at two ways does not have that problem.
+// Where guided setup is up to, kept in THIS tab's sessionStorage: a refresh
+// resumes the same step instead of dropping to the plain settings page (the
+// address bar no longer says ?wizard=1 — see below), and closing the tab or
+// clicking Finish forgets it. Never in chrome.storage: it isn't a setting,
+// and another tab of this page shouldn't open in the middle of a walk-through.
+const WIZARD_KEY = 'tabbysync.wizard';
+function wizardSaved() {
+  try { return JSON.parse(sessionStorage.getItem(WIZARD_KEY) || 'null'); } catch { return null; }
+}
+function wizardRemember(state) {
+  try {
+    if (state) sessionStorage.setItem(WIZARD_KEY, JSON.stringify(state));
+    else sessionStorage.removeItem(WIZARD_KEY);
+  } catch { /* storage blocked: a refresh just won't resume */ }
+}
+
 function initWizard() {
-  if (new URLSearchParams(location.search).get('wizard') !== '1') return;
+  const resume = wizardSaved();
+  if (new URLSearchParams(location.search).get('wizard') !== '1' && !resume) return;
   // ?wizard=1 has done its job (picked this branch); drop it from the visible
   // URL now so this tab settles back to the same address chrome.runtime.
   // openOptionsPage() opens. Otherwise this tab's URL never matches a plain
   // "options.html" tab — Save Tabs treats them as two different pages, so
   // dedup ("don't save it twice") and "Clean up duplicates" never catch it.
+  // The session state above is what carries guided setup across a refresh.
   history.replaceState(null, '', location.pathname);
 
   // Asked first, and only when nothing is set up yet: re-running the guide on
   // a working setup shouldn't start by second-guessing where it syncs.
   const QUESTION = 'hostQuestionCard';
-  const askHosting = !SP.isConfigured({ ...lastConfig, baseUrl: lastConfig.serverUrl });
-  let suggestLock = false;
+  // Decided once per walk-through: saving the connection halfway through
+  // mustn't make a refresh drop the question and renumber every step.
+  const askHosting = resume ? !!resume.askHosting : !SP.isConfigured({ ...lastConfig, baseUrl: lastConfig.serverUrl });
+  let suggestLock = !!(resume && resume.suggestLock);
   // Outside the sections, so options.css's wizard rules don't reach them —
   // out of the way until Finish. Everything in the sections that isn't a step
   // (.wiz-step) is hidden by options.css for as long as body.wizard-mode is on.
@@ -1536,9 +1556,14 @@ function initWizard() {
     setTimeout(() => { host.textContent = ''; }, 5500);
   }
 
+  function remember(step) {
+    wizardRemember({ step, askHosting, suggestLock, provider: currentProvider() });
+  }
+
   function render() {
     const steps = visibleSteps();
     if (stepIndex >= steps.length) stepIndex = steps.length - 1;
+    remember(steps[stepIndex]);
     [QUESTION, ...STEP_IDS].forEach((id) => { $(id).hidden = true; });
     $(steps[stepIndex]).hidden = false;
     $('wizardDoneCard').hidden = true;
@@ -1559,12 +1584,13 @@ function initWizard() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function showDone() {
+  function showDone(again) {
     [QUESTION, ...STEP_IDS].forEach((id) => { $(id).hidden = true; });
     $('wizardDoneCard').hidden = false;
     $('wizardNav').hidden = true;
     window.scrollTo({ top: 0, behavior: 'instant' });
-    launchConfetti();
+    remember('done');
+    if (!again) launchConfetti(); // once, not on every refresh
   }
 
   async function goNext() {
@@ -1620,6 +1646,7 @@ function initWizard() {
     $('wizardDoneCard').hidden = true;
     $('wizardNav').hidden = true;
     document.body.classList.remove('wizard-mode');
+    wizardRemember(null);
     showSection('sync');
     // The band was last drawn at page load, before any step was saved, and
     // nothing in between repainted it while it sat hidden — without this it
@@ -1641,6 +1668,15 @@ function initWizard() {
   document.body.classList.add('wizard-mode');
   SIDELINED_IDS.forEach((id) => { const el = $(id); priorHidden[id] = el.hidden; el.hidden = true; });
   ENGINE_CARDS.forEach((c) => $('whatSlot').appendChild(c.el));
+  if (resume) {
+    // Back where this tab was. A destination picked but not saved yet only
+    // lived in the page, so pick it again before the steps are counted.
+    if (resume.provider && resume.provider !== currentProvider() && SP.PROVIDERS[resume.provider]) {
+      document.querySelector(`#providerChoices .choice[data-provider="${resume.provider}"]`).click();
+    }
+    if (resume.step === 'done') { showDone(true); return; }
+    stepIndex = Math.max(0, visibleSteps().indexOf(resume.step));
+  }
   render();
 }
 
@@ -1665,11 +1701,21 @@ function initWizard() {
 // ---- first install: where the icon went -----------------------------------
 // background.js opens this page with welcome=1 on a fresh install. Read here,
 // before initWizard() clears the query string.
-if (new URLSearchParams(location.search).get('welcome') === '1') {
+// Kept for this tab until "Done", so a refresh doesn't lose it either.
+const WELCOME_KEY = 'tabbysync.welcome';
+let welcome = new URLSearchParams(location.search).get('welcome') === '1';
+try {
+  if (welcome) sessionStorage.setItem(WELCOME_KEY, '1');
+  else welcome = sessionStorage.getItem(WELCOME_KEY) === '1';
+} catch { /* storage blocked: shown on the first load only */ }
+if (welcome) {
   $('pinTipSteps').textContent = self.TabbySyncBrowserHelp.pinSteps() +
     ' Then everything TabbySync does is one click away.';
   $('pinTipCard').hidden = false;
-  $('pinTipDone').addEventListener('click', () => { $('pinTipCard').hidden = true; });
+  $('pinTipDone').addEventListener('click', () => {
+    $('pinTipCard').hidden = true;
+    try { sessionStorage.removeItem(WELCOME_KEY); } catch { /* nothing to forget */ }
+  });
 }
 
 load().then(initWizard);
