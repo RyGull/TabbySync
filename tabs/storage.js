@@ -334,6 +334,10 @@
 
   function isEncrypted(obj) { return obj && obj.enc === "v1" && obj.ct; }
 
+  // Same words as bookmarks/lib/sync.js — test/encryption-downgrade.test.js
+  // holds the two together.
+  var PLAINTEXT_REFUSED_MESSAGE = "Not read: the synced copy is not encrypted, but the password lock is on here. If you turned the lock off on another computer, turn it off here too. If you didn't, someone else may have written that file — save your password lock again in Options to replace it with an encrypted copy of this browser's data.";
+
   // ---- remote transport ------------------------------------------------------
 
   // Files are namespaced "tabs-<name>.json" so they share one destination +
@@ -439,7 +443,18 @@
             e2.badPass = true; throw e2;
           });
       }
-      // plaintext (unencrypted) file
+      // A plaintext file while the password lock is on is refused, not
+      // merged. AES-GCM only protects what it is asked to decrypt: accepting
+      // plaintext here would let anyone who can write to the destination
+      // (the server, GitHub, JSONBin, a leaked token) skip the encryption
+      // entirely and inject whatever lists and URLs they like, which this
+      // device would then merge in and re-encrypt as if they were its own.
+      // Turning the lock on or off never reads through here — Options syncs
+      // with the old passphrase first, then overwrites (pushLocalOverwrite).
+      if (settings.passphrase) {
+        var e3 = new Error(PLAINTEXT_REFUSED_MESSAGE);
+        e3.plaintextRefused = true; throw e3;
+      }
       return { state: parse(text), etag: etag, encrypted: false };
     });
   }
