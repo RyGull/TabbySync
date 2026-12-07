@@ -6,6 +6,37 @@ can see it belongs in this file.
 
 Versions before 1.3.0 predate this changelog; their history is in the git log.
 
+## 1.6.19 — 2026-12-07
+
+Security fixes from an audit of the extension, the self-hosting bundle and the
+Control Panel.
+
+- **The self-hosting bundle no longer writes your access code into
+  `INSTALL.txt`.** That file is uploaded into the same web folder as
+  `tabbysync.php`, and nothing stopped the web server handing it out, so the
+  token was readable by anyone who requested `/tabbysync/INSTALL.txt`. The
+  token now lives only in `tabbysync.php` (which PHP runs rather than serves)
+  and in Options, and the bundle's `.htaccess` refuses every file in that
+  folder except the script. **If you uploaded an earlier bundle, delete
+  `INSTALL.txt` from your server and generate a new token** — the old one may
+  already have been read.
+- **With the password lock on, an unencrypted synced file is now refused
+  instead of merged.** Both engines used to accept plain JSON even with a
+  passphrase set, so anyone able to write to the sync destination — the
+  server, GitHub, JSONBin, or whoever held the token — could skip the
+  encryption and plant tab lists and bookmarks (including `javascript:`
+  bookmarklets) that every device then merged and re-encrypted as its own.
+  Turning the lock on or off is unaffected: Options syncs with the old
+  passphrase and then overwrites the remote copy without reading it. If you
+  see the new "Not read: the synced copy is not encrypted" error, either turn
+  the lock off here as well (if you turned it off on another computer), or
+  save the password lock again to replace the remote copy.
+- **Control Panel: links are only opened if they are web links.** Opening a
+  bookmark or saved tab passed its URL straight to the operating system, which
+  on Windows will run a `file://` or network-share path, or launch any
+  registered protocol handler. Only `http://`, `https://` and a plain
+  `mailto:` address are opened now; anything else shows why it was refused.
+
 ## 1.6.18 — 2026-09-20
 
 - **Gave the popup's "Sync Tabs" button the tab card's orange border**, so it
