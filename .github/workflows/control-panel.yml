@@ -23,9 +23,15 @@ name: control-panel
 # the installer: those are electron-updater's update feed, not something a
 # person downloads. `npm run dist:win` builds with `--publish never` (it
 # still writes both files locally — package.json's build.publish tells it
-# what to put in them — it just doesn't upload anywhere itself); this job's
-# own release step does the actual attaching, same as it already did for
-# the installer.
+# what to put in them — it just doesn't upload anywhere itself); the
+# `release` job does the actual attaching, same as it already did for the
+# installer.
+#
+# Least privilege: the default token is read-only. `build-windows` runs npm's
+# install scripts and electron-builder, which is a lot of third-party code to
+# hand a token that can rewrite this repository's releases — the update feed
+# every installed copy trusts. So it only builds and uploads an artifact, and
+# `release`, which runs none of that code, is the one job that can write.
 
 on:
   push:
@@ -35,7 +41,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # only used by the release step, on a tag push
+  contents: read   # `release` below is the only job that gets write
 
 jobs:
   test:
@@ -50,8 +56,8 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install dependencies (exactly what package-lock.json pins)
+        run: npm ci
 
       # Also proves the vendored copies (bookmarks-lib/*, shared/providers.js,
       # tabs/storage.js) still exist where scripts/vendor.mjs expects them.
@@ -87,8 +93,8 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install dependencies (exactly what package-lock.json pins)
+        run: npm ci
 
       - name: Build the Windows Hello addon
         run: npm run build:native
@@ -116,6 +122,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/control-panel-v')
     needs: [test, native-windows]
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     defaults:
       run:
         working-directory: control-panel
@@ -126,8 +134,8 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install dependencies (exactly what package-lock.json pins)
+        run: npm ci
 
       - name: Read the version from package.json
         id: version
@@ -160,12 +168,29 @@ jobs:
           path: |
             control-panel/dist/*.exe
             control-panel/dist/*.exe.blockmap
+            control-panel/dist/latest.yml
           if-no-files-found: error
 
-      - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/control-panel-v')
+  release:
+    if: startsWith(github.ref, 'refs/tags/control-panel-v')
+    needs: [build-windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # attach the build to this tag's release
+    # Checks nothing out and installs nothing: the only code that runs here
+    # with a write token is the two actions below.
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          name: TabbySync Control Panel ${{ steps.version.outputs.version }}
+          name: TabbySync-Control-Panel-${{ needs.build-windows.outputs.version }}-windows
+          path: dist
+
+      - name: List what will be attached
+        run: ls -la dist/
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: TabbySync Control Panel ${{ needs.build-windows.outputs.version }}
           tag_name: ${{ github.ref_name }}
           # Not draft:true. GitHub's own "Draft a new release" web UI (the
           # only way to create this tag without a terminal) doesn't create
@@ -182,12 +207,13 @@ jobs:
           # website's download link never points at it, and only installs that
           # opted into the beta channel in Options will take it. A plain
           # version is a normal release, exactly as before.
-          prerelease: ${{ contains(steps.version.outputs.version, '-') }}
+          prerelease: ${{ contains(needs.build-windows.outputs.version, '-') }}
           generate_release_notes: true
           files: |
-            control-panel/dist/*.exe
-            control-panel/dist/*.exe.blockmap
-            control-panel/dist/latest.yml
+            dist/*.exe
+            dist/*.exe.blockmap
+            dist/latest.yml
+          fail_on_unmatched_files: true
           body: |
             Windows build of the TabbySync Control Panel — manages every
             TabbySync sync profile, bookmark and saved-tabs list from one
@@ -196,6 +222,6 @@ jobs:
 
             | File | What it is |
             |---|---|
-            | `TabbySync-Control-Panel-Setup-${{ steps.version.outputs.version }}.exe` | Installer (Start Menu + desktop shortcut) |
-            | `TabbySync-Control-Panel-${{ steps.version.outputs.version }}-portable.exe` | No install — just run it |
+            | `TabbySync-Control-Panel-Setup-${{ needs.build-windows.outputs.version }}.exe` | Installer (Start Menu + desktop shortcut) |
+            | `TabbySync-Control-Panel-${{ needs.build-windows.outputs.version }}-portable.exe` | No install — just run it |
             | `*.exe.blockmap`, `latest.yml` | Not for you to download — the installed app's own auto-updater reads these to find and verify new versions. |
