@@ -8,6 +8,25 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
 
 ## 1.6.19 — 2026-12-07
 
+- **Fixed: joining a second computer to a locked profile could empty it.**
+  Saving the password lock on a new computer wrote that computer's own
+  bookmarks and tab lists over the server copy — even when the copy was
+  locked and the new computer had never been able to read it. A new browser
+  has nothing yet, so the server was emptied, and the first computer then
+  deleted its own bookmarks to match. The server copy is now read first:
+  - Locked, and the password opens it: this computer joins and merges.
+    Nothing is overwritten.
+  - Locked, and the password doesn't open it: refused, nothing is written,
+    and it says the locked copy is still there, safe. Each further wrong try
+    says more — check Caps Lock, then where to read the password on a
+    computer that still syncs.
+  - "Turn the lock off" is refused the same way when this computer's
+    password can't open the copy, instead of replacing it.
+  - A password change or turning the lock on only overwrites after a sync
+    that worked.
+  The lock step says when the server already holds a locked copy, and the
+  Bookmarks count reads "not synced yet" until the first sync instead of
+  "0 bookmarks".
 - **Tab backups are real files now.** "Save a backup…" on the tab list (for
   every list, or one list from its ⋯ menu) saves a `.json` file to your
   downloads, or `.enc.json` when it's locked with your password. "Restore

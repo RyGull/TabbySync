@@ -452,14 +452,14 @@
       try { obj = JSON.parse(text); } catch (e) { obj = null; }
       if (isEncrypted(obj)) {
         if (!settings.passphrase) {
-          var e1 = new Error("The synced list is encrypted — set your passphrase in Options to read it.");
+          var e1 = new Error("Your synced tab lists are locked with a password. Type it under Password lock in Options to open them.");
           e1.needPass = true; throw e1;
         }
         return decryptEnvelope(settings.passphrase, obj)
           .then(function (json) { return { state: parse(json), etag: etag, encrypted: true }; })
           .catch(function (err) {
             if (err && (err.needPass || err.code === "KDF_REFUSED")) throw err;
-            var e2 = new Error("Wrong passphrase — could not decrypt the synced list.");
+            var e2 = new Error("Wrong password: it doesn't open your synced tab lists. Use the one from your other computers. The locked copy is unchanged.");
             e2.badPass = true; throw e2;
           });
       }

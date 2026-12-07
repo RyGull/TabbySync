@@ -11,6 +11,8 @@
 import { buildHtml, parseNetscape } from './bookmarks/lib/bookmarks-io.js';
 import { encryptJSON, decryptJSON, isEncrypted } from './bookmarks/lib/crypto.js';
 import { readLiveModel, importTopLevel } from './bookmarks/lib/import-merge.js';
+import { getRemote } from './bookmarks/lib/sync.js';
+import { getConfig as getBookmarkConfig } from './bookmarks/lib/config.js';
 import {
   buildSettingsBackup, serializeSettingsBackup, parseSettingsBackup,
   summarizeSettingsBackup, settingsToApply, accessCodeDroppedBy, MIN_PASSPHRASE_LENGTH,
@@ -281,9 +283,11 @@ async function refreshBand() {
 
   // Per-engine one-liners, reused under each switch below.
   if (bm) {
-    $('bm-summary').textContent = cfg.bookmarks.enabled
-      ? `${bm.bookmarks} bookmark${bm.bookmarks === 1 ? '' : 's'} in ${bm.folders} folder${bm.folders === 1 ? '' : 's'}`
-      : 'off';
+    // The count is of the last copy synced, so before the first one there is
+    // nothing to count — "0 bookmarks" there reads as if they were lost.
+    $('bm-summary').textContent = !cfg.bookmarks.enabled ? 'off'
+      : !bm.lastSync ? 'not synced yet'
+      : `${bm.bookmarks} bookmark${bm.bookmarks === 1 ? '' : 's'} in ${bm.folders} folder${bm.folders === 1 ? '' : 's'}`;
   }
   if (tb) {
     $('tab-summary').textContent = cfg.tabs.enabled
@@ -605,6 +609,7 @@ async function load() {
   updateProviderUI();   // fills enc-pass for the active provider…
   updateEncryptionUI(); // …so the lock switch has something to read
   refreshBand();
+  lockCheck = checkServerLock();
 }
 
 // ---------------------------------------------------------------------------
@@ -685,6 +690,7 @@ $('srv-save').addEventListener('click', async () => {
   if (lastConfig.tabs.enabled) send({ type: 'tabbysync-sync' });
   preview();
   refreshBand();
+  lockCheck = checkServerLock();
   status('srv-status', access.granted
     ? 'Saved — syncing the enabled tools now.'
     : `Saved, but ${accessProblem(access)} — sync will fail until you allow it.`,
@@ -765,25 +771,177 @@ $('srv-test').addEventListener('click', async () => {
 });
 
 // ---- shared encryption passphrase -----------------------------------------
-// Safe transition for every enabled+configured engine:
-//   1) sync with the CURRENT passphrase (so we hold the latest data)
-//   2) set the new passphrase
-//   3) overwrite the server file in the new encryption state
+// What the server holds for one engine, read with a given password:
+//   'none'    nothing there yet
+//   'plain'   not locked
+//   'opens'   locked, and this password opens it
+//   'locked'  locked, and this password doesn't
+// Anything else (server down, no access) is thrown, never guessed at: the
+// steps below overwrite the server copy, and they only may when they know
+// what they are replacing.
+async function readLock(engine, pass) {
+  try {
+    if (engine === 'bm') {
+      const tree = await getRemote({ ...(await getBookmarkConfig()), passphrase: pass });
+      if (tree === null) return 'none';
+      return pass ? 'opens' : 'plain';
+    }
+    const r = await self.TabbySync.pullRemote({ ...(await self.TabbySync.getSettings()), passphrase: pass });
+    if (!r) return 'none';
+    return r.encrypted ? 'opens' : 'plain';
+  } catch (e) {
+    if (e && (e.needPass || e.badPass)) return 'locked';
+    if (e && e.plaintextRefused) return 'plain';
+    throw e;
+  }
+}
+
+function lockEngines(c) {
+  if (!SP.isConfigured({ ...c, baseUrl: c.serverUrl })) return [];
+  return [c.bookmarks.enabled && 'bm', c.tabs.enabled && 'tab'].filter(Boolean);
+}
+
+// The bookmark engine answers 'busy' while a sync it already started (Save,
+// a timer) is still running — wait for that one rather than call it failed.
+async function syncEngine(engine) {
+  if (engine === 'tab') {
+    const r = await send({ type: 'tabbysync-sync' });
+    return r && r.ok ? null : ((r && r.error) || 'the tab lists did not sync');
+  }
+  for (let i = 0; i < 40; i++) {
+    const r = await send({ type: 'syncNow' });
+    if (r && r.ok) return null;
+    if (!(r && r.status === 'busy')) return (r && r.message) || 'the bookmarks did not sync';
+    await new Promise((res) => setTimeout(res, 500));
+  }
+  return 'another sync is still running';
+}
+
+async function overwriteEngine(engine) {
+  if (engine === 'bm') {
+    const r = await send({ type: 'bmOverwrite' });
+    return r && r.ok ? null : ((r && r.message) || 'the bookmarks were not sent');
+  }
+  try { await self.TabbySync.pushLocalOverwrite(); return null; } catch (e) { return e.message || String(e); }
+}
+
+const ENGINE_WORD = { bm: 'bookmarks', tab: 'tab lists' };
+
+// Turns the lock on, changes it, joins it, or turns it off — whichever the
+// server copy says this is, read before anything is written:
+//   locked, and the new password opens it → joining (another computer locked
+//     it): keep the password and sync normally. Nothing is overwritten.
+//   locked, and only this computer's current password opens it → a change:
+//     sync with the current one, then re-lock the server copy with the new.
+//   locked, and neither opens it → refused, nothing written. Overwriting a
+//     copy this computer can't read would replace data it has never seen —
+//     another computer's bookmarks, or everything, if the right password
+//     turns up later.
+//   not locked, or nothing there → sync, then write it in the new state.
+// A sync that fails before an overwrite stops it, too: the overwrite is only
+// safe once this computer holds what the server had.
 async function applyPassphrase(newPass) {
   const c = await SL.getConfig();
-  const configured = SP.isConfigured({ ...c, baseUrl: c.serverUrl });
-  if (configured && c.bookmarks.enabled) await send({ type: 'syncNow' });
-  if (configured && c.tabs.enabled) await send({ type: 'tabbysync-sync' });
+  const oldPass = c.passphrase || '';
+  const plan = [];
+  for (const engine of lockEngines(c)) {
+    const withNew = await readLock(engine, newPass);
+    if (withNew === 'opens') { plan.push({ engine, join: true }); continue; }
+    if (withNew !== 'locked') { plan.push({ engine, state: withNew }); continue; }
+    if (oldPass && oldPass !== newPass && await readLock(engine, oldPass) === 'opens') {
+      plan.push({ engine, state: 'locked' });
+      continue;
+    }
+    const e = new Error(newPass ? 'wrong password' : 'cannot open to turn off');
+    e.lockRefused = newPass ? 'wrong' : 'off';
+    throw e;
+  }
+
+  // A plain copy while this computer's lock is on can't be read here — that
+  // is the "save your password lock again to replace it" case, so there is
+  // nothing to sync first.
+  for (const p of plan) {
+    if (p.join || (oldPass && p.state === 'plain')) continue;
+    const err = await syncEngine(p.engine);
+    if (err) throw new Error(`Nothing was changed: the ${ENGINE_WORD[p.engine]} couldn't sync first (${err}). Try again.`);
+  }
 
   // Passphrase is per-provider (like the token/sync name) — include the
   // active provider so it lands in THIS provider's own slot.
   await SL.setConfig({ passphrase: newPass, provider: c.provider });
   lastConfig = await SL.getConfig();
 
-  if (configured && c.bookmarks.enabled) await send({ type: 'bmOverwrite' });
-  if (configured && c.tabs.enabled) {
-    try { await self.TabbySync.pushLocalOverwrite(); } catch { /* nothing to push yet */ }
+  const failed = [];
+  for (const p of plan) {
+    const err = p.join ? await syncEngine(p.engine) : await overwriteEngine(p.engine);
+    if (err) failed.push(`${ENGINE_WORD[p.engine]}: ${err}`);
   }
+  if (failed.length) throw new Error(`The password is saved, but ${failed.join('; ')}.`);
+  return { joined: plan.some((p) => p.join) };
+}
+
+// Whether the server already holds a copy locked with a password this
+// computer doesn't have — a second computer joining, or a password changed
+// somewhere else. The lock step says so, and skips "type it again": the
+// typed password is checked against that copy instead.
+let serverLocked = false;
+let lockCheck = Promise.resolve(false); // the latest check, for guided setup to wait on
+async function checkServerLock() {
+  const c = await SL.getConfig();
+  let locked = false;
+  if (c.provider === currentProvider()) {
+    for (const engine of lockEngines(c)) {
+      try { if (await readLock(engine, c.passphrase || '') === 'locked') { locked = true; break; } }
+      catch { /* can't reach it now — the sync status says so on its own */ }
+    }
+  }
+  // Redrawn only on a change: the check lands after guided setup has set the
+  // switch, and after people have started typing.
+  if (locked !== serverLocked) {
+    serverLocked = locked;
+    syncConfirmField();
+    updateEncryptionUI();
+  }
+  return locked;
+}
+
+// A refused password says where the locked copy is and that it's untouched,
+// then more each time: a wrong password tried over and over is far likelier
+// than a broken lock.
+let wrongTries = 0;
+function showLockRefused(kind) {
+  const where = DEST_NAME[currentProvider()] || DEST_NAME.custom;
+  const safe = `Nothing was changed: the locked copy is still on ${where}, safe, and opens whenever the right password is typed.`;
+  const el = $('enc-status');
+  el.className = 'status bad';
+  if (kind === 'off') {
+    el.textContent = `The password on this computer doesn't open the copy on ${where}, so turning the lock off ` +
+      `would replace it with this browser's data. It was probably changed on another computer. ${safe} ` +
+      'Type the current password and save it. To start over from this browser instead, ';
+  } else {
+    wrongTries++;
+    let msg = `That password doesn't open the copy already on ${where}. ${safe} Use the password from your other computers.`;
+    if (wrongTries === 2) {
+      msg += ' Passwords are case-sensitive, so check Caps Lock — and if it was ever changed, use the newest one.';
+    } else if (wrongTries >= 3) {
+      msg = `That's ${wrongTries} tries, so this is probably not the right password. ${safe} ` +
+        'To read it: on a computer where sync still works, open TabbySync\'s settings, go to Sync, and press ' +
+        'Show next to the password. If no computer has it any more, nobody can open that copy. ' +
+        'To start over from this browser instead, ';
+    }
+    el.textContent = msg;
+    if (wrongTries < 3) return;
+  }
+  const a = document.createElement('a');
+  a.href = '#advanced';
+  a.textContent = 'delete the server copy under Advanced';
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    // Advanced is hidden for as long as guided setup is on.
+    if (document.body.classList.contains('wizard-mode')) $('wizardFinish').click();
+    goSection('advanced');
+  });
+  el.append(a, '.');
 }
 
 // The switch is the visible state; the passphrase field and its two buttons
@@ -795,7 +953,7 @@ async function applyPassphrase(newPass) {
 let savedPassphrase = '';
 
 function syncConfirmField() {
-  const changing = $('enc-pass').value !== '' && $('enc-pass').value !== savedPassphrase;
+  const changing = $('enc-pass').value !== '' && $('enc-pass').value !== savedPassphrase && !serverLocked;
   $('enc-pass2-label').hidden = !changing;
   $('enc-pass2').hidden = !changing;
   if (!changing) $('enc-pass2').value = '';
@@ -818,12 +976,17 @@ const LOCK_ADVICE = {
   jsonbin: 'Strongly recommended for JSONBin: without a password, the storage service can read your bookmarks and tabs.',
 };
 function updateEncryptionUI() {
-  const advice = !savedPassphrase && LOCK_ADVICE[currentProvider()];
+  const where = DEST_NAME[currentProvider()] || DEST_NAME.custom;
+  const advice = serverLocked
+    ? `There's already a copy on ${where} locked with a password. Type the password you use on your other ` +
+      "computers and save it — it's checked against that copy, so a wrong one changes nothing."
+    : !savedPassphrase && LOCK_ADVICE[currentProvider()];
   $('enc-recommend').textContent = advice || '';
   $('enc-recommend').hidden = !advice;
   const on = !!($('enc-pass').value);
-  $('enc-switch').checked = on;
-  $('enc-state').textContent = on ? 'Password lock is on' : 'Password lock is off';
+  $('enc-switch').checked = on || serverLocked;
+  $('enc-state').textContent = on && !serverLocked ? 'Password lock is on'
+    : serverLocked ? 'Type the password from your other computers' : 'Password lock is off';
   $('enc-body').hidden = false;
   // Nothing to turn off when it is already off — an always-visible "Turn the
   // lock off" next to a lock that is off reads as if something is wrong.
@@ -847,35 +1010,46 @@ async function turnEncryptionOff() {
     return;
   }
   status('enc-status', 'Turning the lock off and re-uploading as plain text…');
-  $('enc-pass').value = '';
-  syncConfirmField();
   try {
     await applyPassphrase('');
     savedPassphrase = '';
+    $('enc-pass').value = '';
+    syncConfirmField();
     status('enc-status', 'Password lock is off.', 'ok');
     refreshBand();
-  } catch (e) { status('enc-status', 'Error: ' + e.message, 'bad'); }
+  } catch (e) {
+    if (e.lockRefused) showLockRefused('off');
+    else status('enc-status', 'Error: ' + e.message, 'bad');
+  }
   updateEncryptionUI();
 }
 
 $('enc-save').addEventListener('click', async () => {
   const p = $('enc-pass').value;
   if (!p) { status('enc-status', 'Type a password first, or use “Turn the lock off”.', 'bad'); return; }
-  if (p !== savedPassphrase && p !== $('enc-pass2').value) {
+  // Not when joining a locked copy: the copy itself checks the password.
+  if (p !== savedPassphrase && !serverLocked && p !== $('enc-pass2').value) {
     status('enc-status', $('enc-pass2').value
       ? "The two passwords don't match. Type them again — there's no reset if one has a typo."
       : "Type the password a second time, in the box below it, so a typo can't lock you out.", 'bad');
     $('enc-pass2').focus();
     return;
   }
-  status('enc-status', 'Saving, and locking the copies already sent…');
+  status('enc-status', serverLocked ? 'Checking it against the locked copy…' : 'Saving, and locking the copies already sent…');
   try {
-    await applyPassphrase(p);
+    const { joined } = await applyPassphrase(p);
     savedPassphrase = p;
+    wrongTries = 0;
+    serverLocked = false;
     syncConfirmField();
-    status('enc-status', 'Password lock is on. Type the same password on your other computers.', 'ok');
+    status('enc-status', joined
+      ? 'That opens it. Password lock is on, and this browser is syncing with your other computers.'
+      : 'Password lock is on. Type the same password on your other computers.', 'ok');
     refreshBand();
-  } catch (e) { status('enc-status', 'Error: ' + e.message, 'bad'); }
+  } catch (e) {
+    if (e.lockRefused) showLockRefused('wrong');
+    else status('enc-status', 'Error: ' + e.message, 'bad');
+  }
   updateEncryptionUI();
 });
 $('enc-clear').addEventListener('click', turnEncryptionOff);
@@ -1617,12 +1791,17 @@ function initWizard() {
     if (id === 'serverFieldsCard') {
       $('srv-save').click();
       if (!await waitForOutcome('srv-status')) return; // error is already shown in place
+      await lockCheck; // so the lock step opens already knowing if the server copy is locked
     } else if (id === 'encCard' && $('enc-switch').checked && $('enc-pass').value && $('enc-clear').hidden) {
       // A password was typed and the switch is on, but nothing turned it into
       // the saved lock yet (enc-clear only unhides once one is) — save it
       // rather than silently dropping it when the step changes.
       $('enc-save').click();
       if (!await waitForOutcome('enc-status')) return;
+    } else if (id === 'encCard' && serverLocked) {
+      // Allowed, but this computer won't sync a thing until it has the password.
+      if (!confirm('Continue without the password?\n\nThe copy on your server is locked, so this computer ' +
+        "can't sync until the password is typed. The locked copy stays safe; you can type it later on this page.")) return;
     } else if (id === 'encCard' && !savedPassphrase && LOCK_ADVICE[currentProvider()]) {
       // Skipping is allowed — it's their data — but not by accident on a
       // destination that can read everything without it.

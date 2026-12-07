@@ -12,6 +12,7 @@
     "e2e:offline": "node scripts/e2e-offline.mjs",
     "e2e:options": "node scripts/e2e-options.mjs",
     "e2e:refresh": "node scripts/e2e-setup-refresh.mjs",
+    "e2e:join": "node scripts/e2e-join-locked.mjs",
     "package": "bash scripts/package.sh",
     "package:firefox": "bash scripts/package.sh firefox",
     "dev:firefox": "bash scripts/package.sh firefox --dir",

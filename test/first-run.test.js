@@ -106,7 +106,8 @@ test('a new password lock is typed twice, and can be shown', () => {
   const js = read('options.js');
   assert.match(html, /<input type="password" id="enc-pass2"/);
   assert.match(html, /<button class="btn outline" id="enc-show" type="button" aria-pressed="false">Show<\/button>/);
-  assert.match(js, /if \(p !== savedPassphrase && p !== \$\('enc-pass2'\)\.value\) \{/);
+  // Except when joining a locked copy, which checks the password itself.
+  assert.match(js, /if \(p !== savedPassphrase && !serverLocked && p !== \$\('enc-pass2'\)\.value\) \{/);
   assert.match(js, /savedPassphrase = p;/);
   assert.match(js, /savedPassphrase = f\.passphrase \|\| '';/);
 });

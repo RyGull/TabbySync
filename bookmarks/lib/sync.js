@@ -24,6 +24,9 @@ function fileName(cfg) {
 // two together.
 export const PLAINTEXT_REFUSED_MESSAGE = "Not read: the synced copy is not encrypted, but the password lock is on here. If you turned the lock off on another computer, turn it off here too. If you didn't, someone else may have written that file — save your password lock again in Options to replace it with an encrypted copy of this browser's data.";
 
+export const NEED_PASS_MESSAGE = 'Your synced bookmarks are locked with a password. Type it under Password lock in Options to open them.';
+export const BAD_PASS_MESSAGE = "Wrong password: it doesn't open your synced bookmarks. Use the one from your other computers. The locked copy is unchanged.";
+
 // Returns the remote bookmark tree, or null if nothing stored yet.
 export async function getRemote(cfg) {
   let r;
@@ -41,8 +44,21 @@ export async function getRemote(cfg) {
   try { payload = JSON.parse(text); } catch { throw new Error('Sync destination returned invalid JSON.'); }
 
   if (isEncrypted(payload)) {
-    if (!cfg.passphrase) throw new Error('Remote data is encrypted but no passphrase is set.');
-    return await decryptJSON(payload, cfg.passphrase);
+    // Flagged, so Options can tell "locked, and this isn't the password" from
+    // a server that didn't answer. Either way the locked copy is left alone.
+    if (!cfg.passphrase) {
+      const e = new Error(NEED_PASS_MESSAGE);
+      e.needPass = true;
+      throw e;
+    }
+    try {
+      return await decryptJSON(payload, cfg.passphrase);
+    } catch (err) {
+      if (err && err.code === 'KDF_REFUSED') throw err;
+      const e = new Error(BAD_PASS_MESSAGE);
+      e.badPass = true;
+      throw e;
+    }
   }
   // With the password lock on, a plaintext file is refused rather than
   // merged: otherwise anyone who can write to the destination skips the
