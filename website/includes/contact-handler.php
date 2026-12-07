@@ -52,6 +52,24 @@ function contact_header_safe(string $value): string
     return trim(str_replace(["\r", "\n", "\0"], ' ', $value));
 }
 
+/**
+ * A visitor's name as the display-name part of an address header. Unquoted,
+ * a name like `Ann <ann@evil.test>, Bob` is read as an address list, and
+ * hitting Reply sends the answer somewhere the visitor never typed into the
+ * email field. Plain ASCII becomes an RFC 5322 quoted-string; anything else
+ * becomes an RFC 2047 encoded-word, which is opaque to address parsing.
+ */
+function contact_display_name(string $name): string
+{
+    $name = contact_header_safe($name);
+    if (preg_match('/^[\x20-\x7E]*$/', $name)) {
+        return '"' . addcslashes($name, '"\\') . '"';
+    }
+    // Folding whitespace between encoded-words is ignored by readers, so the
+    // CRLFs contact_header_safe() later turns into spaces change nothing.
+    return mb_encode_mimeheader($name, 'UTF-8', 'B', "\r\n");
+}
+
 // ---------------------------------------------------------------------------
 // The submission has to have actually arrived
 // ---------------------------------------------------------------------------
@@ -221,7 +239,7 @@ $subject = '[' . SITE_NAME . '] ' . $label . ' — from ' . contact_header_safe(
 // address in From: is what gets contact forms silently dropped.
 $headers = [
     'From'         => SITE_NAME . ' website <' . $to . '>',
-    'Reply-To'     => contact_header_safe($name) . ' <' . contact_header_safe($email) . '>',
+    'Reply-To'     => contact_display_name($name) . ' <' . contact_header_safe($email) . '>',
     'MIME-Version' => '1.0',
     'Content-Type' => 'text/plain; charset=UTF-8',
 ];

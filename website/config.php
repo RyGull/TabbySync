@@ -121,6 +121,8 @@ unset($site_local, $site_secrets);
 // about a probability, not a fact — which is why a rejected submission keeps
 // what was typed and points at the plain email address instead.
 const RECAPTCHA_MIN_SCORE = 0.5;
+// Must match the action assets/js/recaptcha.js passes to grecaptcha.execute().
+const RECAPTCHA_ACTION = 'contact';
 
 const CONTACT_REASONS = [
     ''         => 'Choose one…',
@@ -388,11 +390,33 @@ function recaptcha_verify(string $token): array
 
     $score = isset($data['score']) ? (float) $data['score'] : null;
 
+    // A score alone says "a human was on a page carrying this site key". The
+    // action says it was the contact form (a token minted for anything else
+    // would otherwise be accepted), and the hostname says it was this site —
+    // which is the only check left if domain verification is ever switched
+    // off in the reCAPTCHA console.
+    $ok = ($data['success'] ?? false) === true
+        && $score !== null && $score >= RECAPTCHA_MIN_SCORE
+        && ($data['action'] ?? null) === RECAPTCHA_ACTION
+        && recaptcha_hostname_ok((string) ($data['hostname'] ?? ''));
+
     return [
-        'ok'        => ($data['success'] ?? false) === true && $score !== null && $score >= RECAPTCHA_MIN_SCORE,
+        'ok'        => $ok,
         'score'     => $score,
         'reachable' => true,
     ];
+}
+
+/**
+ * Whether a token was solved on this site: SITE_URL's host with or without
+ * www., or localhost for local testing (the same list config.local.example.php
+ * tells you to register with Google).
+ */
+function recaptcha_hostname_ok(string $hostname): bool
+{
+    $site = strtolower((string) parse_url(SITE_URL, PHP_URL_HOST));
+    $bare = preg_replace('/^www\./', '', $site);
+    return in_array(strtolower($hostname), [$bare, 'www.' . $bare, 'localhost', '127.0.0.1'], true);
 }
 
 /** Whether this request arrived over HTTPS, honouring a reverse proxy's
