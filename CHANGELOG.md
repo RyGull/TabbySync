@@ -72,7 +72,9 @@ Control Panel.
     code or content written by whoever wrote the synced file. They stay in
     the list but can't be clicked. Favicons are only loaded from
     `https:` addresses or inline images, so a synced list can't make the page
-    fetch arbitrary other addresses when it opens.
+    fetch arbitrary other addresses when it opens. They're requested without
+    a Referer, and only for the rows on screen, so opening a long list no
+    longer contacts every site in it at once.
   - Control Panel: the main process only answers the app's own page, in its
     own window, and the backup import only reads the file you picked in its
     dialog. Developer Tools are no longer available in installed copies.

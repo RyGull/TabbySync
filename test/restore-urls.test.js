@@ -67,3 +67,12 @@ test('every way the tab-list page opens a tab goes through the check', () => {
   // Favicons are filtered before they're loaded.
   assert.match(js, /fav\.src = TabbySync\.displayableFavicon\(tab\.favIconUrl\) \|\| faviconFallback\(\);/);
 });
+
+test('favicons are fetched without a Referer, and only for rows on screen', () => {
+  const block = js.slice(js.indexOf('var fav = el("img", "fav");'), js.indexOf('li.appendChild(fav);'));
+  const src = block.indexOf('fav.src =');
+  for (const line of ['fav.referrerPolicy = "no-referrer";', 'fav.loading = "lazy";']) {
+    const at = block.indexOf(line);
+    assert.ok(at > 0 && at < src, `${line} must be set before src, or the first request goes out without it`);
+  }
+});

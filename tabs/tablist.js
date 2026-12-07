@@ -825,6 +825,13 @@
     }
 
     var fav = el("img", "fav");
+    // Set before src. No Referer, so a favicon host can't see that the
+    // request came from a TabbySync page (or which install); lazy, so opening
+    // a long list only fetches the icons actually on screen, not one request
+    // per saved tab to every site in it.
+    fav.referrerPolicy = "no-referrer";
+    fav.loading = "lazy";
+    fav.decoding = "async";
     fav.src = TabbySync.displayableFavicon(tab.favIconUrl) || faviconFallback();
     fav.addEventListener("error", function () { fav.src = faviconFallback(); });
     li.appendChild(fav);
