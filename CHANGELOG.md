@@ -67,6 +67,18 @@ Control Panel.
   - Gist and JSONBin IDs are checked before they go into a request URL.
   - Control Panel: PIN attempts are checked one at a time, so firing many at
     once can no longer get more guesses than the lockout allows.
+  - Restoring a saved tab list never opens `javascript:`, `data:`,
+    `vbscript:` or `blob:` links. Those aren't pages anyone saved; they're
+    code or content written by whoever wrote the synced file. They stay in
+    the list but can't be clicked. Favicons are only loaded from
+    `https:` addresses or inline images, so a synced list can't make the page
+    fetch arbitrary other addresses when it opens.
+  - Control Panel: the main process only answers the app's own page, in its
+    own window, and the backup import only reads the file you picked in its
+    dialog. Developer Tools are no longer available in installed copies.
+  - Control Panel build: electron-builder 26, which clears the critical and
+    most high-severity advisories in the build tooling. None of them shipped
+    inside the app.
 
 ## 1.6.18 — 2026-09-20
 

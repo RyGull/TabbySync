@@ -947,6 +947,37 @@
     return state;
   }
 
+  // ---- what a list may make the browser do ---------------------------------
+  //
+  // A tab list arrives from the sync destination, and anyone who can write
+  // there (the server, GitHub, JSONBin, whoever holds the token — or, with
+  // the password lock off, anyone at all on a leaky server) decides what is
+  // in it. Two things in it are acted on without anyone choosing a link:
+  //
+  //  * Restoring opens every URL in a list. A script or inline-document URL
+  //    is not a page anyone saved — it is code or content written by whoever
+  //    wrote the file — so those are never opened. Everything a browser tab
+  //    can really hold (web pages, file:, chrome:, about:) still is.
+  //  * Each row shows a favicon by loading favIconUrl. Only https: and inline
+  //    data:image/ icons are loaded; anything else (http:, file:, a local
+  //    network address over another scheme) falls back to the grey square.
+  var NEVER_OPEN = /^(?:javascript|data|vbscript|blob):$/;
+
+  function openableUrl(url) {
+    if (typeof url !== "string" || !url) return false;
+    var u;
+    // The URL parser strips the tabs, newlines and leading spaces that
+    // browsers also ignore, so "java\tscript:" is caught as itself.
+    try { u = new URL(url); } catch (e) { return false; }
+    return !NEVER_OPEN.test(u.protocol);
+  }
+
+  function displayableFavicon(url) {
+    if (typeof url !== "string" || !url) return "";
+    if (/^data:image\/(?:png|x-icon|vnd\.microsoft\.icon|gif|jpeg|webp|svg\+xml)[;,]/i.test(url)) return url;
+    try { return new URL(url).protocol === "https:" ? url : ""; } catch (e) { return ""; }
+  }
+
   var TabbySync = {
     STATE_KEY: STATE_KEY,
     STATUS_KEY: STATUS_KEY,
@@ -992,7 +1023,9 @@
     trashEmpty: trashEmpty,
     encryptString: encryptString,
     decryptEnvelope: decryptEnvelope,
-    isEncrypted: isEncrypted
+    isEncrypted: isEncrypted,
+    openableUrl: openableUrl,
+    displayableFavicon: displayableFavicon
   };
 
   if (typeof self !== "undefined") self.TabbySync = TabbySync;

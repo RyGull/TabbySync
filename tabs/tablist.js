@@ -224,6 +224,7 @@
 
   /** Creates tabs a few at a time, so the browser stays usable and Stop works. */
   function createInBatches(urls, onTab) {
+    urls = urls.filter(TabbySync.openableUrl);
     bulkStop = false;
     var showProgress = urls.length > BULK_WARN_AT;
     if (showProgress) {
@@ -299,13 +300,14 @@
   }
 
   function openTabs(urls, active) {
-    urls.forEach(function (url, i) {
+    urls.filter(TabbySync.openableUrl).forEach(function (url, i) {
       try { chrome.tabs.create({ url: url, active: !!active && i === 0 }); } catch (e) {}
     });
   }
 
   // Open one link in a background tab, keeping focus on the tab-list page.
   function openBackground(url) {
+    if (!TabbySync.openableUrl(url)) return;
     try { chrome.tabs.create({ url: url, active: false }); } catch (e) {}
   }
 
@@ -365,6 +367,7 @@
   function restoreTab(gid, index) {
     var g = groupById(gid); if (!g) return;
     var tab = g.tabs[index]; if (!tab) return;
+    if (!TabbySync.openableUrl(tab.url)) return; // never opened, so never "restored" either
     openTabs([tab.url], true);
     removeTabAfterRestore(gid, index);
   }
@@ -822,35 +825,42 @@
     }
 
     var fav = el("img", "fav");
-    fav.src = tab.favIconUrl || faviconFallback();
+    fav.src = TabbySync.displayableFavicon(tab.favIconUrl) || faviconFallback();
     fav.addEventListener("error", function () { fav.src = faviconFallback(); });
     li.appendChild(fav);
 
     var a = el("a", "title", tab.title || tab.url);
-    a.href = tab.url;
-    a.title = tab.url + (removeOnRestore() && !g.locked
-      ? "  (opens in a background tab; removed from the list, like Restore)"
-      : "  (opens in a background tab; stays in the list)");
-    a.addEventListener("click", function (e) {
-      // Left click with no modifiers: open in background, keep list open so
-      // several can be launched in a row (the link itself is removed below
-      // if "remove after restore" is on).
-      if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
-        e.preventDefault();
-        openBackground(tab.url);
-      }
-      // Any left-click variant counts as a restore — including ctrl/cmd/
-      // shift-click, which falls through to the browser's own handling of
-      // the href. Defer the removal so that native navigation (which relies
-      // on the anchor still being in the document) isn't disrupted by the
-      // re-render it triggers.
-      setTimeout(function () { removeTabAfterRestore(g.id, index); }, 0);
-    });
-    // Middle-click also opens the link (native browser behavior) and should
-    // count as a restore too.
-    a.addEventListener("auxclick", function (e) {
-      if (e.button === 1) setTimeout(function () { removeTabAfterRestore(g.id, index); }, 0);
-    });
+    if (TabbySync.openableUrl(tab.url)) {
+      a.href = tab.url;
+      a.title = tab.url + (removeOnRestore() && !g.locked
+        ? "  (opens in a background tab; removed from the list, like Restore)"
+        : "  (opens in a background tab; stays in the list)");
+      a.addEventListener("click", function (e) {
+        // Left click with no modifiers: open in background, keep list open so
+        // several can be launched in a row (the link itself is removed below
+        // if "remove after restore" is on).
+        if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+          e.preventDefault();
+          openBackground(tab.url);
+        }
+        // Any left-click variant counts as a restore — including ctrl/cmd/
+        // shift-click, which falls through to the browser's own handling of
+        // the href. Defer the removal so that native navigation (which relies
+        // on the anchor still being in the document) isn't disrupted by the
+        // re-render it triggers.
+        setTimeout(function () { removeTabAfterRestore(g.id, index); }, 0);
+      });
+      // Middle-click also opens the link (native browser behavior) and should
+      // count as a restore too.
+      a.addEventListener("auxclick", function (e) {
+        if (e.button === 1) setTimeout(function () { removeTabAfterRestore(g.id, index); }, 0);
+      });
+    } else {
+      // No href and no handlers: a ctrl or middle-click would otherwise hand
+      // it to the browser's own navigation, around the check, and "remove
+      // after restore" would drop it from the list unopened.
+      a.title = tab.url + "  (not opened: script and inline-document links are never restored)";
+    }
     li.appendChild(a);
 
     li.appendChild(el("span", "host", hostname(tab.url)));
