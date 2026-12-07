@@ -100,14 +100,14 @@ test('a missing ETag header degrades to an empty string, not undefined', async (
 test('401 and 403 are reported as an auth failure, not as empty data', async () => {
   for (const status of [401, 403]) {
     await withFetch([reply({ status })], async () => {
-      await assert.rejects(() => P.get(CUSTOM, FILE), /token/i);
+      await assert.rejects(() => P.get(CUSTOM, FILE), /access code/i);
     });
   }
 });
 
 test('a server error is surfaced with its status code', async () => {
   await withFetch([reply({ status: 500 })], async () => {
-    await assert.rejects(() => P.get(CUSTOM, FILE), /HTTP 500/);
+    await assert.rejects(() => P.get(CUSTOM, FILE), /error 500/);
   });
 });
 
@@ -206,10 +206,10 @@ test("a non-TabbySync endpoint's own validator is left completely alone", async 
 
 test('write failures are reported rather than silently swallowed', async () => {
   await withFetch([reply({ status: 403 })], async () => {
-    await assert.rejects(() => P.put(CUSTOM, FILE, '{}', ''), /token/i);
+    await assert.rejects(() => P.put(CUSTOM, FILE, '{}', ''), /access code/i);
   });
   await withFetch([reply({ status: 507 })], async () => {
-    await assert.rejects(() => P.put(CUSTOM, FILE, '{}', ''), /HTTP 507/);
+    await assert.rejects(() => P.put(CUSTOM, FILE, '{}', ''), /error 507/);
   });
 });
 
@@ -268,11 +268,11 @@ test('a truncated gist file is re-fetched in full from its raw URL', async () =>
   // GitHub truncates large files in the API response. Using the truncated
   // body would silently sync a partial bookmark tree.
   await withFetch([
-    reply({ body: { files: { [FILE]: { content: 'TRUNCATED', truncated: true, raw_url: 'https://raw.example/full' } } } }),
-    reply({ body: 'THE WHOLE FILE' }),
+    reply({ body: { files: { [FILE]: { content: '{"part', truncated: true, raw_url: 'https://raw.example/full' } } } }),
+    reply({ body: '{"whole":"file"}' }),
   ], async (calls) => {
     assert.deepEqual(await P.get({ provider: 'gist', token: 't', gistId: 'g1' }, FILE),
-      { text: 'THE WHOLE FILE', etag: '' });
+      { text: '{"whole":"file"}', etag: '' });
     assert.equal(calls[1].url, 'https://raw.example/full');
   });
 });

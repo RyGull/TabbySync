@@ -141,13 +141,33 @@
     var m = s.replace(/^W\//i, "").match(/^"?\s*([0-9a-fA-F]{32})/);
     return m ? '"' + m[1].toLowerCase() + '"' : s;
   }
+  // A refused request, in words. The status code stays in the message — it's
+  // what anyone helping you will ask for — but it isn't the whole message.
+  function statusError(place, doing, status, detail) {
+    var Place = place.charAt(0).toUpperCase() + place.slice(1);
+    var msg;
+    if (status >= 500) {
+      msg = Place + " had a problem on its end while " + doing + " (error " + status + "). " +
+        "TabbySync will try again by itself.";
+    } else if (status === 429) {
+      msg = Place + " says TabbySync is syncing too often (error 429). It will try again later by itself.";
+    } else if (status === 413) {
+      msg = "Your synced data is too big for " + place + " to accept (error 413).";
+    } else {
+      msg = Place + " turned down the request while " + doing + " (error " + status + ").";
+    }
+    return new Error(msg + (detail ? " " + Place + " said: " + detail : ""));
+  }
+  var CUSTOM_AUTH = "Your website didn't accept the access code. Check that the access code in Options matches " +
+    "the one inside tabbysync.php.";
+
   function customGet(cfg, fileName) {
     var url = customEndpoint(cfg, fileName);
     if (!url) return Promise.resolve({ text: null, etag: "" });
     return fetch(url, { method: "GET", headers: customAuth(cfg), cache: "no-store" }).then(function (res) {
       if (res.status === 404) return { text: null, etag: "" };
-      if (res.status === 401 || res.status === 403) throw new Error("Server rejected the token (auth failed).");
-      if (!res.ok) throw new Error("Server GET failed (HTTP " + res.status + ").");
+      if (res.status === 401 || res.status === 403) throw new Error(CUSTOM_AUTH);
+      if (!res.ok) throw statusError("your website", "reading your synced data", res.status);
       var etag = normalizeEtag(res.headers.get("ETag"));
       return res.text().then(function (t) { return { text: t, etag: etag }; });
     });
@@ -160,8 +180,8 @@
     if (want) headers["If-Match"] = want;
     return fetch(url, { method: "PUT", headers: headers, body: text }).then(function (res) {
       if (res.status === 412) { var e = new Error("conflict"); e.conflict = true; throw e; }
-      if (res.status === 401 || res.status === 403) throw new Error("Server rejected the token (auth failed).");
-      if (!res.ok) throw new Error("Server PUT failed (HTTP " + res.status + ").");
+      if (res.status === 401 || res.status === 403) throw new Error(CUSTOM_AUTH);
+      if (!res.ok) throw statusError("your website", "saving your synced data", res.status);
       return { etag: normalizeEtag(res.headers.get("ETag")) };
     });
   }
@@ -174,10 +194,10 @@
     if (!url) return Promise.resolve();
     return fetch(url, { method: "DELETE", headers: customAuth(cfg) }).then(function (res) {
       if (res.status === 404) return; // already gone
-      if (res.status === 401 || res.status === 403) throw new Error("Server rejected the token (auth failed).");
+      if (res.status === 401 || res.status === 403) throw new Error(CUSTOM_AUTH);
       if (res.status === 405) throw new Error("Your server script doesn't support deleting yet — download a fresh " +
         "copy from Options → Self-hosting and re-upload it (it'll keep working with your existing token/data), then try again.");
-      if (!res.ok) throw new Error("Server DELETE failed (HTTP " + res.status + ").");
+      if (!res.ok) throw statusError("your website", "deleting your synced data", res.status);
     });
   }
 
@@ -209,7 +229,7 @@
       body: JSON.stringify({ description: "TabbySync data (private)", public: false, files: files })
     }).then(function (res) {
       if (res.status === 401 || res.status === 403) throw new Error("GitHub rejected the token (check it has the “Gists” scope).");
-      if (!res.ok) throw new Error("Could not create a Gist (HTTP " + res.status + ").");
+      if (!res.ok) throw statusError("GitHub", "creating the private Gist", res.status);
       return res.json();
     }).then(function (g) {
       return shared().setConfig({ gistId: g.id }).then(function () { return g.id; });
@@ -222,7 +242,7 @@
       .then(function (res) {
         if (res.status === 404) throw new Error("Gist not found — it may have been deleted, or the token can't see it.");
         if (res.status === 401 || res.status === 403) throw new Error("GitHub rejected the token (check it has the “Gists” scope).");
-        if (!res.ok) throw new Error("GitHub GET failed (HTTP " + res.status + ").");
+        if (!res.ok) throw statusError("GitHub", "reading your synced data", res.status);
         return res.json();
       })
       .then(function (g) {
@@ -245,7 +265,7 @@
         body: JSON.stringify({ files: files })
       }).then(function (res) {
         if (res.status === 401 || res.status === 403) throw new Error("GitHub rejected the token (check it has the “Gists” scope).");
-        if (!res.ok) throw new Error("GitHub PATCH failed (HTTP " + res.status + ").");
+        if (!res.ok) throw statusError("GitHub", "saving your synced data", res.status);
         return { etag: "" };
       });
     }
@@ -260,7 +280,7 @@
     return fetch(GIST_API + "/gists/" + cfg.gistId, { method: "DELETE", headers: ghHeaders(cfg) }).then(function (res) {
       if (res.status === 404) return; // already gone
       if (res.status === 401 || res.status === 403) throw new Error("GitHub rejected the token (check it has the “Gists” scope).");
-      if (!res.ok) throw new Error("Could not delete the Gist (HTTP " + res.status + ").");
+      if (!res.ok) throw statusError("GitHub", "deleting the Gist", res.status);
     });
   }
 
@@ -284,9 +304,9 @@
       catch (e) { return t; }
     }).catch(function () { return ""; });
   }
-  function jsonbinFail(res, prefix) {
+  function jsonbinFail(res, doing) {
     return jsonbinErrorDetail(res).then(function (detail) {
-      throw new Error(prefix + " (HTTP " + res.status + ")" + (detail ? ": " + detail : "") + ".");
+      throw statusError("JSONBin", doing, res.status, detail);
     });
   }
   function jsonbinCreate(cfg, fileName) {
@@ -300,7 +320,7 @@
       body: "{\"tabbysync\":true}"
     }).then(function (res) {
       if (res.status === 401 || res.status === 403) throw new Error("JSONBin rejected the API key.");
-      if (!res.ok) return jsonbinFail(res, "Could not create a JSONBin bin");
+      if (!res.ok) return jsonbinFail(res, "creating a storage bin");
       return res.json();
     }).then(function (r) {
       var patch = {}; patch[field] = r.metadata.id;
@@ -315,7 +335,7 @@
       .then(function (res) {
         if (res.status === 404) return null;
         if (res.status === 401 || res.status === 403) throw new Error("JSONBin rejected the API key.");
-        if (!res.ok) return jsonbinFail(res, "JSONBin GET failed");
+        if (!res.ok) return jsonbinFail(res, "reading your synced data");
         return res.json();
       })
       .then(function (r) { return { text: r ? JSON.stringify(r.record) : null, etag: "" }; });
@@ -330,7 +350,7 @@
         body: text
       }).then(function (res) {
         if (res.status === 401 || res.status === 403) throw new Error("JSONBin rejected the API key.");
-        if (!res.ok) return jsonbinFail(res, "JSONBin PUT failed");
+        if (!res.ok) return jsonbinFail(res, "saving your synced data");
         return { etag: "" };
       });
     }
@@ -344,7 +364,7 @@
     return fetch(JSONBIN_API + "/b/" + id, { method: "DELETE", headers: jsonbinHeaders(cfg) }).then(function (res) {
       if (res.status === 404) return; // already gone
       if (res.status === 401 || res.status === 403) throw new Error("JSONBin rejected the API key.");
-      if (!res.ok) return jsonbinFail(res, "Could not delete JSONBin bin");
+      if (!res.ok) return jsonbinFail(res, "deleting a storage bin");
     });
   }
 
@@ -381,7 +401,7 @@
   function deleteProviderData(fullCfg, providerId) {
     var fn = DELETE_ALL[providerId];
     if (!fn) return Promise.reject(new Error("Unknown provider."));
-    return fn(fullCfg);
+    return Promise.resolve().then(function () { return fn(fullCfg); }).catch(friendly({ provider: providerId }));
   }
 
   // ---- dispatch ---------------------------------------------------------
@@ -392,8 +412,85 @@
   };
   function impl(cfg) { return IMPL[cfg.provider] || IMPL.custom; }
 
-  function get(cfg, fileName) { return impl(cfg).get(cfg, fileName); }
-  function put(cfg, fileName, text, etag) { return impl(cfg).put(cfg, fileName, text, etag); }
+  // ---- errors people can read ------------------------------------------------
+  // Every sync request from both engines passes through get/put below, so this
+  // is the one place a raw browser or HTTP error becomes something a person
+  // can act on. Two cases matter most, because both are routine and both used
+  // to surface as jargon in a desktop notification:
+  //
+  //   OFFLINE   fetch() itself failed: no connection, DNS, a dropped Wi-Fi.
+  //             The browser's own words ("Failed to fetch", "NetworkError when
+  //             attempting to fetch resource.") mean nothing to most people.
+  //   NOT_DATA  Something answered, but with a web page or other non-JSON:
+  //             a hotel/airport Wi-Fi sign-in page, a router's "no internet"
+  //             page, a host's error page served with status 200. Left alone
+  //             it became "Unexpected token '<', "<!DOCTYPE "... is not valid
+  //             JSON" — or, with the password lock on, the warning that
+  //             someone may have tampered with the synced copy, which a Wi-Fi
+  //             sign-in page is not. Everything this extension stores is a JSON
+  //             object, so anything else is refused here, before either engine
+  //             tries to read it.
+  //
+  // Both carry `transient: true`: they fix themselves, so the engines record
+  // them (the popup still says why nothing synced) but don't send a desktop
+  // notification for them. Every other error keeps its message and code.
+  var PLACE = { custom: "your website", gist: "GitHub", jsonbin: "JSONBin" };
+  function placeOf(cfg) { return PLACE[cfg && cfg.provider] || PLACE.custom; }
+
+  var NETWORK_FAILURE_RE = /^(?:Failed to fetch|NetworkError when attempting to fetch resource\.?|Load failed|Network request failed)$/;
+  function isNetworkFailure(e) {
+    return !!e && e.name === "TypeError" && NETWORK_FAILURE_RE.test(String(e.message || ""));
+  }
+  function looksOffline() {
+    try { return self.navigator && self.navigator.onLine === false; } catch (e) { return false; }
+  }
+  function transientError(code, message) {
+    var e = new Error(message);
+    e.code = code;
+    e.transient = true;
+    return e;
+  }
+  function offlineError(cfg) {
+    return transientError("OFFLINE", looksOffline()
+      ? "You're offline. TabbySync will sync again by itself once you're back online."
+      : "Couldn't reach " + placeOf(cfg) + ". Check your internet connection — TabbySync will try again by itself.");
+  }
+  function notDataError(cfg) {
+    return transientError("NOT_DATA", "Got a web page back instead of your synced data. That usually means the " +
+      "internet connection is down, the Wi-Fi is asking you to sign in, or " + placeOf(cfg) + " is having " +
+      "problems. Nothing was changed — TabbySync will try again by itself.");
+  }
+  // A SyntaxError here can only come from res.json() on a reply that wasn't
+  // JSON (GitHub's and JSONBin's APIs always answer in JSON), which is the
+  // same "web page instead of data" case as above.
+  function friendly(cfg) {
+    return function (e) {
+      if (isNetworkFailure(e)) throw offlineError(cfg);
+      if (e && e.name === "SyntaxError") throw notDataError(cfg);
+      throw e;
+    };
+  }
+  function isStoredData(text) {
+    var t = String(text).replace(/^\uFEFF/, "").trim();
+    if (!t) return true; // empty means "nothing stored yet"; the engines handle that
+    if (t.charAt(0) !== "{") return false;
+    try { var v = JSON.parse(t); return !!v && typeof v === "object" && !Array.isArray(v); }
+    catch (e) { return false; }
+  }
+
+  function get(cfg, fileName) {
+    return Promise.resolve()
+      .then(function () { return impl(cfg).get(cfg, fileName); })
+      .then(function (r) {
+        if (r && r.text != null && !isStoredData(r.text)) throw notDataError(cfg);
+        return r;
+      }, friendly(cfg));
+  }
+  function put(cfg, fileName, text, etag) {
+    return Promise.resolve()
+      .then(function () { return impl(cfg).put(cfg, fileName, text, etag); })
+      .catch(friendly(cfg));
+  }
 
   // Enough to attempt a sync — the per-field validation (e.g. required
   // fields on the Options form) is separate from this "can we even try" check.

@@ -29,6 +29,24 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
   - The field for the name shared between computers is called "Profile
     name" everywhere, including `INSTALL.txt`, instead of also "sync name"
     and "group name". `INSTALL.txt` also uses the buttons' real names now.
+- **Sync errors in plain words, and no notifications for being offline.**
+  - With the internet off, a sync said "Failed to fetch" (Chrome) or
+    "NetworkError when attempting to fetch resource." (Firefox). It now says
+    you're offline, or that it couldn't reach your website, GitHub or
+    JSONBin, and that it will try again by itself.
+  - When Wi-Fi answers with its sign-in page, or a router or host answers
+    with an error page, a sync said "Unexpected token '<', "<!DOCTYPE "... is
+    not valid JSON". With the password lock on, it said someone may have
+    written the synced copy. It now says it got a web page instead of your
+    data, and that nothing was changed. Anything that isn't a JSON object is
+    turned away before either engine reads it.
+  - Neither of those sends a desktop notification any more, since both fix
+    themselves. The popup still shows the message. A real error that comes
+    after one of them still sends a notification.
+  - Server errors say who had the problem, for example "GitHub had a problem
+    on its end… (error 502)", instead of "GitHub GET failed (HTTP 502)". A
+    refused access code for your own website now says to check it against
+    the one in `tabbysync.php`.
 
 Security fixes from an audit of the extension, the self-hosting bundle and the
 Control Panel.

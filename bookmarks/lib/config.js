@@ -86,6 +86,9 @@ const S = {
   lastSync: 'sl.bm.lastSync',
   lastError: 'sl.bm.lastError',
   lastStatus: 'sl.bm.lastStatus',
+  // True when lastError fixes itself (offline, a Wi-Fi sign-in page): no
+  // notification for it, and the next real error still gets one.
+  lastErrorTransient: 'sl.bm.lastErrorTransient',
   // Set when the safety brake stopped a sync; cleared by the next good one.
   // Options reads it to offer the choice the brake refused to make alone.
   blockedDeletion: 'sl.bm.blockedDeletion',
@@ -101,6 +104,7 @@ export async function getState() {
     lastSync: s[S.lastSync] || 0,
     lastError: s[S.lastError] || '',
     lastStatus: s[S.lastStatus] || 'never synced',
+    lastErrorTransient: !!s[S.lastErrorTransient],
     blockedDeletion: s[S.blockedDeletion] || null,
   };
 }

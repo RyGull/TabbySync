@@ -30,7 +30,10 @@ export async function getRemote(cfg) {
   try {
     r = await self.TabbySyncProviders.get(cfg, fileName(cfg));
   } catch (e) {
-    throw new Error(e.message || `Network error contacting the sync destination: ${e}`);
+    // Rethrown as-is when it has a message: the provider layer's code and
+    // `transient` flag decide whether a notification goes out.
+    if (e && e.message) throw e;
+    throw new Error(`Network error contacting the sync destination: ${e}`);
   }
   const text = (r && r.text != null) ? r.text.trim() : '';
   if (!text) return null;
@@ -61,7 +64,8 @@ export async function putRemote(cfg, tree) {
   try {
     await self.TabbySyncProviders.put(cfg, fileName(cfg), JSON.stringify(body));
   } catch (e) {
-    throw new Error(e.message || `Network error writing to the sync destination: ${e}`);
+    if (e && e.message) throw e;
+    throw new Error(`Network error writing to the sync destination: ${e}`);
   }
   return true;
 }

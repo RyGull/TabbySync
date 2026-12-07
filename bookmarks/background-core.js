@@ -28,14 +28,16 @@ async function doSync(trigger, opts) {
   // Snapshot BEFORE runSync — it overwrites state.lastStatus itself, so this
   // is the only chance to tell "still failing" (already reported) from
   // "just started failing" (worth a notification, if the user asked for one).
-  const prevStatus = (await getState()).lastStatus;
+  const prev = await getState();
   const res = await runSync(trigger, opts);
   if (res && res.ok) report('ok');
   else if (res && (res.status === 'not configured')) report('none');
   else if (res && res.status === 'busy') { /* another run will set it */ }
   else {
     report('error');
-    if (prevStatus !== 'error') notifyIfEnabled(res && res.message);
+    if (self.TabbySyncNotify.shouldNotify(prev.lastStatus === 'error', prev.lastErrorTransient, res && res.transient)) {
+      notifyIfEnabled(res && res.message);
+    }
   }
   return res;
 }

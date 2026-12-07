@@ -97,7 +97,7 @@ test('a queued call still gets its own outcome, not the one ahead of it in line'
   ], async () => {
     const p1 = TabbySync.syncNow(true);
     const p2 = TabbySync.syncNow(true);
-    await assert.rejects(p1, /HTTP 500/);
+    await assert.rejects(p1, /error 500/);
     await assert.doesNotReject(p2);
   });
 });

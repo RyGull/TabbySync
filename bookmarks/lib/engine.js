@@ -135,6 +135,7 @@ export async function runSync(trigger = 'manual', { allowLargeDeletion = false }
       await setState({
         lastStatus: 'error',
         lastError: message,
+        lastErrorTransient: false,
         blockedDeletion: { at: Date.now(), had, keeps },
       });
       return { ok: false, status: 'blocked', had, keeps, message };
@@ -152,6 +153,7 @@ export async function runSync(trigger = 'manual', { allowLargeDeletion = false }
       lastSync: ts,
       lastError: '',
       lastStatus: 'ok',
+      lastErrorTransient: false,
       blockedDeletion: null,
     });
     suppressUntil = Date.now() + 3000; // let our own bookmark writes settle
@@ -159,8 +161,9 @@ export async function runSync(trigger = 'manual', { allowLargeDeletion = false }
     return { ok: true, status: 'ok', trigger, lastSync: ts, ...s };
   } catch (e) {
     console.warn('[TabbySync] sync error:', e && (e.message || e));
-    await setState({ lastStatus: 'error', lastError: e.message || String(e) });
-    return { ok: false, status: 'error', message: e.message || String(e) };
+    const transient = !!(e && e.transient);
+    await setState({ lastStatus: 'error', lastError: e.message || String(e), lastErrorTransient: transient });
+    return { ok: false, status: 'error', message: e.message || String(e), transient };
   } finally {
     busy = false;
     if (suppressUntil < Date.now() + 1500) suppressUntil = Date.now() + 1500;

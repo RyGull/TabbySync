@@ -584,8 +584,10 @@
   // Last sync outcome, so the popup can surface an error (mirrors the bookmarks
   // engine). Stored under its own key; changes here don't trigger a re-sync.
   var STATUS_KEY = "sl.tab.status";
-  function setSyncStatus(status, error) {
-    var o = {}; o[STATUS_KEY] = { status: status, error: error || "", at: Date.now() };
+  // `transient` marks an error that fixes itself (offline, a Wi-Fi sign-in
+  // page; see shared/providers.js), so the next real error still notifies.
+  function setSyncStatus(status, error, transient) {
+    var o = {}; o[STATUS_KEY] = { status: status, error: error || "", transient: !!transient, at: Date.now() };
     return chrome.storage.local.set(o);
   }
   function getSyncStatus() {
@@ -652,16 +654,18 @@
         }).catch(function (e) {
           setBadge("err");
           var message = e && (e.message || String(e));
+          var transient = !!(e && e.transient);
           // Snapshot BEFORE overwriting — only notify the transition into
           // error, never every retry of one that's already failing.
           var notified = settings.notifyErrors
             ? getSyncStatus().then(function (prev) {
-                if (prev.status !== "error" && self.TabbySyncNotify) {
-                  self.TabbySyncNotify.syncError("Tabs", message);
+                var N = self.TabbySyncNotify;
+                if (N && N.shouldNotify(prev.status === "error", prev.transient, transient)) {
+                  N.syncError("Tabs", message);
                 }
               })
             : Promise.resolve();
-          return notified.then(function () { return setSyncStatus("error", message); })
+          return notified.then(function () { return setSyncStatus("error", message, transient); })
             .then(function () { throw e; });
         });
       });

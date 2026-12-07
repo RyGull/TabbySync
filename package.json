@@ -9,6 +9,7 @@
     "screenshots": "node scripts/screenshots.mjs",
     "e2e:switch": "node scripts/e2e-switch-destination.mjs",
     "e2e:bulk": "node scripts/e2e-bulk-open.mjs",
+    "e2e:offline": "node scripts/e2e-offline.mjs",
     "package": "bash scripts/package.sh",
     "package:firefox": "bash scripts/package.sh firefox",
     "dev:firefox": "bash scripts/package.sh firefox --dir",

@@ -32,5 +32,16 @@
     } catch (e) { /* notifications unavailable in this context — not fatal */ }
   }
 
-  self.TabbySyncNotify = { syncError: syncError };
+  // Whether a failed sync is worth a notification, given what the last one
+  // was. Offline and "got a web page back" (shared/providers.js marks those
+  // `transient`) fix themselves, so they never notify; a laptop that wakes
+  // without Wi-Fi would otherwise send one every time. A real error that
+  // follows one of those still does: having been offline doesn't count as
+  // having already told the user about something else.
+  function shouldNotify(wasError, wasTransient, isTransient) {
+    if (isTransient) return false;
+    return !wasError || !!wasTransient;
+  }
+
+  self.TabbySyncNotify = { syncError: syncError, shouldNotify: shouldNotify };
 })();
