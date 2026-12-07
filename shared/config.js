@@ -258,7 +258,7 @@
   // popup, the tab-list status block) — so it needs to be both filename-safe
   // and short enough not to overflow those layouts. This matches the regex
   // the generated tabbysync.php server itself requires
-  // (/^(bookmarks|tabs)-[A-Za-z0-9._-]+\.json$/), so a name that passes here
+  // (/^(bookmarks|tabs)-[A-Za-z0-9._-]+\.json\z/), so a name that passes here
   // is guaranteed to be accepted there too.
   // IMPORTANT: never lowercase (or otherwise alter) an already-valid
   // character here — the server regex explicitly allows mixed case, and

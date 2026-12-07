@@ -27,7 +27,17 @@
   // The self-hosted endpoint. Routes by ?name= (no URL rewriting needed) and
   // only ever touches files named bookmarks-<x>.json or tabs-<x>.json inside
   // ./data/. Emits/honours ETag + If-Match so concurrent writers are caught.
+  // The token goes into PHP source between single quotes, so it must be
+  // something that cannot end that string: a ' or a \ in it would turn a
+  // settings value into code on the user's own server. randomToken() only
+  // ever makes 48 hex characters; genToken can also arrive from a settings
+  // backup file, which is why this checks rather than assumes.
+  var TOKEN_RE = /^[A-Za-z0-9_-]{16,256}$/;
   function phpFile(token) {
+    if (typeof token !== "string" || !TOKEN_RE.test(token)) {
+      throw new Error("That access code can't be written into the server file — it must be 16 to 256 " +
+        "letters, digits, - or _. Click “Make a new one” to get a fresh one.");
+    }
     return "<?php\n" +
 "/**\n" +
 " * tabbysync.php — self-hosted sync endpoint for the TabbySync extension.\n" +
@@ -59,7 +69,8 @@
 "const TOKEN = '" + token + "';\n" +
 "const DATA_DIR = __DIR__ . '/data';\n" +
 "const MAX_BYTES = 8 * 1024 * 1024; // 8 MB safety cap per file\n" +
-"const NAME_RE = '/^(bookmarks|tabs)-[A-Za-z0-9._-]+\\\\.json$/';\n" +
+"// \\z, not $: in PCRE, $ also matches just before a trailing newline.\n" +
+"const NAME_RE = '/^(bookmarks|tabs)-[A-Za-z0-9._-]+\\\\.json\\\\z/';\n" +
 "// ----------------------------------------------------------------------------\n" +
 "\n" +
 "header('Access-Control-Allow-Origin: *');\n" +

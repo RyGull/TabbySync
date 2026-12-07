@@ -13,7 +13,7 @@ import { encryptJSON, decryptJSON, isEncrypted } from './bookmarks/lib/crypto.js
 import { readLiveModel, importTopLevel } from './bookmarks/lib/import-merge.js';
 import {
   buildSettingsBackup, serializeSettingsBackup, parseSettingsBackup,
-  summarizeSettingsBackup, settingsToApply, MIN_PASSPHRASE_LENGTH,
+  summarizeSettingsBackup, settingsToApply, accessCodeDroppedBy, MIN_PASSPHRASE_LENGTH,
 } from './shared/settings-backup.js';
 
 const SL = self.TabbySyncConfig;
@@ -1167,13 +1167,28 @@ async function restoreSettingsFile(file, passInputId, statusId) {
       throw e;
     }
 
+    // A backup is a file someone can be handed, so its destination gets the
+    // same rule Save applies: no plain-http server, which would receive the
+    // access code in the clear on every request.
+    const incomingUrl = payload.settings['sl.serverUrl'];
+    if (incomingUrl) {
+      const problem = serverUrlProblem(incomingUrl);
+      if (problem) {
+        status(statusId, `This backup can't be restored: ${problem}`, 'bad');
+        return;
+      }
+    }
+    const current = await chrome.storage.local.get(['sl.serverUrl', 'sl.token']);
+    const dropsCode = accessCodeDroppedBy(payload, current);
+
     // Nothing has been written yet. Say what is about to change, and what will
     // still need typing afterwards, BEFORE overwriting a working setup.
     const s = summarizeSettingsBackup(payload);
     const when = s.createdAt ? new Date(s.createdAt).toLocaleString() : 'an unknown date';
     const missing = s.omittedSecrets.length
       ? '\n\nThis backup has no credentials in it, so after restoring you will need to re-enter ' +
-        'your access code and password lock. Anything already saved here is kept, not blanked.'
+        'your access code and password lock. ' +
+        (dropsCode ? 'Your password lock saved here is kept.' : 'Anything already saved here is kept, not blanked.')
       : '\n\nIt carries your credentials, so this should be ready to sync straight away.';
     const ok = confirm(
       `Restore ${s.settingCount} setting${s.settingCount === 1 ? '' : 's'} saved on ${when}` +
@@ -1181,10 +1196,15 @@ async function restoreSettingsFile(file, passInputId, statusId) {
       (s.serverUrl ? `\n\nSync destination: ${s.serverUrl}` : '') +
       (s.syncName ? `\nSync name: ${s.syncName}` : '') +
       '\n\nThis replaces the settings on this page. Your saved tab lists and your bookmarks ' +
-      'are not touched.' + missing);
+      'are not touched.' + missing +
+      (dropsCode
+        ? '\n\nThis backup points to a different server than the one set up here, so the access ' +
+          'code saved here will be cleared rather than sent there. Enter the access code for ' +
+          'the new server after restoring.'
+        : ''));
     if (!ok) { status(statusId, 'Nothing was changed.', ''); return; }
 
-    await chrome.storage.local.set(settingsToApply(payload));
+    await chrome.storage.local.set(settingsToApply(payload, current));
     flash(statusId, 'Settings restored. Reloading…', 'ok');
     setTimeout(() => location.reload(), 1200);
   } catch (e) {

@@ -181,6 +181,19 @@
     });
   }
 
+  // ---- remembered remote IDs ---------------------------------------------------
+  // The gist ID and JSONBin bin IDs are joined straight into API paths that
+  // carry the user's token, and they can arrive from a settings backup file,
+  // not only from the API that issued them. A "../" in one would point an
+  // authenticated request (a DELETE, even) somewhere else on api.github.com.
+  // Real ones are alphanumeric — gist IDs are hex, JSONBin's are 24-character
+  // hex — so anything else is refused before a request is made.
+  var REMOTE_ID_RE = /^[A-Za-z0-9]{1,64}$/;
+  function badRemoteId(what, id) {
+    return Promise.reject(new Error("The saved " + what + " (" + String(id).slice(0, 40) + ") isn't a valid ID, " +
+      "so nothing was sent. If you restored settings from a backup file, that file may have been altered."));
+  }
+
   // ---- GitHub Gist ------------------------------------------------------------
   // One private ("secret") gist holds every file for every engine/profile —
   // the gist ID is created once (on the first write) and remembered in config.
@@ -204,6 +217,7 @@
   }
   function gistGet(cfg, fileName) {
     if (!cfg.gistId) return Promise.resolve({ text: null, etag: "" });
+    if (!REMOTE_ID_RE.test(cfg.gistId)) return badRemoteId("Gist ID", cfg.gistId);
     return fetch(GIST_API + "/gists/" + cfg.gistId, { method: "GET", headers: ghHeaders(cfg), cache: "no-store" })
       .then(function (res) {
         if (res.status === 404) throw new Error("Gist not found — it may have been deleted, or the token can't see it.");
@@ -223,6 +237,7 @@
   }
   function gistPut(cfg, fileName, text) {
     function write(gistId) {
+      if (!REMOTE_ID_RE.test(gistId)) return badRemoteId("Gist ID", gistId);
       var files = {}; files[fileName] = { content: text };
       return fetch(GIST_API + "/gists/" + gistId, {
         method: "PATCH",
@@ -241,6 +256,7 @@
   // there's no such thing as deleting just one of them here.
   function gistDelete(cfg) {
     if (!cfg.gistId) return Promise.resolve();
+    if (!REMOTE_ID_RE.test(cfg.gistId)) return badRemoteId("Gist ID", cfg.gistId);
     return fetch(GIST_API + "/gists/" + cfg.gistId, { method: "DELETE", headers: ghHeaders(cfg) }).then(function (res) {
       if (res.status === 404) return; // already gone
       if (res.status === 401 || res.status === 403) throw new Error("GitHub rejected the token (check it has the “Gists” scope).");
@@ -294,6 +310,7 @@
   function jsonbinGet(cfg, fileName) {
     var id = cfg[jsonbinField(fileName)];
     if (!id) return Promise.resolve({ text: null, etag: "" });
+    if (!REMOTE_ID_RE.test(id)) return badRemoteId("JSONBin bin ID", id);
     return fetch(JSONBIN_API + "/b/" + id + "/latest", { method: "GET", headers: jsonbinHeaders(cfg), cache: "no-store" })
       .then(function (res) {
         if (res.status === 404) return null;
@@ -306,6 +323,7 @@
   function jsonbinPut(cfg, fileName, text) {
     var field = jsonbinField(fileName);
     function write(id) {
+      if (!REMOTE_ID_RE.test(id)) return badRemoteId("JSONBin bin ID", id);
       return fetch(JSONBIN_API + "/b/" + id, {
         method: "PUT",
         headers: jsonbinHeaders(cfg, jsonHeaders()),
@@ -322,6 +340,7 @@
   }
   function jsonbinDeleteBin(cfg, id) {
     if (!id) return Promise.resolve();
+    if (!REMOTE_ID_RE.test(id)) return badRemoteId("JSONBin bin ID", id);
     return fetch(JSONBIN_API + "/b/" + id, { method: "DELETE", headers: jsonbinHeaders(cfg) }).then(function (res) {
       if (res.status === 404) return; // already gone
       if (res.status === 401 || res.status === 403) throw new Error("JSONBin rejected the API key.");

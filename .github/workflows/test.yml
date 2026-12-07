@@ -34,6 +34,6 @@ jobs:
             globalThis.self = globalThis;
             globalThis.crypto = require('crypto').webcrypto;
             require('./shared/server-files.js');
-            require('fs').writeFileSync('/tmp/tabbysync.php', self.TabbySyncServerFiles.phpFile('CI-TOKEN'));
+            require('fs').writeFileSync('/tmp/tabbysync.php', self.TabbySyncServerFiles.phpFile('CI-TOKEN-0123456789abcdef'));
           "
           php -l /tmp/tabbysync.php

@@ -363,3 +363,44 @@ test('every provider is described for the Options UI, and third parties carry a 
 test('deleting data through an unknown provider is refused', async () => {
   await assert.rejects(() => P.deleteProviderData({}, 'not-a-provider'), /Unknown provider/);
 });
+
+// ---- remembered IDs that would steer an authenticated request elsewhere --------
+
+const HOSTILE_IDS = ['../user/repos', '..%2Fuser', 'abc/../../repos/me/x', 'abc?x=1', 'abc#x', ' abc', 'a'.repeat(65)];
+
+test('a hostile Gist ID is refused before any request carries the token', async () => {
+  // gistId can come from a settings backup; "../" in it would aim an
+  // authenticated GET, PATCH or DELETE at some other api.github.com path.
+  await withFetch([], async (calls) => {
+    for (const gistId of HOSTILE_IDS) {
+      const cfg = { provider: 'gist', token: 't', gistId };
+      await assert.rejects(() => P.get(cfg, FILE), /isn't a valid ID/, gistId);
+      await assert.rejects(() => P.put(cfg, FILE, '{}'), /isn't a valid ID/, gistId);
+      await assert.rejects(() => P.deleteProviderData({ gistToken: 't', gistId }, 'gist'), /isn't a valid ID/, gistId);
+    }
+    assert.equal(calls.length, 0);
+  });
+});
+
+test('a hostile JSONBin bin ID is refused before any request carries the key', async () => {
+  await withFetch([], async (calls) => {
+    for (const id of HOSTILE_IDS) {
+      const cfg = { provider: 'jsonbin', token: 't', jsonbinBookmarksId: id };
+      await assert.rejects(() => P.get(cfg, FILE), /isn't a valid ID/, id);
+      await assert.rejects(() => P.put(cfg, FILE, '{}'), /isn't a valid ID/, id);
+      await assert.rejects(() => P.deleteProviderData({ jsonbinToken: 't', jsonbinBookmarksId: id }, 'jsonbin'), /isn't a valid ID/, id);
+    }
+    assert.equal(calls.length, 0);
+  });
+});
+
+test('real-looking IDs still go through', async () => {
+  await withFetch([reply({ body: { files: {} } }), reply({ body: { record: { a: 1 } } })], async (calls) => {
+    await P.get({ provider: 'gist', token: 't', gistId: 'aa5a315d61ae9438b18d' }, FILE);
+    await P.get({ provider: 'jsonbin', token: 't', jsonbinBookmarksId: '65f1c2a9dc74654018b2e3f1' }, FILE);
+    assert.deepEqual(calls.map((c) => c.url), [
+      'https://api.github.com/gists/aa5a315d61ae9438b18d',
+      'https://api.jsonbin.io/v3/b/65f1c2a9dc74654018b2e3f1/latest',
+    ]);
+  });
+});

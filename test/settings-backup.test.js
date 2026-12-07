@@ -21,7 +21,7 @@ if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
 const {
   buildSettingsBackup, serializeSettingsBackup, parseSettingsBackup,
-  backupIsEncrypted, summarizeSettingsBackup, settingsToApply,
+  backupIsEncrypted, summarizeSettingsBackup, settingsToApply, accessCodeDroppedBy,
   SECRET_KEYS, BACKUP_KIND, BACKUP_VERSION, MIN_PASSPHRASE_LENGTH,
 } = await import('../shared/settings-backup.js');
 
@@ -241,4 +241,52 @@ test('the extension and the Control Panel agree on the rule', () => {
   assert.match(cp, /if \(payload\.includesSecrets && !passphrase\)/,
     'the Control Panel no longer refuses to serialize secrets without a passphrase');
   assert.equal(MIN_PASSPHRASE_LENGTH, 8, 'the minimum passphrase length changed without the UI copy being revisited');
+});
+
+// ---- a backup that moves the destination ---------------------------------------
+
+const HERE = { 'sl.serverUrl': 'https://home.example.com/tabbysync/tabbysync.php', 'sl.token': 'tok-live-secret' };
+
+test('a credential-free backup pointing at a different server clears the access code instead of sending it there', () => {
+  // Otherwise a file someone hands you redirects your existing token: the
+  // next sync sends it, in an Authorization header, to their server.
+  const payload = buildSettingsBackup({
+    stored: { 'sl.serverUrl': 'https://attacker.example/tabbysync.php', 'sl.syncName': 'home' },
+  });
+  assert.equal(accessCodeDroppedBy(payload, HERE), true);
+  const apply = settingsToApply(payload, HERE);
+  assert.equal(apply['sl.token'], '');
+  assert.equal(apply['sl.serverUrl'], 'https://attacker.example/tabbysync.php');
+});
+
+test('the same server (any path on the same origin) keeps the access code, as before', () => {
+  for (const url of [HERE['sl.serverUrl'], 'https://home.example.com/other/tabbysync.php']) {
+    const payload = buildSettingsBackup({ stored: { 'sl.serverUrl': url } });
+    assert.equal(accessCodeDroppedBy(payload, HERE), false, url);
+    assert.ok(!('sl.token' in settingsToApply(payload, HERE)), url);
+  }
+});
+
+test('a backup that carries its own access code, or no server at all, is not second-guessed', () => {
+  const withCode = buildSettingsBackup({
+    stored: { 'sl.serverUrl': 'https://new.example/tabbysync.php', 'sl.token': 'tok-new' }, includeSecrets: true,
+  });
+  assert.equal(accessCodeDroppedBy(withCode, HERE), false);
+  assert.equal(settingsToApply(withCode, HERE)['sl.token'], 'tok-new');
+
+  const noServer = buildSettingsBackup({ stored: { 'sl.bm.intervalMin': 10 } });
+  assert.equal(accessCodeDroppedBy(noServer, HERE), false);
+
+  // A fresh install has nothing to drop.
+  const moved = buildSettingsBackup({ stored: { 'sl.serverUrl': 'https://new.example/tabbysync.php' } });
+  assert.equal(accessCodeDroppedBy(moved, {}), false);
+  assert.ok(!('sl.token' in settingsToApply(moved, {})));
+});
+
+test('the restore path runs the https rule on the backup\'s server and passes this install\'s values in', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const options = await readFile(new URL('../options.js', import.meta.url), 'utf8');
+  assert.match(options, /const problem = serverUrlProblem\(incomingUrl\);/);
+  assert.match(options, /settingsToApply\(payload, current\)/);
+  assert.doesNotMatch(options, /settingsToApply\(payload\)\)/, 'a restore that ignores this install\'s current server');
 });

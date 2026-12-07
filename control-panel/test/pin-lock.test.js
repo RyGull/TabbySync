@@ -205,3 +205,24 @@ test('an unreadable security.json fails closed too', { skip: process.getuid && p
   assert.equal(s.corrupt, true);
   await chmod(store1.filePath, 0o600);
 });
+
+test('attempts fired all at once still queue behind the throttle — no guessing in parallel', async () => {
+  // verify() used to check the throttle, derive, and only then record the
+  // failure. Twenty attempts launched together (one renderer loop, no await)
+  // all passed the check before the first failure was written, so the
+  // backoff never applied and a 4-digit PIN fell to brute force in minutes.
+  const { store } = clocked(await freshDir()); // the clock never moves
+  await store.set('2468');
+  const results = await Promise.allSettled(
+    Array.from({ length: 20 }, (_, i) => store.verify(String(1000 + i))),
+  );
+  const wrong = results.filter((r) => r.status === 'fulfilled' && r.value === false).length;
+  const throttled = results.filter((r) => r.status === 'rejected' && r.reason instanceof ThrottledError).length;
+  // Five free attempts plus the one that trips the backoff; the rest wait.
+  assert.equal(wrong, 6, `${wrong} guesses were checked instead of 6`);
+  assert.equal(throttled, 14);
+
+  // ...and the right PIN, slipped into a parallel burst, is held back too.
+  const burst = await Promise.allSettled([store.verify('0000'), store.verify('2468'), store.verify('1111')]);
+  assert.ok(burst.every((r) => r.status === 'rejected' && r.reason instanceof ThrottledError));
+});

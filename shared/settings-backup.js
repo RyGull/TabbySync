@@ -229,13 +229,39 @@ export function summarizeSettingsBackup(payload) {
  * NEVER_EXPORTED is filtered again on the way in. A hand-edited file could
  * carry sl.tab.state, and importing settings is not a route to overwriting
  * live synced tab lists.
+ *
+ * The one exception to "left alone": `current` is this install's own
+ * { 'sl.serverUrl', 'sl.token' }. When the file moves the self-hosted
+ * destination to a different server and brings no access code of its own,
+ * keeping the old one would send it — on the very next sync — to a server it
+ * was never issued for, and a backup file is exactly the kind of thing
+ * someone can be handed. So it is cleared instead, and the confirm step says
+ * so (see accessCodeDroppedBy below).
  */
-export function settingsToApply(payload) {
+export function settingsToApply(payload, current = {}) {
   const out = {};
   for (const [key, value] of Object.entries(payload.settings || {})) {
     if (NEVER_EXPORTED.includes(key)) continue;
     if (!key.startsWith('sl.')) continue; // nothing outside this extension's namespace
     out[key] = value;
   }
+  if (accessCodeDroppedBy(payload, current)) out['sl.token'] = '';
   return out;
+}
+
+/**
+ * True when restoring this payload would clear the access code this install
+ * already has, because the file points the self-hosted destination at a
+ * different server (a different origin — same host, different path, is still
+ * the same server) and carries no access code of its own.
+ */
+export function accessCodeDroppedBy(payload, current = {}) {
+  const settings = (payload && payload.settings) || {};
+  if (!current['sl.token'] || 'sl.token' in settings) return false;
+  if (!('sl.serverUrl' in settings)) return false;
+  return originOf(settings['sl.serverUrl']) !== originOf(current['sl.serverUrl']);
+}
+
+function originOf(url) {
+  try { return new URL(String(url)).origin; } catch { return ''; }
 }

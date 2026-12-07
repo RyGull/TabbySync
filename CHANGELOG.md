@@ -55,6 +55,18 @@ Control Panel.
   "wrong passphrase". Bookmarks and settings backups learn to read a round
   count here but keep writing 200,000 for one more release, because versions
   before this one can't read anything else.
+- **Smaller hardening.**
+  - Restoring a settings backup that points at a different server, but carries
+    no access code of its own, now clears the saved one instead of sending it
+    to that server, and says so before you confirm. The backup's server
+    address also gets the same checks as one typed into Options.
+  - An access code that isn't plain letters, digits, `-` and `_` is refused
+    when the server file is generated, rather than written into the PHP.
+  - The generated `tabbysync.php` matches file names with `\z` instead of
+    `$`, so a name ending in a newline can no longer slip through.
+  - Gist and JSONBin IDs are checked before they go into a request URL.
+  - Control Panel: PIN attempts are checked one at a time, so firing many at
+    once can no longer get more guesses than the lockout allows.
 
 ## 1.6.18 — 2026-09-20
 

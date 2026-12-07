@@ -196,7 +196,20 @@ export function createPinStore(dir, opts = {}) {
    * True/false for "is this the PIN". Throws ThrottledError while a penalty
    * is running, so a caller can't spend the wait guessing.
    */
-  async function verify(pin) {
+  // PIN checks run one at a time. Each one reads the throttle, derives, and
+  // records its outcome before the next may read the throttle — otherwise a
+  // burst of attempts fired together all see "no failures yet" and every one
+  // gets checked, which is the brute force the backoff exists to stop. This
+  // is its own chain, not writeQueue: a check records its failure THROUGH
+  // writeQueue, and waiting on the queue you are inside of never finishes.
+  let verifyChain = Promise.resolve();
+  function verify(pin) {
+    const result = verifyChain.then(() => verifyNow(pin));
+    verifyChain = result.then(() => undefined, () => undefined);
+    return result;
+  }
+
+  async function verifyNow(pin) {
     const rec = await load();
     if (corrupt) throw new Error(`${filePath} is unreadable, so the app stays locked. Delete that file to clear the PIN and start over — nothing else is lost.`);
     if (!rec) return false;
