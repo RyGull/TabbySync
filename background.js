@@ -17,6 +17,18 @@ import './shared/config.js';       // sets self.TabbySyncConfig
 import './shared/status.js';       // sets self.TabbySyncStatus
 import './shared/providers.js';    // sets self.TabbySyncProviders
 import './shared/notify.js';       // sets self.TabbySyncNotify
+import './shared/server-exposure.js'; // sets self.TabbySyncServerExposure
 import './tabs/storage.js';        // sets self.TabbySync
 import './tabs/background-core.js';
 import './bookmarks/background-core.js';
+
+// After an update, look once at the saved self-hosted server the way a
+// stranger would: bundles before 1.6.19 wrote the access code into an
+// INSTALL.txt the web server hands out, and a fresh bundle only helps people
+// who download one. See shared/server-exposure.js. Registered here, at the top
+// level, so the worker sees the event that woke it.
+chrome.runtime.onInstalled.addListener((details) => {
+  if (details && details.reason === 'update') {
+    self.TabbySyncServerExposure.checkConfiguredServer().catch(() => {});
+  }
+});

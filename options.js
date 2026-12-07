@@ -629,6 +629,15 @@ $('srv-test').addEventListener('click', async () => {
       else if (res.status === 401 || res.status === 403) status('srv-status', 'Reached the server but the token was rejected (auth failed).', 'bad');
       else if (res.ok) status('srv-status', 'Connected — existing data found for this sync name.', 'ok');
       else status('srv-status', `Server responded HTTP ${res.status}.`, 'bad');
+      // Working is not the same as private. Ask for INSTALL.txt and the data
+      // files with no token, the way a stranger would — see
+      // shared/server-exposure.js. A warning replaces the "connected" line,
+      // because it is the one thing on this screen that needs acting on.
+      if (res.ok || res.status === 404) {
+        const exposure = await self.TabbySyncServerExposure.checkServerExposure({ serverUrl, token, syncName });
+        const warnings = self.TabbySyncServerExposure.describe(exposure, serverUrl);
+        if (warnings.length) status('srv-status', 'It works, but: ' + warnings.join(' '), 'bad');
+      }
     } catch (e) {
       status('srv-status', `Could not reach server: ${e.message} (check URL, token, and that you granted access).`, 'bad');
     }

@@ -36,6 +36,15 @@ Control Panel.
   on Windows will run a `file://` or network-share path, or launch any
   registered protocol handler. Only `http://`, `https://` and a plain
   `mailto:` address are opened now; anything else shows why it was refused.
+- **Self-hosted servers are now checked for exposure** — by "Check it works",
+  and once in the background after each update so that people who never
+  reopen Options are told too. TabbySync asks your own server, with no access
+  code and no cookies, for the `INSTALL.txt` and `data/` files next to
+  `tabbysync.php`. If an old `INSTALL.txt` still holds your access code, or
+  your web server ignores the `.htaccess` guard (nginx, Caddy and IIS always
+  do) and serves your synced files to anyone, you get a warning saying what
+  to do. Nothing goes anywhere except to the server you configured, and the
+  privacy policy's host-access and notifications entries now say so.
 
 ## 1.6.18 — 2026-09-20
 

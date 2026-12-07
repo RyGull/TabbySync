@@ -69,7 +69,7 @@
       <span id="sl-theme"></span>
     </div>
     <h1>TabbySync — Privacy Policy</h1>
-    <p class="updated">Last updated: September 6, 2026</p>
+    <p class="updated">Last updated: December 7, 2026</p>
 
     <p>TabbySync is a browser extension that lets you sync your bookmarks and your
     open-tab lists across your own computers, using a destination <strong>you choose and
@@ -92,8 +92,8 @@
       <tr><td><code>storage</code> / <code>unlimitedStorage</code></td><td>Save your bookmarks/tab-list data, settings, and sync state locally in the browser (<code>chrome.storage.local</code>).</td></tr>
       <tr><td><code>contextMenus</code></td><td>Add right-click menu shortcuts (e.g. "Send tabs to TabbySync").</td></tr>
       <tr><td><code>alarms</code></td><td>Run the periodic background sync on the schedule you set.</td></tr>
-      <tr><td><code>notifications</code></td><td>Show a desktop notification if a sync fails and you've turned that on in Options. Also the fallback for the "save and close many tabs at once?" prompt (on by default) if the saved-tabs page itself can't be reached for some reason — normally that prompt is a modal on that page, not a notification.</td></tr>
-      <tr><td>Host access (<code>http(s)://*/*</code>, requested per-site)</td><td>Only requested for the specific server/API host you configure as your sync destination (e.g. your own domain, <code>api.github.com</code>, or <code>api.jsonbin.io</code>) — used solely to read and write your synced data there.</td></tr>
+      <tr><td><code>notifications</code></td><td>Show a desktop notification if a sync fails and you've turned that on in Options, or if your own self-hosted server is found handing out your access code or your synced files to anyone who asks (see the host-access row below). Also the fallback for the "save and close many tabs at once?" prompt (on by default) if the saved-tabs page itself can't be reached for some reason — normally that prompt is a modal on that page, not a notification.</td></tr>
+      <tr><td>Host access (<code>http(s)://*/*</code>, requested per-site)</td><td>Only requested for the specific server/API host you configure as your sync destination (e.g. your own domain, <code>api.github.com</code>, or <code>api.jsonbin.io</code>) — used solely to read and write your synced data there. For a self-hosted server only, TabbySync also checks — when you click "Check it works", and once after each update — that your server does not give your data away: it asks your server, with no access code and no cookies, for the <code>INSTALL.txt</code> and <code>data/</code> files next to your <code>tabbysync.php</code>, the way a stranger would. Nothing is sent but those requests, no other site is contacted, and the answer stays in your browser.</td></tr>
     </table>
     <p>TabbySync does not read your browsing history, passwords, form data, or the
     content of pages you visit, and does not request permissions beyond what's listed
