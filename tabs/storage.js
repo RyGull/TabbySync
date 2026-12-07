@@ -285,7 +285,24 @@
   // ---- encryption (AES-256-GCM, key from passphrase via PBKDF2) ------------
   // The passphrase never leaves the device. Each saved file carries its own
   // random salt + IV, so any device that knows the passphrase can decrypt it.
-  var PBKDF2_ITERS = 200000;
+  // What this version writes, per OWASP's current figure for
+  // PBKDF2-HMAC-SHA256. Safe to raise on its own: every envelope records its
+  // own `iter`, and every released reader derives with that, not with this.
+  var PBKDF2_ITERS = 600000;
+  // What a reader accepts from a file's `iter` — the file comes from the sync
+  // destination, so without a ceiling anyone who can write there can make
+  // every device spend minutes deriving a key. Same bounds as
+  // bookmarks/lib/crypto.js. Nothing TabbySync wrote is below 200,000.
+  var MIN_ITERS = 100000;
+  var MAX_ITERS = 2000000;
+  function checkedIters(iter) {
+    if (typeof iter === "number" && iter % 1 === 0 && iter >= MIN_ITERS && iter <= MAX_ITERS) return iter;
+    var e = new Error("This encrypted file asks for an unusual key setting (" + String(iter).slice(0, 20) +
+      " PBKDF2 rounds) and was not opened. TabbySync never writes that, so the file was not made by " +
+      "TabbySync or has been altered.");
+    e.code = "KDF_REFUSED";
+    throw e;
+  }
 
   function b64(bytes) {
     var s = "";
@@ -324,8 +341,11 @@
   }
 
   function decryptEnvelope(passphrase, env) {
+    var iters;
+    try { iters = env.iter === undefined ? 200000 : checkedIters(env.iter); }
+    catch (e) { return Promise.reject(e); }
     var salt = ub64(env.salt), iv = ub64(env.iv), ct = ub64(env.ct);
-    return deriveKey(passphrase, salt, env.iter || PBKDF2_ITERS).then(function (key) {
+    return deriveKey(passphrase, salt, iters).then(function (key) {
       return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
     }).then(function (ptBuf) {
       return new TextDecoder().decode(ptBuf);
@@ -438,7 +458,7 @@
         return decryptEnvelope(settings.passphrase, obj)
           .then(function (json) { return { state: parse(json), etag: etag, encrypted: true }; })
           .catch(function (err) {
-            if (err && err.needPass) throw err;
+            if (err && (err.needPass || err.code === "KDF_REFUSED")) throw err;
             var e2 = new Error("Wrong passphrase — could not decrypt the synced list.");
             e2.badPass = true; throw e2;
           });
@@ -829,7 +849,7 @@
       return decryptEnvelope(settings.passphrase, obj)
         .then(function (json) { return importFromJSON(state, json); })
         .catch(function (err) {
-          if (err && /passphrase/i.test(err.message)) throw err;
+          if (err && (err.code === "KDF_REFUSED" || /passphrase/i.test(err.message))) throw err;
           throw new Error("Wrong passphrase for this backup.");
         });
     }
@@ -899,7 +919,7 @@
       return decryptEnvelope(passphrase, obj)
         .then(function (json) { return importMergeText(state, json); })
         .catch(function (e) {
-          if (e && /passphrase|encrypted/i.test(e.message)) throw e;
+          if (e && (e.code === "KDF_REFUSED" || /passphrase|encrypted/i.test(e.message))) throw e;
           throw new Error("Wrong passphrase for this backup.");
         });
     }

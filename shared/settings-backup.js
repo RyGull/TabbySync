@@ -183,9 +183,13 @@ export async function parseSettingsBackup(text, passphrase = '') {
     let plain;
     try {
       plain = await decryptJSON(body, passphrase);
-    } catch {
-      // decryptJSON throws when AES-GCM fails its tag check, which is exactly
-      // the signal wanted — say so in words someone can act on.
+    } catch (err) {
+      // A file asking for an out-of-range key setting is refused before any
+      // passphrase is tried — "wrong passphrase" would send someone retyping
+      // a correct one.
+      if (err && err.code === 'KDF_REFUSED') throw err;
+      // Otherwise decryptJSON threw because AES-GCM failed its tag check,
+      // which is exactly the signal wanted — say so in words someone can act on.
       const e = new Error('That passphrase does not open this backup.');
       e.code = 'BAD_PASSPHRASE';
       throw e;

@@ -130,7 +130,9 @@ export async function parseBackup(text, passphrase = '') {
     let plain;
     try {
       plain = await decryptJSON(body, passphrase);
-    } catch {
+    } catch (err) {
+      // Refused before any passphrase was tried; "wrong passphrase" would be a lie.
+      if (err && err.code === 'KDF_REFUSED') throw err;
       const e = new Error('That passphrase does not open this backup.');
       e.code = 'BAD_PASSPHRASE';
       throw e;

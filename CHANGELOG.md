@@ -45,6 +45,16 @@ Control Panel.
   do) and serves your synced files to anyone, you get a warning saying what
   to do. Nothing goes anywhere except to the server you configured, and the
   privacy policy's host-access and notifications entries now say so.
+- **Stronger password lock for saved tab lists, and a ceiling on what a file
+  can ask for.** Tab lists are now encrypted with 600,000 PBKDF2 rounds
+  (was 200,000), the current OWASP figure; older files still open, and
+  devices that haven't updated yet can read the new ones. Every encrypted
+  file now has its round count checked before a key is derived: a synced
+  file asking for billions of rounds — which would freeze the browser's
+  background worker — is refused, with an error that says so instead of
+  "wrong passphrase". Bookmarks and settings backups learn to read a round
+  count here but keep writing 200,000 for one more release, because versions
+  before this one can't read anything else.
 
 ## 1.6.18 — 2026-09-20
 
