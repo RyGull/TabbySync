@@ -1592,7 +1592,6 @@ function initWizard() {
     // The question is answered by its own two buttons; a Next there would
     // skip it without an answer.
     $('wizardNext').hidden = steps[stepIndex] === QUESTION;
-    document.querySelector('.wizardHint-next').style.visibility = steps[stepIndex] === QUESTION ? 'hidden' : '';
     // Set here rather than when the question is answered: saving the
     // connection in between redraws the lock card from storage.
     if (steps[stepIndex] === 'encCard' && suggestLock && !savedPassphrase && !$('enc-pass').value) {

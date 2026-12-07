@@ -311,7 +311,6 @@ dialog.guide::backdrop { background:rgba(10,13,18,.55); }
    normal page — this only controls which single step-card is visible and
    adds the Back/Next bar below, so there is exactly one place that knows how
    to save a provider or a password, not two. */
-body.wizard-mode { padding-bottom:64px; }
 /* One step at a time: no section list, no section headings, and of the cards
    in the sections only the setup steps (.wiz-step), which initWizard() shows
    one by one through their own hidden attribute. */
@@ -328,23 +327,17 @@ body.wizard-mode .change .change-body { display:block; }
 body:not(.wizard-mode) #whatCard, body:not(.wizard-mode) .step-n { display:none; }
 .what-slot .card.engine { margin:0 0 10px; }
 .wizardNav {
-  position:fixed; left:0; right:0; bottom:0; z-index:40;
-  display:flex; align-items:center; gap:16px;
-  padding:12px 20px; background:var(--panel); border-top:1px solid var(--line);
+  position:sticky; bottom:12px; z-index:40; margin:0 0 16px;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px;
+  padding:12px 16px; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.12);
 }
-.wizardStepLabel { font-size:13px; font-weight:700; color:var(--muted); }
-.wizardBtns { display:flex; gap:8px; margin-left:auto; }
-
-/* Curved "look here" arrows above the bar, pointing down at the step count
-   and at Next — the two things worth noticing here on a first visit. One
-   shape, mirrored for the right side rather than a second path to keep in
-   sync with it. */
-.wizardHint { position:absolute; bottom:100%; width:52px; height:60px; pointer-events:none; }
-.wizardHint-step { left:14px; }
-.wizardHint-next { right:14px; transform:scaleX(-1); }
-.wizardHint .hint-arc, .wizardHint .hint-head {
-  stroke:var(--err); stroke-width:7; stroke-linecap:round; stroke-linejoin:round;
-}
+/* Fixed columns, so Next stays at the right edge on the first step too,
+   where there is no Back. */
+.wizardNav #wizardBack { grid-column:1; justify-self:start; }
+.wizardStepLabel { grid-column:2; font-size:14px; font-weight:700; color:var(--muted); }
+.wizardNav #wizardNext { grid-column:3; justify-self:end; }
+.wizardNav .btn { font-size:15.5px; padding:11px 24px; min-width:128px; }
 .card.wizard-done h2 .ic { background:var(--gold-glow); }
 
 /* The wizard's Finish moment: a brief confetti burst across the whole page.

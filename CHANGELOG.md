@@ -64,6 +64,9 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
   - The field for the name shared between computers is called "Profile
     name" everywhere, including `INSTALL.txt`, instead of also "sync name"
     and "group name". `INSTALL.txt` also uses the buttons' real names now.
+  - Back and Next are full-size buttons right under the guided-setup card,
+    at its left and right edges, and stay on screen on tall steps. The small
+    red arrows at the bottom of the window are gone.
 - **Sync errors in plain words, and no notifications for being offline.**
   - With the internet off, a sync said "Failed to fetch" (Chrome) or
     "NetworkError when attempting to fetch resource." (Firefox). It now says

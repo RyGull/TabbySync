@@ -130,3 +130,13 @@ test('a second computer can skip making the server file, without carrying a new 
   // And the code can be read off the computer that already works.
   assert.match(html, /id="srv-token-show" type="button" aria-pressed="false"/);
 });
+
+test('guided setup Back and Next sit on the card, not tiny arrows at the bottom of the window', () => {
+  // Inside <main>, so the bar is as wide as the card and right under it.
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.match(main, /<div class="wizardNav" id="wizardNav" hidden>\s*<button class="btn outline" id="wizardBack"[^>]*>[^<]*Back<\/button>\s*<span class="wizardStepLabel" id="wizardStepLabel">[^<]*<\/span>\s*<button class="btn primary" id="wizardNext"/);
+  assert.doesNotMatch(html + js, /wizardHint/);
+  const css = read('options.css');
+  assert.match(css, /\.wizardNav \{[^}]*position:sticky;[^}]*grid-template-columns:1fr auto 1fr;/);
+  assert.doesNotMatch(css, /wizardHint|body\.wizard-mode\s*\{\s*padding-bottom/);
+});
