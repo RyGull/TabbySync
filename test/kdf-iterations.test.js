@@ -7,7 +7,7 @@
 // Writing: tabs files go to 600,000 now, because every released tabs reader
 // derives with the envelope's own `iter`. Bookmark files and settings backups
 // stay at 200,000 in the v:1 format for one more release: readers before
-// 1.6.19 ignore `iter`, so a 600,000 file would read as "wrong passphrase" on
+// 1.7.0 ignore `iter`, so a 600,000 file would read as "wrong passphrase" on
 // any device that hasn't updated yet. This release teaches them to read it.
 //
 // Reading: `iter` comes from the file, and the file comes from the sync
@@ -88,7 +88,7 @@ test('tabs: a planted round count reaches the user as itself, not as "wrong pass
 test('bookmarks: the writer stays on the v:1 format older devices can read (no iter, 200,000 rounds)', async () => {
   const env = await encryptJSON({ a: 1 }, PASS);
   assert.equal(env.v, 1);
-  assert.equal(env.iter, undefined, 'readers before 1.6.19 ignore iter — writing a higher count would lock them out');
+  assert.equal(env.iter, undefined, 'readers before 1.7.0 ignore iter — writing a higher count would lock them out');
   // ...and it really is 200,000: an envelope sealed at that count by hand opens the same way.
   const manual = { enc: true, v: 1, ...(await sealAt(200000, '{"a":1}')) };
   assert.deepEqual(await decryptJSON(manual, PASS), { a: 1 });

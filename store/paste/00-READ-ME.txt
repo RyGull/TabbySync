@@ -25,7 +25,7 @@ Reviewer" silently swallowed everything past character 3000:
 
   Notes to Reviewer (approval_notes)      3000   file 15 is 2912
   Developer Comments                      3000   file 16 is 1806
-  Release notes                           3000   file 13 is 809
+  Release notes                           3000   file 13 is 1384
   Summary (no URLs allowed in it)          250   file 02 is 124
   Description                            15000
   Privacy policy                        150000   file 14 is ~6455

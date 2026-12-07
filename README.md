@@ -49,14 +49,14 @@ below for how that works. Light mode shown; the dark files sit beside each one i
 | --- | --- |
 | <img src="docs/screenshots/web/popup-light.png" alt="TabbySync popup" width="240"> | <img src="docs/screenshots/web/tablist-light.png" alt="TabbySync tab list" width="420"> |
 
-| Options — server &amp; sync | Options — the two engines |
+| Settings — Sync | Settings — Tabs |
 | --- | --- |
-| <img src="docs/screenshots/web/options-light.png" alt="TabbySync options, server and sync" width="420"> | <img src="docs/screenshots/web/options-engines-light.png" alt="TabbySync options, bookmarks and tabs cards" width="420"> |
+| <img src="docs/screenshots/web/options-light.png" alt="TabbySync settings, the Sync section" width="420"> | <img src="docs/screenshots/web/options-engines-light.png" alt="TabbySync settings, the Tabs section" width="420"> |
 
 Guided setup — the same options page, one step at a time, opened by the
 popup's **Walk me through it** button on a fresh install:
 
-<img src="docs/screenshots/web/wizard-light.png" alt="TabbySync's guided setup wizard, step 1 of 4" width="420">
+<img src="docs/screenshots/web/wizard-light.png" alt="TabbySync's guided setup, choosing where your data lives, with Back and Next" width="420">
 
 ## Install
 
@@ -69,8 +69,9 @@ One click from whichever store your browser uses, and it auto-updates:
   [Firefox](#firefox) for why that is the floor.)
 
 Then click the TabbySync icon. On a fresh install the popup offers two ways
-in: **Walk me through it**, a guided setup that asks the same four Options
-questions one at a time with Back/Next, or **Set up manually** to open
+in: **Walk me through it**, a guided setup that asks whether you have your own
+website, then goes through the same settings one step at a time with Back and
+Next (a refresh keeps your place), or **Set up manually** to open
 **Options** and fill it in yourself. Either way you end up choosing the same
 thing — enable Bookmarks, Tabs, or both, and a destination.
 
@@ -149,11 +150,23 @@ passphrase above** so that third party only ever sees unreadable ciphertext.
 
 ## The password lock (optional, shared)
 
-Settings → step 3, **Lock it with a password**. One password encrypts **both**
+Settings → **Sync**, **Lock it with a password**. One password encrypts **both**
 tools with AES-256-GCM in your browser before anything is uploaded, so the
 stored files are unreadable even to whoever holds them. It never leaves your
 device — type the same one on every computer. **If you forget it, the data
 can't be recovered.**
+
+Adding another computer to a locked profile: the lock step says the server
+already holds a locked copy, and the password you type is checked against it.
+The right one joins and merges as a first sync, so nothing on either side is
+deleted. A wrong one is refused with nothing written, and the locked copy stays
+where it is. After three wrong tries it suggests reading the password (or
+saving a new one) on a computer that still syncs, and only then offers
+**Start fresh**, which replaces the locked copy with this browser's data under a new
+password and keeps the address, access code and profile name. It
+only runs once you type `REPLACE`. Turning the lock off is refused the same
+way on a computer whose password can't open the copy. The two-browser test
+for all of this is `npm run e2e:join`.
 
 ## Backing up your settings
 

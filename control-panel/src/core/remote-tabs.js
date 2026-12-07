@@ -13,6 +13,7 @@
 
 import { tabsCfg } from './cfg-map.js';
 import { withCapture, getVendored, loadVendored } from './provider-shim.js';
+import { inAppWords } from './lock-message.js';
 
 function ts() {
   return getVendored().TabbySync;
@@ -22,7 +23,7 @@ function ts() {
 export async function load(profile) {
   await loadVendored(); // idempotent — makes this module safe to use regardless of app startup order
   const cfg = tabsCfg(profile);
-  const { result: pulled, patch } = await withCapture(() => ts().pullRemote(cfg));
+  const { result: pulled, patch } = await inAppWords(() => withCapture(() => ts().pullRemote(cfg)), 'tab lists');
   return { state: pulled ? pulled.state : ts().emptyState(), empty: !pulled, patch };
 }
 
@@ -38,7 +39,7 @@ export async function save(profile, workingState, { retriesLeft = 1 } = {}) {
   await loadVendored();
   const T = ts();
   const cfg = tabsCfg(profile);
-  const { result: pulled, patch: pullPatch } = await withCapture(() => T.pullRemote(cfg));
+  const { result: pulled, patch: pullPatch } = await inAppWords(() => withCapture(() => T.pullRemote(cfg)), 'tab lists');
   const freshRemote = pulled ? pulled.state : null;
   const merged = T.mergeStates(workingState, freshRemote).state;
   try {

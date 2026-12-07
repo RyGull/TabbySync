@@ -129,8 +129,9 @@ require __DIR__ . '/includes/header.php';
         </div>
         <h3>One-file setup for your next computer</h3>
         <p>“Save settings and credentials” makes one encrypted file with your access
-          code, sync name and password lock already in it — restore it on step 1 of the
-          next computer's setup and there's nothing left to type by hand.</p>
+          code, sync name and password lock already in it — restore it where the next
+          computer's setup asks where your bookmarks should live, and there's nothing left
+          to type by hand.</p>
       </article>
     </div>
   </div>
@@ -166,12 +167,13 @@ require __DIR__ . '/includes/header.php';
           <strong>Walk me through it</strong>, or set it up yourself. The guided path asks the same
           questions as the full settings page, one screen at a time, with Back and Next — not a
           second, simplified setup to keep in step with the real one. Already set up somewhere else?
-          Step 1 also takes a settings backup and skips the rest.</p>
-        <p class="shot-note">Shown: step 1, before anything has been chosen yet.</p>
+          The same step takes a settings backup and skips the rest, and a second computer can skip
+          making the server file when it's already on your server.</p>
+        <p class="shot-note">Shown: choosing where your data lives, right after “Do you have your own website?”.</p>
       </div>
       <figure class="shot-figure">
         <img class="shot-light" src="/assets/img/screenshots/wizard-light.png" width="1280" height="800"
-             alt="TabbySync's guided setup wizard in light mode, showing step 1 with a Back and Next bar." loading="lazy" decoding="async">
+             alt="TabbySync's guided setup in light mode, choosing where your data lives, with Back and Next under the card." loading="lazy" decoding="async">
         <img class="shot-dark" src="/assets/img/screenshots/wizard-dark.png" width="1280" height="800"
              alt="The same guided setup wizard in dark mode." loading="lazy" decoding="async">
       </figure>
@@ -196,14 +198,15 @@ require __DIR__ . '/includes/header.php';
 
     <div class="shot-block">
       <div class="shot-copy">
-        <h3>Options — one destination, one token, one sync name</h3>
-        <p>Pick the sync method, paste the server URL and bearer token once, and both engines use
-          them. The self-hosting card generates the PHP file and its <code>.htaccess</code> guards
-          with a fresh token already in place.</p>
+        <h3>Settings — where it syncs, at a glance</h3>
+        <p>Where your data goes, its profile name and whether it's locked, with “Check it works”
+          one click away. One destination, one access code and one profile name serve both
+          bookmarks and tabs, and the self-hosting step makes the PHP file and its
+          <code>.htaccess</code> guards with a fresh access code already in place.</p>
       </div>
       <figure class="shot-figure">
         <img class="shot-light" src="/assets/img/screenshots/options-light.png" width="1280" height="800"
-             alt="TabbySync options in light mode, showing the shared server and sync settings." loading="lazy" decoding="async">
+             alt="TabbySync settings in light mode, showing the Sync section: where it syncs, the profile name and the password lock." loading="lazy" decoding="async">
         <img class="shot-dark" src="/assets/img/screenshots/options-dark.png" width="1280" height="800"
              alt="The same TabbySync options page in dark mode." loading="lazy" decoding="async">
       </figure>
@@ -213,14 +216,14 @@ require __DIR__ . '/includes/header.php';
       <div class="shot-copy">
         <h3>…and a switch for everything each engine does</h3>
         <p>Separate sync intervals, duplicate handling, reopening behaviour and backups — bookmarks
-          and tabs are configured independently, each behind “More options”, and either one can be
-          turned off entirely.</p>
+          and tabs are configured independently, each in its own section of the settings, and either
+          one can be turned off entirely.</p>
       </div>
       <figure class="shot-figure">
         <img class="shot-light" src="/assets/img/screenshots/options-engines-light.png" width="1280" height="800"
-             alt="The Bookmarks and Tabs cards in TabbySync options, light mode." loading="lazy" decoding="async">
+             alt="The Tabs section of TabbySync settings in light mode: one row per setting, with its switch or box on the right." loading="lazy" decoding="async">
         <img class="shot-dark" src="/assets/img/screenshots/options-engines-dark.png" width="1280" height="800"
-             alt="The same Bookmarks and Tabs option cards in dark mode." loading="lazy" decoding="async">
+             alt="The same Tabs settings in dark mode." loading="lazy" decoding="async">
       </figure>
     </div>
   </div>
@@ -263,7 +266,9 @@ require __DIR__ . '/includes/header.php';
         <div>
           <h3>Turn on encryption (recommended)</h3>
           <p>One passphrase, entered once per device. If you forget it, encrypted data
-            can't be recovered — there's no reset, by design.</p>
+            can't be recovered — there's no reset, by design. A new computer's password is
+            checked against the locked copy, so a wrong one can't overwrite it; if nobody has
+            it any more, “Start fresh” replaces it and keeps the rest of your setup.</p>
         </div>
       </li>
     </ol>

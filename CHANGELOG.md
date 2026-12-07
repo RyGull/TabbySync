@@ -6,7 +6,7 @@ can see it belongs in this file.
 
 Versions before 1.3.0 predate this changelog; their history is in the git log.
 
-## 1.6.19 — 2026-12-07
+## 1.7.0 — 2026-12-07
 
 - **Fixed: joining a second computer to a locked profile could empty it.**
   Saving the password lock on a new computer wrote that computer's own
@@ -202,6 +202,12 @@ Control Panel.
   - Control Panel build: electron-builder 26, which clears the critical and
     most high-severity advisories in the build tooling. None of them shipped
     inside the app.
+- **Control Panel 1.7.2** ships the Control Panel changes above, and is
+  built on this release's sync engine. A profile whose bookmarks or tab
+  lists are locked with a password it doesn't have now says so in the app's
+  own words ("add it as the profile's encryption passphrase") instead of
+  pointing at the extension's settings page. Like before, the app never
+  writes to a copy it couldn't read.
 
 ## 1.6.18 — 2026-09-20
 

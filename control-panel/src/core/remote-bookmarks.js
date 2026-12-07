@@ -9,6 +9,7 @@ import { threeWayMerge } from '../../vendor/bookmarks-lib/merge.js';
 import { emptyTree, stats } from '../../vendor/bookmarks-lib/tree.js';
 import { bookmarksCfg } from './cfg-map.js';
 import { withCapture, loadVendored } from './provider-shim.js';
+import { inAppWords } from './lock-message.js';
 
 /**
  * The safety brake, verbatim from bookmarks/lib/engine.js (deletionLooksWrong /
@@ -34,7 +35,7 @@ export function deletionLooksWrong(localCount, mergedCount) {
 export async function load(profile) {
   await loadVendored(); // idempotent — makes this module safe to use regardless of app startup order
   const cfg = bookmarksCfg(profile);
-  const { result: remote, patch } = await withCapture(() => getRemote(cfg));
+  const { result: remote, patch } = await inAppWords(() => withCapture(() => getRemote(cfg)), 'bookmarks');
   return { tree: remote || emptyTree(), empty: !remote, patch };
 }
 
@@ -64,7 +65,7 @@ export async function load(profile) {
 export async function save(profile, workingTree, baseTree, { allowLargeDeletion = false } = {}) {
   await loadVendored();
   const cfg = bookmarksCfg(profile);
-  const { result: freshRemote, patch: pullPatch } = await withCapture(() => getRemote(cfg));
+  const { result: freshRemote, patch: pullPatch } = await inAppWords(() => withCapture(() => getRemote(cfg)), 'bookmarks');
   const usableBase = freshRemote ? (baseTree || null) : null;
   const merged = threeWayMerge(usableBase, workingTree, freshRemote || emptyTree());
 

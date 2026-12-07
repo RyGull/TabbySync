@@ -1,6 +1,6 @@
 TabbySync — Privacy Policy
 
-Last updated: September 6, 2026
+Last updated: December 7, 2026
 
 TabbySync syncs your bookmarks and your saved tab lists between your own computers, using a destination you choose and control: your own self-hosted server, a private GitHub gist, or a JSONBin.io bin.
 
@@ -25,7 +25,7 @@ Firefox lists "bookmarks" and "browsing activity" under wording like "Share book
 
 WHERE YOUR DATA IS STORED
 
-On your device: your data and settings live in the browser's extension storage. This never leaves your device unless you turn sync on. Settings can also write a backup copy to your downloads folder; unless you choose the password-protected backup, that file is readable JSON on your disk.
+On your device: your data and settings live in the browser's extension storage. This never leaves your device unless you turn sync on. Settings → Backups can also write a copy to your downloads folder; unless you set a password for backup files, that file is plain readable HTML or JSON on your disk.
 
 At your sync destination, sent directly from your browser:
 
@@ -39,9 +39,11 @@ ENCRYPTION
 
 You can set an optional password. When set, your data is encrypted on your device with AES-256-GCM before it is ever sent, so the destination only ever holds ciphertext. The passphrase is never transmitted and is stored only on your device. If you forget it, encrypted data cannot be recovered — there is no reset.
 
+When you type the password on another computer, TabbySync checks it by reading the locked copy from your sync destination and decrypting it on that computer; the password still never leaves it. If no computer has the password any more, Start fresh replaces the locked copy on your destination with that browser's bookmarks and tab lists, after you type REPLACE. On GitHub the replaced version stays in the gist's revision history, still locked with the old password, under GitHub's control; deleting the gist (Settings → Advanced) removes it.
+
 DELETING YOUR DATA
 
-Settings → Advanced and delete options removes synced data from the destination you configured. Each button asks you to type DELETE and confirm again. A per-provider button deletes the files TabbySync created there and clears that provider's saved URL, token and passphrase from this browser; a reset button attempts the same for every provider ever configured and wipes every TabbySync setting back to a fresh install. This does not touch the actual bookmarks or tabs in your browser, and does not uninstall the extension. TabbySync can only ask a provider to delete; GitHub and JSONBin.io may retain backups or logs under their own retention policies, and your own server keeps whatever your own backups keep.
+Settings → Advanced removes synced data from the destination you configured. Each button asks you to type DELETE and confirm again. A per-provider button deletes the files TabbySync created there and clears that provider's saved URL, token and passphrase from this browser; a reset button attempts the same for every provider ever configured and wipes every TabbySync setting back to a fresh install. This does not touch the actual bookmarks or tabs in your browser, and does not uninstall the extension. TabbySync can only ask a provider to delete; GitHub and JSONBin.io may retain backups or logs under their own retention policies, and your own server keeps whatever your own backups keep.
 
 WHAT THE DEVELOPER DOES AND DOES NOT DO
 
@@ -50,8 +52,9 @@ WHAT THE DEVELOPER DOES AND DOES NOT DO
 - Does not sell, rent or share your data, and does not use it for advertising or for anything unrelated to syncing.
 - Has no visibility into, and no access to, the contents of your server, your gist, or your bin.
 
-FEEDBACK AND DONATIONS (optional, separate from syncing)
-The popup has two optional buttons that do nothing unless you click them. Feedback opens your own email program with a blank message addressed to contact [at] tabbysync [dot] com and a subject line naming the version — no bookmarks, tabs, settings, tokens or identifiers are filled in, and your own mail client sends it. Donate opens a PayPal page in a new tab; no payment information is processed, seen or stored by TabbySync.
+FEEDBACK, DONATIONS AND THE HOME LINK (optional, separate from syncing)
+
+The popup has a few optional links and buttons that do nothing unless you click them. Feedback opens your own email program with a blank message addressed to contact [at] tabbysync [dot] com and a subject line naming the version — no bookmarks, tabs, settings, tokens or identifiers are filled in, and your own mail client sends it. Donate opens a PayPal page in a new tab; no payment information is processed, seen or stored by TabbySync. Home, in the popup's footer, opens tabbysync.com in a new tab — an ordinary page load, with nothing about your setup, bookmarks or tabs sent along.
 
 TabbySync never contacts a server operated by its developer — not for feedback, not for updates, not for licence checks, not for anything. The only servers it connects to are the sync destination you configure and, if you choose one of the no-server options, GitHub or JSONBin.io.
 

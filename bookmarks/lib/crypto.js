@@ -8,7 +8,7 @@
 
 // What this version WRITES. Deliberately still 200,000 here while tabs/
 // storage.js writes 600,000: every released tabs reader honours the
-// envelope's `iter`, but bookmark readers before 1.6.19 (and the Control
+// envelope's `iter`, but bookmark readers before 1.7.0 (and the Control
 // Panel's copy of this file before its next release) ignore it and always
 // derive with 200,000 — so a file written at 600,000 would read as "wrong
 // passphrase" on any device that hasn't updated yet. This version reads `iter`;

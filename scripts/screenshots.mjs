@@ -158,7 +158,10 @@ const PAGES = [
   // Guided setup only makes sense to show unconfigured — see capture()'s
   // handling of `unconfigured`, which clears storage for this one page and
   // restores it afterward so the pages after it in the loop stay seeded.
-  { name: 'wizard', page: 'options.html?wizard=1', viewport: { width: 1280, height: 800 }, unconfigured: true },
+  // Past the opening question ("Do you have your own website?" → Yes): the
+  // step after it shows the Back/Next bar and the restore-a-backup link, which
+  // the question itself has neither of.
+  { name: 'wizard', page: 'options.html?wizard=1', viewport: { width: 1280, height: 800 }, unconfigured: true, click: '#hostYes' },
 ];
 
 // ---- 1. capture ------------------------------------------------------------
@@ -211,6 +214,10 @@ async function capture() {
       await page.waitForLoadState('networkidle').catch(() => {});
       if (!s.unconfigured) await page.evaluate(async (d) => { await chrome.storage.local.set(d); }, settled);
       await page.waitForTimeout(1200);
+      if (s.click) {
+        await page.click(s.click);
+        await page.waitForTimeout(400);
+      }
 
       if (s.scrollTo) {
         await page.evaluate((sel) => {

@@ -201,6 +201,13 @@
     ciphertext. The passphrase itself is never transmitted anywhere and is stored only
     on your device. If you forget it, encrypted data cannot be recovered — there is no
     reset.</p>
+    <p>When you type the password on another computer, TabbySync checks it by reading the
+    locked copy from your sync destination and decrypting it on that computer; the password
+    still never leaves it. If no computer has the password any more, <strong>Start
+    fresh</strong> replaces the locked copy on your destination with that browser's
+    bookmarks and tab lists, after you type <code>REPLACE</code>. On GitHub the replaced
+    version stays in the gist's revision history, still locked with the old password, under
+    GitHub's control; deleting the gist (Settings → <strong>Advanced</strong>) removes it.</p>
 
     <h2>What TabbySync's developer does — and does not — do</h2>
     <ul>

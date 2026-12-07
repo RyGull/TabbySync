@@ -2,7 +2,7 @@
 // Personal, non-commercial use only. No redistribution. See LICENSE.
 
 // server-exposure.test.js — spotting a self-hosted folder that gives away its
-// access code (an INSTALL.txt from a bundle before 1.6.19) or its data (a web
+// access code (an INSTALL.txt from a bundle before 1.7.0) or its data (a web
 // server that ignores .htaccess). It must only ever report what it can prove:
 // telling someone to rotate their token because their host answers every
 // missing file with a 200 page would be its own kind of harm.

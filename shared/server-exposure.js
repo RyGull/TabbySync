@@ -6,7 +6,7 @@
 //
 // Two ways it can, both outside anything a new bundle can fix on its own:
 //
-//   * INSTALL.txt. Bundles before 1.6.19 wrote the access code into it, and
+//   * INSTALL.txt. Bundles before 1.7.0 wrote the access code into it, and
 //     it is uploaded into the same web folder as the script, where nothing
 //     stopped the server handing it out. Everyone who uploaded one of those
 //     is still serving their token until they delete the file — a fresh

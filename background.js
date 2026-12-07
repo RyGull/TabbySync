@@ -23,7 +23,7 @@ import './tabs/background-core.js';
 import './bookmarks/background-core.js';
 
 // After an update, look once at the saved self-hosted server the way a
-// stranger would: bundles before 1.6.19 wrote the access code into an
+// stranger would: bundles before 1.7.0 wrote the access code into an
 // INSTALL.txt the web server hands out, and a fresh bundle only helps people
 // who download one. See shared/server-exposure.js. Registered here, at the top
 // level, so the worker sees the event that woke it.
