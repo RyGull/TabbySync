@@ -452,13 +452,13 @@
   }
   function offlineError(cfg) {
     return transientError("OFFLINE", looksOffline()
-      ? "You're offline. TabbySync will sync again by itself once you're back online."
+      ? "You're offline. TabbySync will sync again once you're back online."
       : "Couldn't reach " + placeOf(cfg) + ". Check your internet connection — TabbySync will try again by itself.");
   }
   function notDataError(cfg) {
-    return transientError("NOT_DATA", "Got a web page back instead of your synced data. That usually means the " +
-      "internet connection is down, the Wi-Fi is asking you to sign in, or " + placeOf(cfg) + " is having " +
-      "problems. Nothing was changed — TabbySync will try again by itself.");
+    return transientError("NOT_DATA", "Got a web page instead of your synced data. Usually the Wi-Fi wants you " +
+      "to sign in, the internet is down, or " + placeOf(cfg) + " is having problems. Nothing was changed; " +
+      "TabbySync will try again.");
   }
   // A SyntaxError here can only come from res.json() on a reply that wasn't
   // JSON (GitHub's and JSONBin's APIs always answer in JSON), which is the

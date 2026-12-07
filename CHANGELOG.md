@@ -12,6 +12,14 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
   every list, or one list from its ⋯ menu) saves a `.json` file to your
   downloads, or `.enc.json` when it's locked with your password. "Restore
   from a backup…" opens one. Copying the text and pasting it in still works.
+- **The popup's buttons are always shown.** Save Tabs, My Tabs, Sync Tabs,
+  Sync Bookmarks and each card's on/off switch used to appear only while the
+  pointer was over a card, with nothing to say they were there, and a
+  touchscreen couldn't reach them at all. The switch is now in the card's
+  header and the buttons along its bottom. The popup still never scrolls:
+  if messages would make it taller than the 600px browsers allow, it leaves
+  out the Windows app card, then a card's "Saved" line and subtitle, then
+  the profile row, before shortening any message.
 - **Easier to get started.**
   - Installing TabbySync now opens the guided setup, with a tip on pinning
     its icon to the toolbar (both browsers hide new extensions behind a
@@ -51,7 +59,8 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
     squeezed into a narrow column. It's amber when it will fix itself, like
     being offline, and red when something needs a look. "Got it" hides it
     until there's a different problem, or a new one after a sync that
-    worked. The dot stays red until a sync works.
+    worked. The dot stays red until a sync works. When both cards have the
+    same problem, the tabs card says "Same problem as Bookmarks."
   - The tabs card's "Last sync" shows the last sync that worked. It used to
     show the last attempt, so a day offline read as "Last sync: just now".
 

@@ -110,7 +110,7 @@ test('when the browser knows it is offline, it says so', async () => {
   try {
     await withNetworkDown('Failed to fetch', async () => {
       await assert.rejects(() => P.get(CUSTOM, FILE),
-        { code: 'OFFLINE', message: "You're offline. TabbySync will sync again by itself once you're back online." });
+        { code: 'OFFLINE', message: "You're offline. TabbySync will sync again once you're back online." });
     });
   } finally { setOnline(true); }
 });
@@ -141,7 +141,7 @@ test('a web page instead of data is named for what it is, for every destination'
       const err = await P.get(cfg, FILE).then(() => null, (e) => e);
       assert.equal(err.code, 'NOT_DATA', place);
       assert.equal(err.transient, true);
-      assert.match(err.message, /^Got a web page back instead of your synced data\./);
+      assert.match(err.message, /^Got a web page instead of your synced data\./);
       assert.ok(err.message.includes(`or ${place} is having problems`), err.message);
       assert.doesNotMatch(err.message, /DOCTYPE|Unexpected token|not valid JSON/);
     });
@@ -296,18 +296,32 @@ test('tabs: a run of failures keeps its start time, and the last good sync is ke
   assert.ok(again.since > ok.okAt - 1, 'a failure after a good sync starts a new run');
 });
 
-test('the popup gives the message the card\'s width, with a "Got it"', async () => {
+test('the popup: buttons always shown, a message per card, never taller than the browser allows', async () => {
   const fs = await import('node:fs');
   const html = fs.readFileSync(new URL('../popup.html', import.meta.url), 'utf8');
   const js = fs.readFileSync(new URL('../popup.js', import.meta.url), 'utf8');
   for (const k of ['bm', 'tab']) {
-    // Outside .cardTop, so the hover panel can't cover the button.
-    assert.match(html, new RegExp(`</div>\\s*</div>\\s*<div class="notice" id="${k}ErrRow" role="status" hidden>[\\s\\S]*?id="${k}ErrOk"[\\s\\S]*?</div>\\s*</section>`));
-    assert.match(js, new RegExp(`await showMessage\\("${k}", s, `));
+    const card = html.slice(html.indexOf(`id="${k}Card"`), html.indexOf('</section>', html.indexOf(`id="${k}Card"`)));
+    // The switch is in the header, the buttons are plain content: nothing
+    // needs a hover to appear.
+    assert.match(card, new RegExp(`<span class="dot" id="${k}Dot"></span>\\s*<label class="sw"[^>]*>\\s*<input type="checkbox" id="${k}Enable" aria-label="`));
+    assert.match(card, new RegExp(`<div class="notice" id="${k}ErrRow" role="status" hidden>\\s*<p class="noticeText" id="${k}ErrText"><button class="noticeOk" id="${k}ErrOk"[\\s\\S]*?</p>\\s*</div>\\s*<div class="acts">`));
+    assert.match(card, new RegExp(`<div class="kv savedRow"><span>Saved</span><span class="v" id="${k}Count">`));
+    assert.match(js, new RegExp(`await setMessage\\("${k}", s, `));
   }
-  assert.match(html, /\.cardTop:hover \.cardReveal, \.cardTop:focus-within \.cardReveal/);
-  assert.doesNotMatch(html, /\.card:hover \.cardReveal/);
-  assert.match(js, /var key = String\(s\.lastErrorSince \|\| 0\) \+ "\|" \+ s\.lastError;/);
-  assert.match(js, /row\.classList\.toggle\("wait", !!s\.lastErrorTransient\);/);
+  assert.doesNotMatch(html, /cardReveal|cardTop|:hover \.cardBody/);
+  assert.match(js, /key: String\(s\.lastErrorSince \|\| 0\) \+ "\|" \+ s\.lastError/);
+  assert.match(js, /row\.classList\.toggle\("wait", m\.transient\);/);
+  assert.match(js, /var same = engine === "tab" && visible\.bm && visible\.bm\.text === m\.text;/);
   assert.match(js, /fmtStamp\(s\.lastOkAt \|\| \(s\.lastStatus === "ok" \? s\.lastAt : 0\)\)/);
+  // Both browsers cap a popup at 600px and scroll past it.
+  assert.match(js, /var POPUP_MAX = 590;/);
+  assert.match(html, /body\.squeezed \.cpPromo \{ display:none; \}/);
+  assert.match(html, /body\.tight \.card\.hasNotice \.savedRow, body\.tight \.card\.hasNotice \.card-h small \{ display:none; \}/);
+  assert.match(html, /body\.bare #footEl \{ display:none; \}/);
+  assert.match(html, /\.noticeText\.clamped \{ max-height:calc\(var\(--lines, 4\) \* 17px\); overflow:hidden;/);
+  // Order: advert, then card details, then profile row, then message text.
+  const fit = js.slice(js.indexOf('function fitPopup()'), js.indexOf('\n}\n', js.indexOf('function fitPopup()')));
+  const order = ['add("squeezed")', 'add("tight")', 'add("bare")', 'lines >= 1'].map((t) => fit.indexOf(t));
+  assert.ok(order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1])), String(order));
 });

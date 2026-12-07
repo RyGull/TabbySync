@@ -114,7 +114,7 @@
     .menuItem .ic { width:18px; text-align:center; font-size:13px; }
 
     .cardsWrap { position:relative; }
-    .cards { padding:2px 15px 6px; display:flex; flex-direction:column; gap:10px; }
+    .cards { padding:2px 15px 6px; display:flex; flex-direction:column; gap:8px; }
     /* Fresh-install state: the real cards blurred behind two setup buttons,
        rather than a text banner above them — the blur itself says "not
        ready yet" without a second sentence to that effect. */
@@ -138,30 +138,22 @@
     .card { border:1px solid var(--line); border-radius:11px; overflow:hidden; background:var(--panel); position:relative; }
     .card.bm { border-left:4px solid var(--bm); }
     .card.tab { border-left:4px solid var(--tab); }
-    .card.off { opacity:.55; }
-    .card-h { display:flex; align-items:center; gap:9px; padding:10px 12px 6px; }
+    .card-h { display:flex; align-items:center; gap:9px; padding:8px 12px 4px; }
 
-    /* Hover (or keyboard-focus) a card and its toggle + buttons float in over
-       a light blur — the same "blur what's behind, float a crisp card on
-       top" move .setupOverlay above already uses for the fresh-install
-       prompt, just scoped to one card and lighter. */
-    .cardTop { position:relative; }
-    .cardBody { transition:filter .16s ease, opacity .16s ease; }
-    .cardTop:hover .cardBody, .cardTop:focus-within .cardBody { filter:blur(3px); opacity:.45; }
-    .cardReveal { position:absolute; inset:5px; z-index:4; border-radius:9px; background:var(--bg);
-      border:1px solid var(--line); box-shadow:0 10px 24px rgba(20,20,25,.18);
-      display:flex; flex-direction:column; justify-content:center; gap:8px; padding:10px 12px;
-      opacity:0; pointer-events:none; transition:opacity .16s ease; }
-    .cardTop:hover .cardReveal, .cardTop:focus-within .cardReveal { opacity:1; pointer-events:auto; }
-    .revealRow { display:flex; align-items:center; gap:9px; }
-    .revealRow .revealLabel { font-size:11.5px; font-weight:600; color:var(--muted); }
-    .cardReveal .acts { padding:0; }
+    /* Each card's on/off switch sits in its header, and its buttons are
+       always shown along the bottom. They used to appear only while the
+       pointer was over the card, which nothing on screen hinted at, and
+       which a touchscreen can't do at all. */
+    .card-h .sw { margin-left:2px; }
+    /* Off: the numbers and buttons fade, the header with its switch doesn't,
+       so turning it back on never looks unavailable. */
+    .card.off .rows, .card.off .acts { opacity:.55; }
     /* Three buttons in the tabs card's row, versus one in the bookmarks
        card's — tighter gap/padding here only, so "Save Tabs"/"My Tabs"/
        "Sync Tabs" all fit on one line without shrinking the font. */
-    .card.tab .cardReveal { padding-left:9px; padding-right:9px; }
-    .card.tab .cardReveal .acts { gap:5px; }
-    .card.tab .cardReveal .acts button { padding:8px 6px; }
+    .card.tab .acts { gap:5px; padding-left:9px; padding-right:9px; }
+    .card.tab .acts button { padding:7px 6px; }
+    .card.bm .acts button { padding-top:7px; padding-bottom:7px; }
     .badge { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:15px; }
     .bm .badge { background:var(--bm-soft); }
     .tab .badge { background:var(--tab-soft); }
@@ -180,32 +172,46 @@
       background:#fff; border-radius:50%; transition:.15s; }
     .sw input:checked + .track::before { transform:translateX(14px); }
 
-    .rows { padding:2px 12px 4px; }
+    .rows { padding:0 12px 2px; }
 
     /* A sync message gets the card's full width, under the numbers and
-       outside the hover panel (which would cover its button). Amber for
+       just above the card's buttons. Amber for
        "offline / will try again", red for something that needs a look.
        "Got it" hides it until a different message, or a new failure after a
        sync that worked; the dot stays red until a sync works. */
-    .notice { margin:2px 8px 8px; padding:8px 10px; border-radius:8px; border:1px solid var(--err-line);
+    .notice { margin:2px 8px 4px; padding:6px 9px; border-radius:8px; border:1px solid var(--err-line);
       background:var(--err-bg); color:var(--err-fg); }
     .notice.wait { border-color:var(--wait-line); background:var(--wait-bg); color:var(--wait-fg); }
-    .noticeHead { display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; }
-    .noticeIcon { width:16px; height:16px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center;
-      font-size:11px; font-weight:800; line-height:1; background:currentColor; }
+    /* The title runs into the message ("Sync problem. …") with "Got it" on
+       the right of the first line: no row of its own for either, because
+       every line counts in a popup the browser caps at 600px. */
+    .noticeText { margin:0; font-size:12px; line-height:17px; font-weight:500; color:inherit; }
+    .noticeTitle { font-weight:700; }
+    .noticeIcon { display:inline-block; width:14px; height:14px; margin-right:5px; vertical-align:top;
+      margin-top:1.5px; border-radius:50%; font-size:10px; font-weight:800; line-height:14px; text-align:center;
+      background:currentColor; }
     .noticeIcon::before { content:"!"; color:var(--err-bg); }
     .notice.wait .noticeIcon::before { content:"↻"; color:var(--wait-bg); }
-    .noticeText { margin:4px 0 0; font-size:12px; line-height:1.45; font-weight:500; color:inherit; }
-    .noticeFoot { display:flex; justify-content:flex-end; margin-top:6px; }
-    .noticeOk { font:inherit; font-size:11.5px; font-weight:700; padding:3px 12px; border-radius:6px; cursor:pointer;
+    /* Set by fitPopup() in popup.js, only when the popup would otherwise be
+       taller than the browser allows, in this order: the Windows app card;
+       the "Saved" line and subtitle of a card that has a message; the
+       profile row; and only then lines of a message, the last one faded. */
+    body.squeezed .cpPromo { display:none; }
+    body.tight .card.hasNotice .savedRow, body.tight .card.hasNotice .card-h small { display:none; }
+    body.bare #footEl { display:none; }
+    .noticeText.clamped { max-height:calc(var(--lines, 4) * 17px); overflow:hidden;
+      -webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 17px), rgba(0,0,0,.25));
+      mask-image:linear-gradient(to bottom, #000 calc(100% - 17px), rgba(0,0,0,.25)); }
+    .noticeOk { float:right; margin:0 0 0 8px; height:17px; box-sizing:border-box; font:inherit; font-size:11.5px; font-weight:700;
+      line-height:15px; padding:0 9px; border-radius:6px; cursor:pointer;
       background:transparent; color:inherit; border:1px solid currentColor; }
     .noticeOk:hover { background:rgba(127,127,127,.12); }
     .noticeOk:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
-    .kv { display:flex; justify-content:space-between; gap:10px; padding:3px 0; font-size:12px; }
+    .kv { display:flex; justify-content:space-between; gap:10px; padding:2px 0; font-size:12px; }
     .kv span:first-child { color:var(--muted); }
     .kv .v { font-weight:600; text-align:right; word-break:break-word; }
     .kv .v.err { color:var(--err); font-weight:600; }
-    .acts { display:flex; gap:7px; padding:8px 12px 12px; flex-wrap:wrap; }
+    .acts { display:flex; gap:7px; padding:4px 12px 10px; flex-wrap:wrap; }
     button { border:0; border-radius:8px; padding:8px 11px; font-size:12.5px; font-weight:600; cursor:pointer;
       background:var(--bg); color:var(--text); border:1px solid var(--line); }
     button:hover:not(:disabled) { border-color:var(--muted); }
@@ -268,8 +274,7 @@
     .donate-bar + .donate-bar { border-left:1px solid var(--line); }
     .donate-bar:hover { background:var(--panel); }
     .donate-bar .chev { color:var(--muted); font-size:15px; }
-    /* The Windows app entry point — a card of its own in the gap the cards
-       leave above the footer now that their buttons only show on hover.
+    /* The Windows app entry point — a card of its own above the footer.
        Only ever shown on Windows — see shared/desktop-app.js. */
     .cpPromo { width:calc(100% - 30px); margin:0 15px 10px; border:1px solid var(--line);
       border-radius:11px; background:var(--panel); color:var(--text); display:flex;
@@ -338,69 +343,47 @@
     <div class="cards" id="cardsRow">
       <!-- Bookmarks -->
       <section class="card bm" id="bmCard">
-        <div class="cardTop">
-        <div class="cardBody">
-          <div class="card-h">
-            <span class="badge">📑</span>
-            <span class="title">Bookmarks<small id="bmSub">the same on every computer</small></span>
-            <span class="dot" id="bmDot"></span>
-          </div>
-          <div class="rows" id="bmRows">
-            <div class="kv"><span>Saved</span><span class="v" id="bmCount">—</span></div>
-            <div class="kv"><span>Last sync</span><span class="v" id="bmLast">—</span></div>
-          </div>
+        <div class="card-h">
+          <span class="badge">📑</span>
+          <span class="title">Bookmarks<small id="bmSub">the same on every computer</small></span>
+          <span class="dot" id="bmDot"></span>
+          <label class="sw" title="Turn bookmark sync on or off">
+            <input type="checkbox" id="bmEnable" aria-label="Bookmark sync"><span class="track"></span>
+          </label>
         </div>
-        <div class="cardReveal">
-          <div class="revealRow">
-            <label class="sw" title="Enable bookmark sync">
-              <input type="checkbox" id="bmEnable"><span class="track"></span>
-            </label>
-            <span class="revealLabel">Bookmark sync</span>
-          </div>
-          <div class="acts">
-            <button class="primary grow" id="bmSync">Sync Bookmarks</button>
-          </div>
-        </div>
+        <div class="rows" id="bmRows">
+          <div class="kv savedRow"><span>Saved</span><span class="v" id="bmCount">—</span></div>
+          <div class="kv"><span>Last sync</span><span class="v" id="bmLast">—</span></div>
         </div>
         <div class="notice" id="bmErrRow" role="status" hidden>
-          <div class="noticeHead"><span class="noticeIcon" aria-hidden="true"></span><span id="bmErrTitle">Sync problem</span></div>
-          <p class="noticeText" id="bmErr"></p>
-          <div class="noticeFoot"><button class="noticeOk" id="bmErrOk" type="button" aria-label="Got it — hide this bookmarks message">Got it</button></div>
+          <p class="noticeText" id="bmErrText"><button class="noticeOk" id="bmErrOk" type="button" aria-label="Got it — hide this bookmarks message">Got it</button><span class="noticeIcon" aria-hidden="true"></span><strong class="noticeTitle" id="bmErrTitle">Sync problem.</strong> <span id="bmErr"></span></p>
+        </div>
+        <div class="acts">
+          <button class="primary grow" id="bmSync">Sync Bookmarks</button>
         </div>
       </section>
 
       <!-- Tabs -->
       <section class="card tab" id="tabCard">
-        <div class="cardTop">
-        <div class="cardBody">
-          <div class="card-h">
-            <span class="badge">🗂️</span>
-            <span class="title">Tabs<small id="tabSub">save tabs, reopen anywhere</small></span>
-            <span class="dot" id="tabDot"></span>
-          </div>
-          <div class="rows" id="tabRows">
-            <div class="kv"><span>Saved</span><span class="v" id="tabCount">—</span></div>
-            <div class="kv"><span>Last sync</span><span class="v" id="tabLast">—</span></div>
-          </div>
+        <div class="card-h">
+          <span class="badge">🗂️</span>
+          <span class="title">Tabs<small id="tabSub">save tabs, reopen anywhere</small></span>
+          <span class="dot" id="tabDot"></span>
+          <label class="sw" title="Turn tab sync on or off">
+            <input type="checkbox" id="tabEnable" aria-label="Tab sync"><span class="track"></span>
+          </label>
         </div>
-        <div class="cardReveal">
-          <div class="revealRow">
-            <label class="sw" title="Enable tab sync">
-              <input type="checkbox" id="tabEnable"><span class="track"></span>
-            </label>
-            <span class="revealLabel">Tab sync</span>
-          </div>
-          <div class="acts">
-            <button class="primary grow" id="stashAllTabs">Save Tabs</button>
-            <button class="accent" id="tabOpen">My Tabs</button>
-            <button class="outline" id="tabSync">Sync Tabs</button>
-          </div>
-        </div>
+        <div class="rows" id="tabRows">
+          <div class="kv savedRow"><span>Saved</span><span class="v" id="tabCount">—</span></div>
+          <div class="kv"><span>Last sync</span><span class="v" id="tabLast">—</span></div>
         </div>
         <div class="notice" id="tabErrRow" role="status" hidden>
-          <div class="noticeHead"><span class="noticeIcon" aria-hidden="true"></span><span id="tabErrTitle">Sync problem</span></div>
-          <p class="noticeText" id="tabErr"></p>
-          <div class="noticeFoot"><button class="noticeOk" id="tabErrOk" type="button" aria-label="Got it — hide this tabs message">Got it</button></div>
+          <p class="noticeText" id="tabErrText"><button class="noticeOk" id="tabErrOk" type="button" aria-label="Got it — hide this tabs message">Got it</button><span class="noticeIcon" aria-hidden="true"></span><strong class="noticeTitle" id="tabErrTitle">Sync problem.</strong> <span id="tabErr"></span></p>
+        </div>
+        <div class="acts">
+          <button class="primary grow" id="stashAllTabs">Save Tabs</button>
+          <button class="accent" id="tabOpen">My Tabs</button>
+          <button class="outline" id="tabSync">Sync Tabs</button>
         </div>
       </section>
     </div>

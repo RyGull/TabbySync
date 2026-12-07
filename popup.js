@@ -45,27 +45,88 @@ try { $("ver").textContent = "v" + chrome.runtime.getManifest().version; } catch
 // "<when the failures began>|<message>", so a different message, or a new
 // failure after a sync that worked, shows again. The dot stays red either
 // way, until a sync works.
+//
+// Both cards are drawn together so that the usual case, both engines failing
+// for the same reason (offline), says it once: the tabs card then reads
+// "Same problem as Bookmarks." instead of repeating it.
 var DISMISSED_KEY = "sl.popup.dismissedErrors";
+var messageFor = { bm: null, tab: null }; // { text, transient, key } or null
 function readDismissed() {
   return chrome.storage.local.get(DISMISSED_KEY)
     .then(function (r) { return r[DISMISSED_KEY] || {}; })
     .catch(function () { return {}; });
 }
-async function showMessage(engine, s, show) {
-  var row = $(engine + "ErrRow");
-  if (!show) { row.hidden = true; return; }
-  var key = String(s.lastErrorSince || 0) + "|" + s.lastError;
-  if ((await readDismissed())[engine] === key) { row.hidden = true; return; }
-  row.classList.toggle("wait", !!s.lastErrorTransient);
-  $(engine + "ErrTitle").textContent = s.lastErrorTransient ? "Not synced right now" : "Sync problem";
-  $(engine + "Err").textContent = s.lastError;
-  $(engine + "ErrOk").onclick = async function () {
-    row.hidden = true;
-    var all = await readDismissed();
-    all[engine] = key;
-    await chrome.storage.local.set({ [DISMISSED_KEY]: all });
-  };
-  row.hidden = false;
+function setMessage(engine, s, show) {
+  messageFor[engine] = show
+    ? { text: s.lastError, transient: !!s.lastErrorTransient, key: String(s.lastErrorSince || 0) + "|" + s.lastError }
+    : null;
+  return renderMessages();
+}
+var renderQueue = Promise.resolve();
+function renderMessages() {
+  renderQueue = renderQueue.then(drawMessages, drawMessages);
+  return renderQueue;
+}
+async function drawMessages() {
+  var dismissed = await readDismissed();
+  var visible = {};
+  ["bm", "tab"].forEach(function (engine) {
+    var m = messageFor[engine];
+    visible[engine] = m && dismissed[engine] !== m.key ? m : null;
+  });
+  ["bm", "tab"].forEach(function (engine) {
+    var m = visible[engine];
+    var row = $(engine + "ErrRow");
+    $(engine + "Card").classList.toggle("hasNotice", !!m);
+    if (!m) { row.hidden = true; return; }
+    var same = engine === "tab" && visible.bm && visible.bm.text === m.text;
+    row.classList.toggle("wait", m.transient);
+    $(engine + "ErrTitle").textContent = m.transient ? "Will retry." : "Sync problem.";
+    $(engine + "Err").textContent = same ? "Same problem as Bookmarks." : m.text;
+    $(engine + "Err").title = same ? m.text : "";
+    $(engine + "ErrOk").onclick = async function () {
+      var all = await readDismissed();
+      all[engine] = m.key;
+      await chrome.storage.local.set({ [DISMISSED_KEY]: all });
+      renderMessages();
+    };
+    row.hidden = false;
+  });
+  fitPopup();
+}
+
+// ---- no scrolling ------------------------------------------------------------
+// Chrome and Firefox both cap a popup at 600px tall and scroll anything more.
+// Normally everything fits with room to spare; two long messages at once
+// would not. So after every redraw, if it's too tall: first leave out the
+// Windows app card (an advert, and the popup has something more important to
+// say); then the "Saved" line and subtitle of a card that has a message
+// ("Last sync" stays: it's what matters while something is wrong); then the
+// profile row; and only then shorten the messages a line at a time, which
+// takes a message far longer than any TabbySync writes. A shortened message
+// keeps its full text as a tooltip, and Options shows it in full.
+var POPUP_MAX = 590; // a little under 600, for rounding and borders
+function popupHeight() { return Math.ceil(document.documentElement.getBoundingClientRect().height); }
+function fitPopup() {
+  var body = document.body;
+  var texts = ["bm", "tab"].map(function (k) { return { p: $(k + "ErrText"), msg: $(k + "Err") }; });
+  body.classList.remove("squeezed", "tight", "bare");
+  texts.forEach(function (t) { t.p.style.removeProperty("--lines"); t.p.classList.remove("clamped"); t.p.title = ""; });
+  if ($("mainView").hidden || popupHeight() <= POPUP_MAX) return;
+  body.classList.add("squeezed");
+  if (popupHeight() <= POPUP_MAX) return;
+  body.classList.add("tight");
+  if (popupHeight() <= POPUP_MAX) return;
+  body.classList.add("bare");
+  for (var lines = 6; lines >= 1 && popupHeight() > POPUP_MAX; lines--) {
+    texts.forEach(function (t) {
+      if (t.p.closest("[hidden]")) return;
+      if (!t.p.classList.contains("clamped") && t.p.scrollHeight <= lines * 17) return; // already fits
+      t.p.classList.add("clamped");
+      t.p.style.setProperty("--lines", String(lines));
+      t.p.title = $(t.p.id.replace("ErrText", "ErrTitle")).textContent + " " + (t.msg.title || t.msg.textContent);
+    });
+  }
 }
 
 // ---- bookmarks -------------------------------------------------------------
@@ -83,7 +144,7 @@ async function refreshBookmarks() {
   var kind = !s.enabled ? "" : s.lastStatus === "ok" ? "ok" : s.lastStatus === "error" ? "err" : "";
   setDot($("bmDot"), kind);
   setDot($("menuBmDot"), kind);
-  await showMessage("bm", s, !!(s.enabled && s.lastError));
+  await setMessage("bm", s, !!(s.enabled && s.lastError));
   $("bmSync").disabled = !s.enabled || !s.configured;
   $("menuSyncBm").disabled = $("bmSync").disabled;
   return s;
@@ -107,7 +168,7 @@ async function refreshTabs() {
     : s.lastStatus === "error" ? "err" : "ok";
   setDot($("tabDot"), kind);
   setDot($("menuTabDot"), kind);
-  await showMessage("tab", s, !!(s.enabled && s.lastStatus === "error" && s.lastError));
+  await setMessage("tab", s, !!(s.enabled && s.lastStatus === "error" && s.lastError));
   $("stashAllTabs").disabled = !s.enabled;
   $("tabSync").disabled = !s.enabled || !s.configured;
   $("menuSaveTabs").disabled = $("stashAllTabs").disabled;
@@ -154,6 +215,7 @@ async function refreshBanner() {
 
 async function refreshAll() {
   await Promise.all([refreshBanner(), refreshBookmarks(), refreshTabs()]);
+  fitPopup();
 }
 
 // ---- wiring ----------------------------------------------------------------
@@ -222,8 +284,7 @@ $("tabSync").addEventListener("click", async function () {
 // ---- logo menu ---------------------------------------------------------
 //
 // The logo doubles as a menu trigger (see .logoBtn in the <style>), listing
-// the same actions the cards' own hover-reveal panels expose — people can
-// use either. Each item just proxies a click to its card's real button
+// the same actions as the cards' own buttons — people can use either. Each item just proxies a click to its card's real button
 // rather than duplicating the sync logic: a disabled proxied button quietly
 // no-ops (a disabled element never dispatches "click"), so there is nothing
 // extra to keep in sync beyond the disabled-state mirroring above.
@@ -259,6 +320,7 @@ function showView(view) {
   $("mainView").hidden = view !== "main";
   $("donateView").hidden = view !== "donate";
   $("deskView").hidden = view !== "desktop";
+  fitPopup();
 }
 $("donateOpen").addEventListener("click", function () { showView("donate"); });
 $("donateBack").addEventListener("click", function () { showView("main"); });
@@ -281,6 +343,7 @@ $("donateBack").addEventListener("click", function () { showView("main"); });
   $("deskPitch").textContent = app.PITCH;
   $("deskWhich").textContent = app.WHICH_RELEASE;
   $("deskOpen").hidden = false;
+  fitPopup();
 
   $("deskOpen").addEventListener("click", function () { showView("desktop"); });
   $("deskBack").addEventListener("click", function () { showView("main"); });

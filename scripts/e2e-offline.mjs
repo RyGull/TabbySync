@@ -110,8 +110,8 @@ const notice = () => page.evaluate(() => {
 });
 const reopen = async () => { await page.reload(); await page.waitForTimeout(700); return notice(); };
 let n = await reopen();
-check(n.shown && /^Got a web page back instead of your synced data\./.test(n.text), 'popup shows the message');
-check(n.wait && n.title === 'Not synced right now', 'in amber, as something that fixes itself');
+check(n.shown && /^Got a web page instead of your synced data\./.test(n.text), 'popup shows the message');
+check(n.wait && n.title === 'Will retry.', 'in amber, as something that fixes itself');
 check(n.width >= n.card - 20, `across the card's width (${Math.round(n.width)} of ${n.card}px)`);
 check(n.last === 'never', `"Last sync" is the last one that worked, not the last attempt (${n.last})`);
 await page.screenshot({ path: path.join(os.tmpdir(), 'tbs-offline-popup.png') });
@@ -126,7 +126,7 @@ check(!(await reopen()).shown, 'still hidden after another failed retry and reop
 githubAnswer = 503;
 await syncTabs();
 n = await reopen();
-check(n.shown && !n.wait && n.title === 'Sync problem' && /\(error 503\)/.test(n.text), `a new problem shows again, in red (${n.title})`);
+check(n.shown && !n.wait && n.title === 'Sync problem.' && /\(error 503\)/.test(n.text), `a new problem shows again, in red (${n.title})`);
 await page.click('#tabErrOk');
 
 // 9. After a sync that works, the same problem shows again
@@ -137,6 +137,26 @@ check(!n.shown && n.last !== 'never', `nothing shown after a good sync (last syn
 githubAnswer = 503;
 await syncTabs();
 check((await reopen()).shown, 'the same problem later on is shown again');
+
+// 10. Never taller than the browser allows (600px in Chrome and Firefox):
+// both cards with a long message, and the Windows app card on top.
+await sw.evaluate(() => chrome.storage.local.set({
+  'sl.bm.enabled': true, 'sl.bm.lastStatus': 'error', 'sl.bm.lastErrorSince': 5, 'sl.bm.lastErrorTransient': false,
+  'sl.bm.lastError': 'Sync stopped: this would have deleted 412 of your 430 bookmarks, leaving 18. Nothing was changed. ' +
+    'Open Options to keep your bookmarks or accept the deletion.',
+  'sl.popup.dismissedErrors': {},
+}));
+await page.setViewportSize({ width: 320, height: 1000 });
+await reopen();
+const fit = await page.evaluate(() => {
+  document.getElementById('deskOpen').hidden = false; // as on Windows
+  fitPopup();
+  const vis = (id) => { const e = document.getElementById(id); return !!e.offsetParent || getComputedStyle(e).display !== 'none' && !e.closest('[hidden]') && e.getClientRects().length > 0; };
+  return { h: Math.ceil(document.documentElement.getBoundingClientRect().height),
+    buttons: ['bmSync', 'stashAllTabs', 'tabOpen', 'tabSync', 'bmErrOk', 'tabErrOk'].every(vis) };
+});
+check(fit.h <= 600, `two messages and the Windows card still fit with no scrolling (${fit.h}px)`);
+check(fit.buttons, 'every button is on screen without hovering');
 
 await ctx.close();
 fs.rmSync(dir, { recursive: true, force: true });
