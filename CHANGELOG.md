@@ -34,7 +34,9 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
   browser's bookmarks and tab lists, locked with a new password or none,
   and keeps the address, access code and profile name. It warns that the
   old copy is gone for good, suggests a backup on any other computer first,
-  and only runs once `REPLACE` is typed.
+  and only runs once `REPLACE` is typed. On GitHub it says instead that the
+  old copy can still be found in the gist's revision history, though still
+  locked with the old password.
 - **A computer joining a copy it couldn't read keeps all its bookmarks.**
   Typing the password for a copy locked elsewhere — a changed password, or
   one that was started fresh — now merges like a first sync: everything on

@@ -72,10 +72,16 @@ test('Start fresh: behind REPLACE and matching passwords, keeps the connection',
   assert.ok(a > 0 && b > a && c > b);
   assert.match(dlg, /gone for good, even if you find the password later/);
   assert.match(dlg, /Your address, access code and profile name stay as they are\./);
+  // On GitHub it says where the old copy can still be found, and that it stays locked.
+  const open = js.slice(js.indexOf('async function openFresh('), js.indexOf('function closeFresh('));
+  assert.match(open, /if \(c\.provider === 'gist'\) \{[\s\S]*?revision history on github\.com[\s\S]*?stays locked with the old password/);
+  assert.match(open, /\} else \{\s*b\.textContent = 'There is no undo\.';/);
+  // Which only holds while the gist is edited in place, never deleted and remade.
+  assert.match(read('shared/providers.js'), /fetch\(GIST_API \+ "\/gists\/" \+ gistId, \{\s*method: "PATCH"/);
   assert.match(dlg, /id="fresh-go" type="button" disabled>/);
   assert.match(js, /\$\('fresh-go'\)\.disabled = !\(match && \$\('fresh-confirm'\)\.value\.trim\(\)\.toUpperCase\(\) === 'REPLACE'\);/);
   // Only the password changes; the address, access code and profile name are never written.
-  const fresh = js.slice(js.indexOf('async function startFresh('), js.indexOf('async function openFresh('));
+  const fresh = js.slice(js.indexOf('async function startFresh('), js.indexOf('const FRESH_KEEPS = {'));
   assert.match(fresh, /await SL\.setConfig\(\{ passphrase: newPass, provider: c\.provider \}\);/);
   assert.doesNotMatch(fresh, /token|syncName|serverUrl/);
 });

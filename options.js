@@ -967,12 +967,33 @@ async function startFresh(newPass) {
   if (failed.length) throw new Error(`The new password is saved, but ${failed.join('; ')}. Try Start fresh again.`);
 }
 
+// What Start fresh leaves alone, in each destination's own words.
+const FRESH_KEEPS = {
+  custom: 'Your address, access code and profile name stay as they are.',
+  gist: 'Your GitHub token, gist and profile name stay as they are.',
+  jsonbin: 'Your JSONBin key and bins stay as they are.',
+};
 async function openFresh() {
   const c = await SL.getConfig();
   const words = lockEngines(c).map((e) => ENGINE_WORD[e]);
   $('fresh-what').textContent = words.length ? words.join(' and ') : 'bookmarks and tab lists';
   $('fresh-where').textContent = DEST_NAME[c.provider] || DEST_NAME.custom;
   $('fresh-profile').textContent = c.syncName ? ` for the profile “${c.syncName}”` : '';
+  // GitHub keeps every earlier version of a gist (TabbySync edits it, never
+  // remakes it), so there it isn't quite gone — but the old version is still
+  // locked with the old password. Elsewhere, nothing keeps it.
+  $('fresh-lead').textContent = c.provider === 'gist' ? 'This replaces' : 'This permanently replaces';
+  $('fresh-keep').textContent = FRESH_KEEPS[c.provider] || FRESH_KEEPS.custom;
+  const b = document.createElement('b');
+  if (c.provider === 'gist') {
+    b.textContent = "TabbySync can't undo this.";
+    $('fresh-loss').replaceChildren(b, ' GitHub keeps earlier versions of the gist, so the old copy can still be ' +
+      "found by hand in its revision history on github.com — but it stays locked with the old password, so it's " +
+      'only any use if you find that password later.');
+  } else {
+    b.textContent = 'There is no undo.';
+    $('fresh-loss').replaceChildren("What's there now will be gone for good, even if you find the password later. ", b);
+  }
   ['fresh-pass', 'fresh-pass2', 'fresh-confirm'].forEach((id) => { $(id).value = ''; });
   $('fresh-status').textContent = '';
   freshReady();
@@ -989,8 +1010,9 @@ function closeFresh() {
 function freshReady() {
   const pass = $('fresh-pass').value;
   const match = pass === $('fresh-pass2').value;
-  const advice = !pass && LOCK_ADVICE[currentProvider()];
-  $('fresh-nolock').textContent = advice ? 'Without a password: ' + advice : '';
+  const reader = { gist: 'GitHub', jsonbin: 'the storage service' }[currentProvider()];
+  const advice = !pass && reader && `Without a password, ${reader} can read your bookmarks and tabs.`;
+  $('fresh-nolock').textContent = advice || '';
   $('fresh-nolock').hidden = !advice;
   $('fresh-go').disabled = !(match && $('fresh-confirm').value.trim().toUpperCase() === 'REPLACE');
   status('fresh-status', pass && $('fresh-pass2').value && !match ? "The two passwords don't match." : '', 'bad');
