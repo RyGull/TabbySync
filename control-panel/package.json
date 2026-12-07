@@ -22,13 +22,13 @@
     "dist:win:dir": "electron-builder --win --dir --publish never"
   },
   "dependencies": {
-    "electron-updater": "6.8.9"
+    "electron-updater": "6.8.11"
   },
   "devDependencies": {
-    "electron": "^44.0.0",
+    "electron": "^44.12.1",
+    "electron-builder": "^25.0.0",
     "node-addon-api": "^8.0.0",
     "node-gyp": "^13.0.2",
-    "electron-builder": "^25.0.0",
     "png-to-ico": "^3.0.1"
   },
   "build": {
