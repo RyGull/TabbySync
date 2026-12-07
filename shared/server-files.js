@@ -189,14 +189,31 @@
 "</IfModule>\n" +
 "\n" +
 "# Block direct web access to the stored data (also guarded inside data/).\n" +
-"RedirectMatch 403 (?i)/data/.*\\.json$\n";
+"RedirectMatch 403 (?i)/data/.*\\.json$\n" +
+"\n" +
+"# This folder serves exactly one thing: tabbysync.php. INSTALL.txt, and any\n" +
+"# notes or backups you drop in here later, stay private.\n" +
+"<FilesMatch \"(?i)\\.(txt|md|zip|bak|old|orig|log|json)$\">\n" +
+"    <IfModule mod_authz_core.c>\n" +
+"        Require all denied\n" +
+"    </IfModule>\n" +
+"    <IfModule !mod_authz_core.c>\n" +
+"        Order allow,deny\n" +
+"        Deny from all\n" +
+"    </IfModule>\n" +
+"</FilesMatch>\n";
   }
 
   function dataHtaccess() {
     return "Require all denied\nDeny from all\n";
   }
 
-  function installReadme(token) {
+  // Deliberately carries no token. This file is uploaded into the same web
+  // folder as tabbysync.php, so anything in it is one guessed URL away from
+  // the internet — and the token is the only thing between a stranger and the
+  // synced data. The token is in tabbysync.php (which PHP executes rather than
+  // serves) and in the extension's own Options page; that is enough places.
+  function installReadme() {
     return "TabbySync — self-hosting your own sync server\n" +
 "==============================================\n" +
 "\n" +
@@ -204,11 +221,12 @@
 "sync — from a single endpoint with a single token. It is completely\n" +
 "self-contained: one PHP script plus two .htaccess guards. No database.\n" +
 "\n" +
-"Your token (already baked into tabbysync.php):\n" +
+"Your access code (token) is already baked into tabbysync.php — it is the\n" +
+"TOKEN line near the top — and TabbySync's Options page fills it in for you\n" +
+"(\"Fill in my access code above\"). It is deliberately NOT written in this\n" +
+"file, because this file sits in a web folder.\n" +
 "\n" +
-"    " + token + "\n" +
-"\n" +
-"Keep this token private — anyone who has it and your server URL can read and\n" +
+"Keep the token private — anyone who has it and your server URL can read and\n" +
 "write your bookmarks and tab lists.\n" +
 "\n" +
 "1. Upload\n" +
@@ -227,7 +245,7 @@
 "2. Point the extension at it\n" +
 "   Open TabbySync's Options and, under \"Server\", fill in:\n" +
 "     - Server URL:   https://YOUR-DOMAIN/tabbysync/tabbysync.php\n" +
-"     - Bearer token: the token above\n" +
+"     - Bearer token: the TOKEN value from tabbysync.php\n" +
 "     - Sync name:    e.g. \"work\" (same name = shared across devices)\n" +
 "   Click \"Test connection\", then \"Save\".\n" +
 "\n" +
@@ -242,7 +260,12 @@
 "Notes\n" +
 "-----\n" +
 "- Everything this project stores stays inside the tabbysync/ directory.\n" +
-"- The data/ folder is blocked from direct web access by the .htaccess guards.\n" +
+"- The data/ folder is blocked from direct web access by the .htaccess guards,\n" +
+"  and so is everything in this folder other than tabbysync.php (this file\n" +
+"  included). You can also simply not upload INSTALL.txt.\n" +
+"- Older versions of this bundle wrote the token into INSTALL.txt. If you\n" +
+"  uploaded one of those, delete it from your server and generate a new token\n" +
+"  (it may already have been read).\n" +
 "- To rotate the token later: edit the TOKEN value at the top of\n" +
 "  tabbysync.php and update it in each device's Options, or just generate a\n" +
 "  fresh bundle from the extension's Options page.\n" +
@@ -334,7 +357,7 @@
       { name: "tabbysync-server/" },
       { name: "tabbysync-server/tabbysync.php", text: phpFile(token) },
       { name: "tabbysync-server/.htaccess", text: rootHtaccess() },
-      { name: "tabbysync-server/INSTALL.txt", text: installReadme(token) },
+      { name: "tabbysync-server/INSTALL.txt", text: installReadme() },
       { name: "tabbysync-server/data/" },
       { name: "tabbysync-server/data/.htaccess", text: dataHtaccess() },
     ]);
