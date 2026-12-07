@@ -66,6 +66,11 @@ function showError(err, fallback) {
   console.error(err);
 }
 
+/** Opens a link in the system browser. The main process refuses anything that isn't a web link (a synced bookmark can hold file:, javascript: or any other scheme), and says why — shown here rather than lost as an unhandled rejection, so a double-click that does nothing at least explains itself. */
+function openInBrowser(url) {
+  return api.app.openExternal(url).catch((e) => showError(e, 'That link could not be opened.'));
+}
+
 // ---------------------------------------------------------------------------
 // modal system
 // ---------------------------------------------------------------------------
@@ -863,7 +868,7 @@ function renderTreeNode(node, depth) {
     // bookmark does everywhere else (a browser's own bookmarks bar
     // included) — editing is still one right-click away, in the context
     // menu, for anyone who reaches for the double-click out of habit.
-    ondblclick: () => (isFolder ? toggleFolder(node.id) : api.app.openExternal(node.url)),
+    ondblclick: () => (isFolder ? toggleFolder(node.id) : openInBrowser(node.url)),
     oncontextmenu: (e) => { e.preventDefault(); state.selectedNodeId = node.id; renderBookmarkTree(); openBookmarkContextMenu(node, e.clientX, e.clientY); },
   }, [
     isFolder ? h('span', { class: 'twisty', onclick: (e) => { e.stopPropagation(); toggleFolder(node.id); } }, expanded ? '▾' : '▸') : h('span', { class: 'twisty' }, ''),
@@ -873,7 +878,7 @@ function renderTreeNode(node, depth) {
     h('div', { class: 'row-actions' }, [
       !isFolder ? h('button', {
         class: 'btn btn-sm btn-icon btn-icon-open', type: 'button', title: 'Open in browser',
-        onclick: (e) => { e.stopPropagation(); api.app.openExternal(node.url); },
+        onclick: (e) => { e.stopPropagation(); openInBrowser(node.url); },
       }, '↗') : null,
       h('button', {
         class: 'btn btn-sm btn-icon btn-icon-edit', type: 'button', title: isFolder ? 'Rename' : 'Edit',
@@ -933,7 +938,7 @@ function openBookmarkContextMenu(node, x, y) {
     items.push({ label: 'New folder here…', onClick: () => openAddFolderModal(node.id) });
     items.push('-');
   } else {
-    items.push({ label: 'Open in browser', onClick: () => api.app.openExternal(node.url) });
+    items.push({ label: 'Open in browser', onClick: () => openInBrowser(node.url) });
     items.push({ label: 'Edit…', onClick: () => openEditBookmarkModal(node) });
   }
   if (!isFixedRoot) {
@@ -1307,13 +1312,13 @@ function renderTabRow(g, t, idx) {
     draggable: 'true',
     // Same reasoning as the bookmark tree: double-click opens, matching
     // what double-clicking a link/tab does everywhere else.
-    ondblclick: () => api.app.openExternal(t.url),
+    ondblclick: () => openInBrowser(t.url),
     oncontextmenu: (e) => { e.preventDefault(); openTabContextMenu(g, t, idx, e.clientX, e.clientY); },
   }, [
     h('span', { class: 't-title' }, t.title || t.url),
     h('span', { class: 't-url' }, t.url),
     h('div', { class: 'row-actions' }, [
-      h('button', { class: 'btn btn-sm btn-icon btn-icon-open', type: 'button', title: 'Open in browser', onclick: () => api.app.openExternal(t.url) }, '↗'),
+      h('button', { class: 'btn btn-sm btn-icon btn-icon-open', type: 'button', title: 'Open in browser', onclick: () => openInBrowser(t.url) }, '↗'),
       h('button', { class: 'btn btn-sm btn-icon btn-icon-edit', type: 'button', title: 'Edit', onclick: () => openEditTabModal(g, t, idx) }, '✎'),
       h('button', { class: 'btn btn-sm btn-icon', type: 'button', title: 'More', onclick: (e2) => { const r = e2.currentTarget.getBoundingClientRect(); openTabContextMenu(g, t, idx, r.left, r.bottom + 4); } }, '⋯'),
     ]),
@@ -1425,7 +1430,7 @@ function runBulkOpen(urls) {
       }
       const end = Math.min(i + BATCH_SIZE, urls.length);
       for (; i < end; i++) {
-        api.app.openExternal(urls[i]).catch(() => {}); // one bad URL shouldn't stop the rest
+        api.app.openExternal(urls[i]).catch(() => {}); // one bad URL shouldn't stop the rest; the main process refuses non-web links
       }
       if (countEl) countEl.textContent = `Opened ${i} of ${urls.length}…`;
       setTimeout(tick, BATCH_PAUSE);
@@ -1542,7 +1547,7 @@ function openAddTabModal(groupId) {
 
 function openTabContextMenu(g, t, idx, x, y) {
   openContextMenu(x, y, [
-    { label: 'Open in browser', onClick: () => api.app.openExternal(t.url) },
+    { label: 'Open in browser', onClick: () => openInBrowser(t.url) },
     { label: 'Move to list…', onClick: () => openMoveCopyTabModal(g, t, idx, 'move', 'same') },
     { label: 'Copy to list…', onClick: () => openMoveCopyTabModal(g, t, idx, 'copy', 'same') },
     { label: 'Move to another profile…', onClick: () => openMoveCopyTabModal(g, t, idx, 'move', 'cross') },
@@ -2522,7 +2527,7 @@ function contactAddress() {
 
 /** An inline text link that opens externally — this app never uses a raw <a href> (see the ↗ open-in-browser buttons), so this is a button styled to read like one. */
 function extLink(text, url) {
-  return h('button', { class: 'link-btn', type: 'button', onclick: () => api.app.openExternal(url) }, text);
+  return h('button', { class: 'link-btn', type: 'button', onclick: () => openInBrowser(url) }, text);
 }
 
 function openPrivacyModal() {

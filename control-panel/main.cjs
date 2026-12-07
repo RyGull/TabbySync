@@ -171,7 +171,7 @@ function handle(channel, fn, { allowWhileLocked = false } = {}) {
 
 let mainWindow = null;
 
-async function createWindow(settingsStore) {
+async function createWindow(settingsStore, core) {
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 860,
@@ -205,15 +205,21 @@ async function createWindow(settingsStore) {
 
   // This app never needs to navigate anywhere or open new windows — any
   // attempt (a bookmark's own link clicked from inside the app, say) should
-  // open in the system browser instead of inside this one.
+  // open in the system browser instead of inside this one. Web links only:
+  // see src/core/external-url.js for what openExternal does with anything else.
+  const openIfWebLink = (url) => {
+    const checked = core.checkExternalUrl(url);
+    if (checked.ok) shell.openExternal(checked.url);
+    else console.warn(`[TabbySync Control Panel] refused to open ${JSON.stringify(String(url).slice(0, 200))}: ${checked.reason}`);
+  };
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    openIfWebLink(url);
     return { action: 'deny' };
   });
   mainWindow.webContents.on('will-navigate', (event, url) => {
     if (url !== mainWindow.webContents.getURL()) {
       event.preventDefault();
-      shell.openExternal(url);
+      openIfWebLink(url);
     }
   });
 
@@ -619,12 +625,12 @@ async function main() {
   startIdleWatch(settingsStore);
 
   createTray(settingsStore);
-  await createWindow(settingsStore);
+  await createWindow(settingsStore, core);
   setupAutoUpdate(settingsStore).catch((e) => console.error('[TabbySync Control Panel] setupAutoUpdate failed:', e));
 
   app.on('activate', () => {
     if (mainWindow) { mainWindow.show(); return; }
-    if (BrowserWindow.getAllWindows().length === 0) createWindow(settingsStore);
+    if (BrowserWindow.getAllWindows().length === 0) createWindow(settingsStore, core);
   });
 
   // Dev-only smoke test hook (see control-panel/scripts/smoke-test.mjs) —
@@ -1224,7 +1230,7 @@ async function loadCore() {
   const [
     profileStoreMod, sessionsMod, providerShimMod, bmOpsMod, tabOpsMod,
     remoteBookmarksMod, remoteTabsMod, cfgMapMod, appSettingsMod,
-    pinLockMod, backupMod, helloMod,
+    pinLockMod, backupMod, helloMod, externalUrlMod,
   ] = await Promise.all([
     import('./src/core/profile-store.js'),
     import('./src/core/sessions.js'),
@@ -1238,6 +1244,7 @@ async function loadCore() {
     import('./src/core/pin-lock.js'),
     import('./src/core/backup.js'),
     import('./src/core/hello.js'),
+    import('./src/core/external-url.js'),
   ]);
   const bookmarksIoMod = await import('./vendor/bookmarks-lib/bookmarks-io.js');
   const treeMod = await import('./vendor/bookmarks-lib/tree.js');
@@ -1247,6 +1254,7 @@ async function loadCore() {
     createPinStore: pinLockMod.createPinStore,
     pinProblem: pinLockMod.pinProblem,
     createHelloGate: helloMod.createHelloGate,
+    checkExternalUrl: externalUrlMod.checkExternalUrl,
     buildBackup: backupMod.buildBackup,
     serializeBackup: backupMod.serializeBackup,
     parseBackup: backupMod.parseBackup,
@@ -1704,7 +1712,17 @@ function registerIpc(core, profileStore, sessions, settingsStore, appMeta) {
   handle('tabs:copyTabToProfile', (sourceId, listId, tabIndex, targetId, targetListId, targetListName) => sessions.copyTabToProfile(sourceId, listId, tabIndex, targetId, targetListId, targetListName));
   handle('tabs:moveTabToProfile', (sourceId, listId, tabIndex, targetId, targetListId, targetListName) => sessions.moveTabToProfile(sourceId, listId, tabIndex, targetId, targetListId, targetListName));
 
-  handle('shell:openExternal', (url) => shell.openExternal(url));
+  // The renderer asks with bookmark and tab URLs that came from the sync
+  // destination, so the check lives here, where the renderer can't skip it.
+  handle('shell:openExternal', (url) => {
+    const checked = core.checkExternalUrl(url);
+    if (!checked.ok) {
+      const e = new Error(checked.reason);
+      e.code = 'UNSAFE_URL';
+      throw e;
+    }
+    return shell.openExternal(checked.url);
+  });
 }
 
 /** Inserts one bookmarks-io.js parsed node (and its children, recursively) under destParentId, preserving folder structure. */
