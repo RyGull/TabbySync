@@ -113,6 +113,10 @@
     try { return DEST_NAME[settings && settings.provider] || DEST_NAME.custom; }
     catch (e) { return DEST_NAME.custom; }
   }
+  function isSyncConfigured() {
+    try { return !!(settings && self.TabbySyncProviders && self.TabbySyncProviders.isConfigured(settings)); }
+    catch (e) { return false; }
+  }
   function setCountsDisplay(text) {
     var c = statusEl && statusEl.querySelector(".status-count");
     if (c) c.textContent = text;
@@ -124,10 +128,15 @@
   function renderStatusBlock() {
     if (!statusEl) return;
     TabbySync.getSyncStatus().then(function (st) {
+      // Before any sync is set up the lists live only in this browser, and
+      // the band must say so — "Saved to your website" with no website set up
+      // reads as if the data were already safe somewhere else.
+      var configured = isSyncConfigured();
       var kind = st.status === "ok" ? "ok" : st.status === "error" ? "err" : "setup";
-      var headline = st.status === "ok" ? "Everything is saved."
-        : st.status === "error" ? "The last save didn't work."
-          : "Nothing has been saved yet.";
+      var headline = !configured && st.status !== "error" ? "Not syncing yet."
+        : st.status === "ok" ? "Everything is saved."
+          : st.status === "error" ? "The last save didn't work."
+            : "Nothing has been saved yet.";
 
       statusEl.className = "band " + kind;
       statusEl.title = (st.status === "error" && st.error) ? st.error : "";
@@ -145,6 +154,13 @@
       var line2 = el("span", "band-line2");
       if (st.status === "error" && st.error) {
         line2.textContent = st.error;
+      } else if (!configured) {
+        line2.appendChild(document.createTextNode(
+          "Your lists are only on this computer until you choose where to keep them. "));
+        var setup = el("a", "band-link", "Set up sync →");
+        setup.href = chrome.runtime.getURL("options.html?wizard=1");
+        setup.target = "_blank";
+        line2.appendChild(setup);
       } else {
         var bits = ["Saved to " + destName()];
         if (settings && settings.syncKey) bits.push("shared as “" + settings.syncKey + "”");
@@ -620,10 +636,21 @@
       var p = el("p");
       // Name the button as it actually reads in the popup — an instruction
       // that names a button nobody can find is worse than no instruction.
-      p.innerHTML =
-        "Click the TabbySync icon in your toolbar and choose <b>Save Tabs</b>, or press " +
-        "<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>. The tabs in that window close and land here, " +
-        "ready to reopen on any of your computers.";
+      // The same goes for the shortcut: it's read from the browser, so it's
+      // the one that actually works here, and left out if there isn't one.
+      p.appendChild(document.createTextNode("Click the TabbySync icon in your toolbar and choose "));
+      p.appendChild(el("b", null, "Save Tabs"));
+      var keys = el("span", "shortcut-keys");
+      p.appendChild(keys);
+      p.appendChild(document.createTextNode(
+        ". The tabs in that window close and land here, ready to reopen on any of your computers."));
+      self.TabbySyncBrowserHelp.saveAllShortcut().then(function (shortcut) {
+        if (!shortcut) return;
+        keys.appendChild(document.createTextNode(", or press "));
+        var k = el("span");
+        self.TabbySyncBrowserHelp.renderKeys(k, shortcut);
+        keys.appendChild(k);
+      });
       empty.appendChild(p);
       listEl.appendChild(empty);
       return;

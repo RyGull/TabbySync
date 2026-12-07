@@ -363,3 +363,8 @@ body.wizard-mode { padding-bottom:64px; }
   100% { transform:translate(var(--dx), 105vh) rotate(var(--rot)); opacity:.85; }
 }
 .callout.warn b, .callout.warn i { color:var(--err); }
+
+/* Password box with its Show button beside it. */
+.pass-row { display: flex; gap: 8px; align-items: center; }
+.pass-row input { flex: 1 1 auto; min-width: 0; }
+.pass-row .btn { flex: 0 0 auto; }

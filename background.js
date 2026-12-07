@@ -27,8 +27,18 @@ import './bookmarks/background-core.js';
 // INSTALL.txt the web server hands out, and a fresh bundle only helps people
 // who download one. See shared/server-exposure.js. Registered here, at the top
 // level, so the worker sees the event that woke it.
+//
+// On a first install, open the guided setup. Otherwise nothing appears at
+// all: both browsers file a new extension under a puzzle-piece menu, and
+// someone who doesn't know to look there never finds it. welcome=1 adds the
+// "pin the icon" tip at the top of that page.
 chrome.runtime.onInstalled.addListener((details) => {
   if (details && details.reason === 'update') {
     self.TabbySyncServerExposure.checkConfiguredServer().catch(() => {});
+  }
+  if (details && details.reason === 'install') {
+    Promise.resolve()
+      .then(() => chrome.tabs.create({ url: chrome.runtime.getURL('options.html?wizard=1&welcome=1') }))
+      .catch(() => {});
   }
 });

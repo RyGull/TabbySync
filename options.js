@@ -321,6 +321,8 @@ function updateProviderUI() {
   $('srv-token').value = f.token;
   $('srv-name').value = f.syncName;
   $('enc-pass').value = f.passphrase;
+  savedPassphrase = f.passphrase || '';
+  syncConfirmField();
 
   // Only offer the cosmetic profile label when the provider has no
   // functional name of its own to tell profiles apart (currently JSONBin).
@@ -537,7 +539,7 @@ $('srv-save').addEventListener('click', async () => {
   }
   if (!token) { status('srv-status', `${meta.tokenLabel} is required.`, 'bad'); return; }
   if (provider === 'custom' && !syncName) {
-    status('srv-status', 'Sync name is required (letters, numbers, dots, dashes and underscores).', 'bad');
+    status('srv-status', 'Profile name is required (letters, numbers, dots, dashes and underscores).', 'bad');
     return;
   }
 
@@ -568,7 +570,7 @@ $('srv-save').addEventListener('click', async () => {
         `back to an existing profile instead, make sure the name matches exactly, including ` +
         `capitalization.\n\nContinue with "${syncName}"?`
       );
-      if (!ok) { status('srv-status', 'Not saved — sync name left unchanged.', ''); return; }
+      if (!ok) { status('srv-status', 'Not saved — profile name left unchanged.', ''); return; }
     }
   }
 
@@ -625,9 +627,9 @@ $('srv-test').addEventListener('click', async () => {
     try {
       const res = await fetch(fileUrl(serverUrl, 'bookmarks-' + syncName + '.json'),
         { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
-      if (res.status === 404) status('srv-status', "Reachable — no data stored yet for this sync name (that's expected).", 'ok');
+      if (res.status === 404) status('srv-status', "Reachable — no data stored yet for this profile name (that's expected).", 'ok');
       else if (res.status === 401 || res.status === 403) status('srv-status', 'Reached the server but the token was rejected (auth failed).', 'bad');
-      else if (res.ok) status('srv-status', 'Connected — existing data found for this sync name.', 'ok');
+      else if (res.ok) status('srv-status', 'Connected — existing data found for this profile name.', 'ok');
       else status('srv-status', `Server responded HTTP ${res.status}.`, 'bad');
       // Working is not the same as private. Ask for INSTALL.txt and the data
       // files with no token, the way a stranger would — see
@@ -684,7 +686,37 @@ async function applyPassphrase(newPass) {
 // are what actually do the work. Turning it ON just opens the field (there is
 // nothing to save until a password is typed); turning it OFF runs the same
 // confirm-and-clear path the "Turn the lock off" button always ran.
+// The password the lock is using now ('' when off). A different one typed
+// into the box is a new password, and a new password has to be typed twice.
+let savedPassphrase = '';
+
+function syncConfirmField() {
+  const changing = $('enc-pass').value !== '' && $('enc-pass').value !== savedPassphrase;
+  $('enc-pass2-label').hidden = !changing;
+  $('enc-pass2').hidden = !changing;
+  if (!changing) $('enc-pass2').value = '';
+}
+$('enc-pass').addEventListener('input', syncConfirmField);
+
+// Typed blind, with no reset behind it: let people see what they typed.
+$('enc-show').addEventListener('click', () => {
+  const show = $('enc-pass').type === 'password';
+  $('enc-pass').type = show ? 'text' : 'password';
+  $('enc-pass2').type = show ? 'text' : 'password';
+  $('enc-show').textContent = show ? 'Hide' : 'Show';
+  $('enc-show').setAttribute('aria-pressed', String(show));
+});
+
+// GitHub and JSONBin hold the file themselves; without the lock they can
+// read it. Said right where the switch is, not only up in step 1.
+const LOCK_ADVICE = {
+  gist: 'Recommended for GitHub: without a password, GitHub can read your bookmarks and tabs.',
+  jsonbin: 'Strongly recommended for JSONBin: without a password, the storage service can read your bookmarks and tabs.',
+};
 function updateEncryptionUI() {
+  const advice = !savedPassphrase && LOCK_ADVICE[currentProvider()];
+  $('enc-recommend').textContent = advice || '';
+  $('enc-recommend').hidden = !advice;
   const on = !!($('enc-pass').value);
   $('enc-switch').checked = on;
   $('enc-state').textContent = on ? 'Password lock is on' : 'Password lock is off';
@@ -712,8 +744,10 @@ async function turnEncryptionOff() {
   }
   status('enc-status', 'Turning the lock off and re-uploading as plain text…');
   $('enc-pass').value = '';
+  syncConfirmField();
   try {
     await applyPassphrase('');
+    savedPassphrase = '';
     status('enc-status', 'Password lock is off.', 'ok');
   } catch (e) { status('enc-status', 'Error: ' + e.message, 'bad'); }
   updateEncryptionUI();
@@ -722,9 +756,18 @@ async function turnEncryptionOff() {
 $('enc-save').addEventListener('click', async () => {
   const p = $('enc-pass').value;
   if (!p) { status('enc-status', 'Type a password first, or use “Turn the lock off”.', 'bad'); return; }
+  if (p !== savedPassphrase && p !== $('enc-pass2').value) {
+    status('enc-status', $('enc-pass2').value
+      ? "The two passwords don't match. Type them again — there's no reset if one has a typo."
+      : "Type the password a second time, in the box below it, so a typo can't lock you out.", 'bad');
+    $('enc-pass2').focus();
+    return;
+  }
   status('enc-status', 'Saving, and locking the copies already sent…');
   try {
     await applyPassphrase(p);
+    savedPassphrase = p;
+    syncConfirmField();
     status('enc-status', 'Password lock is on. Type the same password on your other computers.', 'ok');
   } catch (e) { status('enc-status', 'Error: ' + e.message, 'bad'); }
   updateEncryptionUI();
@@ -1275,6 +1318,11 @@ function initWizard() {
   history.replaceState(null, '', location.pathname);
 
   const STEP_IDS = ['serverCard', 'selfhostCard', 'serverFieldsCard', 'encCard', 'whatCard'];
+  // Asked first, and only when nothing is set up yet: re-running the guide on
+  // a working setup shouldn't start by second-guessing where it syncs.
+  const QUESTION = 'hostQuestionCard';
+  const askHosting = !SP.isConfigured({ ...lastConfig, baseUrl: lastConfig.serverUrl });
+  let suggestLock = false;
   // Real settings, not part of any step — out of the way until Finish so a
   // first-time setup isn't nine cards deep before it needs to be.
   const SIDELINED_IDS = ['statusBand', 'brakeCard', 'dangerCard', 'settingsIoCard', 'desktopCard'];
@@ -1288,7 +1336,8 @@ function initWizard() {
   // the one fact updateProviderUI() itself decides selfhostCard's relevance
   // from, so read that instead of the attribute it happens to also set.
   function visibleSteps() {
-    return STEP_IDS.filter((id) => id !== 'selfhostCard' || currentProvider() === 'custom');
+    return (askHosting ? [QUESTION] : [])
+      .concat(STEP_IDS.filter((id) => id !== 'selfhostCard' || currentProvider() === 'custom'));
   }
 
   /** Resolves true/false once #<statusId> picks up the 'ok' or 'bad' class
@@ -1340,18 +1389,28 @@ function initWizard() {
   function render() {
     const steps = visibleSteps();
     if (stepIndex >= steps.length) stepIndex = steps.length - 1;
-    STEP_IDS.forEach((id) => { $(id).hidden = true; });
+    [QUESTION, ...STEP_IDS].forEach((id) => { $(id).hidden = true; });
     $(steps[stepIndex]).hidden = false;
     $('wizardDoneCard').hidden = true;
     $('wizardNav').hidden = false;
     $('wizardBack').hidden = stepIndex === 0;
+    // The question is answered by its own two buttons; a Next there would
+    // skip it without an answer.
+    $('wizardNext').hidden = steps[stepIndex] === QUESTION;
+    document.querySelector('.wizardHint-next').style.visibility = steps[stepIndex] === QUESTION ? 'hidden' : '';
+    // Set here rather than when the question is answered: saving the
+    // connection in between redraws the lock card from storage.
+    if (steps[stepIndex] === 'encCard' && suggestLock && !savedPassphrase && !$('enc-pass').value) {
+      $('enc-switch').checked = true;
+      $('enc-state').textContent = 'Type a password, then save it';
+    }
     $('wizardNext').textContent = stepIndex === steps.length - 1 ? 'Finish' : 'Next →';
     $('wizardStepLabel').textContent = `Step ${stepIndex + 1} of ${steps.length}`;
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function showDone() {
-    STEP_IDS.forEach((id) => { $(id).hidden = true; });
+    [QUESTION, ...STEP_IDS].forEach((id) => { $(id).hidden = true; });
     $('wizardDoneCard').hidden = false;
     $('wizardNav').hidden = true;
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1369,6 +1428,12 @@ function initWizard() {
       // rather than silently dropping it when the step changes.
       $('enc-save').click();
       if (!await waitForOutcome('enc-status')) return;
+    } else if (id === 'encCard' && !savedPassphrase && LOCK_ADVICE[currentProvider()]) {
+      // Skipping is allowed — it's their data — but not by accident on a
+      // destination that can read everything without it.
+      const who = currentProvider() === 'gist' ? 'GitHub' : 'the storage service';
+      if (!confirm(`Continue without a password lock?\n\nWithout one, ${who} can read your bookmarks ` +
+        'and tabs. You can turn it on later from this page.')) return;
     }
     if (stepIndex >= visibleSteps().length - 1) { showDone(); return; }
     stepIndex++;
@@ -1383,9 +1448,23 @@ function initWizard() {
 
   $('wizardNext').addEventListener('click', goNext);
   $('wizardBack').addEventListener('click', goBack);
+
+  // "Yes" starts on My own website; "No / not sure" on GitHub, with the lock
+  // switch already on when they reach it. Either can still be changed on the
+  // next screen — this only picks the starting point.
+  function answerHosting(provider) {
+    document.querySelector(`#providerChoices .choice[data-provider="${provider}"]`).click();
+    suggestLock = provider !== 'custom';
+    stepIndex = visibleSteps().indexOf('serverCard');
+    render();
+  }
+  $('hostYes').addEventListener('click', () => answerHosting('custom'));
+  $('hostNo').addEventListener('click', () => answerHosting('gist'));
   $('wizardFinish').addEventListener('click', () => {
     SIDELINED_IDS.forEach((id) => { $(id).hidden = priorHidden[id]; });
     STEP_IDS.forEach((id) => { $(id).hidden = false; });
+    $(QUESTION).hidden = true;
+    $('wizardNext').hidden = false;
     $('wizardDoneCard').hidden = true;
     $('wizardNav').hidden = true;
     document.body.classList.remove('wizard-mode');
@@ -1410,6 +1489,34 @@ function initWizard() {
   document.body.classList.add('wizard-mode');
   SIDELINED_IDS.forEach((id) => { const el = $(id); priorHidden[id] = el.hidden; el.hidden = true; });
   render();
+}
+
+// ---- the keyboard shortcut, as this browser has it --------------------------
+// The one really set (it can be changed or removed), and where THIS browser
+// lets you change it — chrome://extensions/shortcuts doesn't exist in Firefox.
+(async () => {
+  const H = self.TabbySyncBrowserHelp;
+  $('shortcut-place').textContent = H.shortcutsPlace();
+  const keys = await H.saveAllShortcut();
+  const now = $('shortcut-now');
+  now.textContent = '';
+  if (keys) {
+    const k = document.createElement('span');
+    H.renderKeys(k, keys);
+    now.append(k, ' saves every tab in the window.');
+  } else {
+    now.textContent = 'No shortcut is set for saving every tab.';
+  }
+})();
+
+// ---- first install: where the icon went -----------------------------------
+// background.js opens this page with welcome=1 on a fresh install. Read here,
+// before initWizard() clears the query string.
+if (new URLSearchParams(location.search).get('welcome') === '1') {
+  $('pinTipSteps').textContent = self.TabbySyncBrowserHelp.pinSteps() +
+    ' Then everything TabbySync does is one click away.';
+  $('pinTipCard').hidden = false;
+  $('pinTipDone').addEventListener('click', () => { $('pinTipCard').hidden = true; });
 }
 
 load().then(initWizard);

@@ -217,6 +217,8 @@ header.top {
 .band-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .band-line1 { font-weight: 650; font-size: 13.5px; }
 .band-line2 { color: var(--muted); font-size: 12.5px; }
+.band-line2 .band-link { color: var(--link); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.band-line2 .band-link:hover { text-decoration: underline; }
 .band-count {
   margin-left: auto; flex: 0 0 auto; font-size: 12.5px; font-weight: 600;
   color: var(--muted); white-space: nowrap;

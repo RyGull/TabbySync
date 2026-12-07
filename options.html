@@ -81,6 +81,38 @@
       <div class="status" id="brakeStatus"></div>
     </section>
 
+    <!-- Shown once, on the page a first install opens (welcome=1). Both
+         browsers tuck a new extension behind a puzzle-piece button, which is
+         where people who don't know to look there lose it. -->
+    <section class="card welcome" id="pinTipCard" hidden>
+      <h2><span class="ic">📌</span> First, keep TabbySync where you can see it</h2>
+      <p class="say" id="pinTipSteps"></p>
+      <div class="row">
+        <button class="btn outline" id="pinTipDone" type="button">Done</button>
+      </div>
+    </section>
+
+    <!-- Guided setup only, and only before anything is set up: one plain
+         question that decides which of the three choices below to start on.
+         "My own website" needs web hosting and an upload; most people have
+         neither, and shouldn't have to work that out from the card text. -->
+    <section class="card server" id="hostQuestionCard" hidden>
+      <h2><span class="ic">🏠</span> Do you have your own website?</h2>
+      <p class="say">Somewhere you can upload files, like web hosting with cPanel or FTP. If you're not
+        sure, you don't — and that's fine: there's a free option that works just as well.</p>
+      <div class="choices" id="hostChoices" role="group" aria-label="Do you have your own website?">
+        <button type="button" class="choice own" id="hostYes">
+          <span class="t">Yes, I have web hosting</span>
+          <span class="d">Your data stays on your own website. Nobody else can read it.</span>
+        </button>
+        <button type="button" class="choice gh" id="hostNo">
+          <span class="t">No, or I'm not sure</span>
+          <span class="d">Use a free GitHub account instead. You'll lock it with a password so GitHub
+            can't read it.</span>
+        </button>
+      </div>
+    </section>
+
     <!-- ================= 1. WHERE THE DATA LIVES ================= -->
     <section class="card server" id="serverCard">
       <h2><span class="step-n">1</span> Where should your bookmarks and tabs live?</h2>
@@ -170,7 +202,7 @@
           </div>
         </li>
         <li>Then, on the next card: paste the web address you uploaded to, and click <b>“Save and
-          connect”</b>, then <b>“Check it works”</b>. Repeat the same address, code and group name on
+          connect”</b>, then <b>“Check it works”</b>. Repeat the same address, code and profile name on
           your other computers.</li>
       </ol>
 
@@ -203,13 +235,13 @@
         <input type="password" id="srv-token" placeholder="the code inside tabbysync.php" spellcheck="false" autocomplete="off">
         <p class="hint" id="srv-token-hint">Stored on this computer only.</p>
 
-        <label class="field" for="srv-profile-label" id="srv-profile-label-label">Profile Name</label>
+        <label class="field" for="srv-profile-label" id="srv-profile-label-label">Profile name</label>
         <input type="text" id="srv-profile-label" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="60">
         <p class="hint" id="srv-profile-label-hint">Just a label for you, shown in the popup and here. It's
           never sent anywhere and doesn't affect where your data goes — this method keys everything off the
           API key above, so it can only hold one profile.</p>
 
-        <label class="field" for="srv-name" id="srv-name-label">Profile Name</label>
+        <label class="field" for="srv-name" id="srv-name-label">Profile name</label>
         <input type="text" id="srv-name" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="40">
         <p class="hint" id="srv-name-hint">Type the same word on every computer you want to share with —
           <code>work</code>, <code>home</code>, <code>laptops</code>. A different word keeps them separate.
@@ -239,8 +271,17 @@
           <span class="engine-name" id="enc-state">Password lock is off</span>
         </div>
         <div class="engine-body" id="enc-body">
+          <div class="callout" id="enc-recommend" hidden></div>
           <label class="field" for="enc-pass">Password</label>
-          <input type="password" id="enc-pass" placeholder="a phrase only you know" spellcheck="false" autocomplete="new-password">
+          <div class="pass-row">
+            <input type="password" id="enc-pass" placeholder="a phrase only you know" spellcheck="false" autocomplete="new-password">
+            <button class="btn outline" id="enc-show" type="button" aria-pressed="false">Show</button>
+          </div>
+          <!-- There's no reset, so a new password is typed twice: one typo
+               otherwise becomes a lock nobody can open. Hidden until the box
+               above holds something other than the password already saved. -->
+          <label class="field" for="enc-pass2" id="enc-pass2-label" hidden>Type it again</label>
+          <input type="password" id="enc-pass2" placeholder="the same password again" spellcheck="false" autocomplete="new-password" hidden>
           <div class="callout"><b>There is no reset.</b> This password never leaves this computer, so if you
             forget it, the locked data can't be recovered by anyone — including us. Write it down somewhere safe.</div>
           <div class="row">
@@ -398,9 +439,11 @@
             <div class="status" id="tab-io-status"></div>
 
             <h3>Keyboard shortcut</h3>
-            <p class="hint"><code>Alt</code>+<code>Shift</code>+<code>O</code> saves every tab in the window.
+            <!-- Filled in by options.js from the browser itself: the shortcut
+                 that's really set, and where THIS browser lets you change it. -->
+            <p class="hint"><span id="shortcut-now">Alt+Shift+O saves every tab in the window.</span>
               Right-click the toolbar icon for more (this tab, the others, the ones to the left or right).
-              Change it at <code>chrome://extensions/shortcuts</code>.</p>
+              Change it at <code id="shortcut-place">chrome://extensions/shortcuts</code>.</p>
           </div>
         </details>
       </div>
@@ -483,7 +526,7 @@
         <h3>Put it into TabbySync</h3>
         <ol class="howto">
           <li>Back on this page, paste it into <b>GitHub access token</b>.</li>
-          <li>Fill in <b>Profile Name</b> — any word, e.g. <code>home</code>. Use the
+          <li>Fill in <b>Profile name</b> — any word, e.g. <code>home</code>. Use the
             same word on your other computers to share the same data.</li>
           <li>Turn on the <b>password lock</b> — the next step on the settings page — and pick a password.
             GitHub then only ever stores scrambled text it cannot read.</li>
@@ -524,7 +567,7 @@
         <h3>Put it into TabbySync</h3>
         <ol class="howto">
           <li>Back on this page, paste it into <b>JSONBin API key</b>.</li>
-          <li><b>Profile Name</b> is only a label for you — it doesn't change where anything is
+          <li><b>Profile name</b> is only a label for you — it doesn't change where anything is
             stored. This method keys everything off the API key itself, so one key means one profile; use
             your own website or GitHub if you want separate <code>work</code> and <code>home</code> sets.</li>
           <li>Turn on the <b>password lock</b> — the next step on the settings page — and pick a password.</li>
@@ -556,7 +599,7 @@
          makes the rest recoverable. -->
     <section class="card settings-io" id="settingsIoCard">
       <h2><span class="ic">💾</span> Back up these settings</h2>
-      <p class="say">Where you sync, your sync name and every option on this page, as one
+      <p class="say">Where you sync, your profile name and every option on this page, as one
         file on your computer. Settings live only in this browser — reinstalling TabbySync,
         or moving from a hand-loaded copy to the store one, starts you empty even though
         nothing on your server is touched. This is the fast way back, and the fast way to
@@ -596,7 +639,7 @@
             password lock if you skipped it, backups, and (on Windows) the Control Panel app for juggling
             more than one profile. None of it is required.</p>
           <p class="say"><b>Setting up another computer next?</b> Save settings and credentials below
-            (under “Back up these settings”) makes one encrypted file with your access code, sync name and
+            (under “Back up these settings”) makes one encrypted file with your access code, profile name and
             password lock already in it — open it on step 1 of the next computer's setup and there's
             nothing left to retype.</p>
           <div class="row">
@@ -661,6 +704,7 @@
   <script src="shared/providers.js"></script>
   <script src="shared/server-files.js"></script>
   <script src="shared/server-exposure.js"></script>
+  <script src="shared/browser-help.js"></script>
   <script src="tabs/storage.js"></script>
   <script type="module" src="options.js"></script>
 </body>

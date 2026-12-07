@@ -234,7 +234,7 @@
 "\n" +
 "Your access code (token) is already baked into tabbysync.php — it is the\n" +
 "TOKEN line near the top — and TabbySync's Options page fills it in for you\n" +
-"(\"Fill in my access code above\"). It is deliberately NOT written in this\n" +
+"(\"Fill in my access code\"). It is deliberately NOT written in this\n" +
 "file, because this file sits in a web folder.\n" +
 "\n" +
 "Keep the token private — anyone who has it and your server URL can read and\n" +
@@ -254,18 +254,18 @@
 "   the data/ directory and your JSON files can be created.\n" +
 "\n" +
 "2. Point the extension at it\n" +
-"   Open TabbySync's Options and, under \"Server\", fill in:\n" +
-"     - Server URL:   https://YOUR-DOMAIN/tabbysync/tabbysync.php\n" +
-"     - Bearer token: the TOKEN value from tabbysync.php\n" +
-"     - Sync name:    e.g. \"work\" (same name = shared across devices)\n" +
-"   Click \"Test connection\", then \"Save\".\n" +
+"   Open TabbySync's settings and, under \"Connect to it\", fill in:\n" +
+"     - Web address:  https://YOUR-DOMAIN/tabbysync/tabbysync.php\n" +
+"     - Access code:  the TOKEN value from tabbysync.php\n" +
+"     - Profile name: e.g. \"work\" (same name = shared across computers)\n" +
+"   Click \"Save and connect\", then \"Check it works\".\n" +
 "\n" +
 "3. How the files are named\n" +
 "   Both engines share this one endpoint and token; they never collide because\n" +
 "   each engine namespaces its file:\n" +
 "     - bookmarks -> data/bookmarks-<name>.json\n" +
 "     - tabs      -> data/tabs-<name>.json\n" +
-"   Same sync name on another device  -> that device shares the same files.\n" +
+"   Same profile name on another computer -> it shares the same files.\n" +
 "   Different names stay separate.\n" +
 "\n" +
 "Notes\n" +

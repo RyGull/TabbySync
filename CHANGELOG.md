@@ -12,6 +12,23 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
   every list, or one list from its ⋯ menu) saves a `.json` file to your
   downloads, or `.enc.json` when it's locked with your password. "Restore
   from a backup…" opens one. Copying the text and pasting it in still works.
+- **Easier to get started.**
+  - Installing TabbySync now opens the guided setup, with a tip on pinning
+    its icon to the toolbar (both browsers hide new extensions behind a
+    puzzle-piece button).
+  - Guided setup starts with one question, "Do you have your own website?".
+    "No" starts you on a free GitHub account with the password lock switched
+    on; skipping the lock there asks first.
+  - The tab list says "Not syncing yet", with a link to set it up, until sync
+    is set up. It used to say "Saved to your website" before any website
+    was chosen.
+  - A new password lock is typed twice, and there's a Show button. There's
+    no reset, so a typo used to mean a lock nobody could open.
+  - Shortcut help shows the shortcut actually set, and on Firefox points to
+    Firefox's shortcut settings instead of a Chrome page.
+  - The field for the name shared between computers is called "Profile
+    name" everywhere, including `INSTALL.txt`, instead of also "sync name"
+    and "group name". `INSTALL.txt` also uses the buttons' real names now.
 
 Security fixes from an audit of the extension, the self-hosting bundle and the
 Control Panel.

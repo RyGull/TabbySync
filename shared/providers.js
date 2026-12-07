@@ -86,7 +86,7 @@
         "<a href=\"https://jsonbin.io/login\" target=\"_blank\" rel=\"noopener\">jsonbin.io</a>, then open " +
         "<b>API Keys</b> from your account menu, create a key (the <b>X-Master-Key</b>), and paste it here. " +
         "TabbySync creates the bin(s) for you the first time you save. One profile per key " +
-        "(no separate “sync name”) — use self-hosting or GitHub Gist if you need more than one.",
+        "(no separate profile name) — use self-hosting or GitHub Gist if you need more than one.",
       disclaimer: "⚠️ Least private option: your data is stored on JSONBin's free " +
         "third-party service, which doesn't offer the durability, access-control or longevity " +
         "guarantees of your own server or a GitHub account — free bins can also be rate-limited " +
