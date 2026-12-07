@@ -76,9 +76,11 @@
       </label>
       <textarea id="modal-text" spellcheck="false"></textarea>
       <div class="row">
-        <button class="btn" id="modal-primary">Copy</button>
-        <button class="btn ghost tabs-modal-btns" id="modal-close">Close</button>
+        <button class="btn" id="modal-primary" type="button">Save file</button>
+        <button class="btn ghost" id="modal-secondary" type="button">Copy</button>
+        <button class="btn ghost tabs-modal-btns" id="modal-close" type="button">Close</button>
       </div>
+      <input type="file" id="modal-file" accept=".json,application/json,.txt,text/plain" style="display:none">
     </div>
   </div>
 

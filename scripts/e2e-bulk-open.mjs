@@ -38,7 +38,9 @@ const openTabs = async () => (await ctx.pages()).length;
 const seed = (n, removeOnRestore = false) => p.evaluate(async ({ now, n, removeOnRestore }) => {
   const tabs = [];
   for (let i = 0; i < n; i++) {
-    tabs.push({ url: 'data:text/html,' + encodeURIComponent('<title>t' + i + '</title>'), title: 'Tab ' + i });
+    // about:blank rather than data: — restoring refuses data: links (they're
+    // inline documents written by whoever wrote the synced file).
+    tabs.push({ url: 'about:blank#t' + i, title: 'Tab ' + i });
   }
   await chrome.storage.local.set({
     'sl.tab.enabled': true, 'sl.tab.removeOnRestore': removeOnRestore,
@@ -49,7 +51,7 @@ const seed = (n, removeOnRestore = false) => p.evaluate(async ({ now, n, removeO
 const clearOpened = async () => {
   await p.evaluate(async () => {
     const ts = await chrome.tabs.query({});
-    for (const t of ts) if (t.url.startsWith('data:')) await chrome.tabs.remove(t.id);
+    for (const t of ts) if (t.url.startsWith('about:blank')) await chrome.tabs.remove(t.id);
   });
   await p.waitForTimeout(800);
 };

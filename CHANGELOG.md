@@ -8,6 +8,11 @@ Versions before 1.3.0 predate this changelog; their history is in the git log.
 
 ## 1.6.19 — 2026-12-07
 
+- **Tab backups are real files now.** "Save a backup…" on the tab list (for
+  every list, or one list from its ⋯ menu) saves a `.json` file to your
+  downloads, or `.enc.json` when it's locked with your password. "Restore
+  from a backup…" opens one. Copying the text and pasting it in still works.
+
 Security fixes from an audit of the extension, the self-hosting bundle and the
 Control Panel.
 

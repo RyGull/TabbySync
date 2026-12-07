@@ -895,6 +895,9 @@
   var modalEncryptRow = document.getElementById("modal-encrypt-row");
   var modalEncrypt = document.getElementById("modal-encrypt");
 
+  var modalSecondary = document.getElementById("modal-secondary");
+  var modalFile = document.getElementById("modal-file");
+
   function exportObject(groups) {
     return {
       app: "TabbySync", version: 1,
@@ -904,43 +907,86 @@
     };
   }
 
+  function todayStamp() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  // Saves text as a file through the browser's own download, so it lands
+  // wherever downloads go (or asks, if the browser is set to ask). No
+  // "downloads" permission needed: this is an ordinary link click.
+  function saveFile(filename, text) {
+    var url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  function flashButton(btn, label, done) {
+    btn.textContent = done;
+    setTimeout(function () { btn.textContent = label; }, 1200);
+  }
+
   // scope: "all" for the whole profile, or a group id for a single list.
   function openExportScope(scope) {
-    var groups, titleName;
+    var groups, titleName, baseName;
     if (scope === "all") {
       groups = sortedGroups();
       titleName = "all your lists";
+      baseName = "tabbysync-tabs-" + (TabbySync.slugify(settings && settings.syncKey) || "lists");
     } else {
       var g = groupById(scope);
       if (!g) return;
       groups = [g];
       titleName = "“" + (g.name || formatDate(g.createdAt)) + "”";
+      baseName = "tabbysync-list-" + (TabbySync.slugify(g.name) || "list");
     }
     var plaintext = JSON.stringify(exportObject(groups), null, 2);
     var hasPass = !!(settings && settings.passphrase);
+    // What the buttons save or copy: the text as it will finally be, so a
+    // click during "Encrypting…" waits for the envelope instead of saving
+    // the placeholder.
+    var ready = Promise.resolve(plaintext);
+    var encrypted = false;
 
     modalTitle.textContent = "Backup of " + titleName;
     modalText.readOnly = true;
-    modalPrimary.textContent = "Copy";
+    modalPrimary.textContent = "Save file";
     modalPrimary.onclick = function () {
-      modalText.select();
-      navigator.clipboard.writeText(modalText.value).catch(function () { document.execCommand("copy"); });
-      modalPrimary.textContent = "Copied!";
-      setTimeout(function () { modalPrimary.textContent = "Copy"; }, 1200);
+      ready.then(function (text) {
+        saveFile(baseName + "-" + todayStamp() + (encrypted ? ".enc.json" : ".json"), text);
+        flashButton(modalPrimary, "Save file", "Saved");
+      });
+    };
+    modalSecondary.style.display = "";
+    modalSecondary.textContent = "Copy";
+    modalSecondary.onclick = function () {
+      ready.then(function (text) {
+        modalText.select();
+        navigator.clipboard.writeText(text).catch(function () { document.execCommand("copy"); });
+        flashButton(modalSecondary, "Copy", "Copied!");
+      });
     };
 
     function renderText() {
       if (hasPass && modalEncrypt.checked) {
-        modalHelp.textContent = "Encrypted with your passphrase — importing needs the same passphrase.";
+        encrypted = true;
+        modalHelp.textContent = "Encrypted with your passphrase — restoring it needs the same passphrase.";
         modalText.value = "Encrypting…";
-        TabbySync.encryptString(settings.passphrase, plaintext).then(function (env) {
-          modalText.value = JSON.stringify(env, null, 2);
+        ready = TabbySync.encryptString(settings.passphrase, plaintext).then(function (env) {
+          var text = JSON.stringify(env, null, 2);
+          modalText.value = text;
+          return text;
         });
       } else {
+        encrypted = false;
         modalHelp.textContent = scope === "all"
-          ? "Plain JSON of every list. Import it in another profile from the Import dialog."
-          : "Plain JSON of this one list. In another profile, click Import and paste it.";
+          ? "Every list, as a file you can keep. Restore it here or in another profile with “Restore from a backup…”."
+          : "This one list, as a file. In another profile, use “Restore from a backup…” and open it — or copy and paste it.";
         modalText.value = plaintext;
+        ready = Promise.resolve(plaintext);
       }
     }
 
@@ -955,19 +1001,50 @@
     renderText();
     overlay.classList.add("show");
   }
+
+  // Backups are a few hundred KB at most; anything far bigger is not one,
+  // and reading it all into a textarea would only hang the page.
+  var MAX_IMPORT_BYTES = 20 * 1024 * 1024;
+
   function openImport() {
-    modalTitle.textContent = "Import";
+    modalTitle.textContent = "Restore from a backup";
     modalEncryptRow.style.display = "none";
-    modalHelp.textContent = "Paste an exported list (JSON), or a plain list of URLs (one per line, optionally 'url | title'). Separate groups with a blank line. Added to the top of this profile.";
+    var help = "Open a backup file, or paste one (or a plain list of URLs, one per line, optionally 'url | title'; " +
+      "a blank line starts a new list). The lists are added to the top of this profile.";
+    modalHelp.textContent = help;
     modalText.value = ""; modalText.readOnly = false;
-    modalPrimary.textContent = "Import";
-    modalPrimary.onclick = function () {
-      var text = modalText.value.trim();
+
+    function runImport(text) {
+      text = (text || "").trim();
       if (!text) return;
       TabbySync.importBackup(state, text, settings).then(function () {
         persist(); render();
         overlay.classList.remove("show");
-      }).catch(function (e) { modalHelp.textContent = "Could not import: " + e.message; });
+      }).catch(function (e) { modalHelp.textContent = "Could not restore: " + e.message; });
+    }
+
+    modalPrimary.textContent = "Open a file…";
+    modalPrimary.onclick = function () {
+      modalFile.value = "";
+      modalFile.click();
+    };
+    modalFile.onchange = function () {
+      var file = modalFile.files && modalFile.files[0];
+      if (!file) return;
+      if (file.size > MAX_IMPORT_BYTES) {
+        modalHelp.textContent = "That file is too big to be a TabbySync backup.";
+        return;
+      }
+      file.text().then(function (text) {
+        modalText.value = text;
+        runImport(text);
+      }, function () { modalHelp.textContent = "Could not read that file."; });
+    };
+    modalSecondary.style.display = "";
+    modalSecondary.textContent = "Restore pasted text";
+    modalSecondary.onclick = function () {
+      if (!modalText.value.trim()) { modalHelp.textContent = help + " Nothing has been pasted yet."; return; }
+      runImport(modalText.value);
     };
     overlay.classList.add("show");
   }
