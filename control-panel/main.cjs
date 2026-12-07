@@ -146,8 +146,16 @@ function startIdleWatch(settingsStore) {
  * saved tab to anything, however the request was made.
  */
 function handle(channel, fn, { allowWhileLocked = false } = {}) {
-  ipcMain.handle(channel, async (_event, ...args) => {
+  ipcMain.handle(channel, async (event, ...args) => {
     try {
+      // Before the lock, so a caller that isn't the app's own page can't even
+      // learn whether a PIN is set. See src/core/ipc-sender.js.
+      if (!senderIsTrusted(event)) {
+        console.warn(`[TabbySync Control Panel] refused ${channel} from an untrusted frame`);
+        const e = new Error('Refused: this request did not come from the TabbySync Control Panel window.');
+        e.code = 'UNTRUSTED_SENDER';
+        throw e;
+      }
       if (!allowWhileLocked && lockState.locked) {
         const e = new Error('TabbySync Control Panel is locked. Enter your PIN to continue.');
         e.code = 'LOCKED';
@@ -170,6 +178,8 @@ function handle(channel, fn, { allowWhileLocked = false } = {}) {
 }
 
 let mainWindow = null;
+// Replaced in main() once src/core is loaded; refuses everything until then.
+let senderIsTrusted = () => false;
 
 async function createWindow(settingsStore, core) {
   mainWindow = new BrowserWindow({
@@ -192,6 +202,7 @@ async function createWindow(settingsStore, core) {
       nodeIntegration: false,
       sandbox: true,
       spellcheck: false,
+      devTools: !app.isPackaged,
     },
   });
 
@@ -357,7 +368,12 @@ function buildMenu() {
         { role: 'reload' }, { role: 'forceReload' }, { type: 'separator' },
         { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { type: 'separator' },
         { role: 'togglefullscreen' },
-        { label: 'Toggle Developer Tools', accelerator: isMac ? 'Alt+Cmd+I' : 'Ctrl+Shift+I', click: (_i, win) => win && win.webContents.toggleDevTools() },
+        // Dev builds only. In an installed copy DevTools is a console with the
+        // app's own privileges — it can read whatever the page still holds in
+        // memory behind the lock screen — and no user needs it there.
+        ...(app.isPackaged ? [] : [
+          { label: 'Toggle Developer Tools', accelerator: isMac ? 'Alt+Cmd+I' : 'Ctrl+Shift+I', click: (_i, win) => win && win.webContents.toggleDevTools() },
+        ]),
       ],
     },
     {
@@ -575,6 +591,7 @@ async function main() {
   buildMenu();
 
   const core = await loadCore();
+  senderIsTrusted = (event) => core.isTrustedSender(event, mainWindow && mainWindow.webContents);
   const userDataDir = app.getPath('userData');
   const secretsAvailable = safeStorage.isEncryptionAvailable();
 
@@ -1230,7 +1247,7 @@ async function loadCore() {
   const [
     profileStoreMod, sessionsMod, providerShimMod, bmOpsMod, tabOpsMod,
     remoteBookmarksMod, remoteTabsMod, cfgMapMod, appSettingsMod,
-    pinLockMod, backupMod, helloMod, externalUrlMod,
+    pinLockMod, backupMod, helloMod, externalUrlMod, ipcSenderMod,
   ] = await Promise.all([
     import('./src/core/profile-store.js'),
     import('./src/core/sessions.js'),
@@ -1245,6 +1262,7 @@ async function loadCore() {
     import('./src/core/backup.js'),
     import('./src/core/hello.js'),
     import('./src/core/external-url.js'),
+    import('./src/core/ipc-sender.js'),
   ]);
   const bookmarksIoMod = await import('./vendor/bookmarks-lib/bookmarks-io.js');
   const treeMod = await import('./vendor/bookmarks-lib/tree.js');
@@ -1255,6 +1273,7 @@ async function loadCore() {
     pinProblem: pinLockMod.pinProblem,
     createHelloGate: helloMod.createHelloGate,
     checkExternalUrl: externalUrlMod.checkExternalUrl,
+    isTrustedSender: ipcSenderMod.isTrustedSender,
     buildBackup: backupMod.buildBackup,
     serializeBackup: backupMod.serializeBackup,
     parseBackup: backupMod.parseBackup,
@@ -1639,16 +1658,33 @@ function registerIpc(core, profileStore, sessions, settingsStore, appMeta) {
   // when it was written — and ask merge-or-replace BEFORE anything is
   // touched. A one-shot "import" that picked a file and overwrote everything
   // in the same call could not do that.
+  // The renderer only ever hands back the path this dialog returned. Any
+  // other path is refused rather than read: otherwise a compromised renderer
+  // could have the main process open any file the user can, and learn from
+  // the answer whether it exists and whether it parses.
+  let pickedBackupPath = null;
+  const pickedBackup = (filePath) => {
+    if (!pickedBackupPath || filePath !== pickedBackupPath) {
+      const e = new Error('Pick the backup file again — that file was not chosen in this window.');
+      e.code = 'NOT_PICKED';
+      throw e;
+    }
+    return pickedBackupPath;
+  };
+
   handle('backup:read', async ({ filePath, passphrase } = {}) => {
-    let target = filePath;
-    if (!target) {
+    let target;
+    if (filePath) {
+      target = pickedBackup(filePath);
+    } else {
+      pickedBackupPath = null;
       const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, {
         title: 'Import settings and profiles',
         properties: ['openFile'],
         filters: [{ name: 'TabbySync backup', extensions: ['json'] }],
       });
       if (canceled || !filePaths.length) return { picked: false };
-      target = filePaths[0];
+      target = pickedBackupPath = filePaths[0];
     }
     const text = await fs.readFile(target, 'utf8');
     if (!passphrase && core.backupIsEncrypted(text)) {
@@ -1661,7 +1697,7 @@ function registerIpc(core, profileStore, sessions, settingsStore, appMeta) {
   });
 
   handle('backup:apply', async ({ filePath, passphrase, mode }) => {
-    const text = await fs.readFile(filePath, 'utf8');
+    const text = await fs.readFile(pickedBackup(filePath), 'utf8');
     const payload = await core.parseBackup(text, passphrase || '');
     const incoming = core.profilesForImport(payload, mode);
 
