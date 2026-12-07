@@ -279,7 +279,7 @@ test('tabs: a run of failures keeps its start time, and the last good sync is ke
     await TabbySync.syncNow(true).catch(() => {});
     const second = await TabbySync.getSyncStatus();
     assert.ok(first.since > 0);
-    assert.equal(second.since, first.since, 'retries of the same failure keep "since", so "Got it" lasts');
+    assert.equal(second.since, first.since, 'retries of the same failure keep "since", so a hidden message stays hidden');
     assert.ok(second.at > first.at, 'the attempt time still moves');
     assert.equal(second.okAt, 0, 'no sync has worked yet');
   });
@@ -305,7 +305,7 @@ test('the popup: buttons always shown, a message per card, never taller than the
     // The switch is in the header, the buttons are plain content: nothing
     // needs a hover to appear.
     assert.match(card, new RegExp(`<span class="dot" id="${k}Dot"></span>\\s*<label class="sw"[^>]*>\\s*<input type="checkbox" id="${k}Enable" aria-label="`));
-    assert.match(card, new RegExp(`<div class="notice" id="${k}ErrRow" role="status" hidden>\\s*<p class="noticeText" id="${k}ErrText"><button class="noticeOk" id="${k}ErrOk"[\\s\\S]*?</p>\\s*</div>\\s*<div class="acts">`));
+    assert.match(card, new RegExp(`<div class="notice" id="${k}ErrRow" role="status" hidden>\\s*<button class="noticeOk" id="${k}ErrOk" type="button" title="Hide this message" aria-label="Hide this [a-z]+ message">×</button>\\s*<p class="noticeText" id="${k}ErrText">[\\s\\S]*?</p>\\s*</div>\\s*<div class="acts">`));
     assert.match(card, new RegExp(`<div class="kv savedRow"><span>Saved</span><span class="v" id="${k}Count">`));
     assert.match(js, new RegExp(`await setMessage\\("${k}", s, `));
   }

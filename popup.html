@@ -180,15 +180,17 @@
     /* A sync message gets the card's full width, under the numbers and
        just above the card's buttons. Amber for
        "offline / will try again", red for something that needs a look.
-       "Got it" hides it until a different message, or a new failure after a
+       The × hides it until a different message, or a new failure after a
        sync that worked; the dot stays red until a sync works. */
-    .notice { margin:2px 8px 4px; padding:6px 9px; border-radius:8px; border:1px solid var(--err-line);
+    .notice { position:relative; margin:2px 8px 4px; padding:6px 9px; border-radius:8px; border:1px solid var(--err-line);
       background:var(--err-bg); color:var(--err-fg); }
     .notice.wait { border-color:var(--wait-line); background:var(--wait-bg); color:var(--wait-fg); }
-    /* The title runs into the message ("Sync problem. …") with "Got it" on
-       the right of the first line: no row of its own for either, because
-       every line counts in a popup the browser caps at 600px. */
+    /* The title runs into the message ("Sync problem. …"), and the × that
+       hides it sits in the corner, so neither needs a row of its own: every
+       line counts in a popup the browser caps at 600px. The ::before keeps
+       the first line of text clear of the ×; later lines use the full width. */
     .noticeText { margin:0; font-size:12px; line-height:17px; font-weight:500; color:inherit; }
+    .noticeText::before { content:""; float:right; width:18px; height:17px; }
     .noticeTitle { font-weight:700; }
     .noticeIcon { display:inline-block; width:14px; height:14px; margin-right:5px; vertical-align:top;
       margin-top:1.5px; border-radius:50%; font-size:10px; font-weight:800; line-height:14px; text-align:center;
@@ -205,10 +207,10 @@
     .noticeText.clamped { max-height:calc(var(--lines, 4) * 17px); overflow:hidden;
       -webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 17px), rgba(0,0,0,.25));
       mask-image:linear-gradient(to bottom, #000 calc(100% - 17px), rgba(0,0,0,.25)); }
-    .noticeOk { float:right; margin:0 0 0 8px; height:17px; box-sizing:border-box; font:inherit; font-size:11.5px; font-weight:700;
-      line-height:15px; padding:0 9px; border-radius:6px; cursor:pointer;
-      background:transparent; color:inherit; border:1px solid currentColor; }
-    .noticeOk:hover { background:rgba(127,127,127,.12); }
+    .noticeOk { position:absolute; top:2px; right:2px; width:24px; height:24px; padding:0; border:0;
+      border-radius:6px; background:transparent; color:inherit; font:inherit; font-size:17px; font-weight:600;
+      line-height:24px; text-align:center; cursor:pointer; opacity:.75; }
+    .noticeOk:hover { opacity:1; background:rgba(127,127,127,.16); }
     .noticeOk:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
     .kv { display:flex; justify-content:space-between; gap:10px; padding:2px 0; font-size:12px; }
     .kv span:first-child { color:var(--muted); }
@@ -359,7 +361,8 @@
           <div class="kv"><span>Last sync</span><span class="v" id="bmLast">—</span></div>
         </div>
         <div class="notice" id="bmErrRow" role="status" hidden>
-          <p class="noticeText" id="bmErrText"><button class="noticeOk" id="bmErrOk" type="button" aria-label="Got it — hide this bookmarks message">Got it</button><span class="noticeIcon" aria-hidden="true"></span><strong class="noticeTitle" id="bmErrTitle">Sync problem.</strong> <span id="bmErr"></span></p>
+          <button class="noticeOk" id="bmErrOk" type="button" title="Hide this message" aria-label="Hide this bookmarks message">×</button>
+          <p class="noticeText" id="bmErrText"><span class="noticeIcon" aria-hidden="true"></span><strong class="noticeTitle" id="bmErrTitle">Sync problem.</strong> <span id="bmErr"></span></p>
         </div>
         <div class="acts">
           <button class="primary grow" id="bmSync">Sync Bookmarks</button>
@@ -381,7 +384,8 @@
           <div class="kv"><span>Last sync</span><span class="v" id="tabLast">—</span></div>
         </div>
         <div class="notice" id="tabErrRow" role="status" hidden>
-          <p class="noticeText" id="tabErrText"><button class="noticeOk" id="tabErrOk" type="button" aria-label="Got it — hide this tabs message">Got it</button><span class="noticeIcon" aria-hidden="true"></span><strong class="noticeTitle" id="tabErrTitle">Sync problem.</strong> <span id="tabErr"></span></p>
+          <button class="noticeOk" id="tabErrOk" type="button" title="Hide this message" aria-label="Hide this tabs message">×</button>
+          <p class="noticeText" id="tabErrText"><span class="noticeIcon" aria-hidden="true"></span><strong class="noticeTitle" id="tabErrTitle">Sync problem.</strong> <span id="tabErr"></span></p>
         </div>
         <div class="acts">
           <button class="primary grow" id="stashAllTabs">Save Tabs</button>

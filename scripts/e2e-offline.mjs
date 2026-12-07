@@ -10,7 +10,7 @@
 // words; a web page instead of data says so (with the password lock on too,
 // where it used to read as tampering); neither sends a desktop notification;
 // a real error afterwards still does; and the popup shows the message across
-// the card, amber or red, with a "Got it" that lasts until something new.
+// the card, amber or red, with a × that hides it until something new.
 // test/sync-errors.test.js covers the same rules without a browser.
 
 import { chromium } from 'playwright';
@@ -116,9 +116,9 @@ check(n.width >= n.card - 20, `across the card's width (${Math.round(n.width)} o
 check(n.last === 'never', `"Last sync" is the last one that worked, not the last attempt (${n.last})`);
 await page.screenshot({ path: path.join(os.tmpdir(), 'tbs-offline-popup.png') });
 
-// 7. "Got it" lasts through retries of the same problem
+// 7. The × lasts through retries of the same problem
 await page.click('#tabErrOk');
-check(!(await notice()).shown, '"Got it" hides it');
+check(!(await notice()).shown, 'the × hides it');
 await syncTabs();
 check(!(await reopen()).shown, 'still hidden after another failed retry and reopening the popup');
 

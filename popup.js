@@ -40,7 +40,7 @@ try { $("ver").textContent = "v" + chrome.runtime.getManifest().version; } catch
 
 // ---- sync messages ---------------------------------------------------------
 // A failed sync's message gets the card's full width. Amber when it fixes
-// itself (offline, a Wi-Fi sign-in page), red when it needs a look. "Got it"
+// itself (offline, a Wi-Fi sign-in page), red when it needs a look. The ×
 // hides it for this run of failures only: remembered per engine as
 // "<when the failures began>|<message>", so a different message, or a new
 // failure after a sync that worked, shows again. The dot stays red either
