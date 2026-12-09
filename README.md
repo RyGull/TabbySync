@@ -1,4 +1,9 @@
-# TabbySync
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/logo-dark.png">
+    <img src="icons/logo-light.png" alt="TabbySync" width="570">
+  </picture>
+</p>
 
 **Self-hosted sync for your bookmarks _and_ your open tabs — two tools in one
 extension, on every browser you use.** TabbySync began as two separate
