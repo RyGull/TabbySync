@@ -298,7 +298,8 @@ test('tabs: a run of failures keeps its start time, and the last good sync is ke
 
 test('the popup: buttons always shown, a message per card, never taller than the browser allows', async () => {
   const fs = await import('node:fs');
-  const html = fs.readFileSync(new URL('../popup.html', import.meta.url), 'utf8');
+  // The markup's translation keys (data-i18n…) aren't part of the layout under test.
+  const html = fs.readFileSync(new URL('../popup.html', import.meta.url), 'utf8').replace(/ data-i18n(?:-[a-z-]+)?="[^"]*"/g, '');
   const js = fs.readFileSync(new URL('../popup.js', import.meta.url), 'utf8');
   for (const k of ['bm', 'tab']) {
     const card = html.slice(html.indexOf(`id="${k}Card"`), html.indexOf('</section>', html.indexOf(`id="${k}Card"`)));

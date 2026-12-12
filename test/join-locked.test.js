@@ -14,6 +14,8 @@ import { readFileSync } from 'node:fs';
 
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const js = read('options.js');
+const EN = JSON.parse(read('_locales/en/messages.json'));
+const en = (key) => EN[key].message;
 const apply = js.slice(js.indexOf('async function applyPassphrase('), js.indexOf('// Whether the server already holds a copy locked'));
 
 test('the server copy is read before the password changes, and a copy nothing here opens is refused', () => {
@@ -29,7 +31,9 @@ test('the server copy is read before the password changes, and a copy nothing he
 
 test('an overwrite only follows a sync that worked', () => {
   const syncAt = apply.indexOf('const err = await syncEngine(p.engine);');
-  const stopAt = apply.indexOf("if (err) throw new Error(`Nothing was changed:");
+  const stopAt = apply.indexOf("if (err) throw new Error(T(p.engine === 'bm' ? 'opt_lock_nothing_changed_bm' : 'opt_lock_nothing_changed_tab', err));");
+  assert.match(en('opt_lock_nothing_changed_bm'), /^Nothing was changed:/);
+  assert.match(en('opt_lock_nothing_changed_tab'), /^Nothing was changed:/);
   assert.ok(syncAt > 0 && stopAt > syncAt && stopAt < apply.indexOf('await SL.setConfig({ passphrase: newPass'));
 });
 
@@ -50,12 +54,19 @@ test('both engines say which way a locked copy failed', () => {
 
 test('a refused password says the locked copy is safe, and more each try', () => {
   const ui = js.slice(js.indexOf('function showLockRefused('), js.indexOf('// ---- Start fresh'));
-  assert.match(ui, /the locked copy is still on \$\{where\}, safe, and opens whenever the right password is typed/);
-  assert.match(ui, /wrongTries === 2 \? ' Passwords are case-sensitive/);
-  assert.match(ui, /if \(wrongTries >= 3\) \{[\s\S]*?probably not the right password[\s\S]*?\$\{ON_ANOTHER_COMPUTER\}/);
+  assert.match(ui, /const safe = DEST\('still_safe_on', p\);/);
+  for (const p of ['custom', 'gist', 'jsonbin']) {
+    assert.match(en('opt_still_safe_on_' + p), /the locked copy is still on .+, safe, and opens whenever the right password is typed/);
+  }
+  assert.match(ui, /wrongTries === 2 \? ' ' \+ T\('opt_case_sensitive'\)/);
+  assert.match(en('opt_case_sensitive'), /^Passwords are case-sensitive/);
+  assert.match(ui, /if \(wrongTries >= 3\) \{[\s\S]*?T\('opt_n_tries', wrongTries\)[\s\S]*?\$\{elsewhere\}/);
+  assert.match(en('opt_n_tries'), /probably not the right password/);
   // The way that loses nothing comes before Start fresh, every time it's offered.
-  assert.match(js, /const ON_ANOTHER_COMPUTER = [^;]*press Show to read the password, or save a new one there and type that here/);
-  assert.equal((ui.match(/\$\{ON_ANOTHER_COMPUTER\} If no computer has it any more, you can start fresh instead\./g) || []).length, 2);
+  assert.match(ui, /const elsewhere = T\('opt_on_another_computer'\);/);
+  assert.match(en('opt_on_another_computer'), /press Show to read the password, or save a new one there and type that here/);
+  assert.equal((ui.match(/\$\{elsewhere\} \$\{T\('opt_can_start_fresh'\)\}/g) || []).length, 2);
+  assert.equal(en('opt_can_start_fresh'), 'If no computer has it any more, you can start fresh instead.');
   // Before the third try there's nothing to offer.
   assert.match(ui, /\} else \{\s*offer = false;/);
   // Only a password that worked resets the count.
@@ -74,14 +85,16 @@ test('Start fresh: behind REPLACE and matching passwords, keeps the connection',
   assert.match(dlg, /Your address, access code and profile name stay as they are\./);
   // On GitHub it says where the old copy can still be found, and that it stays locked.
   const open = js.slice(js.indexOf('async function openFresh('), js.indexOf('function closeFresh('));
-  assert.match(open, /if \(c\.provider === 'gist'\) \{[\s\S]*?revision history on github\.com[\s\S]*?stays locked with the old password/);
-  assert.match(open, /\} else \{\s*b\.textContent = 'There is no undo\.';/);
+  assert.match(open, /if \(c\.provider === 'gist'\) \{[\s\S]*?T\('opt_fresh_gist_history'\)/);
+  assert.match(en('opt_fresh_gist_history'), /revision history on github\.com[\s\S]*?stays locked with the old password/);
+  assert.match(open, /\} else \{\s*b\.textContent = T\('opt_fresh_no_undo'\);/);
+  assert.equal(en('opt_fresh_no_undo'), 'There is no undo.');
   // Which only holds while the gist is edited in place, never deleted and remade.
   assert.match(read('shared/providers.js'), /fetch\(GIST_API \+ "\/gists\/" \+ gistId, \{\s*method: "PATCH"/);
-  assert.match(dlg, /id="fresh-go" type="button" disabled>/);
+  assert.match(dlg, /id="fresh-go" type="button" disabled[\s>]/);
   assert.match(js, /\$\('fresh-go'\)\.disabled = !\(match && \$\('fresh-confirm'\)\.value\.trim\(\)\.toUpperCase\(\) === 'REPLACE'\);/);
   // Only the password changes; the address, access code and profile name are never written.
-  const fresh = js.slice(js.indexOf('async function startFresh('), js.indexOf('const FRESH_KEEPS = {'));
+  const fresh = js.slice(js.indexOf('async function startFresh('), js.indexOf("// What Start fresh leaves alone"));
   assert.match(fresh, /await SL\.setConfig\(\{ passphrase: newPass, provider: c\.provider \}\);/);
   assert.doesNotMatch(fresh, /token|syncName|serverUrl/);
 });
@@ -104,5 +117,6 @@ test('joining a locked copy needs no "type it again": the copy checks it', () =>
 });
 
 test('no bookmark count before the first sync', () => {
-  assert.match(js, /: !bm\.lastSync \? 'not synced yet'/);
+  assert.match(js, /: !bm\.lastSync \? T\('opt_not_synced_yet'\)/);
+  assert.equal(en('opt_not_synced_yet'), 'not synced yet');
 });

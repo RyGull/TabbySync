@@ -13,7 +13,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const js = readFileSync(new URL('../tabs/tablist.js', import.meta.url), 'utf8');
-const html = readFileSync(new URL('../tabs/tablist.html', import.meta.url), 'utf8');
+// The markup's translation keys (data-i18n…) aren't part of the layout under test.
+const html = readFileSync(new URL('../tabs/tablist.html', import.meta.url), 'utf8').replace(/ data-i18n(?:-[a-z-]+)?="[^"]*"/g, '');
+const EN = JSON.parse(readFileSync(new URL('../_locales/en/messages.json', import.meta.url), 'utf8'));
+const en = (key) => EN[key].message;
 const fn = (name) => js.slice(js.indexOf(`function ${name}(`), js.indexOf('\n  }\n', js.indexOf(`function ${name}(`)));
 
 test('the dialog has a save button, a copy/paste button and a file picker', () => {
@@ -37,11 +40,13 @@ test('saving goes through a download, named like the Settings page names them', 
 
 test('restoring opens a file, with paste kept as the second way in', () => {
   const imp = fn('openImport');
-  assert.match(imp, /modalPrimary\.textContent = "Open a file…";/);
+  assert.match(imp, /modalPrimary\.textContent = T\("tl_open_a_file"\);/);
+  assert.equal(en('tl_open_a_file'), 'Open a file…');
   assert.match(imp, /modalFile\.click\(\);/);
   assert.match(js, /if \(file\.size > MAX_IMPORT_BYTES\)/);
   assert.match(js, /file\.text\(\)\.then\(function \(text\) \{\s*modalText\.value = text;\s*runImport\(text\);/);
-  assert.match(imp, /modalSecondary\.textContent = "Restore pasted text";/);
+  assert.match(imp, /modalSecondary\.textContent = T\("tl_restore_pasted"\);/);
+  assert.equal(en('tl_restore_pasted'), 'Restore pasted text');
   // Both paths end in the same importer the paste box always used.
   assert.match(js, /TabbySync\.importBackup\(state, text, settings\)/);
 });

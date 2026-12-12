@@ -1,0 +1,2243 @@
+{
+  "popup_tabbysync_open_the_sync_menu": {
+    "message": "TabbySync — abrir el menú de sincronización"
+  },
+  "popup_options": {
+    "message": "Opciones"
+  },
+  "popup_bookmarks": {
+    "message": "📑 Marcadores"
+  },
+  "popup_sync_bookmarks": {
+    "message": "Sincronizar marcadores"
+  },
+  "popup_tabs": {
+    "message": "🗂️ Pestañas"
+  },
+  "popup_save_tabs": {
+    "message": "Guardar pestañas"
+  },
+  "popup_my_tabs": {
+    "message": "Mis pestañas"
+  },
+  "popup_sync_tabs": {
+    "message": "Sincronizar pestañas"
+  },
+  "popup_bookmarks_2": {
+    "message": "Marcadores"
+  },
+  "popup_the_same_on_every_computer": {
+    "message": "los mismos en todos tus equipos"
+  },
+  "popup_turn_bookmark_sync_on_or": {
+    "message": "Activar o desactivar la sincronización de marcadores"
+  },
+  "popup_bookmark_sync": {
+    "message": "Sincronización de marcadores"
+  },
+  "popup_saved": {
+    "message": "Guardado"
+  },
+  "popup_last_sync": {
+    "message": "Última sincronización"
+  },
+  "popup_hide_this_message": {
+    "message": "Ocultar este mensaje"
+  },
+  "popup_hide_this_bookmarks_message": {
+    "message": "Ocultar este mensaje de marcadores"
+  },
+  "popup_sync_problem": {
+    "message": "Problema de sincronización."
+  },
+  "popup_tabs_2": {
+    "message": "Pestañas"
+  },
+  "popup_save_tabs_reopen_anywhere": {
+    "message": "guarda pestañas, reábrelas en cualquier lugar"
+  },
+  "popup_turn_tab_sync_on_or": {
+    "message": "Activar o desactivar la sincronización de pestañas"
+  },
+  "popup_tab_sync": {
+    "message": "Sincronización de pestañas"
+  },
+  "popup_hide_this_tabs_message": {
+    "message": "Ocultar este mensaje de pestañas"
+  },
+  "popup_not_set_up_yet": {
+    "message": "Aún no configurado"
+  },
+  "popup_takes_about_two_minutes": {
+    "message": "Lleva unos dos minutos."
+  },
+  "popup_walk_me_through_it": {
+    "message": "Guíame paso a paso"
+  },
+  "popup_set_up_manually": {
+    "message": "Configurar manualmente"
+  },
+  "popup_my_profile": {
+    "message": "Mi perfil"
+  },
+  "popup_feedback": {
+    "message": "✉️ Comentarios"
+  },
+  "popup_donate": {
+    "message": "❤️ Donar"
+  },
+  "popup_home": {
+    "message": "🏠 Inicio"
+  },
+  "popup_privacy_policy": {
+    "message": "🔒 Política de privacidad"
+  },
+  "popup_back_to_tabbysync": {
+    "message": "Volver a TabbySync"
+  },
+  "popup_get_it_from_github_releases": {
+    "message": "Descárgalo de GitHub Releases"
+  },
+  "popup_support_tabbysync": {
+    "message": "❤️ Apoya a TabbySync"
+  },
+  "popup_if_this_extension_saves_you": {
+    "message": "Si esta extensión te ahorra tiempo o mejora tu navegación, ¡considera colaborar! Cada donación ayuda a cubrir los costes de desarrollo y mantiene las actualizaciones en marcha."
+  },
+  "popup_paypal_donation_qr_code_scan": {
+    "message": "Código QR de donación de PayPal — escanéalo para donar"
+  },
+  "popup_scan_the_code_with_your": {
+    "message": "Escanea el código con tu teléfono, o:"
+  },
+  "popup_donate_with_paypal": {
+    "message": "Donar con PayPal"
+  },
+  "popup_any_amount_is_appreciated_thank": {
+    "message": "Cualquier cantidad se agradece — ¡gracias! 🙏"
+  },
+  "tl_tabbysync_tabs": {
+    "message": "TabbySync — Pestañas"
+  },
+  "tl_tabs": {
+    "message": "· Pestañas"
+  },
+  "tl_download": {
+    "message": "Descargar"
+  },
+  "tl_sync_tabs": {
+    "message": "Sincronizar pestañas"
+  },
+  "tl_sync_status": {
+    "message": "Estado de sincronización"
+  },
+  "tl_search_your_saved_tabs": {
+    "message": "Buscar en tus pestañas guardadas…"
+  },
+  "tl_reopen_everything": {
+    "message": "Reabrir todo"
+  },
+  "tl_collapse_all": {
+    "message": "Contraer todo"
+  },
+  "tl_recently_deleted": {
+    "message": "🗑 Eliminado recientemente"
+  },
+  "tl_more": {
+    "message": "Más"
+  },
+  "tl_when_on_reopening_a_link": {
+    "message": "Si está activado, al reabrir un enlace (o todo) también se quita de la lista. Desactivado, se conserva."
+  },
+  "tl_remove_links_after_opening": {
+    "message": "Quitar enlaces después de abrirlos"
+  },
+  "tl_save_a_backup": {
+    "message": "Guardar una copia de seguridad…"
+  },
+  "tl_restore_from_a_backup": {
+    "message": "Restaurar desde una copia de seguridad…"
+  },
+  "tl_settings": {
+    "message": "Ajustes"
+  },
+  "tl_delete_all_my_lists": {
+    "message": "Eliminar todas mis listas…"
+  },
+  "tl_save_a_backup_2": {
+    "message": "Guardar una copia de seguridad"
+  },
+  "tl_lock_it_with_my_password": {
+    "message": "Bloquearla con mi contraseña"
+  },
+  "tl_save_file": {
+    "message": "Guardar archivo"
+  },
+  "tl_copy": {
+    "message": "Copiar"
+  },
+  "tl_close": {
+    "message": "Cerrar"
+  },
+  "tl_reopen_these_tabs": {
+    "message": "¿Reabrir estas pestañas?"
+  },
+  "tl_open_the_first_25": {
+    "message": "Abrir las primeras 25"
+  },
+  "tl_open_all_of_them": {
+    "message": "Abrirlas todas"
+  },
+  "tl_cancel": {
+    "message": "Cancelar"
+  },
+  "tl_stop": {
+    "message": "Detener"
+  },
+  "tl_save_and_close_tabs": {
+    "message": "¿Guardar y cerrar pestañas?"
+  },
+  "tl_don_t_ask_me_again": {
+    "message": "No volver a preguntar — puedes cambiarlo cuando quieras en Opciones > Pestañas."
+  },
+  "tl_save_close": {
+    "message": "Guardar y cerrar"
+  },
+  "tl_recently_deleted_2": {
+    "message": "Eliminado recientemente"
+  },
+  "tl_delete_these_permanently": {
+    "message": "Eliminarlos definitivamente"
+  },
+  "opt_tabbysync_options": {
+    "message": "TabbySync — Opciones"
+  },
+  "opt_download": {
+    "message": "Descargar"
+  },
+  "opt_checking": {
+    "message": "Comprobando…"
+  },
+  "opt_a_sync_was_stopped_to": {
+    "message": "Se detuvo una sincronización para proteger tus marcadores"
+  },
+  "opt_nothing_has_been_changed_not": {
+    "message": "No se ha cambiado nada — ni en este navegador ni donde se guardan tus datos. Esto ocurre cuando las dos copias difieren mucho, lo que suele indicar que algo salió mal y no que fuera intencionado. Dile a TabbySync cuál es la correcta:"
+  },
+  "opt_keep_what_s_in_this": {
+    "message": "Conservar lo que hay en este navegador"
+  },
+  "opt_accept_the_deletion": {
+    "message": "Aceptar la eliminación"
+  },
+  "opt_keep_what_s_in_this_2": {
+    "message": "«Conservar lo que hay en este navegador» sube tus marcadores actuales sobre la copia guardada. «Aceptar la eliminación» deja que la sincronización continúe y los elimina también aquí. Si no estás seguro, elige la primera — no puede perder nada."
+  },
+  "opt_first_keep_tabbysync_where_you": {
+    "message": "Primero, deja TabbySync donde puedas verlo"
+  },
+  "opt_done": {
+    "message": "Hecho"
+  },
+  "opt_settings_sections": {
+    "message": "Secciones de ajustes"
+  },
+  "opt_sync": {
+    "message": "Sincronización"
+  },
+  "opt_bookmarks": {
+    "message": "Marcadores"
+  },
+  "opt_off": {
+    "message": "desactivado"
+  },
+  "opt_tabs": {
+    "message": "Pestañas"
+  },
+  "opt_notifications_shortcuts": {
+    "message": "Notificaciones y atajos"
+  },
+  "opt_backups": {
+    "message": "Copias de seguridad"
+  },
+  "opt_advanced": {
+    "message": "Avanzado"
+  },
+  "opt_need_a_hand": {
+    "message": "¿Necesitas ayuda?"
+  },
+  "opt_run_guided_setup": {
+    "message": "Iniciar la configuración guiada"
+  },
+  "opt_you_re_all_set": {
+    "message": "Todo listo"
+  },
+  "opt_tabbysync_is_syncing_take_a": {
+    "message": "TabbySync está sincronizando. Echa un vistazo al resto de los ajustes cuando quieras — un bloqueo con contraseña si te lo saltaste, copias de seguridad y (en Windows) la aplicación Control Panel para manejar más de un perfil. Nada de ello es obligatorio."
+  },
+  "opt_setting_up_another_computer_next": {
+    "message": "<b>¿Vas a configurar otro equipo después?</b> «Guardar todo…» en Copias de seguridad crea un archivo bloqueado que ya incluye tu código de acceso, nombre de perfil y bloqueo con contraseña — restáuralo al empezar la configuración del siguiente equipo y no tendrás que volver a escribir nada."
+  },
+  "opt_show_me_the_rest_of": {
+    "message": "Mostrarme el resto de los ajustes"
+  },
+  "opt_save_settings_for_my_next": {
+    "message": "Guardar los ajustes para mi próximo equipo"
+  },
+  "opt_sync_2": {
+    "message": "🔄 Sincronización"
+  },
+  "opt_where_your_bookmarks_and_tabs": {
+    "message": "Dónde se guardan tus marcadores y pestañas, y la contraseña que los bloquea."
+  },
+  "opt_do_you_have_your_own": {
+    "message": "¿Tienes tu propio sitio web?"
+  },
+  "opt_somewhere_you_can_upload_files": {
+    "message": "Un lugar donde puedas subir archivos, como un alojamiento web con cPanel o FTP. Si no estás seguro, es que no — y no pasa nada: hay una opción gratuita que funciona igual de bien."
+  },
+  "opt_yes_i_have_web_hosting": {
+    "message": "Sí, tengo alojamiento web"
+  },
+  "opt_your_data_stays_on_your": {
+    "message": "Tus datos se quedan en tu propio sitio web. Nadie más puede leerlos."
+  },
+  "opt_no_or_i_m_not": {
+    "message": "No, o no estoy seguro"
+  },
+  "opt_use_a_free_github_account": {
+    "message": "Usa en su lugar una cuenta gratuita de GitHub. La bloquearás con una contraseña para que GitHub no pueda leerla."
+  },
+  "opt_connected": {
+    "message": "Conectado"
+  },
+  "opt_profile_name": {
+    "message": "Nombre de perfil"
+  },
+  "opt_files": {
+    "message": "Archivos"
+  },
+  "opt_password_lock": {
+    "message": "Bloqueo con contraseña"
+  },
+  "opt_check_it_works": {
+    "message": "Comprobar que funciona"
+  },
+  "opt_3_lock_it_with_a": {
+    "message": "<span class=\"step-n\">3</span> Bloquéalo con una contraseña"
+  },
+  "opt_scrambles_your_data_on_this": {
+    "message": "Cifra tus datos en este equipo <b>antes</b> de enviarlos, para que quien los almacene no pueda leerlos. Escribe la misma contraseña en tus otros equipos."
+  },
+  "opt_lock_my_data_with_a": {
+    "message": "Bloquear mis datos con una contraseña"
+  },
+  "opt_password_lock_is_off": {
+    "message": "El bloqueo con contraseña está desactivado"
+  },
+  "opt_password": {
+    "message": "Contraseña"
+  },
+  "opt_a_phrase_only_you_know": {
+    "message": "una frase que solo tú conozcas"
+  },
+  "opt_show": {
+    "message": "Mostrar"
+  },
+  "opt_type_it_again": {
+    "message": "Escríbela de nuevo"
+  },
+  "opt_the_same_password_again": {
+    "message": "la misma contraseña otra vez"
+  },
+  "opt_there_is_no_reset_this": {
+    "message": "<b>No hay forma de restablecerla.</b> Esta contraseña nunca sale de este equipo, así que si la olvidas, nadie podrá recuperar los datos bloqueados — ni siquiera nosotros. Anótala en un lugar seguro."
+  },
+  "opt_save_password": {
+    "message": "Guardar contraseña"
+  },
+  "opt_turn_the_lock_off": {
+    "message": "Desactivar el bloqueo"
+  },
+  "opt_change_where_it_syncs_or": {
+    "message": "Cambiar dónde se sincroniza o el nombre de perfil"
+  },
+  "opt_1_where_should_your_bookmarks": {
+    "message": "<span class=\"step-n\">1</span> ¿Dónde deben guardarse tus marcadores y pestañas?"
+  },
+  "opt_tabbysync_keeps_no_copy_of": {
+    "message": "TabbySync no guarda ninguna copia propia ni tiene servidores. Tú eliges el destino, y tus datos van solo allí. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Leer la política de privacidad →</a>"
+  },
+  "opt_already_set_up_on_another": {
+    "message": "¿Ya lo configuraste en otro equipo? Restaura tu copia de seguridad en su lugar"
+  },
+  "opt_from_save_everything_under_backups": {
+    "message": "Desde «Guardar todo…» en Copias de seguridad de ese equipo. Te salta todo lo de abajo — escribe la contraseña de la copia, elige el archivo y ya estarás sincronizando."
+  },
+  "opt_backup_password": {
+    "message": "Contraseña de la copia de seguridad"
+  },
+  "opt_the_backup_s_password": {
+    "message": "la contraseña de la copia de seguridad"
+  },
+  "opt_restore_from_a_file": {
+    "message": "Restaurar desde un archivo…"
+  },
+  "opt_sync_method": {
+    "message": "Método de sincronización"
+  },
+  "opt_where_your_data_is_stored": {
+    "message": "Dónde se guardan tus datos"
+  },
+  "opt_my_own_website": {
+    "message": "<span class=\"tick\">✓</span> Mi propio sitio web"
+  },
+  "opt_you_upload_one_small_file": {
+    "message": "Subes un pequeño archivo a tu espacio web. Nadie más puede leer tus datos — ni siquiera nosotros."
+  },
+  "opt_most_private_recommended": {
+    "message": "El más privado · recomendado"
+  },
+  "opt_my_github_account": {
+    "message": "<span class=\"tick\">✓</span> Mi cuenta de GitHub"
+  },
+  "opt_free_no_server_needed_github": {
+    "message": "Gratis, sin servidor. GitHub guarda el archivo, así que activa el bloqueo con contraseña."
+  },
+  "opt_free_less_private": {
+    "message": "Gratis · menos privado"
+  },
+  "opt_just_get_me_going": {
+    "message": "<span class=\"tick\">✓</span> Quiero empezar ya"
+  },
+  "opt_a_free_storage_service_holds": {
+    "message": "Lo guarda un servicio de almacenamiento gratuito. Es lo más rápido de configurar y lo menos privado de los tres — usa el bloqueo con contraseña."
+  },
+  "opt_easiest_least_private": {
+    "message": "El más fácil · el menos privado"
+  },
+  "opt_show_me_how_step_by": {
+    "message": "Muéstrame cómo, paso a paso →"
+  },
+  "opt_2_don_t_have_that": {
+    "message": "<span class=\"step-n\">2</span> ¿Aún no tienes ese archivo?"
+  },
+  "opt_tabbysync_writes_it_for_you": {
+    "message": "TabbySync lo crea por ti, con un código de acceso nuevo ya incluido. Lleva unos tres minutos y solo lo haces una vez."
+  },
+  "opt_already_uploaded_it_from_another": {
+    "message": "<b>¿Ya lo subiste desde otro equipo?</b> Sáltate este paso y usa la misma dirección web, código de acceso y nombre de perfil que en ese equipo. No crees un archivo nuevo — vendría con un código de acceso distinto. El código está en <code>tabbysync.php</code> en tu servidor, en la línea <code>const TOKEN = '…';</code>, o en Sincronización en el otro equipo (haz clic en <b>Mostrar</b> junto a Código de acceso)."
+  },
+  "opt_skip_it_s_already_on": {
+    "message": "Saltar — ya está en mi servidor"
+  },
+  "opt_download_it": {
+    "message": "Descárgalo."
+  },
+  "opt_make_my_file": {
+    "message": "Crear mi archivo →"
+  },
+  "opt_upload_the_whole_tabbysync_folder": {
+    "message": "<b>Sube la carpeta <code>tabbysync</code> completa</b> a tu espacio web — el mismo lugar donde están las páginas de tu sitio (en cPanel suele ser <code>public_html/</code>). Tu dirección web debe empezar por <code>https://</code>."
+  },
+  "opt_fill_in_the_access_code": {
+    "message": "<b>Rellena el código de acceso</b> — ya está generado, solo hay que copiarlo en las casillas de abajo."
+  },
+  "opt_fill_in_my_access_code": {
+    "message": "Rellenar mi código de acceso"
+  },
+  "opt_then_below_paste_the_web": {
+    "message": "Después, abajo: pega la dirección web a la que lo subiste y haz clic en <b>«Guardar y conectar»</b> y luego en <b>«Comprobar que funciona»</b>. Repite la misma dirección, código y nombre de perfil en tus otros equipos."
+  },
+  "opt_the_access_code_tabbysync_generated": {
+    "message": "El código de acceso que generó TabbySync"
+  },
+  "opt_this_is_baked_into_the": {
+    "message": "Va incluido en el archivo que descargas. Generar uno nuevo implica volver a subir el archivo."
+  },
+  "opt_make_a_new_one": {
+    "message": "Crear uno nuevo"
+  },
+  "opt_2_connect_to_it": {
+    "message": "<span class=\"step-n\">2</span> Conéctate a él"
+  },
+  "opt_web_address_of_the_file": {
+    "message": "Dirección web del archivo que subiste"
+  },
+  "opt_https_example_com_tabbysync_tabbysync": {
+    "message": "https://example.com/tabbysync/tabbysync.php"
+  },
+  "opt_it_ends_in_tabbysync_php": {
+    "message": "Termina en <code>tabbysync.php</code>. Debe empezar por <code>https://</code>: tu código de acceso se envía con cada solicitud, así que una dirección <code>http://</code> sin cifrar lo expondría a cualquiera en la red (salvo <code>localhost</code>)."
+  },
+  "opt_access_code": {
+    "message": "Código de acceso"
+  },
+  "opt_the_code_inside_tabbysync_php": {
+    "message": "el código dentro de tabbysync.php"
+  },
+  "opt_show_the_access_code": {
+    "message": "Mostrar el código de acceso"
+  },
+  "opt_stored_on_this_computer_only": {
+    "message": "Se guarda solo en este equipo."
+  },
+  "opt_e_g_home_work": {
+    "message": "p. ej. Casa, Trabajo"
+  },
+  "opt_just_a_label_for_you": {
+    "message": "Solo una etiqueta para ti, que se muestra en la ventana emergente y aquí. Nunca se envía a ningún sitio ni afecta a dónde van tus datos — este método lo basa todo en la clave de API de arriba, así que solo puede tener un perfil."
+  },
+  "opt_type_the_same_word_on": {
+    "message": "Escribe la misma palabra en todos los equipos con los que quieras compartir — <code>work</code>, <code>home</code>, <code>laptops</code>. Una palabra distinta los mantiene separados. Solo letras, números, puntos, guiones y guiones bajos."
+  },
+  "opt_fill_in_the_boxes_above": {
+    "message": "Rellena las casillas de arriba para ver dónde irán tus archivos."
+  },
+  "opt_save_and_connect": {
+    "message": "Guardar y conectar"
+  },
+  "opt_4_what_should_it_keep": {
+    "message": "<span class=\"step-n\">4</span> ¿Qué debe mantener sincronizado?"
+  },
+  "opt_use_one_or_both_they": {
+    "message": "Usa uno o ambos. Comparten todo lo que configuraste antes de esto."
+  },
+  "opt_setting_up_another_computer_restore": {
+    "message": "¿Vas a configurar otro equipo? <a href=\"#backups\" data-go=\"backups\">Restaura tus ajustes desde un archivo de copia de seguridad →</a>"
+  },
+  "opt_get_it_from_github_releases": {
+    "message": "Descárgalo de GitHub Releases"
+  },
+  "opt_tabbysync_control_panel_showing_a": {
+    "message": "TabbySync Control Panel mostrando los marcadores de un perfil"
+  },
+  "opt_bookmarks_2": {
+    "message": "📑 Marcadores"
+  },
+  "opt_keeps_your_bookmarks_the_same": {
+    "message": "Mantiene tus marcadores iguales en todos tus equipos. Los cambios hechos en dos sitios se combinan, no se sobrescriben, así que nada se pierde sin que te des cuenta."
+  },
+  "opt_sync_bookmarks": {
+    "message": "Sincronizar marcadores"
+  },
+  "opt_when_it_syncs": {
+    "message": "Cuándo se sincroniza"
+  },
+  "opt_check_for_changes_every": {
+    "message": "Buscar cambios cada"
+  },
+  "opt_how_often_it_looks_for": {
+    "message": "Con qué frecuencia busca cambios hechos en tus otros equipos."
+  },
+  "opt_minutes": {
+    "message": "minutos"
+  },
+  "opt_sync_right_after_i_add": {
+    "message": "Sincronizar justo después de añadir o cambiar un marcador"
+  },
+  "opt_when_two_computers_disagree": {
+    "message": "Cuando dos equipos no coinciden"
+  },
+  "opt_deleted_on_one_computer_edited": {
+    "message": "Eliminado en un equipo y editado en otro: eliminarlo"
+  },
+  "opt_off_the_edit_wins_so": {
+    "message": "Desactivado: gana la edición, así que nada desaparece por sorpresa."
+  },
+  "opt_bookmark_backups_are_under_backups": {
+    "message": "Las copias de seguridad de marcadores están en <a href=\"#backups\" data-go=\"backups\">Copias de seguridad</a>. Las notificaciones están en <a href=\"#alerts\" data-go=\"alerts\">Notificaciones y atajos</a>."
+  },
+  "opt_tabs_2": {
+    "message": "🗂️ Pestañas"
+  },
+  "opt_closes_the_tabs_you_re": {
+    "message": "Cierra las pestañas que ya no necesitas y las guarda como una lista que puedes reabrir en cualquiera de tus equipos — un enlace, una lista o todas."
+  },
+  "opt_sync_tabs": {
+    "message": "Sincronizar pestañas"
+  },
+  "opt_0_stops_checking_in_the": {
+    "message": "0 deja de comprobar en segundo plano — aún puedes sincronizar cuando quieras desde la ventana emergente."
+  },
+  "opt_saving": {
+    "message": "Guardado"
+  },
+  "opt_if_a_tab_is_already": {
+    "message": "Si una pestaña ya está guardada"
+  },
+  "opt_a_skipped_tab_still_closes": {
+    "message": "Una pestaña omitida se cierra igualmente — simplemente no se guarda dos veces. «No guardarla dos veces» comprueba todo lo ya guardado; «en la misma acción» solo comprueba las pestañas de ese guardado."
+  },
+  "opt_don_t_save_it_twice": {
+    "message": "No guardarla dos veces"
+  },
+  "opt_don_t_save_it_twice_2": {
+    "message": "No guardarla dos veces en la misma acción"
+  },
+  "opt_save_it_again_anyway": {
+    "message": "Guardarla de nuevo de todos modos"
+  },
+  "opt_duplicates_already_saved": {
+    "message": "Duplicados ya guardados"
+  },
+  "opt_clean_up_duplicates": {
+    "message": "Limpiar duplicados"
+  },
+  "opt_ask_before_saving_closing_more": {
+    "message": "Preguntar antes de guardar y cerrar más de"
+  },
+  "opt_0_never_asks_the_question": {
+    "message": "0 no pregunta nunca. La pregunta aparece en la página de pestañas guardadas, así que funciona igual desde la ventana emergente, el atajo de teclado y el menú contextual."
+  },
+  "opt_tabs_at_once": {
+    "message": "pestañas a la vez"
+  },
+  "opt_never_save_tabs_from_these": {
+    "message": "No guardar nunca pestañas de estos sitios"
+  },
+  "opt_one_site_per_line_or": {
+    "message": "Un sitio por línea, o separados por comas. También incluye sus subdominios. Esas pestañas se dejan exactamente como están — ni se guardan ni se cierran."
+  },
+  "opt_reopening": {
+    "message": "Reapertura"
+  },
+  "opt_reopen_each_list_as_a": {
+    "message": "Reabrir cada lista como un grupo de pestañas del navegador"
+  },
+  "opt_remove_links_from_the_list": {
+    "message": "Quitar los enlaces de la lista al reabrirlos"
+  },
+  "opt_off_reopening_leaves_the_list": {
+    "message": "Desactivado: al reabrir, la lista queda como estaba."
+  },
+  "opt_keep_the_saved_tabs_page": {
+    "message": "Mantener fijada la página de pestañas guardadas"
+  },
+  "opt_recently_deleted": {
+    "message": "Eliminado recientemente"
+  },
+  "opt_keep_a_deleted_list_around": {
+    "message": "Conservar una lista eliminada durante"
+  },
+  "opt_after_that_it_s_gone": {
+    "message": "Después se elimina para siempre."
+  },
+  "opt_days": {
+    "message": "días"
+  },
+  "opt_tab_backups_are_under_backups": {
+    "message": "Las copias de seguridad de pestañas están en <a href=\"#backups\" data-go=\"backups\">Copias de seguridad</a>. El atajo de teclado está en <a href=\"#alerts\" data-go=\"alerts\">Notificaciones y atajos</a>."
+  },
+  "opt_notifications_shortcuts_2": {
+    "message": "🔔 Notificaciones y atajos"
+  },
+  "opt_the_popup_always_shows_when": {
+    "message": "La ventana emergente siempre muestra cuándo algo va mal. Las notificaciones son para cuando está cerrada."
+  },
+  "opt_desktop_notifications_only_for_problems": {
+    "message": "Notificaciones de escritorio <small>solo para problemas que requieren tu atención, nunca por estar sin conexión</small>"
+  },
+  "opt_notify_me_if_bookmark_sync": {
+    "message": "Avisarme si falla la sincronización de marcadores"
+  },
+  "opt_notify_me_if_tab_sync": {
+    "message": "Avisarme si falla la sincronización de pestañas"
+  },
+  "opt_keyboard_shortcut": {
+    "message": "Atajo de teclado"
+  },
+  "opt_alt_shift_o_saves_every": {
+    "message": "Alt+Mayús+O guarda todas las pestañas de la ventana."
+  },
+  "opt_right_click_the_toolbar_icon": {
+    "message": "Haz clic derecho en el icono de la barra de herramientas para más opciones (esta pestaña, las demás, las de la izquierda o la derecha). Cámbialo en"
+  },
+  "opt_backups_2": {
+    "message": "💾 Copias de seguridad"
+  },
+  "opt_files_saved_to_your_computer": {
+    "message": "Archivos guardados en tu equipo, independientes de la sincronización. Restaurar <b>añade</b> a lo que tienes — nunca sustituye tus marcadores ni tus pestañas guardadas."
+  },
+  "opt_password_for_backup_files_optional": {
+    "message": "Contraseña para los archivos de copia de seguridad <small>opcional</small>"
+  },
+  "opt_lock_the_files_below_with": {
+    "message": "Bloquear los archivos de abajo con una contraseña"
+  },
+  "opt_only_for_these_files_not": {
+    "message": "Solo para estos archivos, no para el bloqueo con contraseña de Sincronización. La necesitarás de nuevo para restaurarlos. Déjala vacía para archivos sin cifrar."
+  },
+  "opt_a_password_for_backup_files": {
+    "message": "una contraseña para los archivos de copia de seguridad"
+  },
+  "opt_use_a_different_password_for": {
+    "message": "Usar una contraseña distinta para cada tipo de archivo"
+  },
+  "opt_off_one_password_for_every": {
+    "message": "Desactivado: una sola contraseña para todos los tipos de archivo."
+  },
+  "opt_a_file_any_browser_can": {
+    "message": "Un archivo que cualquier navegador puede importar. Con contraseña, un archivo bloqueado. Al restaurar se fusiona por dirección web, sin duplicados, y luego se sincroniza."
+  },
+  "opt_save_a_backup": {
+    "message": "Guardar una copia de seguridad"
+  },
+  "opt_restore": {
+    "message": "Restaurar…"
+  },
+  "opt_password_for_bookmark_backups": {
+    "message": "Contraseña para las copias de marcadores"
+  },
+  "opt_empty_for_a_plain_file": {
+    "message": "vacía para un archivo sin cifrar"
+  },
+  "opt_every_saved_list_restoring_merges": {
+    "message": "Todas las listas guardadas. Al restaurar se fusiona por dirección web y luego se sincroniza. También sirve una lista simple de direcciones web — una línea en blanco empieza una lista nueva."
+  },
+  "opt_password_for_tab_backups": {
+    "message": "Contraseña para las copias de pestañas"
+  },
+  "opt_these_settings": {
+    "message": "⚙️ Estos ajustes"
+  },
+  "opt_where_you_sync_your_profile": {
+    "message": "Dónde sincronizas, tu nombre de perfil y todas las opciones de esta página. No incluye el código de acceso ni el bloqueo con contraseña, así que es seguro guardarlo en cualquier sitio — escribes esos dos de nuevo tras restaurar."
+  },
+  "opt_save_settings": {
+    "message": "Guardar ajustes"
+  },
+  "opt_settings_and_sign_in_details": {
+    "message": "🔐 Ajustes y datos de acceso"
+  },
+  "opt_also_your_access_code_and": {
+    "message": "También tu código de acceso y tu bloqueo con contraseña, para que un equipo nuevo no tenga nada que volver a escribir. Siempre bloqueado: necesita una contraseña de copia de al menos 8 caracteres. Restáuralo con «Restaurar…» arriba."
+  },
+  "opt_save_everything": {
+    "message": "Guardar todo…"
+  },
+  "opt_password_for_settings_backups": {
+    "message": "Contraseña para las copias de ajustes"
+  },
+  "opt_at_least_8_characters_forget": {
+    "message": "Al menos 8 caracteres. Si la olvidas, el archivo no se podrá abrir — no hay forma de restablecerla."
+  },
+  "opt_at_least_8_characters": {
+    "message": "al menos 8 caracteres"
+  },
+  "opt_advanced_2": {
+    "message": "⚠️ Avanzado"
+  },
+  "opt_deleting_synced_data_and_starting": {
+    "message": "Eliminar los datos sincronizados y empezar de cero. Escribe <code>DELETE</code> para activar los botones; cada uno vuelve a preguntar antes de hacer nada."
+  },
+  "opt_this_permanently_deletes_your_synced": {
+    "message": "<b>Esto elimina definitivamente tus datos sincronizados de donde estén guardados</b> — tu propio sitio web, GitHub o el servicio de almacenamiento gratuito. <b>No</b> toca los marcadores ni las pestañas de este navegador, solo la copia con la que TabbySync ha estado sincronizando. No se puede deshacer."
+  },
+  "opt_type_delete_to_switch_the": {
+    "message": "Escribe <code>DELETE</code> para activar los botones"
+  },
+  "opt_delete_synced_data": {
+    "message": "Eliminar datos sincronizados"
+  },
+  "opt_what_s_on_my_website": {
+    "message": "Lo que hay en mi sitio web"
+  },
+  "opt_delete_what_s_on_my": {
+    "message": "Eliminar lo que hay en mi sitio web"
+  },
+  "opt_what_s_on_github": {
+    "message": "Lo que hay en GitHub"
+  },
+  "opt_delete_what_s_on_github": {
+    "message": "Eliminar lo que hay en GitHub"
+  },
+  "opt_what_s_on_jsonbin_io": {
+    "message": "Lo que hay en JSONBin.io"
+  },
+  "opt_delete_what_s_on_jsonbin": {
+    "message": "Eliminar lo que hay en JSONBin.io"
+  },
+  "opt_start_over_from_scratch": {
+    "message": "Empezar de cero"
+  },
+  "opt_delete_everything_and_start_over": {
+    "message": "Eliminar todo y empezar de cero"
+  },
+  "opt_deletes_the_synced_data_everywhere": {
+    "message": "Elimina los datos sincronizados de todos los sitios que hayas configurado aquí, borra todos los ajustes de TabbySync en este navegador, incluidas las listas de pestañas guardadas aquí, y empieza de nuevo como recién instalado. Tus marcadores y pestañas abiertas se quedan, y la extensión no se desinstala."
+  },
+  "opt_start_over": {
+    "message": "Empezar de cero"
+  },
+  "opt_back": {
+    "message": "← Atrás"
+  },
+  "opt_step_1_of_4": {
+    "message": "Paso 1 de 4"
+  },
+  "opt_next": {
+    "message": "Siguiente →"
+  },
+  "opt_tabbysync_collects_no_analytics_and": {
+    "message": "TabbySync no recopila analíticas ni contacta nunca con ningún servidor nuestro. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Política de privacidad</a>"
+  },
+  "opt_setting_this_up": {
+    "message": "Cómo configurarlo"
+  },
+  "opt_close": {
+    "message": "Cerrar"
+  },
+  "opt_github_gives_every_account_a": {
+    "message": "GitHub da a cada cuenta un lugar para guardar pequeños archivos privados, llamado <b>gist</b>. TabbySync crea uno por ti y guarda en él tus marcadores y pestañas. Necesitas una cuenta gratuita de GitHub y un «token de acceso», que es una contraseña que solo permite a TabbySync tocar esos archivos y nada más."
+  },
+  "opt_worth_knowing_first_a_private": {
+    "message": "<b>Conviene saberlo antes.</b> Un gist privado está <i>oculto</i>, no realmente bloqueado: cualquiera que obtenga su enlace directo, o tu token, puede leerlo. GitHub también puede leerlo. Por eso el bloqueo con contraseña — en Sincronización, en la página de ajustes — importa mucho más aquí que en tu propio sitio web. Actívalo."
+  },
+  "opt_make_the_token": {
+    "message": "Crear el token"
+  },
+  "opt_sign_in_at_github_com": {
+    "message": "Inicia sesión en <b>github.com</b>. Si no tienes cuenta, créala — es gratis."
+  },
+  "opt_go_to_github_com_settings": {
+    "message": "Ve a <a href=\"https://github.com/settings/personal-access-tokens/new\" target=\"_blank\" rel=\"noopener\">github.com/settings/personal-access-tokens/new</a>. (El camino largo: haz clic en tu foto, arriba a la derecha → <b>Settings</b> → baja hasta <b>Developer settings</b> al final del menú izquierdo → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.)"
+  },
+  "opt_token_name_type_anything_you": {
+    "message": "<b>Token name</b> — escribe algo que reconozcas después, como <code>TabbySync</code>."
+  },
+  "opt_expiration_choose_no_expiration_tabbysyn": {
+    "message": "<b>Expiration</b> — elige <b>No expiration</b>. TabbySync no puede renovar un token por sí solo, así que uno que caduque hará que la sincronización deje de funcionar sin avisar el día que venza, hasta que crees uno nuevo."
+  },
+  "opt_repository_access_leave_it_exactly": {
+    "message": "<b>Repository access</b> — déjalo exactamente como está. Los gists no son repositorios, así que este ajuste no tiene ningún efecto."
+  },
+  "opt_permissions_this_is_the_only": {
+    "message": "<b>Permissions</b> — esta es la única parte que importa. Busca la sección <b>Account permissions</b>, haz clic en <b>Gists</b> y ponlo en <b>Read and write</b>. No concedas nada más; TabbySync no necesita nada más."
+  },
+  "opt_click_generate_token_at_the": {
+    "message": "Haz clic en <b>Generate token</b> al final."
+  },
+  "opt_github_shows_the_token_once": {
+    "message": "GitHub muestra el token <b>una sola vez</b>, como una línea larga que empieza por <code>github_pat_</code>. Cópialo ahora — no podrás volver a verlo, solo sustituirlo."
+  },
+  "opt_put_it_into_tabbysync": {
+    "message": "Ponlo en TabbySync"
+  },
+  "opt_back_on_this_page_paste": {
+    "message": "De vuelta en esta página, pégalo en <b>Token de acceso de GitHub</b>."
+  },
+  "opt_fill_in_profile_name_any": {
+    "message": "Rellena <b>Nombre de perfil</b> — cualquier palabra, p. ej. <code>home</code>. Usa la misma palabra en tus otros equipos para compartir los mismos datos."
+  },
+  "opt_turn_on_the_password_lock": {
+    "message": "Activa el <b>bloqueo con contraseña</b> — en Sincronización, en la página de ajustes — y elige una contraseña. Así GitHub solo guardará texto cifrado que no puede leer."
+  },
+  "opt_click_save_and_connect_then": {
+    "message": "Haz clic en <b>Guardar y conectar</b> y luego en <b>Comprobar que funciona</b>. TabbySync crea el gist privado la primera vez que guarda — no tienes que crearlo tú."
+  },
+  "opt_if_something_goes_wrong": {
+    "message": "Si algo sale mal"
+  },
+  "opt_github_rejected_the_token_the": {
+    "message": "<b>«GitHub rechazó el token»</b> — falta el permiso <b>Gists</b> o está en solo lectura. Crea un token nuevo con <b>Read and write</b>."
+  },
+  "opt_sync_stopped_after_a_while": {
+    "message": "<b>La sincronización se detuvo al cabo de un tiempo</b> — el token caducó. Crea uno nuevo y pégalo."
+  },
+  "opt_you_want_it_gone_delete": {
+    "message": "<b>Quieres eliminarlo todo</b> — elimina el token en github.com, en la misma página de Settings, y usa <b>Avanzado</b>, en la lista de la izquierda de la página de ajustes, para borrar los datos."
+  },
+  "opt_jsonbin_io_is_a_free": {
+    "message": "JSONBin.io es un servicio gratuito que guarda pequeños archivos, llamados <b>bins</b>. TabbySync crea los bins por ti; solo tienes que conseguir una clave. No hay servidor que mantener ni nada que subir."
+  },
+  "opt_worth_knowing_first_this_is": {
+    "message": "<b>Conviene saberlo antes.</b> Es la menos privada de las tres opciones: tus datos están en un servicio gratuito de terceros sin compromisos sobre cuánto tiempo los guarda, y los bins gratuitos pueden limitarse o eliminarse. Activa el <b>bloqueo con contraseña</b> — en Sincronización, en la página de ajustes — para que JSONBin solo guarde texto cifrado, y no uses esta opción para nada sensible."
+  },
+  "opt_get_the_key": {
+    "message": "Conseguir la clave"
+  },
+  "opt_go_to_jsonbin_io_and": {
+    "message": "Ve a <a href=\"https://jsonbin.io/login\" target=\"_blank\" rel=\"noopener\">jsonbin.io</a> y regístrate, o inicia sesión si ya tienes cuenta. El plan gratuito es suficiente."
+  },
+  "opt_click_your_account_name_in": {
+    "message": "Haz clic en el nombre de tu cuenta, arriba a la derecha, y elige <b>API Keys</b>."
+  },
+  "opt_you_ll_see_a_key": {
+    "message": "Verás una clave llamada <b>X-Master-Key</b>. Haz clic para mostrarla y cópiala. Si aún no hay ninguna, haz clic para crearla primero."
+  },
+  "opt_back_on_this_page_paste_2": {
+    "message": "De vuelta en esta página, pégala en <b>Clave de API de JSONBin</b>."
+  },
+  "opt_profile_name_is_only_a": {
+    "message": "<b>Nombre de perfil</b> es solo una etiqueta para ti — no cambia dónde se guarda nada. Este método lo basa todo en la propia clave de API, así que una clave equivale a un perfil; usa tu propio sitio web o GitHub si quieres conjuntos separados <code>work</code> y <code>home</code>."
+  },
+  "opt_turn_on_the_password_lock_2": {
+    "message": "Activa el <b>bloqueo con contraseña</b> — en Sincronización, en la página de ajustes — y elige una contraseña."
+  },
+  "opt_click_save_and_connect_the": {
+    "message": "Haz clic en <b>Guardar y conectar</b>. Los bins se crean la primera vez que guarda, que es también cuando se comprueba realmente la clave — así que «Comprobar que funciona» no tiene nada que probar hasta entonces."
+  },
+  "opt_saving_fails_right_after_you": {
+    "message": "<b>El guardado falla justo después de pegar la clave</b> — la clave es incorrecta o se copió con un espacio al final. Vuelve a copiarla desde la página API Keys."
+  },
+  "opt_it_worked_and_then_stopped": {
+    "message": "<b>Funcionó y luego dejó de hacerlo</b> — las cuentas gratuitas tienen límites de solicitudes. Aumentar los minutos de «Buscar cambios cada» en Marcadores y Pestañas hace que TabbySync pregunte con mucha menos frecuencia."
+  },
+  "opt_your_own_website_is_the": {
+    "message": "Tu propio sitio web es la opción más privada: los datos nunca pasan por el equipo de nadie más. La guía completa ya está en esta página — consulta <b>¿Aún no tienes ese archivo?</b>, que crea el archivo por ti con un código de acceso ya incluido."
+  },
+  "opt_start_fresh": {
+    "message": "¿Empezar de nuevo?"
+  },
+  "opt_is_another_computer_still_syncing": {
+    "message": "<b>¿Hay otro equipo que sigue sincronizando este perfil?</b> Entonces no necesitas esto y no se pierde nada: en ese equipo, abre los ajustes de TabbySync y ve a Sincronización. Pulsa <b>Mostrar</b> para leer la contraseña, o guarda allí una nueva, y luego escríbela aquí."
+  },
+  "opt_starting_fresh_anyway_if_another": {
+    "message": "<b>¿Empiezas de nuevo de todos modos?</b> Si otro equipo tiene estos marcadores, guarda antes una copia de seguridad allí (Copias de seguridad → Guardar una copia de seguridad). Cuando escribas la nueva contraseña en él más adelante, sus marcadores y listas de pestañas se añadirán de nuevo — no se elimina nada de él."
+  },
+  "opt_what_s_there_now_will": {
+    "message": "Lo que hay ahora se perderá para siempre, aunque encuentres la contraseña más tarde. <b>No se puede deshacer.</b>"
+  },
+  "opt_your_address_access_code_and": {
+    "message": "Tu dirección, código de acceso y nombre de perfil se quedan como están."
+  },
+  "opt_new_password_leave_empty_to": {
+    "message": "Contraseña nueva <span class=\"opt\">— déjala vacía para empezar sin bloqueo</span>"
+  },
+  "opt_type_replace_to_continue": {
+    "message": "Escribe <code>REPLACE</code> para continuar"
+  },
+  "opt_keep_the_locked_copy": {
+    "message": "Conservar la copia bloqueada"
+  },
+  "opt_replace_it_and_start_fresh": {
+    "message": "Sustituirla y empezar de nuevo"
+  },
+  "lang_picker_title": {
+    "message": "Idioma"
+  },
+  "lang_auto": {
+    "message": "Idioma del navegador"
+  },
+  "theme_light": {
+    "message": "Claro"
+  },
+  "theme_dark": {
+    "message": "Oscuro"
+  },
+  "theme_system": {
+    "message": "Sistema"
+  },
+  "theme_title": {
+    "message": "Tema: Claro, Oscuro o Sistema"
+  },
+  "popup_never": {
+    "message": "nunca"
+  },
+  "popup_off": {
+    "message": "desactivado"
+  },
+  "popup_will_retry": {
+    "message": "Se reintentará."
+  },
+  "popup_same_problem_as_bookmarks": {
+    "message": "El mismo problema que en Marcadores."
+  },
+  "popup_n_bookmarks_one": {
+    "message": "$1 marcador"
+  },
+  "popup_n_bookmarks_other": {
+    "message": "$1 marcadores"
+  },
+  "popup_in_n_folders_one": {
+    "message": "en $1 carpeta"
+  },
+  "popup_in_n_folders_other": {
+    "message": "en $1 carpetas"
+  },
+  "popup_n_links_one": {
+    "message": "$1 enlace"
+  },
+  "popup_n_links_other": {
+    "message": "$1 enlaces"
+  },
+  "popup_in_n_lists_one": {
+    "message": "en $1 lista"
+  },
+  "popup_in_n_lists_other": {
+    "message": "en $1 listas"
+  },
+  "popup_lock_on": {
+    "message": "🔒 Bloqueo con contraseña activado"
+  },
+  "popup_lock_on_title": {
+    "message": "Tus datos se cifran antes de salir de este equipo. Haz clic para gestionarlo en los ajustes."
+  },
+  "popup_lock_off": {
+    "message": "⚠️ Sin bloqueo con contraseña"
+  },
+  "popup_lock_off_title": {
+    "message": "Quien almacene tus datos puede leerlos. Haz clic para activar el bloqueo con contraseña en los ajustes."
+  },
+  "popup_syncing": {
+    "message": "Sincronizando…"
+  },
+  "desk_tagline": {
+    "message": "Gestiona todos tus perfiles de sincronización desde una sola ventana, sin navegador."
+  },
+  "desk_pitch": {
+    "message": "¿Manejas más de un perfil de sincronización — trabajo, personal, un servidor en casa? $1 es una aplicación gratuita para Windows que los abre todos uno al lado del otro, para que puedas mover y copiar marcadores y listas de pestañas guardadas entre perfiles. Mismos destinos, misma fusión y mismo cifrado que esta extensión. Totalmente opcional: nada de aquí la necesita."
+  },
+  "desk_which_release": {
+    "message": "Elige la versión más reciente con la etiqueta control-panel-v…"
+  },
+  "tl_expand_all": {
+    "message": "Expandir todo"
+  },
+  "tl_collapse_all_title": {
+    "message": "Contrae todas las listas para verlas todas a la vez"
+  },
+  "tl_expand_all_title": {
+    "message": "Vuelve a abrir todas las listas"
+  },
+  "tl_profile": {
+    "message": "Perfil"
+  },
+  "tl_no_lists_yet": {
+    "message": "aún no hay listas"
+  },
+  "tl_n_tabs_one": {
+    "message": "$1 pestaña"
+  },
+  "tl_n_tabs_other": {
+    "message": "$1 pestañas"
+  },
+  "tl_in_n_lists_one": {
+    "message": "en $1 lista"
+  },
+  "tl_in_n_lists_other": {
+    "message": "en $1 listas"
+  },
+  "tl_saved_to_website": {
+    "message": "Guardado en tu sitio web"
+  },
+  "tl_saved_to_github": {
+    "message": "Guardado en tu GitHub"
+  },
+  "tl_saved_to_free_storage": {
+    "message": "Guardado en almacenamiento gratuito"
+  },
+  "tl_not_syncing_yet": {
+    "message": "Aún no se sincroniza."
+  },
+  "tl_everything_is_saved": {
+    "message": "Todo está guardado."
+  },
+  "tl_last_save_failed": {
+    "message": "El último guardado no funcionó."
+  },
+  "tl_nothing_saved_yet": {
+    "message": "Todavía no se ha guardado nada."
+  },
+  "tl_only_on_this_computer": {
+    "message": "Tus listas solo están en este equipo hasta que elijas dónde guardarlas."
+  },
+  "tl_set_up_sync": {
+    "message": "Configurar la sincronización →"
+  },
+  "tl_shared_as": {
+    "message": "compartido como «$1»"
+  },
+  "tl_lock_on": {
+    "message": "bloqueo con contraseña activado"
+  },
+  "tl_lock_off": {
+    "message": "sin bloqueo con contraseña"
+  },
+  "tl_last_synced": {
+    "message": "última sincronización $1"
+  },
+  "tl_saving": {
+    "message": "Guardando…"
+  },
+  "tl_bulk_title_one": {
+    "message": "¿Abrir $1 pestaña?"
+  },
+  "tl_bulk_title_other": {
+    "message": "¿Abrir $1 pestañas?"
+  },
+  "tl_bulk_msg_list_one": {
+    "message": "Reabrir esta lista abriría $1 pestaña a la vez. Eso basta para ralentizar la mayoría de los navegadores y puede dejar al equipo sin memoria. En cualquier caso, no se quita nada de tus listas."
+  },
+  "tl_bulk_msg_list_other": {
+    "message": "Reabrir esta lista abriría $1 pestañas a la vez. Eso basta para ralentizar la mayoría de los navegadores y puede dejar al equipo sin memoria. En cualquier caso, no se quita nada de tus listas."
+  },
+  "tl_bulk_msg_all_one": {
+    "message": "Reabrir todo abriría $1 pestaña a la vez. Eso basta para ralentizar la mayoría de los navegadores y puede dejar al equipo sin memoria. En cualquier caso, no se quita nada de tus listas."
+  },
+  "tl_bulk_msg_all_other": {
+    "message": "Reabrir todo abriría $1 pestañas a la vez. Eso basta para ralentizar la mayoría de los navegadores y puede dejar al equipo sin memoria. En cualquier caso, no se quita nada de tus listas."
+  },
+  "tl_bulk_some": {
+    "message": "Abrir las primeras $1"
+  },
+  "tl_bulk_all": {
+    "message": "Abrir las $1"
+  },
+  "tl_bulk_count": {
+    "message": "Abiertas $1 de $2…"
+  },
+  "tl_stash_title_one": {
+    "message": "¿Guardar y cerrar $1 pestaña?"
+  },
+  "tl_stash_title_other": {
+    "message": "¿Guardar y cerrar $1 pestañas?"
+  },
+  "tl_stash_msg_one": {
+    "message": "Esto guarda $1 pestaña de esa ventana como una lista nueva y luego la cierra."
+  },
+  "tl_stash_msg_other": {
+    "message": "Esto guarda $1 pestañas de esa ventana como una lista nueva y luego las cierra."
+  },
+  "tl_delete_unlocked_confirm_one": {
+    "message": "¿Eliminar $1 lista no bloqueada?"
+  },
+  "tl_delete_unlocked_confirm_other": {
+    "message": "¿Eliminar las $1 listas no bloqueadas?"
+  },
+  "tl_kept_in_trash_for_one": {
+    "message": "Las listas bloqueadas se conservan, y puedes recuperar estas desde «Eliminado recientemente» durante $1 día."
+  },
+  "tl_kept_in_trash_for_other": {
+    "message": "Las listas bloqueadas se conservan, y puedes recuperar estas desde «Eliminado recientemente» durante $1 días."
+  },
+  "tl_no_saved_tabs_yet": {
+    "message": "Aún no hay pestañas guardadas"
+  },
+  "tl_empty_click_icon": {
+    "message": "Haz clic en el icono de TabbySync en la barra de herramientas y elige"
+  },
+  "tl_save_tabs": {
+    "message": "Guardar pestañas"
+  },
+  "tl_empty_then": {
+    "message": ". Las pestañas de esa ventana se cierran y aparecen aquí, listas para reabrirse en cualquiera de tus equipos."
+  },
+  "tl_or_press": {
+    "message": ", o pulsa"
+  },
+  "tl_pinned_to_top": {
+    "message": "📌 Fijadas arriba"
+  },
+  "tl_your_lists": {
+    "message": "Tus listas"
+  },
+  "tl_n_matches_for_one": {
+    "message": "$1 resultado para «$2»"
+  },
+  "tl_n_matches_for_other": {
+    "message": "$1 resultados para «$2»"
+  },
+  "tl_open_this_list": {
+    "message": "Abrir esta lista"
+  },
+  "tl_fold_this_list": {
+    "message": "Contraer esta lista"
+  },
+  "tl_open_named": {
+    "message": "Abrir $1"
+  },
+  "tl_fold_named": {
+    "message": "Contraer $1"
+  },
+  "tl_drag_list": {
+    "message": "Arrastra para mover esta lista arriba o abajo"
+  },
+  "tl_unpin": {
+    "message": "Dejar de fijar esta lista"
+  },
+  "tl_pin": {
+    "message": "Fijar esta lista arriba"
+  },
+  "tl_locked_title": {
+    "message": "Bloqueada para que no se elimine por accidente — haz clic para desbloquear"
+  },
+  "tl_lock_title": {
+    "message": "Bloquear esta lista para que no se elimine por accidente"
+  },
+  "tl_name_placeholder": {
+    "message": "Ponle nombre a esta lista…"
+  },
+  "tl_name_title": {
+    "message": "Dale a esta lista un nombre que reconozcas"
+  },
+  "tl_locked": {
+    "message": "Bloqueada"
+  },
+  "tl_reopen": {
+    "message": "Reabrir"
+  },
+  "tl_reopen_and_clear": {
+    "message": "Reabrir estas pestañas y vaciar esta lista"
+  },
+  "tl_reopen_and_keep": {
+    "message": "Reabrir estas pestañas y conservar esta lista"
+  },
+  "tl_more_for_list": {
+    "message": "Más opciones de esta lista"
+  },
+  "tl_reopen_as_group": {
+    "message": "Reabrir como grupo de pestañas del navegador"
+  },
+  "tl_backup_this_list": {
+    "message": "Guardar una copia de seguridad de esta lista…"
+  },
+  "tl_delete_this_list": {
+    "message": "Eliminar esta lista"
+  },
+  "tl_deleted_stay_for_one": {
+    "message": "Las listas eliminadas permanecen en «Eliminado recientemente» durante $1 día"
+  },
+  "tl_deleted_stay_for_other": {
+    "message": "Las listas eliminadas permanecen en «Eliminado recientemente» durante $1 días"
+  },
+  "tl_link_opens_and_removed": {
+    "message": "(se abre en una pestaña en segundo plano; se quita de la lista, como Restaurar)"
+  },
+  "tl_link_opens_and_stays": {
+    "message": "(se abre en una pestaña en segundo plano; permanece en la lista)"
+  },
+  "tl_link_not_opened": {
+    "message": "(no se abre: los enlaces de script y de documento en línea nunca se restauran)"
+  },
+  "tl_drag_link": {
+    "message": "Arrastra para mover este enlace"
+  },
+  "tl_remove_link": {
+    "message": "Quitar este enlace de la lista"
+  },
+  "tl_all_your_lists": {
+    "message": "todas tus listas"
+  },
+  "tl_backup_of": {
+    "message": "Copia de seguridad de $1"
+  },
+  "tl_saved": {
+    "message": "Guardado"
+  },
+  "tl_copied": {
+    "message": "¡Copiado!"
+  },
+  "tl_backup_encrypted_help": {
+    "message": "Cifrada con tu frase de contraseña — para restaurarla se necesita la misma frase."
+  },
+  "tl_encrypting": {
+    "message": "Cifrando…"
+  },
+  "tl_backup_all_help": {
+    "message": "Todas las listas, en un archivo que puedes conservar. Restáuralo aquí o en otro perfil con «Restaurar desde una copia de seguridad…»."
+  },
+  "tl_backup_one_help": {
+    "message": "Solo esta lista, en un archivo. En otro perfil, usa «Restaurar desde una copia de seguridad…» y ábrelo — o cópialo y pégalo."
+  },
+  "tl_restore_from_backup": {
+    "message": "Restaurar desde una copia de seguridad"
+  },
+  "tl_restore_help": {
+    "message": "Abre un archivo de copia de seguridad o pega uno (o una lista simple de URL, una por línea, opcionalmente 'url | título'; una línea en blanco empieza una lista nueva). Las listas se añaden arriba en este perfil."
+  },
+  "tl_could_not_restore": {
+    "message": "No se pudo restaurar: $1"
+  },
+  "tl_open_a_file": {
+    "message": "Abrir un archivo…"
+  },
+  "tl_file_too_big": {
+    "message": "Ese archivo es demasiado grande para ser una copia de seguridad de TabbySync."
+  },
+  "tl_could_not_read_file": {
+    "message": "No se pudo leer ese archivo."
+  },
+  "tl_restore_pasted": {
+    "message": "Restaurar el texto pegado"
+  },
+  "tl_nothing_pasted": {
+    "message": "Todavía no se ha pegado nada."
+  },
+  "tl_just_now": {
+    "message": "ahora mismo"
+  },
+  "tl_trash_help_one": {
+    "message": "Todo lo que eliminas se conserva aquí durante $1 día, en todos los equipos con los que compartes. Al recuperar algo, vuelve a añadirse a tus listas."
+  },
+  "tl_trash_help_other": {
+    "message": "Todo lo que eliminas se conserva aquí durante $1 días, en todos los equipos con los que compartes. Al recuperar algo, vuelve a añadirse a tus listas."
+  },
+  "tl_nothing_deleted": {
+    "message": "No se ha eliminado nada recientemente."
+  },
+  "tl_kind_link": {
+    "message": "enlace"
+  },
+  "tl_kind_list": {
+    "message": "lista"
+  },
+  "tl_untitled": {
+    "message": "(sin título)"
+  },
+  "tl_n_links_one": {
+    "message": "$1 enlace"
+  },
+  "tl_n_links_other": {
+    "message": "$1 enlaces"
+  },
+  "tl_from": {
+    "message": "de $1"
+  },
+  "tl_deleted_when": {
+    "message": "eliminado $1"
+  },
+  "tl_restore": {
+    "message": "Restaurar"
+  },
+  "tl_remove": {
+    "message": "Quitar"
+  },
+  "tl_delete_permanently": {
+    "message": "Eliminar definitivamente"
+  },
+  "tl_empty_trash_confirm": {
+    "message": "¿Eliminar definitivamente todo lo que hay en «Eliminado recientemente»? No se puede deshacer."
+  },
+  "opt_err_url_not_full": {
+    "message": "La URL del servidor debe ser una dirección completa, p. ej. https://example.com/tabbysync/tabbysync.php"
+  },
+  "opt_err_url_http": {
+    "message": "La URL del servidor debe usar https:// — tu token se envía con cada solicitud y viajaría por la red sin cifrar. http:// solo se acepta para localhost."
+  },
+  "opt_err_url_protocol": {
+    "message": "La URL del servidor debe usar https:// (esta usa «$1»)."
+  },
+  "opt_access_not_granted_why": {
+    "message": "no se concedió el acceso ($1)"
+  },
+  "opt_access_not_granted": {
+    "message": "no se concedió el acceso"
+  },
+  "opt_saved_to_custom": {
+    "message": "Guardado en tu propio sitio web"
+  },
+  "opt_saved_to_gist": {
+    "message": "Guardado en tu cuenta de GitHub"
+  },
+  "opt_saved_to_jsonbin": {
+    "message": "Guardado en el servicio de almacenamiento gratuito"
+  },
+  "opt_connected_to_custom": {
+    "message": "Conectado a tu propio sitio web"
+  },
+  "opt_connected_to_gist": {
+    "message": "Conectado a tu cuenta de GitHub"
+  },
+  "opt_connected_to_jsonbin": {
+    "message": "Conectado al servicio de almacenamiento gratuito"
+  },
+  "opt_never": {
+    "message": "nunca"
+  },
+  "opt_just_now": {
+    "message": "ahora mismo"
+  },
+  "opt_brake_what_one": {
+    "message": "La última sincronización habría eliminado $1 de tu $2 marcador y dejado $3. Parecía un error, así que se detuvo."
+  },
+  "opt_brake_what_other": {
+    "message": "La última sincronización habría eliminado $1 de tus $2 marcadores y dejado $3. Parecía un error, así que se detuvo."
+  },
+  "opt_brake_keep_confirm": {
+    "message": "¿Subir los marcadores de este navegador sobre la copia guardada?\n\nTus marcadores de aquí se quedan exactamente como están. La copia guardada se sustituye por ellos."
+  },
+  "opt_brake_uploading": {
+    "message": "Subiendo tus marcadores…"
+  },
+  "opt_brake_done": {
+    "message": "Hecho — tus marcadores están a salvo y se sincronizan de nuevo."
+  },
+  "opt_did_not_work": {
+    "message": "No funcionó: $1"
+  },
+  "opt_unknown_error": {
+    "message": "error desconocido"
+  },
+  "opt_brake_accept_confirm_one": {
+    "message": "¿Eliminar $1 marcador de este navegador?"
+  },
+  "opt_brake_accept_confirm_other": {
+    "message": "¿Eliminar $1 marcadores de este navegador?"
+  },
+  "opt_brake_accept_confirm_unknown": {
+    "message": "¿Eliminar muchos marcadores de este navegador?"
+  },
+  "opt_brake_accept_confirm_2": {
+    "message": "Esto aplica la eliminación que se detuvo. No se puede deshacer desde aquí."
+  },
+  "opt_applying": {
+    "message": "Aplicando…"
+  },
+  "opt_shared_as": {
+    "message": "compartido como «$1»"
+  },
+  "opt_not_synced_yet": {
+    "message": "aún sin sincronizar"
+  },
+  "opt_band_not_set_up": {
+    "message": "Aún no configurado — unos dos minutos para terminar."
+  },
+  "opt_band_not_set_up_2": {
+    "message": "Elige abajo dónde se sincroniza, o usa «Iniciar la configuración guiada» a la izquierda para que te guíe."
+  },
+  "opt_band_nothing_on": {
+    "message": "Conectado, pero no se está sincronizando nada."
+  },
+  "opt_band_nothing_on_2": {
+    "message": "Activa Marcadores, Pestañas o ambos — cada uno tiene su sección en la lista de la izquierda."
+  },
+  "opt_band_brake": {
+    "message": "Se detuvo una sincronización para proteger tus marcadores."
+  },
+  "opt_band_brake_2": {
+    "message": "No se cambió nada. Elige abajo qué hacer."
+  },
+  "opt_last_sync_unfinished": {
+    "message": "la última sincronización no terminó"
+  },
+  "opt_band_failed": {
+    "message": "La última sincronización no funcionó."
+  },
+  "opt_band_ok": {
+    "message": "Todo se está sincronizando."
+  },
+  "opt_last_synced": {
+    "message": "última sincronización $1"
+  },
+  "opt_tag_no_lock": {
+    "message": "sin bloqueo"
+  },
+  "opt_tag_set_up": {
+    "message": "configurado"
+  },
+  "opt_two_bins": {
+    "message": "dos bins en JSONBin.io"
+  },
+  "opt_chip_on": {
+    "message": "🔒 activado"
+  },
+  "opt_chip_off_warn": {
+    "message": "⚠ desactivado"
+  },
+  "opt_cred_custom": {
+    "message": "Código de acceso"
+  },
+  "opt_cred_custom_hint": {
+    "message": "El código largo dentro del archivo que subiste. Se guarda solo en este equipo y se envía a tu propio servidor con cada solicitud."
+  },
+  "opt_cred_gist": {
+    "message": "Token de acceso de GitHub"
+  },
+  "opt_cred_gist_hint": {
+    "message": "Créalo en github.com → Settings → Developer settings → Personal access tokens, con el permiso «Gists» en lectura y escritura. Se guarda solo en este equipo — trátalo como una contraseña."
+  },
+  "opt_cred_jsonbin": {
+    "message": "Clave de API de JSONBin"
+  },
+  "opt_cred_jsonbin_hint": {
+    "message": "Desde el menú de tu cuenta de JSONBin → API Keys (allí se llama X-Master-Key). Se guarda solo en este equipo — trátala como una contraseña."
+  },
+  "opt_summary_gist": {
+    "message": "Necesitas una cuenta gratuita de GitHub y un token de acceso, que se crea en unos dos minutos. TabbySync crea el archivo privado por ti la primera vez que guarda."
+  },
+  "opt_summary_jsonbin": {
+    "message": "Necesitas una cuenta gratuita de JSONBin.io y una clave de API. TabbySync crea el almacenamiento por ti la primera vez que guarda — no hay nada que subir."
+  },
+  "opt_preview_fill_in": {
+    "message": "Rellena las casillas de arriba para ver dónde irán tus archivos."
+  },
+  "opt_preview_gist_bm": {
+    "message": "un archivo llamado $1 en tu gist privado"
+  },
+  "opt_preview_gist_tabs": {
+    "message": "un archivo llamado $1 en el mismo gist"
+  },
+  "opt_preview_created_first_save": {
+    "message": "(se crea automáticamente al guardar por primera vez)"
+  },
+  "opt_preview_jsonbin": {
+    "message": "$1 y $2 tienen cada uno su propio bin de JSONBin"
+  },
+  "opt_preview_jsonbin_hint": {
+    "message": "(se crean automáticamente al guardar por primera vez — un perfil por clave de API)"
+  },
+  "opt_url_required": {
+    "message": "La URL del servidor es obligatoria."
+  },
+  "opt_x_required": {
+    "message": "$1 es obligatorio."
+  },
+  "opt_profile_required": {
+    "message": "El nombre de perfil es obligatorio (letras, números, puntos, guiones y guiones bajos)."
+  },
+  "opt_rename_confirm": {
+    "message": "Esto cambia el nombre de tu perfil de «$1» a «$2».\n\nEso inicia un perfil separado y vacío con el nombre nuevo — tus datos actuales se quedan donde están, bajo «$1», sin moverse ni fusionarse. Si lo que querías era volver a un perfil existente, asegúrate de que el nombre coincide exactamente, mayúsculas incluidas.\n\n¿Continuar con «$2»?"
+  },
+  "opt_rename_cancelled": {
+    "message": "No guardado — el nombre de perfil no ha cambiado."
+  },
+  "opt_saved_syncing": {
+    "message": "Guardado — sincronizando ahora las herramientas activadas."
+  },
+  "opt_saved_but": {
+    "message": "Guardado, pero $1 — la sincronización fallará hasta que lo permitas."
+  },
+  "opt_fill_url_first": {
+    "message": "Primero rellena la URL del servidor."
+  },
+  "opt_fill_x_first": {
+    "message": "Primero rellena: $1."
+  },
+  "opt_cant_test": {
+    "message": "No se puede probar — $1. Vuelve a hacer clic en «Comprobar que funciona» y elige Permitir."
+  },
+  "opt_testing": {
+    "message": "Probando…"
+  },
+  "opt_test_404": {
+    "message": "Accesible — aún no hay datos guardados para este nombre de perfil (es lo esperado)."
+  },
+  "opt_test_auth": {
+    "message": "Se llegó al servidor, pero rechazó el token (falló la autenticación)."
+  },
+  "opt_test_found": {
+    "message": "Conectado — se encontraron datos existentes para este nombre de perfil."
+  },
+  "opt_test_http": {
+    "message": "El servidor respondió HTTP $1."
+  },
+  "opt_test_works_but": {
+    "message": "Funciona, pero: $1"
+  },
+  "opt_test_unreachable": {
+    "message": "No se pudo contactar con el servidor: $1 (comprueba la URL, el token y que concediste el acceso)."
+  },
+  "opt_test_gh_auth": {
+    "message": "GitHub rechazó el token — comprueba que tiene el permiso «Gists»."
+  },
+  "opt_test_gh_ok": {
+    "message": "El token funciona. Guarda para crear (o reutilizar) tu gist de TabbySync."
+  },
+  "opt_test_gh_http": {
+    "message": "GitHub respondió HTTP $1."
+  },
+  "opt_test_gh_unreachable": {
+    "message": "No se pudo contactar con GitHub: $1"
+  },
+  "opt_test_jsonbin": {
+    "message": "Aún no hay nada que verificar — haz clic en «Guardar y conectar»; la clave se comprueba cuando se crean tus bins."
+  },
+  "opt_err_tabs_no_sync": {
+    "message": "las listas de pestañas no se sincronizaron"
+  },
+  "opt_err_bm_no_sync": {
+    "message": "los marcadores no se sincronizaron"
+  },
+  "opt_err_sync_running": {
+    "message": "otra sincronización sigue en curso"
+  },
+  "opt_err_bm_not_sent": {
+    "message": "los marcadores no se enviaron"
+  },
+  "opt_engine_bm": {
+    "message": "marcadores"
+  },
+  "opt_engine_tab": {
+    "message": "listas de pestañas"
+  },
+  "opt_lock_nothing_changed_bm": {
+    "message": "No se cambió nada: los marcadores no pudieron sincronizarse antes ($1). Inténtalo de nuevo."
+  },
+  "opt_lock_nothing_changed_tab": {
+    "message": "No se cambió nada: las listas de pestañas no pudieron sincronizarse antes ($1). Inténtalo de nuevo."
+  },
+  "opt_lock_saved_but": {
+    "message": "La contraseña está guardada, pero $1."
+  },
+  "opt_still_safe_on_custom": {
+    "message": "No se cambió nada: la copia bloqueada sigue en tu propio sitio web, a salvo, y se abre en cuanto se escriba la contraseña correcta."
+  },
+  "opt_still_safe_on_gist": {
+    "message": "No se cambió nada: la copia bloqueada sigue en tu cuenta de GitHub, a salvo, y se abre en cuanto se escriba la contraseña correcta."
+  },
+  "opt_still_safe_on_jsonbin": {
+    "message": "No se cambió nada: la copia bloqueada sigue en el servicio de almacenamiento gratuito, a salvo, y se abre en cuanto se escriba la contraseña correcta."
+  },
+  "opt_on_another_computer": {
+    "message": "En un equipo donde la sincronización aún funcione, abre los ajustes de TabbySync y ve a Sincronización: pulsa Mostrar para leer la contraseña, o guarda allí una nueva y escríbela aquí."
+  },
+  "opt_off_refused_custom": {
+    "message": "La contraseña de este equipo no abre la copia de tu propio sitio web, así que desactivar el bloqueo la sustituiría por los datos de este navegador. Probablemente se cambió en otro equipo."
+  },
+  "opt_off_refused_gist": {
+    "message": "La contraseña de este equipo no abre la copia de tu cuenta de GitHub, así que desactivar el bloqueo la sustituiría por los datos de este navegador. Probablemente se cambió en otro equipo."
+  },
+  "opt_off_refused_jsonbin": {
+    "message": "La contraseña de este equipo no abre la copia del servicio de almacenamiento gratuito, así que desactivar el bloqueo la sustituiría por los datos de este navegador. Probablemente se cambió en otro equipo."
+  },
+  "opt_can_start_fresh": {
+    "message": "Si ya ningún equipo la tiene, puedes empezar de nuevo."
+  },
+  "opt_n_tries": {
+    "message": "Van $1 intentos, así que probablemente no es la contraseña correcta."
+  },
+  "opt_wrong_password_custom": {
+    "message": "Esa contraseña no abre la copia que ya está en tu propio sitio web."
+  },
+  "opt_wrong_password_gist": {
+    "message": "Esa contraseña no abre la copia que ya está en tu cuenta de GitHub."
+  },
+  "opt_wrong_password_jsonbin": {
+    "message": "Esa contraseña no abre la copia que ya está en el servicio de almacenamiento gratuito."
+  },
+  "opt_use_other_password": {
+    "message": "Usa la contraseña de tus otros equipos."
+  },
+  "opt_case_sensitive": {
+    "message": "Las contraseñas distinguen mayúsculas y minúsculas, así que revisa Bloq Mayús — y si alguna vez se cambió, usa la más reciente."
+  },
+  "opt_start_fresh_instead": {
+    "message": "Empezar de nuevo…"
+  },
+  "opt_fresh_saved_but": {
+    "message": "La nueva contraseña está guardada, pero $1. Vuelve a intentar Empezar de nuevo."
+  },
+  "opt_fresh_lead": {
+    "message": "Esto sustituye definitivamente"
+  },
+  "opt_fresh_lead_gist": {
+    "message": "Esto sustituye"
+  },
+  "opt_fresh_replaces_custom_bm": {
+    "message": "$1 los marcadores guardados en tu propio sitio web por los de este navegador."
+  },
+  "opt_fresh_replaces_custom_tab": {
+    "message": "$1 las listas de pestañas guardadas en tu propio sitio web por las de este navegador."
+  },
+  "opt_fresh_replaces_custom_both": {
+    "message": "$1 los marcadores y las listas de pestañas guardados en tu propio sitio web por los de este navegador."
+  },
+  "opt_fresh_replaces_gist_bm": {
+    "message": "$1 los marcadores guardados en tu cuenta de GitHub por los de este navegador."
+  },
+  "opt_fresh_replaces_gist_tab": {
+    "message": "$1 las listas de pestañas guardadas en tu cuenta de GitHub por las de este navegador."
+  },
+  "opt_fresh_replaces_gist_both": {
+    "message": "$1 los marcadores y las listas de pestañas guardados en tu cuenta de GitHub por los de este navegador."
+  },
+  "opt_fresh_replaces_jsonbin_bm": {
+    "message": "$1 los marcadores guardados en el servicio de almacenamiento gratuito por los de este navegador."
+  },
+  "opt_fresh_replaces_jsonbin_tab": {
+    "message": "$1 las listas de pestañas guardadas en el servicio de almacenamiento gratuito por las de este navegador."
+  },
+  "opt_fresh_replaces_jsonbin_both": {
+    "message": "$1 los marcadores y las listas de pestañas guardados en el servicio de almacenamiento gratuito por los de este navegador."
+  },
+  "opt_fresh_profile": {
+    "message": "(perfil «$1»)"
+  },
+  "opt_fresh_keeps_custom": {
+    "message": "Tu dirección, código de acceso y nombre de perfil se quedan como están."
+  },
+  "opt_fresh_keeps_gist": {
+    "message": "Tu token de GitHub, el gist y el nombre de perfil se quedan como están."
+  },
+  "opt_fresh_keeps_jsonbin": {
+    "message": "Tu clave de JSONBin y los bins se quedan como están."
+  },
+  "opt_fresh_cant_undo": {
+    "message": "TabbySync no puede deshacer esto."
+  },
+  "opt_fresh_gist_history": {
+    "message": "GitHub conserva las versiones anteriores del gist, así que la copia antigua aún se puede encontrar a mano en su historial de revisiones en github.com — pero sigue bloqueada con la contraseña antigua, así que solo sirve si más adelante encuentras esa contraseña."
+  },
+  "opt_fresh_no_undo": {
+    "message": "No se puede deshacer."
+  },
+  "opt_fresh_gone": {
+    "message": "Lo que hay ahora se perderá para siempre, aunque encuentres la contraseña más tarde."
+  },
+  "opt_fresh_nolock_gist": {
+    "message": "Sin contraseña, GitHub puede leer tus marcadores y pestañas."
+  },
+  "opt_fresh_nolock_jsonbin": {
+    "message": "Sin contraseña, el servicio de almacenamiento puede leer tus marcadores y pestañas."
+  },
+  "opt_passwords_dont_match": {
+    "message": "Las dos contraseñas no coinciden."
+  },
+  "opt_fresh_replacing": {
+    "message": "Sustituyendo la copia del servidor…"
+  },
+  "opt_fresh_done_locked": {
+    "message": "Has empezado de nuevo, con el bloqueo de tu nueva contraseña."
+  },
+  "opt_fresh_done_plain": {
+    "message": "Has empezado de nuevo, sin bloqueo con contraseña."
+  },
+  "opt_fresh_done_others": {
+    "message": "En tus otros equipos, escribe la nueva contraseña en Bloqueo con contraseña: sus marcadores y listas de pestañas se añaden, no se elimina nada."
+  },
+  "opt_error": {
+    "message": "Error: $1"
+  },
+  "opt_hide": {
+    "message": "Ocultar"
+  },
+  "opt_lock_advice_gist": {
+    "message": "Recomendado para GitHub: sin contraseña, GitHub puede leer tus marcadores y pestañas."
+  },
+  "opt_lock_advice_jsonbin": {
+    "message": "Muy recomendable para JSONBin: sin contraseña, el servicio de almacenamiento puede leer tus marcadores y pestañas."
+  },
+  "opt_already_locked_on_custom": {
+    "message": "Ya hay una copia en tu propio sitio web bloqueada con contraseña. Escribe la contraseña que usas en tus otros equipos y guárdala — se comprueba con esa copia, así que una incorrecta no cambia nada."
+  },
+  "opt_already_locked_on_gist": {
+    "message": "Ya hay una copia en tu cuenta de GitHub bloqueada con contraseña. Escribe la contraseña que usas en tus otros equipos y guárdala — se comprueba con esa copia, así que una incorrecta no cambia nada."
+  },
+  "opt_already_locked_on_jsonbin": {
+    "message": "Ya hay una copia en el servicio de almacenamiento gratuito bloqueada con contraseña. Escribe la contraseña que usas en tus otros equipos y guárdala — se comprueba con esa copia, así que una incorrecta no cambia nada."
+  },
+  "opt_lock_is_on": {
+    "message": "El bloqueo con contraseña está activado"
+  },
+  "opt_lock_type_other": {
+    "message": "Escribe la contraseña de tus otros equipos"
+  },
+  "opt_lock_is_off": {
+    "message": "El bloqueo con contraseña está desactivado"
+  },
+  "opt_lock_type_then_save": {
+    "message": "Escribe una contraseña y guárdala"
+  },
+  "opt_lock_off_confirm": {
+    "message": "¿Desactivar el bloqueo con contraseña? Tus datos volverán a guardarse como texto legible donde elegiste."
+  },
+  "opt_lock_turning_off": {
+    "message": "Desactivando el bloqueo y volviendo a subir como texto sin cifrar…"
+  },
+  "opt_lock_is_off_done": {
+    "message": "El bloqueo con contraseña está desactivado."
+  },
+  "opt_lock_type_first": {
+    "message": "Primero escribe una contraseña, o usa «Desactivar el bloqueo»."
+  },
+  "opt_lock_mismatch": {
+    "message": "Las dos contraseñas no coinciden. Escríbelas de nuevo — no hay forma de restablecerla si una tiene un error."
+  },
+  "opt_lock_type_twice": {
+    "message": "Escribe la contraseña una segunda vez, en la casilla de debajo, para que un error tipográfico no te deje fuera."
+  },
+  "opt_lock_checking": {
+    "message": "Comprobándola con la copia bloqueada…"
+  },
+  "opt_lock_saving": {
+    "message": "Guardando y bloqueando las copias ya enviadas…"
+  },
+  "opt_lock_joined": {
+    "message": "Funciona. El bloqueo con contraseña está activado y este navegador se sincroniza con tus otros equipos."
+  },
+  "opt_lock_on_done": {
+    "message": "El bloqueo con contraseña está activado. Escribe la misma contraseña en tus otros equipos."
+  },
+  "opt_guide_title_gist": {
+    "message": "Configurar la sincronización con GitHub"
+  },
+  "opt_guide_title_jsonbin": {
+    "message": "Configurar la sincronización con JSONBin.io"
+  },
+  "opt_guide_title_custom": {
+    "message": "Configurar tu propio sitio web"
+  },
+  "opt_guide_title": {
+    "message": "Cómo configurarlo"
+  },
+  "opt_gen_new_token": {
+    "message": "Nuevo token generado. Vuelve a descargar el paquete y súbelo, y luego haz clic en «Usar este token arriba»."
+  },
+  "opt_gen_downloaded": {
+    "message": "Descargado tabbysync-server.zip — sube su contenido a tu servidor y luego haz clic en «Usar este token arriba»."
+  },
+  "opt_gen_failed": {
+    "message": "No se pudo crear el paquete: $1"
+  },
+  "opt_gen_first": {
+    "message": "Primero genera un token."
+  },
+  "opt_gen_filled": {
+    "message": "Código de acceso rellenado. En la siguiente tarjeta, añade la dirección web a la que lo subiste y haz clic en «Guardar y conectar»."
+  },
+  "opt_backup_locked_needs_pass": {
+    "message": "Esta copia de seguridad está bloqueada con una contraseña. Escríbela en «Contraseña para los archivos de copia de seguridad», al principio de esta sección, y vuelve a elegir Restaurar."
+  },
+  "opt_bm_saved_locked": {
+    "message": "Se guardó una copia bloqueada de los marcadores. Necesitas su contraseña para restaurarla."
+  },
+  "opt_bm_saved_html": {
+    "message": "Se guardaron tus marcadores en un archivo que cualquier navegador puede importar."
+  },
+  "opt_backup_failed": {
+    "message": "Falló la copia de seguridad: $1"
+  },
+  "opt_bm_not_backup": {
+    "message": "Ese archivo no es una copia de seguridad de marcadores — elige una copia de TabbySync o una exportación de marcadores de un navegador (.html)."
+  },
+  "opt_bm_restore_confirm": {
+    "message": "¿Restaurar marcadores desde «$1»? Se fusionarán con tus marcadores actuales (sin duplicados) y se sincronizarán."
+  },
+  "opt_restoring": {
+    "message": "Restaurando…"
+  },
+  "opt_bm_restored_one": {
+    "message": "Restaurado — se añadió $1 marcador nuevo y se sincronizó."
+  },
+  "opt_bm_restored_other": {
+    "message": "Restaurado — se añadieron $1 marcadores nuevos y se sincronizó."
+  },
+  "opt_restore_failed": {
+    "message": "Falló la restauración: $1"
+  },
+  "opt_dupes_removed_one": {
+    "message": "Se quitó $1 pestaña duplicada."
+  },
+  "opt_dupes_removed_other": {
+    "message": "Se quitaron $1 pestañas duplicadas."
+  },
+  "opt_no_dupes": {
+    "message": "No se encontraron duplicados."
+  },
+  "opt_tab_saved_locked": {
+    "message": "Se guardó una copia bloqueada de las pestañas. Necesitas su contraseña para restaurarla."
+  },
+  "opt_tab_saved": {
+    "message": "Se guardaron tus listas de pestañas."
+  },
+  "opt_tab_restored_links_one": {
+    "message": "Restaurado $1 enlace"
+  },
+  "opt_tab_restored_links_other": {
+    "message": "Restaurados $1 enlaces"
+  },
+  "opt_tab_restored_skipped_one": {
+    "message": "omitido $1 duplicado"
+  },
+  "opt_tab_restored_skipped_other": {
+    "message": "omitidos $1 duplicados"
+  },
+  "opt_danger_one_confirm": {
+    "message": "¿Eliminar definitivamente tus datos de $1?\n\nEsto quita los archivos sincronizados del propio $1 y borra las credenciales que TabbySync ha guardado aquí para él. Cualquier otro dispositivo que comparta este perfil perderá el acceso a esos datos. Tus marcadores y pestañas abiertas en ESTE navegador no se tocan — solo la copia remota.\n\nNo se puede deshacer. ¿Continuar?"
+  },
+  "opt_danger_deleting": {
+    "message": "Eliminando los datos de $1…"
+  },
+  "opt_danger_deleted": {
+    "message": "Eliminado — los datos remotos de $1 ya no existen y se borraron sus credenciales guardadas aquí."
+  },
+  "opt_danger_nothing": {
+    "message": "No había nada guardado para $1 — nada que eliminar."
+  },
+  "opt_danger_failed": {
+    "message": "Falló la eliminación — no se cambió nada: $1"
+  },
+  "opt_wipe_confirm": {
+    "message": "¿Borrarlo TODO?\n\nEsto intenta eliminar tus datos remotos en todos los métodos de sincronización para los que hayas guardado credenciales aquí (alojamiento propio, GitHub Gist, JSONBin.io — los que correspondan), luego borra todos los ajustes de TabbySync guardados en este navegador y empieza de nuevo como recién instalado.\n\nEsto NO desinstala la extensión ni toca tus marcadores o pestañas abiertas en este navegador — solo los ajustes de TabbySync y lo que sincronizó de forma remota.\n\nNo se puede deshacer. ¿Continuar?"
+  },
+  "opt_wipe_confirm_2": {
+    "message": "¿Seguro que quieres borrarlo todo? No se puede deshacer."
+  },
+  "opt_wipe_clearing": {
+    "message": "Borrando los ajustes locales…"
+  },
+  "opt_wipe_deleting": {
+    "message": "Eliminando los datos remotos en todos los proveedores configurados…"
+  },
+  "opt_wipe_partial_alert": {
+    "message": "Los ajustes locales se borraron, pero algunas eliminaciones remotas fallaron — puede que tengas que quitar esto a mano:"
+  },
+  "opt_wipe_partial": {
+    "message": "Ajustes locales borrados, con algunas eliminaciones remotas fallidas (consulta la ventana emergente). Recargando…"
+  },
+  "opt_wipe_done": {
+    "message": "Hecho — todo eliminado y restablecido. Recargando…"
+  },
+  "opt_set_pass_too_short": {
+    "message": "Introduce una frase de contraseña de al menos $1 caracteres — este archivo contiene tu código de acceso."
+  },
+  "opt_set_saved_full": {
+    "message": "Se guardó una copia cifrada de tus ajustes y credenciales."
+  },
+  "opt_set_saved_plain": {
+    "message": "Se guardaron tus ajustes. Tu código de acceso y tu bloqueo con contraseña no están en este archivo."
+  },
+  "opt_set_needs_pass": {
+    "message": "Esa copia de seguridad está cifrada — pon su frase de contraseña en la casilla de arriba e inténtalo de nuevo."
+  },
+  "opt_set_bad_pass": {
+    "message": "Esa frase de contraseña no abre esta copia de seguridad."
+  },
+  "opt_set_cant_restore": {
+    "message": "Esta copia de seguridad no se puede restaurar: $1"
+  },
+  "opt_set_unknown_date": {
+    "message": "una fecha desconocida"
+  },
+  "opt_set_no_credentials": {
+    "message": "Esta copia de seguridad no contiene credenciales, así que tras restaurarla tendrás que volver a introducir tu código de acceso y tu bloqueo con contraseña."
+  },
+  "opt_set_lock_kept": {
+    "message": "Se conserva el bloqueo con contraseña guardado aquí."
+  },
+  "opt_set_kept_not_blanked": {
+    "message": "Todo lo que ya esté guardado aquí se conserva, no se vacía."
+  },
+  "opt_set_has_credentials": {
+    "message": "Incluye tus credenciales, así que debería quedar listo para sincronizar al momento."
+  },
+  "opt_set_restore_confirm_one": {
+    "message": "¿Restaurar $1 ajuste guardado el $2?"
+  },
+  "opt_set_restore_confirm_other": {
+    "message": "¿Restaurar $1 ajustes guardados el $2?"
+  },
+  "opt_set_restore_confirm_ver_one": {
+    "message": "¿Restaurar $1 ajuste guardado el $2 por la versión $3?"
+  },
+  "opt_set_restore_confirm_ver_other": {
+    "message": "¿Restaurar $1 ajustes guardados el $2 por la versión $3?"
+  },
+  "opt_set_destination": {
+    "message": "Destino de sincronización: $1"
+  },
+  "opt_set_sync_name": {
+    "message": "Nombre de sincronización: $1"
+  },
+  "opt_set_replaces": {
+    "message": "Esto sustituye los ajustes de esta página. Tus listas de pestañas guardadas y tus marcadores no se tocan."
+  },
+  "opt_set_drops_code": {
+    "message": "Esta copia de seguridad apunta a un servidor distinto del configurado aquí, así que el código de acceso guardado aquí se borrará en lugar de enviarse allí. Introduce el código de acceso del nuevo servidor tras restaurar."
+  },
+  "opt_nothing_changed": {
+    "message": "No se cambió nada."
+  },
+  "opt_set_restored": {
+    "message": "Ajustes restaurados. Recargando…"
+  },
+  "opt_wiz_finish": {
+    "message": "Finalizar"
+  },
+  "opt_wiz_next": {
+    "message": "Siguiente →"
+  },
+  "opt_wiz_step": {
+    "message": "Paso $1 de $2"
+  },
+  "opt_wiz_skip_locked": {
+    "message": "¿Continuar sin la contraseña?\n\nLa copia de tu servidor está bloqueada, así que este equipo no puede sincronizar hasta que se escriba la contraseña. La copia bloqueada sigue a salvo; puedes escribirla más tarde en esta página."
+  },
+  "opt_wiz_skip_lock_gist": {
+    "message": "¿Continuar sin bloqueo con contraseña?\n\nSin él, GitHub puede leer tus marcadores y pestañas. Puedes activarlo más tarde desde esta página."
+  },
+  "opt_wiz_skip_lock_jsonbin": {
+    "message": "¿Continuar sin bloqueo con contraseña?\n\nSin él, el servicio de almacenamiento puede leer tus marcadores y pestañas. Puedes activarlo más tarde desde esta página."
+  },
+  "opt_shortcut_saves_all": {
+    "message": "$1 guarda todas las pestañas de la ventana."
+  },
+  "opt_shortcut_none": {
+    "message": "No hay ningún atajo configurado para guardar todas las pestañas."
+  },
+  "opt_pin_then": {
+    "message": "Así todo lo que hace TabbySync estará a un clic."
+  },
+  "help_shortcuts_firefox": {
+    "message": "about:addons → el engranaje ⚙ → Gestionar atajos de extensiones"
+  },
+  "help_pin_firefox": {
+    "message": "Haz clic en el botón de la pieza de puzle (Extensiones) de la barra de herramientas, luego en el engranaje ⚙ junto a TabbySync, y elige «Fijar a la barra de herramientas»."
+  },
+  "help_pin_chrome": {
+    "message": "Haz clic en el icono de la pieza de puzle (Extensiones) arriba a la derecha del navegador y luego en el pin junto a TabbySync."
+  },
+  "bg_stash_msg_one": {
+    "message": "Esto guarda $1 pestaña de esta ventana como una lista nueva y luego la cierra."
+  },
+  "bg_stash_msg_other": {
+    "message": "Esto guarda $1 pestañas de esta ventana como una lista nueva y luego las cierra."
+  },
+  "bg_save_and_close": {
+    "message": "Guardar y cerrar"
+  },
+  "bg_cancel": {
+    "message": "Cancelar"
+  },
+  "bg_menu_stash_all": {
+    "message": "Enviar todas las pestañas a TabbySync"
+  },
+  "bg_menu_stash_this": {
+    "message": "Enviar solo esta pestaña a TabbySync"
+  },
+  "bg_menu_stash_others": {
+    "message": "Enviar todas las demás pestañas a TabbySync"
+  },
+  "bg_menu_stash_left": {
+    "message": "Enviar las pestañas de la izquierda"
+  },
+  "bg_menu_stash_right": {
+    "message": "Enviar las pestañas de la derecha"
+  },
+  "bg_menu_open_list": {
+    "message": "Abrir la lista de pestañas de TabbySync"
+  },
+  "notify_tabs_failed": {
+    "message": "TabbySync — falló la sincronización de pestañas"
+  },
+  "notify_bookmarks_failed": {
+    "message": "TabbySync — falló la sincronización de marcadores"
+  },
+  "notify_see_popup": {
+    "message": "Abre la ventana de TabbySync para ver los detalles."
+  },
+  "prov_custom_label": {
+    "message": "Alojamiento propio (recomendado)"
+  },
+  "prov_custom_tokenlabel": {
+    "message": "Token de portador (Bearer)"
+  },
+  "prov_custom_tokenplaceholder": {
+    "message": "el token dentro de tabbysync.php"
+  },
+  "prov_custom_setuphint": {
+    "message": "Tu propio espacio web. ¿Aún no tienes el archivo? TabbySync lo crea por ti, justo debajo."
+  },
+  "prov_gist_label": {
+    "message": "GitHub Gist (gratis, sin servidor)"
+  },
+  "prov_gist_tokenlabel": {
+    "message": "Token de acceso personal de GitHub"
+  },
+  "prov_gist_disclaimer": {
+    "message": "⚠️ Menos privado que el alojamiento propio: tus datos se guardan en los servidores de GitHub en un gist «secreto». Eso significa que no aparece en listados, pero no tiene un control de acceso real — cualquiera con el enlace directo, o que obtenga tu token, puede leerlo. Muy recomendable: activa el bloqueo con contraseña para que GitHub solo vea texto cifrado."
+  },
+  "prov_jsonbin_label": {
+    "message": "JSONBin.io (gratis, sin servidor)"
+  },
+  "prov_jsonbin_tokenlabel": {
+    "message": "X-Master-Key de JSONBin"
+  },
+  "prov_jsonbin_tokenplaceholder": {
+    "message": "tu clave de API de JSONBin"
+  },
+  "prov_jsonbin_disclaimer": {
+    "message": "⚠️ La opción menos privada: tus datos se guardan en el servicio gratuito de terceros de JSONBin, que no ofrece las garantías de durabilidad, control de acceso ni permanencia de tu propio servidor o de una cuenta de GitHub — los bins gratuitos también pueden limitarse o eliminarse. Muy recomendable: activa el bloqueo con contraseña y evita esta opción para cualquier cosa sensible."
+  },
+  "prov_place_website": {
+    "message": "tu sitio web"
+  },
+  "prov_place_github": {
+    "message": "GitHub"
+  },
+  "prov_place_jsonbin": {
+    "message": "JSONBin"
+  },
+  "prov_doing_read": {
+    "message": "leía tus datos sincronizados"
+  },
+  "prov_doing_save": {
+    "message": "guardaba tus datos sincronizados"
+  },
+  "prov_doing_delete": {
+    "message": "eliminaba tus datos sincronizados"
+  },
+  "prov_doing_create_gist": {
+    "message": "creaba el Gist privado"
+  },
+  "prov_doing_delete_gist": {
+    "message": "eliminaba el Gist"
+  },
+  "prov_doing_create_bin": {
+    "message": "creaba un bin de almacenamiento"
+  },
+  "prov_doing_delete_bin": {
+    "message": "eliminaba un bin de almacenamiento"
+  },
+  "prov_err_server": {
+    "message": "$1 tuvo un problema por su parte mientras $2 (error $3). TabbySync volverá a intentarlo por sí solo."
+  },
+  "prov_err_429": {
+    "message": "$1 indica que TabbySync sincroniza con demasiada frecuencia (error 429). Volverá a intentarlo más tarde por sí solo."
+  },
+  "prov_err_413": {
+    "message": "Tus datos sincronizados son demasiado grandes para que $1 los acepte (error 413)."
+  },
+  "prov_err_refused": {
+    "message": "$1 rechazó la solicitud mientras $2 (error $3)."
+  },
+  "prov_err_said": {
+    "message": "$1 dijo: $2"
+  },
+  "prov_custom_auth": {
+    "message": "Tu sitio web no aceptó el código de acceso. Comprueba que el código de acceso de Opciones coincide con el que hay dentro de tabbysync.php."
+  },
+  "prov_no_url": {
+    "message": "No hay URL de servidor configurada (se necesita una URL base + nombre de sincronización)."
+  },
+  "prov_no_delete": {
+    "message": "El script de tu servidor aún no permite eliminar — descarga una copia nueva desde Opciones → Alojamiento propio y vuelve a subirla (seguirá funcionando con tu token y tus datos actuales), y luego inténtalo de nuevo."
+  },
+  "prov_bad_id": {
+    "message": "El $1 guardado ($2) no es un ID válido, así que no se envió nada. Si restauraste los ajustes desde un archivo de copia de seguridad, puede que ese archivo se haya modificado."
+  },
+  "prov_gist_404": {
+    "message": "No se encontró el Gist — puede que se haya eliminado o que el token no pueda verlo."
+  },
+  "prov_gist_auth": {
+    "message": "GitHub rechazó el token (comprueba que tiene el permiso «Gists»)."
+  },
+  "prov_jsonbin_auth": {
+    "message": "JSONBin rechazó la clave de API."
+  },
+  "prov_unknown": {
+    "message": "Proveedor desconocido."
+  },
+  "prov_offline": {
+    "message": "Estás sin conexión. TabbySync volverá a sincronizar cuando vuelvas a estar en línea."
+  },
+  "prov_unreachable": {
+    "message": "No se pudo contactar con $1. Comprueba tu conexión a internet — TabbySync volverá a intentarlo por sí solo."
+  },
+  "prov_not_data": {
+    "message": "Se recibió una página web en lugar de tus datos sincronizados. Normalmente la wifi te pide iniciar sesión, internet no funciona o $1 tiene problemas. No se cambió nada; TabbySync volverá a intentarlo."
+  },
+  "sync_bad_kdf": {
+    "message": "Este archivo cifrado pide un ajuste de clave inusual ($1 rondas de PBKDF2) y no se abrió. TabbySync nunca escribe eso, así que el archivo no lo creó TabbySync o se ha modificado."
+  },
+  "sync_tabs_need_pass": {
+    "message": "Tus listas de pestañas sincronizadas están bloqueadas con una contraseña. Escríbela en Bloqueo con contraseña, en Opciones, para abrirlas."
+  },
+  "sync_tabs_bad_pass": {
+    "message": "Contraseña incorrecta: no abre tus listas de pestañas sincronizadas. Usa la de tus otros equipos. La copia bloqueada no ha cambiado."
+  },
+  "sync_plaintext_refused": {
+    "message": "No leído: la copia sincronizada no está cifrada, pero aquí el bloqueo con contraseña está activado. Si desactivaste el bloqueo en otro equipo, desactívalo aquí también. Si no lo hiciste, puede que otra persona haya escrito ese archivo — vuelve a guardar tu bloqueo con contraseña en Opciones para sustituirlo por una copia cifrada de los datos de este navegador."
+  },
+  "sync_tabs_no_destination": {
+    "message": "No hay destino de sincronización configurado — elige uno en Opciones."
+  },
+  "sync_tabs_not_configured": {
+    "message": "Aún no configurado — elige un método de sincronización en Opciones."
+  },
+  "sync_no_groups": {
+    "message": "No se encontraron grupos en el archivo"
+  },
+  "sync_backup_needs_pass": {
+    "message": "Esta copia de seguridad está cifrada — primero configura tu frase de contraseña en Opciones."
+  },
+  "sync_backup_needs_backup_pass": {
+    "message": "Esta copia de seguridad está cifrada — introduce la frase de contraseña de la copia y usa «Importar copia cifrada»."
+  },
+  "sync_backup_bad_pass": {
+    "message": "Frase de contraseña incorrecta para esta copia de seguridad."
+  },
+  "sync_net_read": {
+    "message": "Error de red al contactar con el destino de sincronización: $1"
+  },
+  "sync_bad_json": {
+    "message": "El destino de sincronización devolvió un JSON no válido."
+  },
+  "sync_bm_need_pass": {
+    "message": "Tus marcadores sincronizados están bloqueados con una contraseña. Escríbela en Bloqueo con contraseña, en Opciones, para abrirlos."
+  },
+  "sync_bm_bad_pass": {
+    "message": "Contraseña incorrecta: no abre tus marcadores sincronizados. Usa la de tus otros equipos. La copia bloqueada no ha cambiado."
+  },
+  "sync_net_write": {
+    "message": "Error de red al escribir en el destino de sincronización: $1"
+  },
+  "sync_bm_busy": {
+    "message": "Ya hay una sincronización en curso."
+  },
+  "sync_bm_not_configured": {
+    "message": "Configura un método de sincronización en Opciones."
+  },
+  "sync_bm_brake": {
+    "message": "Sincronización detenida: habría eliminado $1 de tus $2 marcadores y dejado $3. No se cambió nada. Abre Opciones para conservar tus marcadores o aceptar la eliminación."
+  },
+  "exposure_token": {
+    "message": "Tu código de acceso es público: cualquiera puede abrir $1, y lo contiene. Elimina INSTALL.txt de tu servidor y luego crea un código de acceso nuevo (Opciones → «¿Aún no tienes ese archivo?» → Crear uno nuevo), sube el archivo nuevo y usa el código nuevo en todos tus equipos. Puede que el antiguo ya se haya leído."
+  },
+  "exposure_data": {
+    "message": "Tus datos sincronizados se pueden leer sin el código de acceso: $1. Tu servidor web ignora la protección .htaccess (nginx, Caddy e IIS siempre lo hacen). Bloquea la carpeta data/ en la configuración de tu propio servidor y activa el bloqueo con contraseña para que los archivos sean ilegibles aunque alguien los descargue."
+  },
+  "exposure_token_title": {
+    "message": "TabbySync — tu código de acceso es público"
+  },
+  "exposure_data_title": {
+    "message": "TabbySync — tus datos sincronizados son públicos"
+  },
+  "backup_needs_pass": {
+    "message": "Una copia de seguridad que contiene tu código de acceso y tu bloqueo con contraseña debe protegerse con una frase de contraseña."
+  },
+  "backup_pass_short": {
+    "message": "Usa una frase de contraseña de al menos $1 caracteres — este archivo contiene credenciales activas."
+  },
+  "backup_not_backup": {
+    "message": "Ese archivo no es una copia de seguridad de TabbySync."
+  },
+  "backup_not_settings": {
+    "message": "Ese archivo no es una copia de seguridad de ajustes de TabbySync. (Las listas de pestañas guardadas se restauran desde la página de pestañas guardadas, no aquí.)"
+  },
+  "backup_newer": {
+    "message": "Esa copia de seguridad la creó una versión más reciente de TabbySync (formato $1, esta lee el $2). Actualiza la extensión e inténtalo de nuevo."
+  },
+  "backup_empty": {
+    "message": "Esa copia de seguridad no contiene ajustes."
+  },
+  "backup_not_json": {
+    "message": "Ese archivo no es un JSON válido, así que no es una copia de seguridad creada por esta extensión."
+  },
+  "backup_protected": {
+    "message": "Esta copia de seguridad está protegida con una frase de contraseña. Introdúcela para abrirla."
+  },
+  "backup_bad_pass": {
+    "message": "Esa frase de contraseña no abre esta copia de seguridad."
+  },
+  "server_bad_token": {
+    "message": "Ese código de acceso no se puede escribir en el archivo del servidor — debe tener de 16 a 256 letras, dígitos, - o _. Haz clic en «Crear uno nuevo» para obtener uno."
+  },
+  "opt_done_dot": {
+    "message": "Hecho."
+  },
+  "opt_saving_ellipsis": {
+    "message": "Guardando…"
+  },
+  "ext_description": {
+    "message": "Sincronización autoalojada de marcadores y pestañas abiertas — dos herramientas en una extensión, un servidor y un token."
+  },
+  "cmd_send_all_tabs": {
+    "message": "Enviar todas las pestañas de esta ventana a TabbySync"
+  },
+  "cmd_open_tabbysync": {
+    "message": "Abrir la lista de pestañas de TabbySync"
+  }
+}

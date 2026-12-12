@@ -26,6 +26,16 @@
 (function () {
   "use strict";
 
+  // Words for people, in the language they chose (shared/i18n.js), where it
+  // is loaded. The Control Panel and the tests load this file without it, and
+  // get the English here, which is also the English in _locales/en.
+  function tr(key, en, subs) {
+    var I = self.TabbySyncI18n;
+    if (I) return I.t(key, subs);
+    if (subs != null && !Array.isArray(subs)) subs = [subs];
+    return en.replace(/\$([1-9])/g, function (m, d) { return subs && subs[d - 1] != null ? String(subs[d - 1]) : ""; });
+  }
+
   var STATE_KEY = "sl.tab.state";
   var ETAG_KEY = "sl.tab.etag";
   var pushTimer = null;
@@ -297,9 +307,9 @@
   var MAX_ITERS = 2000000;
   function checkedIters(iter) {
     if (typeof iter === "number" && iter % 1 === 0 && iter >= MIN_ITERS && iter <= MAX_ITERS) return iter;
-    var e = new Error("This encrypted file asks for an unusual key setting (" + String(iter).slice(0, 20) +
+    var e = new Error(tr("sync_bad_kdf", "This encrypted file asks for an unusual key setting ($1" +
       " PBKDF2 rounds) and was not opened. TabbySync never writes that, so the file was not made by " +
-      "TabbySync or has been altered.");
+      "TabbySync or has been altered.", String(iter).slice(0, 20)));
     e.code = "KDF_REFUSED";
     throw e;
   }
@@ -452,14 +462,14 @@
       try { obj = JSON.parse(text); } catch (e) { obj = null; }
       if (isEncrypted(obj)) {
         if (!settings.passphrase) {
-          var e1 = new Error("Your synced tab lists are locked with a password. Type it under Password lock in Options to open them.");
+          var e1 = new Error(tr("sync_tabs_need_pass", "Your synced tab lists are locked with a password. Type it under Password lock in Options to open them."));
           e1.needPass = true; throw e1;
         }
         return decryptEnvelope(settings.passphrase, obj)
           .then(function (json) { return { state: parse(json), etag: etag, encrypted: true }; })
           .catch(function (err) {
             if (err && (err.needPass || err.code === "KDF_REFUSED")) throw err;
-            var e2 = new Error("Wrong password: it doesn't open your synced tab lists. Use the one from your other computers. The locked copy is unchanged.");
+            var e2 = new Error(tr("sync_tabs_bad_pass", "Wrong password: it doesn't open your synced tab lists. Use the one from your other computers. The locked copy is unchanged."));
             e2.badPass = true; throw e2;
           });
       }
@@ -472,7 +482,7 @@
       // Turning the lock on or off never reads through here — Options syncs
       // with the old passphrase first, then overwrites (pushLocalOverwrite).
       if (settings.passphrase) {
-        var e3 = new Error(PLAINTEXT_REFUSED_MESSAGE);
+        var e3 = new Error(tr("sync_plaintext_refused", PLAINTEXT_REFUSED_MESSAGE));
         e3.plaintextRefused = true; throw e3;
       }
       return { state: parse(text), etag: etag, encrypted: false };
@@ -480,7 +490,7 @@
   }
 
   function pushRemote(settings, state, etag) {
-    if (!providers().isConfigured(settings)) return Promise.reject(new Error("No sync destination configured — pick one in Options."));
+    if (!providers().isConfigured(settings)) return Promise.reject(new Error(tr("sync_tabs_no_destination", "No sync destination configured — pick one in Options.")));
     var bodyPromise = settings.passphrase
       ? encryptString(settings.passphrase, serialize(settings, state))
           .then(function (env) { return JSON.stringify(env); })
@@ -747,7 +757,7 @@
   }
 
   function testConnection(settings) {
-    if (!providers().isConfigured(settings)) return Promise.reject(new Error("Not configured yet — pick a sync method in Options."));
+    if (!providers().isConfigured(settings)) return Promise.reject(new Error(tr("sync_tabs_not_configured", "Not configured yet — pick a sync method in Options.")));
     return providers().get(settings, remoteFileName(settings))
       .then(function (r) { return { status: (r && r.text != null) ? 200 : 404, ok: true }; })
       .catch(function (e) { return { status: 0, ok: false, error: e && e.message }; });
@@ -831,7 +841,7 @@
   function importFromJSON(state, text) {
     var data = JSON.parse(text);
     var incoming = data.groups || data;
-    if (!Array.isArray(incoming)) throw new Error("No groups found in file");
+    if (!Array.isArray(incoming)) throw new Error(tr("sync_no_groups", "No groups found in file"));
     incoming.forEach(function (g) {
       var now = Date.now();
       state.groups.unshift({
@@ -863,13 +873,13 @@
     try { obj = JSON.parse(trimmed); } catch (e) { obj = null; }
     if (isEncrypted(obj)) {
       if (!settings || !settings.passphrase) {
-        return Promise.reject(new Error("This backup is encrypted — set your passphrase in Options first."));
+        return Promise.reject(new Error(tr("sync_backup_needs_pass", "This backup is encrypted — set your passphrase in Options first.")));
       }
       return decryptEnvelope(settings.passphrase, obj)
         .then(function (json) { return importFromJSON(state, json); })
         .catch(function (err) {
           if (err && (err.code === "KDF_REFUSED" || /passphrase/i.test(err.message))) throw err;
-          throw new Error("Wrong passphrase for this backup.");
+          throw new Error(tr("sync_backup_bad_pass", "Wrong passphrase for this backup."));
         });
     }
     if (trimmed[0] === "{" || trimmed[0] === "[") return Promise.resolve(importFromJSON(state, trimmed));
@@ -933,13 +943,13 @@
     try { obj = JSON.parse(trimmed); } catch (e) { obj = null; }
     if (isEncrypted(obj)) {
       if (!passphrase) {
-        return Promise.reject(new Error("This backup is encrypted — enter the backup passphrase and use “Import encrypted backup”."));
+        return Promise.reject(new Error(tr("sync_backup_needs_backup_pass", "This backup is encrypted — enter the backup passphrase and use “Import encrypted backup”.")));
       }
       return decryptEnvelope(passphrase, obj)
         .then(function (json) { return importMergeText(state, json); })
         .catch(function (e) {
           if (e && (e.code === "KDF_REFUSED" || /passphrase|encrypted/i.test(e.message))) throw e;
-          throw new Error("Wrong passphrase for this backup.");
+          throw new Error(tr("sync_backup_bad_pass", "Wrong passphrase for this backup."));
         });
     }
     return Promise.resolve(importMergeText(state, trimmed));

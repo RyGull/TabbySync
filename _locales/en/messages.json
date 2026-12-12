@@ -1,0 +1,2243 @@
+{
+  "popup_tabbysync_open_the_sync_menu": {
+    "message": "TabbySync — open the sync menu"
+  },
+  "popup_options": {
+    "message": "Options"
+  },
+  "popup_bookmarks": {
+    "message": "📑 Bookmarks"
+  },
+  "popup_sync_bookmarks": {
+    "message": "Sync Bookmarks"
+  },
+  "popup_tabs": {
+    "message": "🗂️ Tabs"
+  },
+  "popup_save_tabs": {
+    "message": "Save Tabs"
+  },
+  "popup_my_tabs": {
+    "message": "My Tabs"
+  },
+  "popup_sync_tabs": {
+    "message": "Sync Tabs"
+  },
+  "popup_bookmarks_2": {
+    "message": "Bookmarks"
+  },
+  "popup_the_same_on_every_computer": {
+    "message": "the same on every computer"
+  },
+  "popup_turn_bookmark_sync_on_or": {
+    "message": "Turn bookmark sync on or off"
+  },
+  "popup_bookmark_sync": {
+    "message": "Bookmark sync"
+  },
+  "popup_saved": {
+    "message": "Saved"
+  },
+  "popup_last_sync": {
+    "message": "Last sync"
+  },
+  "popup_hide_this_message": {
+    "message": "Hide this message"
+  },
+  "popup_hide_this_bookmarks_message": {
+    "message": "Hide this bookmarks message"
+  },
+  "popup_sync_problem": {
+    "message": "Sync problem."
+  },
+  "popup_tabs_2": {
+    "message": "Tabs"
+  },
+  "popup_save_tabs_reopen_anywhere": {
+    "message": "save tabs, reopen anywhere"
+  },
+  "popup_turn_tab_sync_on_or": {
+    "message": "Turn tab sync on or off"
+  },
+  "popup_tab_sync": {
+    "message": "Tab sync"
+  },
+  "popup_hide_this_tabs_message": {
+    "message": "Hide this tabs message"
+  },
+  "popup_not_set_up_yet": {
+    "message": "Not set up yet"
+  },
+  "popup_takes_about_two_minutes": {
+    "message": "Takes about two minutes."
+  },
+  "popup_walk_me_through_it": {
+    "message": "Walk me through it"
+  },
+  "popup_set_up_manually": {
+    "message": "Set up manually"
+  },
+  "popup_my_profile": {
+    "message": "My Profile"
+  },
+  "popup_feedback": {
+    "message": "✉️ Feedback"
+  },
+  "popup_donate": {
+    "message": "❤️ Donate"
+  },
+  "popup_home": {
+    "message": "🏠 Home"
+  },
+  "popup_privacy_policy": {
+    "message": "🔒 Privacy Policy"
+  },
+  "popup_back_to_tabbysync": {
+    "message": "Back to TabbySync"
+  },
+  "popup_get_it_from_github_releases": {
+    "message": "Get it from GitHub Releases"
+  },
+  "popup_support_tabbysync": {
+    "message": "❤️ Support TabbySync"
+  },
+  "popup_if_this_extension_saves_you": {
+    "message": "If this extension saves you time or makes your browsing better, consider chipping in! Every donation helps cover development costs and keeps the updates rolling out."
+  },
+  "popup_paypal_donation_qr_code_scan": {
+    "message": "PayPal donation QR code — scan to donate"
+  },
+  "popup_scan_the_code_with_your": {
+    "message": "Scan the code with your phone, or:"
+  },
+  "popup_donate_with_paypal": {
+    "message": "Donate with PayPal"
+  },
+  "popup_any_amount_is_appreciated_thank": {
+    "message": "Any amount is appreciated — thank you! 🙏"
+  },
+  "tl_tabbysync_tabs": {
+    "message": "TabbySync — Tabs"
+  },
+  "tl_tabs": {
+    "message": "· Tabs"
+  },
+  "tl_download": {
+    "message": "Download"
+  },
+  "tl_sync_tabs": {
+    "message": "Sync Tabs"
+  },
+  "tl_sync_status": {
+    "message": "Sync status"
+  },
+  "tl_search_your_saved_tabs": {
+    "message": "Search your saved tabs…"
+  },
+  "tl_reopen_everything": {
+    "message": "Reopen everything"
+  },
+  "tl_collapse_all": {
+    "message": "Collapse all"
+  },
+  "tl_recently_deleted": {
+    "message": "🗑 Recently deleted"
+  },
+  "tl_more": {
+    "message": "More"
+  },
+  "tl_when_on_reopening_a_link": {
+    "message": "When on, reopening a link (or everything) also removes it from the list. Off keeps it."
+  },
+  "tl_remove_links_after_opening": {
+    "message": "Remove links after opening"
+  },
+  "tl_save_a_backup": {
+    "message": "Save a backup…"
+  },
+  "tl_restore_from_a_backup": {
+    "message": "Restore from a backup…"
+  },
+  "tl_settings": {
+    "message": "Settings"
+  },
+  "tl_delete_all_my_lists": {
+    "message": "Delete all my lists…"
+  },
+  "tl_save_a_backup_2": {
+    "message": "Save a backup"
+  },
+  "tl_lock_it_with_my_password": {
+    "message": "Lock it with my password"
+  },
+  "tl_save_file": {
+    "message": "Save file"
+  },
+  "tl_copy": {
+    "message": "Copy"
+  },
+  "tl_close": {
+    "message": "Close"
+  },
+  "tl_reopen_these_tabs": {
+    "message": "Reopen these tabs?"
+  },
+  "tl_open_the_first_25": {
+    "message": "Open the first 25"
+  },
+  "tl_open_all_of_them": {
+    "message": "Open all of them"
+  },
+  "tl_cancel": {
+    "message": "Cancel"
+  },
+  "tl_stop": {
+    "message": "Stop"
+  },
+  "tl_save_and_close_tabs": {
+    "message": "Save and close tabs?"
+  },
+  "tl_don_t_ask_me_again": {
+    "message": "Don't ask me again — change this anytime in Options > Tabs."
+  },
+  "tl_save_close": {
+    "message": "Save & close"
+  },
+  "tl_recently_deleted_2": {
+    "message": "Recently deleted"
+  },
+  "tl_delete_these_permanently": {
+    "message": "Delete these permanently"
+  },
+  "opt_tabbysync_options": {
+    "message": "TabbySync — Options"
+  },
+  "opt_download": {
+    "message": "Download"
+  },
+  "opt_checking": {
+    "message": "Checking…"
+  },
+  "opt_a_sync_was_stopped_to": {
+    "message": "A sync was stopped to protect your bookmarks"
+  },
+  "opt_nothing_has_been_changed_not": {
+    "message": "Nothing has been changed — not in this browser, and not where your data is saved. This happens when the two copies disagree by a lot, which is usually a sign something went wrong rather than something you meant. Tell TabbySync which one is right:"
+  },
+  "opt_keep_what_s_in_this": {
+    "message": "Keep what's in this browser"
+  },
+  "opt_accept_the_deletion": {
+    "message": "Accept the deletion"
+  },
+  "opt_keep_what_s_in_this_2": {
+    "message": "“Keep what's in this browser” uploads your current bookmarks over the saved copy. “Accept the deletion” lets the sync go ahead and removes them here too. If you're not sure, choose the first one — it can't lose anything."
+  },
+  "opt_first_keep_tabbysync_where_you": {
+    "message": "First, keep TabbySync where you can see it"
+  },
+  "opt_done": {
+    "message": "Done"
+  },
+  "opt_settings_sections": {
+    "message": "Settings sections"
+  },
+  "opt_sync": {
+    "message": "Sync"
+  },
+  "opt_bookmarks": {
+    "message": "Bookmarks"
+  },
+  "opt_off": {
+    "message": "off"
+  },
+  "opt_tabs": {
+    "message": "Tabs"
+  },
+  "opt_notifications_shortcuts": {
+    "message": "Notifications & shortcuts"
+  },
+  "opt_backups": {
+    "message": "Backups"
+  },
+  "opt_advanced": {
+    "message": "Advanced"
+  },
+  "opt_need_a_hand": {
+    "message": "Need a hand?"
+  },
+  "opt_run_guided_setup": {
+    "message": "Run guided setup"
+  },
+  "opt_you_re_all_set": {
+    "message": "You're all set"
+  },
+  "opt_tabbysync_is_syncing_take_a": {
+    "message": "TabbySync is syncing. Take a look at the rest of the settings whenever you like — a password lock if you skipped it, backups, and (on Windows) the Control Panel app for juggling more than one profile. None of it is required."
+  },
+  "opt_setting_up_another_computer_next": {
+    "message": "<b>Setting up another computer next?</b> “Save everything” under Backups makes one locked file with your access code, profile name and password lock already in it — restore it at the start of the next computer's setup and there's nothing left to retype."
+  },
+  "opt_show_me_the_rest_of": {
+    "message": "Show me the rest of the settings"
+  },
+  "opt_save_settings_for_my_next": {
+    "message": "Save settings for my next computer"
+  },
+  "opt_sync_2": {
+    "message": "🔄 Sync"
+  },
+  "opt_where_your_bookmarks_and_tabs": {
+    "message": "Where your bookmarks and tabs are kept, and the password that locks them."
+  },
+  "opt_do_you_have_your_own": {
+    "message": "Do you have your own website?"
+  },
+  "opt_somewhere_you_can_upload_files": {
+    "message": "Somewhere you can upload files, like web hosting with cPanel or FTP. If you're not sure, you don't — and that's fine: there's a free option that works just as well."
+  },
+  "opt_yes_i_have_web_hosting": {
+    "message": "Yes, I have web hosting"
+  },
+  "opt_your_data_stays_on_your": {
+    "message": "Your data stays on your own website. Nobody else can read it."
+  },
+  "opt_no_or_i_m_not": {
+    "message": "No, or I'm not sure"
+  },
+  "opt_use_a_free_github_account": {
+    "message": "Use a free GitHub account instead. You'll lock it with a password so GitHub can't read it."
+  },
+  "opt_connected": {
+    "message": "Connected"
+  },
+  "opt_profile_name": {
+    "message": "Profile name"
+  },
+  "opt_files": {
+    "message": "Files"
+  },
+  "opt_password_lock": {
+    "message": "Password lock"
+  },
+  "opt_check_it_works": {
+    "message": "Check it works"
+  },
+  "opt_3_lock_it_with_a": {
+    "message": "<span class=\"step-n\">3</span> Lock it with a password"
+  },
+  "opt_scrambles_your_data_on_this": {
+    "message": "Scrambles your data on this computer <b>before</b> it's sent, so whoever stores it can't read it. Type the same password on your other computers."
+  },
+  "opt_lock_my_data_with_a": {
+    "message": "Lock my data with a password"
+  },
+  "opt_password_lock_is_off": {
+    "message": "Password lock is off"
+  },
+  "opt_password": {
+    "message": "Password"
+  },
+  "opt_a_phrase_only_you_know": {
+    "message": "a phrase only you know"
+  },
+  "opt_show": {
+    "message": "Show"
+  },
+  "opt_type_it_again": {
+    "message": "Type it again"
+  },
+  "opt_the_same_password_again": {
+    "message": "the same password again"
+  },
+  "opt_there_is_no_reset_this": {
+    "message": "<b>There is no reset.</b> This password never leaves this computer, so if you forget it, the locked data can't be recovered by anyone — including us. Write it down somewhere safe."
+  },
+  "opt_save_password": {
+    "message": "Save password"
+  },
+  "opt_turn_the_lock_off": {
+    "message": "Turn the lock off"
+  },
+  "opt_change_where_it_syncs_or": {
+    "message": "Change where it syncs, or the profile name"
+  },
+  "opt_1_where_should_your_bookmarks": {
+    "message": "<span class=\"step-n\">1</span> Where should your bookmarks and tabs live?"
+  },
+  "opt_tabbysync_keeps_no_copy_of": {
+    "message": "TabbySync keeps no copy of its own and runs no server. You pick the destination, and your data goes only there. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Read the privacy policy →</a>"
+  },
+  "opt_already_set_up_on_another": {
+    "message": "Already set up on another computer? Restore your backup instead"
+  },
+  "opt_from_save_everything_under_backups": {
+    "message": "From “Save everything” under Backups on that computer. Skips everything below — type the backup's password, pick the file, and you're syncing."
+  },
+  "opt_backup_password": {
+    "message": "Backup password"
+  },
+  "opt_the_backup_s_password": {
+    "message": "the backup's password"
+  },
+  "opt_restore_from_a_file": {
+    "message": "Restore from a file…"
+  },
+  "opt_sync_method": {
+    "message": "Sync method"
+  },
+  "opt_where_your_data_is_stored": {
+    "message": "Where your data is stored"
+  },
+  "opt_my_own_website": {
+    "message": "<span class=\"tick\">✓</span> My own website"
+  },
+  "opt_you_upload_one_small_file": {
+    "message": "You upload one small file to your web space. Nobody else can read your data — not even us."
+  },
+  "opt_most_private_recommended": {
+    "message": "Most private · recommended"
+  },
+  "opt_my_github_account": {
+    "message": "<span class=\"tick\">✓</span> My GitHub account"
+  },
+  "opt_free_no_server_needed_github": {
+    "message": "Free, no server needed. GitHub holds the file, so turn on the password lock."
+  },
+  "opt_free_less_private": {
+    "message": "Free · less private"
+  },
+  "opt_just_get_me_going": {
+    "message": "<span class=\"tick\">✓</span> Just get me going"
+  },
+  "opt_a_free_storage_service_holds": {
+    "message": "A free storage service holds it. Quickest to set up, least private of the three — use the password lock."
+  },
+  "opt_easiest_least_private": {
+    "message": "Easiest · least private"
+  },
+  "opt_show_me_how_step_by": {
+    "message": "Show me how, step by step →"
+  },
+  "opt_2_don_t_have_that": {
+    "message": "<span class=\"step-n\">2</span> Don't have that file yet?"
+  },
+  "opt_tabbysync_writes_it_for_you": {
+    "message": "TabbySync writes it for you, with a fresh access code already inside. Takes about three minutes, and you only do it once."
+  },
+  "opt_already_uploaded_it_from_another": {
+    "message": "<b>Already uploaded it from another computer?</b> Skip this step and use the same web address, access code and profile name as that computer. Don't make a new file — it would come with a different access code. The code is in <code>tabbysync.php</code> on your server, on the line <code>const TOKEN = '…';</code>, or under Sync on the other computer (click <b>Show</b> next to Access code)."
+  },
+  "opt_skip_it_s_already_on": {
+    "message": "Skip — it's already on my server"
+  },
+  "opt_download_it": {
+    "message": "Download it."
+  },
+  "opt_make_my_file": {
+    "message": "Make my file →"
+  },
+  "opt_upload_the_whole_tabbysync_folder": {
+    "message": "<b>Upload the whole <code>tabbysync</code> folder</b> to your web space — the same place your website's pages live (on cPanel that's usually <code>public_html/</code>). Your web address must start with <code>https://</code>."
+  },
+  "opt_fill_in_the_access_code": {
+    "message": "<b>Fill in the access code</b> — it's already generated, just needs copying into the boxes below."
+  },
+  "opt_fill_in_my_access_code": {
+    "message": "Fill in my access code"
+  },
+  "opt_then_below_paste_the_web": {
+    "message": "Then, below: paste the web address you uploaded to, and click <b>“Save and connect”</b>, then <b>“Check it works”</b>. Repeat the same address, code and profile name on your other computers."
+  },
+  "opt_the_access_code_tabbysync_generated": {
+    "message": "The access code TabbySync generated"
+  },
+  "opt_this_is_baked_into_the": {
+    "message": "This is baked into the file you download. Generating a new one means uploading the file again."
+  },
+  "opt_make_a_new_one": {
+    "message": "Make a new one"
+  },
+  "opt_2_connect_to_it": {
+    "message": "<span class=\"step-n\">2</span> Connect to it"
+  },
+  "opt_web_address_of_the_file": {
+    "message": "Web address of the file you uploaded"
+  },
+  "opt_https_example_com_tabbysync_tabbysync": {
+    "message": "https://example.com/tabbysync/tabbysync.php"
+  },
+  "opt_it_ends_in_tabbysync_php": {
+    "message": "It ends in <code>tabbysync.php</code>. It must start with <code>https://</code>: your access code is sent with every request, so a plain <code>http://</code> address would expose it to anyone on the network (<code>localhost</code> excepted)."
+  },
+  "opt_access_code": {
+    "message": "Access code"
+  },
+  "opt_the_code_inside_tabbysync_php": {
+    "message": "the code inside tabbysync.php"
+  },
+  "opt_show_the_access_code": {
+    "message": "Show the access code"
+  },
+  "opt_stored_on_this_computer_only": {
+    "message": "Stored on this computer only."
+  },
+  "opt_e_g_home_work": {
+    "message": "e.g. Home, Work"
+  },
+  "opt_just_a_label_for_you": {
+    "message": "Just a label for you, shown in the popup and here. It's never sent anywhere and doesn't affect where your data goes — this method keys everything off the API key above, so it can only hold one profile."
+  },
+  "opt_type_the_same_word_on": {
+    "message": "Type the same word on every computer you want to share with — <code>work</code>, <code>home</code>, <code>laptops</code>. A different word keeps them separate. Letters, numbers, dots, dashes and underscores only."
+  },
+  "opt_fill_in_the_boxes_above": {
+    "message": "Fill in the boxes above to see where your files will go."
+  },
+  "opt_save_and_connect": {
+    "message": "Save and connect"
+  },
+  "opt_4_what_should_it_keep": {
+    "message": "<span class=\"step-n\">4</span> What should it keep in sync?"
+  },
+  "opt_use_one_or_both_they": {
+    "message": "Use one, or both. They share everything you set before this."
+  },
+  "opt_setting_up_another_computer_restore": {
+    "message": "Setting up another computer? <a href=\"#backups\" data-go=\"backups\">Restore your settings from a backup file →</a>"
+  },
+  "opt_get_it_from_github_releases": {
+    "message": "Get it from GitHub Releases"
+  },
+  "opt_tabbysync_control_panel_showing_a": {
+    "message": "TabbySync Control Panel, showing a profile's bookmarks"
+  },
+  "opt_bookmarks_2": {
+    "message": "📑 Bookmarks"
+  },
+  "opt_keeps_your_bookmarks_the_same": {
+    "message": "Keeps your bookmarks the same on every computer. Changes made in two places are combined, not overwritten, so nothing is quietly lost."
+  },
+  "opt_sync_bookmarks": {
+    "message": "Sync bookmarks"
+  },
+  "opt_when_it_syncs": {
+    "message": "When it syncs"
+  },
+  "opt_check_for_changes_every": {
+    "message": "Check for changes every"
+  },
+  "opt_how_often_it_looks_for": {
+    "message": "How often it looks for changes made on your other computers."
+  },
+  "opt_minutes": {
+    "message": "minutes"
+  },
+  "opt_sync_right_after_i_add": {
+    "message": "Sync right after I add or change a bookmark"
+  },
+  "opt_when_two_computers_disagree": {
+    "message": "When two computers disagree"
+  },
+  "opt_deleted_on_one_computer_edited": {
+    "message": "Deleted on one computer, edited on another: delete it"
+  },
+  "opt_off_the_edit_wins_so": {
+    "message": "Off: the edit wins, so nothing disappears by surprise."
+  },
+  "opt_bookmark_backups_are_under_backups": {
+    "message": "Bookmark backups are under <a href=\"#backups\" data-go=\"backups\">Backups</a>. Notifications are under <a href=\"#alerts\" data-go=\"alerts\">Notifications &amp; shortcuts</a>."
+  },
+  "opt_tabs_2": {
+    "message": "🗂️ Tabs"
+  },
+  "opt_closes_the_tabs_you_re": {
+    "message": "Closes the tabs you're done with and saves them as a list you can reopen on any of your computers — one link, one list, or all of them."
+  },
+  "opt_sync_tabs": {
+    "message": "Sync tabs"
+  },
+  "opt_0_stops_checking_in_the": {
+    "message": "0 stops checking in the background — you can still sync any time from the popup."
+  },
+  "opt_saving": {
+    "message": "Saving"
+  },
+  "opt_if_a_tab_is_already": {
+    "message": "If a tab is already saved"
+  },
+  "opt_a_skipped_tab_still_closes": {
+    "message": "A skipped tab still closes — it just isn't saved twice. “Don't save it twice” checks everything already saved; “in the same action” only checks the tabs in that one save."
+  },
+  "opt_don_t_save_it_twice": {
+    "message": "Don't save it twice"
+  },
+  "opt_don_t_save_it_twice_2": {
+    "message": "Don't save it twice in the same action"
+  },
+  "opt_save_it_again_anyway": {
+    "message": "Save it again anyway"
+  },
+  "opt_duplicates_already_saved": {
+    "message": "Duplicates already saved"
+  },
+  "opt_clean_up_duplicates": {
+    "message": "Clean up duplicates"
+  },
+  "opt_ask_before_saving_closing_more": {
+    "message": "Ask before saving & closing more than"
+  },
+  "opt_0_never_asks_the_question": {
+    "message": "0 never asks. The question shows on the saved-tabs page, so it works the same from the popup, the keyboard shortcut and the right-click menu."
+  },
+  "opt_tabs_at_once": {
+    "message": "tabs at once"
+  },
+  "opt_never_save_tabs_from_these": {
+    "message": "Never save tabs from these sites"
+  },
+  "opt_one_site_per_line_or": {
+    "message": "One site per line, or separated by commas. Covers its subdomains too. Those tabs are left exactly as they are — not saved, not closed."
+  },
+  "opt_reopening": {
+    "message": "Reopening"
+  },
+  "opt_reopen_each_list_as_a": {
+    "message": "Reopen each list as a browser tab group"
+  },
+  "opt_remove_links_from_the_list": {
+    "message": "Remove links from the list once I reopen them"
+  },
+  "opt_off_reopening_leaves_the_list": {
+    "message": "Off: reopening leaves the list as it was."
+  },
+  "opt_keep_the_saved_tabs_page": {
+    "message": "Keep the saved-tabs page pinned"
+  },
+  "opt_recently_deleted": {
+    "message": "Recently deleted"
+  },
+  "opt_keep_a_deleted_list_around": {
+    "message": "Keep a deleted list around for"
+  },
+  "opt_after_that_it_s_gone": {
+    "message": "After that it's gone for good."
+  },
+  "opt_days": {
+    "message": "days"
+  },
+  "opt_tab_backups_are_under_backups": {
+    "message": "Tab backups are under <a href=\"#backups\" data-go=\"backups\">Backups</a>. The keyboard shortcut is under <a href=\"#alerts\" data-go=\"alerts\">Notifications &amp; shortcuts</a>."
+  },
+  "opt_notifications_shortcuts_2": {
+    "message": "🔔 Notifications & shortcuts"
+  },
+  "opt_the_popup_always_shows_when": {
+    "message": "The popup always shows when something's wrong. Notifications are for when it's closed."
+  },
+  "opt_desktop_notifications_only_for_problems": {
+    "message": "Desktop notifications <small>only for problems that need you, never for being offline</small>"
+  },
+  "opt_notify_me_if_bookmark_sync": {
+    "message": "Notify me if bookmark sync fails"
+  },
+  "opt_notify_me_if_tab_sync": {
+    "message": "Notify me if tab sync fails"
+  },
+  "opt_keyboard_shortcut": {
+    "message": "Keyboard shortcut"
+  },
+  "opt_alt_shift_o_saves_every": {
+    "message": "Alt+Shift+O saves every tab in the window."
+  },
+  "opt_right_click_the_toolbar_icon": {
+    "message": "Right-click the toolbar icon for more (this tab, the others, the ones to the left or right). Change it at"
+  },
+  "opt_backups_2": {
+    "message": "💾 Backups"
+  },
+  "opt_files_saved_to_your_computer": {
+    "message": "Files saved to your computer, separate from sync. Restoring <b>adds</b> to what you have — it never replaces your bookmarks or saved tabs."
+  },
+  "opt_password_for_backup_files_optional": {
+    "message": "Password for backup files <small>optional</small>"
+  },
+  "opt_lock_the_files_below_with": {
+    "message": "Lock the files below with a password"
+  },
+  "opt_only_for_these_files_not": {
+    "message": "Only for these files, not the password lock under Sync. You'll need it again to restore them. Leave it empty for plain files."
+  },
+  "opt_a_password_for_backup_files": {
+    "message": "a password for backup files"
+  },
+  "opt_use_a_different_password_for": {
+    "message": "Use a different password for each kind of file"
+  },
+  "opt_off_one_password_for_every": {
+    "message": "Off: one password for every kind of file."
+  },
+  "opt_a_file_any_browser_can": {
+    "message": "A file any browser can import. With a password, a locked file instead. Restoring merges by web address, with no duplicates, then syncs."
+  },
+  "opt_save_a_backup": {
+    "message": "Save a backup"
+  },
+  "opt_restore": {
+    "message": "Restore…"
+  },
+  "opt_password_for_bookmark_backups": {
+    "message": "Password for bookmark backups"
+  },
+  "opt_empty_for_a_plain_file": {
+    "message": "empty for a plain file"
+  },
+  "opt_every_saved_list_restoring_merges": {
+    "message": "Every saved list. Restoring merges by web address, then syncs. A plain list of web addresses works too — a blank line starts a new list."
+  },
+  "opt_password_for_tab_backups": {
+    "message": "Password for tab backups"
+  },
+  "opt_these_settings": {
+    "message": "⚙️ These settings"
+  },
+  "opt_where_you_sync_your_profile": {
+    "message": "Where you sync, your profile name and every option on this page. No access code or password lock in it, so it's safe to keep anywhere — you type those two again after restoring."
+  },
+  "opt_save_settings": {
+    "message": "Save settings"
+  },
+  "opt_settings_and_sign_in_details": {
+    "message": "🔐 Settings and sign-in details"
+  },
+  "opt_also_your_access_code_and": {
+    "message": "Also your access code and password lock, so a new computer has nothing to retype. Always locked: needs a backup password of at least 8 characters. Restore it with “Restore…” above."
+  },
+  "opt_save_everything": {
+    "message": "Save everything…"
+  },
+  "opt_password_for_settings_backups": {
+    "message": "Password for settings backups"
+  },
+  "opt_at_least_8_characters_forget": {
+    "message": "At least 8 characters. Forget it and the file can't be opened — there's no reset."
+  },
+  "opt_at_least_8_characters": {
+    "message": "at least 8 characters"
+  },
+  "opt_advanced_2": {
+    "message": "⚠️ Advanced"
+  },
+  "opt_deleting_synced_data_and_starting": {
+    "message": "Deleting synced data and starting over. Type <code>DELETE</code> to switch the buttons on; each one asks again before it does anything."
+  },
+  "opt_this_permanently_deletes_your_synced": {
+    "message": "<b>This permanently deletes your synced data from wherever it's stored</b> — your own website, GitHub, or the free storage service. It does <b>not</b> touch the bookmarks and tabs in this browser, only the copy TabbySync has been syncing to. There's no undo."
+  },
+  "opt_type_delete_to_switch_the": {
+    "message": "Type <code>DELETE</code> to switch the buttons on"
+  },
+  "opt_delete_synced_data": {
+    "message": "Delete synced data"
+  },
+  "opt_what_s_on_my_website": {
+    "message": "What's on my website"
+  },
+  "opt_delete_what_s_on_my": {
+    "message": "Delete what's on my website"
+  },
+  "opt_what_s_on_github": {
+    "message": "What's on GitHub"
+  },
+  "opt_delete_what_s_on_github": {
+    "message": "Delete what's on GitHub"
+  },
+  "opt_what_s_on_jsonbin_io": {
+    "message": "What's on JSONBin.io"
+  },
+  "opt_delete_what_s_on_jsonbin": {
+    "message": "Delete what's on JSONBin.io"
+  },
+  "opt_start_over_from_scratch": {
+    "message": "Start over from scratch"
+  },
+  "opt_delete_everything_and_start_over": {
+    "message": "Delete everything and start over"
+  },
+  "opt_deletes_the_synced_data_everywhere": {
+    "message": "Deletes the synced data everywhere you've ever set up here, erases every TabbySync setting in this browser, including the tab lists saved here, and starts fresh as if just installed. Your bookmarks and open tabs stay, and the extension isn't uninstalled."
+  },
+  "opt_start_over": {
+    "message": "Start over"
+  },
+  "opt_back": {
+    "message": "← Back"
+  },
+  "opt_step_1_of_4": {
+    "message": "Step 1 of 4"
+  },
+  "opt_next": {
+    "message": "Next →"
+  },
+  "opt_tabbysync_collects_no_analytics_and": {
+    "message": "TabbySync collects no analytics and contacts no server of ours, ever. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>"
+  },
+  "opt_setting_this_up": {
+    "message": "Setting this up"
+  },
+  "opt_close": {
+    "message": "Close"
+  },
+  "opt_github_gives_every_account_a": {
+    "message": "GitHub gives every account a place to keep small private files, called a <b>gist</b>. TabbySync makes one for you and keeps your bookmarks and tabs in it. You need a free GitHub account and one “access token”, which is a password that only lets TabbySync touch those files and nothing else."
+  },
+  "opt_worth_knowing_first_a_private": {
+    "message": "<b>Worth knowing first.</b> A private gist is <i>unlisted</i>, not truly locked: anyone who gets its direct link, or your token, can read it. GitHub can read it too. That's why the password lock — under Sync on the settings page — matters much more here than it does on your own website. Turn it on."
+  },
+  "opt_make_the_token": {
+    "message": "Make the token"
+  },
+  "opt_sign_in_at_github_com": {
+    "message": "Sign in at <b>github.com</b>. If you don't have an account, make one — it's free."
+  },
+  "opt_go_to_github_com_settings": {
+    "message": "Go to <a href=\"https://github.com/settings/personal-access-tokens/new\" target=\"_blank\" rel=\"noopener\">github.com/settings/personal-access-tokens/new</a>. (The long way round: click your picture, top right → <b>Settings</b> → scroll to <b>Developer settings</b> at the bottom of the left menu → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.)"
+  },
+  "opt_token_name_type_anything_you": {
+    "message": "<b>Token name</b> — type anything you'll recognise later, like <code>TabbySync</code>."
+  },
+  "opt_expiration_choose_no_expiration_tabbysyn": {
+    "message": "<b>Expiration</b> — choose <b>No expiration</b>. TabbySync can't renew a token by itself, so an expiring one means sync quietly stops working on the day it lapses until you make a new one."
+  },
+  "opt_repository_access_leave_it_exactly": {
+    "message": "<b>Repository access</b> — leave it exactly as it is. Gists aren't repositories, so this setting has no effect either way."
+  },
+  "opt_permissions_this_is_the_only": {
+    "message": "<b>Permissions</b> — this is the only part that matters. Find the <b>Account permissions</b> section, click <b>Gists</b>, and set it to <b>Read and write</b>. Don't grant anything else; TabbySync needs nothing else."
+  },
+  "opt_click_generate_token_at_the": {
+    "message": "Click <b>Generate token</b> at the bottom."
+  },
+  "opt_github_shows_the_token_once": {
+    "message": "GitHub shows the token <b>once</b>, as a long line starting <code>github_pat_</code>. Copy it now — you can't see it again, only replace it."
+  },
+  "opt_put_it_into_tabbysync": {
+    "message": "Put it into TabbySync"
+  },
+  "opt_back_on_this_page_paste": {
+    "message": "Back on this page, paste it into <b>GitHub access token</b>."
+  },
+  "opt_fill_in_profile_name_any": {
+    "message": "Fill in <b>Profile name</b> — any word, e.g. <code>home</code>. Use the same word on your other computers to share the same data."
+  },
+  "opt_turn_on_the_password_lock": {
+    "message": "Turn on the <b>password lock</b> — under Sync on the settings page — and pick a password. GitHub then only ever stores scrambled text it cannot read."
+  },
+  "opt_click_save_and_connect_then": {
+    "message": "Click <b>Save and connect</b>, then <b>Check it works</b>. TabbySync creates the private gist the first time it saves — you don't need to make one yourself."
+  },
+  "opt_if_something_goes_wrong": {
+    "message": "If something goes wrong"
+  },
+  "opt_github_rejected_the_token_the": {
+    "message": "<b>“GitHub rejected the token”</b> — the <b>Gists</b> permission is missing or set to read-only. Make a new token with it set to <b>Read and write</b>."
+  },
+  "opt_sync_stopped_after_a_while": {
+    "message": "<b>Sync stopped after a while</b> — the token expired. Make a new one and paste it in."
+  },
+  "opt_you_want_it_gone_delete": {
+    "message": "<b>You want it gone</b> — delete the token at github.com under the same Settings page, and use <b>Advanced</b>, in the list on the left of the settings page, to remove the data."
+  },
+  "opt_jsonbin_io_is_a_free": {
+    "message": "JSONBin.io is a free service that stores small files, called <b>bins</b>. TabbySync makes the bins for you; all you have to fetch is one key. There is no server to run and nothing to upload."
+  },
+  "opt_worth_knowing_first_this_is": {
+    "message": "<b>Worth knowing first.</b> This is the least private of the three choices: your data sits on a free third-party service with no promises about how long it keeps things, and free bins can be rate-limited or reclaimed. Turn on the <b>password lock</b> — under Sync on the settings page — so JSONBin only ever holds scrambled text, and don't use this option for anything sensitive."
+  },
+  "opt_get_the_key": {
+    "message": "Get the key"
+  },
+  "opt_go_to_jsonbin_io_and": {
+    "message": "Go to <a href=\"https://jsonbin.io/login\" target=\"_blank\" rel=\"noopener\">jsonbin.io</a> and sign up, or log in if you already have an account. The free plan is enough."
+  },
+  "opt_click_your_account_name_in": {
+    "message": "Click your account name in the top-right corner and choose <b>API Keys</b>."
+  },
+  "opt_you_ll_see_a_key": {
+    "message": "You'll see a key labelled <b>X-Master-Key</b>. Click to reveal it, then copy it. If there isn't one yet, click to create it first."
+  },
+  "opt_back_on_this_page_paste_2": {
+    "message": "Back on this page, paste it into <b>JSONBin API key</b>."
+  },
+  "opt_profile_name_is_only_a": {
+    "message": "<b>Profile name</b> is only a label for you — it doesn't change where anything is stored. This method keys everything off the API key itself, so one key means one profile; use your own website or GitHub if you want separate <code>work</code> and <code>home</code> sets."
+  },
+  "opt_turn_on_the_password_lock_2": {
+    "message": "Turn on the <b>password lock</b> — under Sync on the settings page — and pick a password."
+  },
+  "opt_click_save_and_connect_the": {
+    "message": "Click <b>Save and connect</b>. The bins are created the first time it saves, which is also when the key is really checked — so “Check it works” has nothing to test until then."
+  },
+  "opt_saving_fails_right_after_you": {
+    "message": "<b>Saving fails right after you paste the key</b> — the key is wrong, or it was copied with a space on the end. Copy it again from the API Keys page."
+  },
+  "opt_it_worked_and_then_stopped": {
+    "message": "<b>It worked and then stopped</b> — free accounts have request limits. Raising the “check for changes every” minutes under Bookmarks and Tabs makes TabbySync ask far less often."
+  },
+  "opt_your_own_website_is_the": {
+    "message": "Your own website is the most private choice: the data never touches anyone else's computer. The full walk-through is on this page already — see <b>Don't have that file yet?</b>, which makes the file for you with an access code already inside."
+  },
+  "opt_start_fresh": {
+    "message": "Start fresh?"
+  },
+  "opt_is_another_computer_still_syncing": {
+    "message": "<b>Is another computer still syncing this profile?</b> Then you don't need this, and nothing is lost: on that computer, open TabbySync's settings and go to Sync. Press <b>Show</b> to read the password, or save a new one there, then type it here."
+  },
+  "opt_starting_fresh_anyway_if_another": {
+    "message": "<b>Starting fresh anyway?</b> If another computer has these bookmarks, save a backup there first (Backups → Save a backup). When you type the new password on it later, its bookmarks and tab lists are added back in — nothing on it is deleted."
+  },
+  "opt_what_s_there_now_will": {
+    "message": "What's there now will be gone for good, even if you find the password later. <b>There is no undo.</b>"
+  },
+  "opt_your_address_access_code_and": {
+    "message": "Your address, access code and profile name stay as they are."
+  },
+  "opt_new_password_leave_empty_to": {
+    "message": "New password <span class=\"opt\">— leave empty to start without the lock</span>"
+  },
+  "opt_type_replace_to_continue": {
+    "message": "Type <code>REPLACE</code> to continue"
+  },
+  "opt_keep_the_locked_copy": {
+    "message": "Keep the locked copy"
+  },
+  "opt_replace_it_and_start_fresh": {
+    "message": "Replace it and start fresh"
+  },
+  "lang_picker_title": {
+    "message": "Language"
+  },
+  "lang_auto": {
+    "message": "Browser language"
+  },
+  "theme_light": {
+    "message": "Light"
+  },
+  "theme_dark": {
+    "message": "Dark"
+  },
+  "theme_system": {
+    "message": "System"
+  },
+  "theme_title": {
+    "message": "Theme: Light, Dark, or System"
+  },
+  "popup_never": {
+    "message": "never"
+  },
+  "popup_off": {
+    "message": "off"
+  },
+  "popup_will_retry": {
+    "message": "Will retry."
+  },
+  "popup_same_problem_as_bookmarks": {
+    "message": "Same problem as Bookmarks."
+  },
+  "popup_n_bookmarks_one": {
+    "message": "$1 bookmark"
+  },
+  "popup_n_bookmarks_other": {
+    "message": "$1 bookmarks"
+  },
+  "popup_in_n_folders_one": {
+    "message": "in $1 folder"
+  },
+  "popup_in_n_folders_other": {
+    "message": "in $1 folders"
+  },
+  "popup_n_links_one": {
+    "message": "$1 link"
+  },
+  "popup_n_links_other": {
+    "message": "$1 links"
+  },
+  "popup_in_n_lists_one": {
+    "message": "in $1 list"
+  },
+  "popup_in_n_lists_other": {
+    "message": "in $1 lists"
+  },
+  "popup_lock_on": {
+    "message": "🔒 Password lock on"
+  },
+  "popup_lock_on_title": {
+    "message": "Your data is scrambled before it leaves this computer. Click to manage it in settings."
+  },
+  "popup_lock_off": {
+    "message": "⚠️ No password lock"
+  },
+  "popup_lock_off_title": {
+    "message": "Whoever stores your data can read it. Click to turn the password lock on in settings."
+  },
+  "popup_syncing": {
+    "message": "Syncing…"
+  },
+  "desk_tagline": {
+    "message": "Manage every sync profile from one window, without a browser."
+  },
+  "desk_pitch": {
+    "message": "Juggling more than one sync profile — work, personal, a home server? $1 is a free Windows app that opens all of them side by side, so you can move and copy bookmarks and saved tab lists between profiles. Same destinations, same merge, same encryption as this extension. Entirely optional: nothing here needs it."
+  },
+  "desk_which_release": {
+    "message": "Pick the newest release tagged control-panel-v…"
+  },
+  "tl_expand_all": {
+    "message": "Expand all"
+  },
+  "tl_collapse_all_title": {
+    "message": "Fold every list up so you can see them all at once"
+  },
+  "tl_expand_all_title": {
+    "message": "Open every list back up"
+  },
+  "tl_profile": {
+    "message": "Profile"
+  },
+  "tl_no_lists_yet": {
+    "message": "no lists yet"
+  },
+  "tl_n_tabs_one": {
+    "message": "$1 tab"
+  },
+  "tl_n_tabs_other": {
+    "message": "$1 tabs"
+  },
+  "tl_in_n_lists_one": {
+    "message": "in $1 list"
+  },
+  "tl_in_n_lists_other": {
+    "message": "in $1 lists"
+  },
+  "tl_saved_to_website": {
+    "message": "Saved to your website"
+  },
+  "tl_saved_to_github": {
+    "message": "Saved to your GitHub"
+  },
+  "tl_saved_to_free_storage": {
+    "message": "Saved to free storage"
+  },
+  "tl_not_syncing_yet": {
+    "message": "Not syncing yet."
+  },
+  "tl_everything_is_saved": {
+    "message": "Everything is saved."
+  },
+  "tl_last_save_failed": {
+    "message": "The last save didn't work."
+  },
+  "tl_nothing_saved_yet": {
+    "message": "Nothing has been saved yet."
+  },
+  "tl_only_on_this_computer": {
+    "message": "Your lists are only on this computer until you choose where to keep them."
+  },
+  "tl_set_up_sync": {
+    "message": "Set up sync →"
+  },
+  "tl_shared_as": {
+    "message": "shared as “$1”"
+  },
+  "tl_lock_on": {
+    "message": "password lock on"
+  },
+  "tl_lock_off": {
+    "message": "no password lock"
+  },
+  "tl_last_synced": {
+    "message": "last synced $1"
+  },
+  "tl_saving": {
+    "message": "Saving…"
+  },
+  "tl_bulk_title_one": {
+    "message": "Open $1 tab?"
+  },
+  "tl_bulk_title_other": {
+    "message": "Open $1 tabs?"
+  },
+  "tl_bulk_msg_list_one": {
+    "message": "Reopening this list would open $1 tab at once. That is enough to make most browsers crawl, and can run the machine out of memory. Nothing is removed from your lists either way."
+  },
+  "tl_bulk_msg_list_other": {
+    "message": "Reopening this list would open $1 tabs at once. That is enough to make most browsers crawl, and can run the machine out of memory. Nothing is removed from your lists either way."
+  },
+  "tl_bulk_msg_all_one": {
+    "message": "Reopening everything would open $1 tab at once. That is enough to make most browsers crawl, and can run the machine out of memory. Nothing is removed from your lists either way."
+  },
+  "tl_bulk_msg_all_other": {
+    "message": "Reopening everything would open $1 tabs at once. That is enough to make most browsers crawl, and can run the machine out of memory. Nothing is removed from your lists either way."
+  },
+  "tl_bulk_some": {
+    "message": "Open the first $1"
+  },
+  "tl_bulk_all": {
+    "message": "Open all $1"
+  },
+  "tl_bulk_count": {
+    "message": "Opened $1 of $2…"
+  },
+  "tl_stash_title_one": {
+    "message": "Save and close $1 tab?"
+  },
+  "tl_stash_title_other": {
+    "message": "Save and close $1 tabs?"
+  },
+  "tl_stash_msg_one": {
+    "message": "This saves $1 tab from that window as a new list, then closes it."
+  },
+  "tl_stash_msg_other": {
+    "message": "This saves $1 tabs from that window as a new list, then closes them."
+  },
+  "tl_delete_unlocked_confirm_one": {
+    "message": "Delete $1 unlocked list?"
+  },
+  "tl_delete_unlocked_confirm_other": {
+    "message": "Delete all $1 unlocked lists?"
+  },
+  "tl_kept_in_trash_for_one": {
+    "message": "Locked lists are kept, and you can get these back from “Recently deleted” for $1 day."
+  },
+  "tl_kept_in_trash_for_other": {
+    "message": "Locked lists are kept, and you can get these back from “Recently deleted” for $1 days."
+  },
+  "tl_no_saved_tabs_yet": {
+    "message": "No saved tabs yet"
+  },
+  "tl_empty_click_icon": {
+    "message": "Click the TabbySync icon in your toolbar and choose"
+  },
+  "tl_save_tabs": {
+    "message": "Save Tabs"
+  },
+  "tl_empty_then": {
+    "message": ". The tabs in that window close and land here, ready to reopen on any of your computers."
+  },
+  "tl_or_press": {
+    "message": ", or press"
+  },
+  "tl_pinned_to_top": {
+    "message": "📌 Pinned to the top"
+  },
+  "tl_your_lists": {
+    "message": "Your lists"
+  },
+  "tl_n_matches_for_one": {
+    "message": "$1 match for “$2”"
+  },
+  "tl_n_matches_for_other": {
+    "message": "$1 matches for “$2”"
+  },
+  "tl_open_this_list": {
+    "message": "Open this list"
+  },
+  "tl_fold_this_list": {
+    "message": "Fold this list up"
+  },
+  "tl_open_named": {
+    "message": "Open $1"
+  },
+  "tl_fold_named": {
+    "message": "Fold up $1"
+  },
+  "tl_drag_list": {
+    "message": "Drag to move this list up or down"
+  },
+  "tl_unpin": {
+    "message": "Unpin this list"
+  },
+  "tl_pin": {
+    "message": "Pin this list to the top"
+  },
+  "tl_locked_title": {
+    "message": "Locked, so it can't be deleted by accident — click to unlock"
+  },
+  "tl_lock_title": {
+    "message": "Lock this list so it can't be deleted by accident"
+  },
+  "tl_name_placeholder": {
+    "message": "Name this list…"
+  },
+  "tl_name_title": {
+    "message": "Give this list a name you'll recognise"
+  },
+  "tl_locked": {
+    "message": "Locked"
+  },
+  "tl_reopen": {
+    "message": "Reopen"
+  },
+  "tl_reopen_and_clear": {
+    "message": "Reopen these tabs and clear this list"
+  },
+  "tl_reopen_and_keep": {
+    "message": "Reopen these tabs and keep this list"
+  },
+  "tl_more_for_list": {
+    "message": "More for this list"
+  },
+  "tl_reopen_as_group": {
+    "message": "Reopen as a browser tab group"
+  },
+  "tl_backup_this_list": {
+    "message": "Save a backup of this list…"
+  },
+  "tl_delete_this_list": {
+    "message": "Delete this list"
+  },
+  "tl_deleted_stay_for_one": {
+    "message": "Deleted lists stay in “Recently deleted” for $1 day"
+  },
+  "tl_deleted_stay_for_other": {
+    "message": "Deleted lists stay in “Recently deleted” for $1 days"
+  },
+  "tl_link_opens_and_removed": {
+    "message": "(opens in a background tab; removed from the list, like Restore)"
+  },
+  "tl_link_opens_and_stays": {
+    "message": "(opens in a background tab; stays in the list)"
+  },
+  "tl_link_not_opened": {
+    "message": "(not opened: script and inline-document links are never restored)"
+  },
+  "tl_drag_link": {
+    "message": "Drag to move this link"
+  },
+  "tl_remove_link": {
+    "message": "Remove this link from the list"
+  },
+  "tl_all_your_lists": {
+    "message": "all your lists"
+  },
+  "tl_backup_of": {
+    "message": "Backup of $1"
+  },
+  "tl_saved": {
+    "message": "Saved"
+  },
+  "tl_copied": {
+    "message": "Copied!"
+  },
+  "tl_backup_encrypted_help": {
+    "message": "Encrypted with your passphrase — restoring it needs the same passphrase."
+  },
+  "tl_encrypting": {
+    "message": "Encrypting…"
+  },
+  "tl_backup_all_help": {
+    "message": "Every list, as a file you can keep. Restore it here or in another profile with “Restore from a backup…”."
+  },
+  "tl_backup_one_help": {
+    "message": "This one list, as a file. In another profile, use “Restore from a backup…” and open it — or copy and paste it."
+  },
+  "tl_restore_from_backup": {
+    "message": "Restore from a backup"
+  },
+  "tl_restore_help": {
+    "message": "Open a backup file, or paste one (or a plain list of URLs, one per line, optionally 'url | title'; a blank line starts a new list). The lists are added to the top of this profile."
+  },
+  "tl_could_not_restore": {
+    "message": "Could not restore: $1"
+  },
+  "tl_open_a_file": {
+    "message": "Open a file…"
+  },
+  "tl_file_too_big": {
+    "message": "That file is too big to be a TabbySync backup."
+  },
+  "tl_could_not_read_file": {
+    "message": "Could not read that file."
+  },
+  "tl_restore_pasted": {
+    "message": "Restore pasted text"
+  },
+  "tl_nothing_pasted": {
+    "message": "Nothing has been pasted yet."
+  },
+  "tl_just_now": {
+    "message": "just now"
+  },
+  "tl_trash_help_one": {
+    "message": "Anything you delete is kept here for $1 day, on every computer you share with. Putting one back adds it to your lists again."
+  },
+  "tl_trash_help_other": {
+    "message": "Anything you delete is kept here for $1 days, on every computer you share with. Putting one back adds it to your lists again."
+  },
+  "tl_nothing_deleted": {
+    "message": "Nothing has been deleted recently."
+  },
+  "tl_kind_link": {
+    "message": "link"
+  },
+  "tl_kind_list": {
+    "message": "list"
+  },
+  "tl_untitled": {
+    "message": "(untitled)"
+  },
+  "tl_n_links_one": {
+    "message": "$1 link"
+  },
+  "tl_n_links_other": {
+    "message": "$1 links"
+  },
+  "tl_from": {
+    "message": "from $1"
+  },
+  "tl_deleted_when": {
+    "message": "deleted $1"
+  },
+  "tl_restore": {
+    "message": "Restore"
+  },
+  "tl_remove": {
+    "message": "Remove"
+  },
+  "tl_delete_permanently": {
+    "message": "Delete this permanently"
+  },
+  "tl_empty_trash_confirm": {
+    "message": "Permanently delete everything in “Recently deleted”? This can't be undone."
+  },
+  "opt_err_url_not_full": {
+    "message": "Server URL must be a full address, e.g. https://example.com/tabbysync/tabbysync.php"
+  },
+  "opt_err_url_http": {
+    "message": "Server URL must use https:// — your token is sent on every request and would cross the network in the clear. http:// is accepted only for localhost."
+  },
+  "opt_err_url_protocol": {
+    "message": "Server URL must use https:// (this one uses \"$1\")."
+  },
+  "opt_access_not_granted_why": {
+    "message": "access wasn't granted ($1)"
+  },
+  "opt_access_not_granted": {
+    "message": "access wasn't granted"
+  },
+  "opt_saved_to_custom": {
+    "message": "Saved to your own website"
+  },
+  "opt_saved_to_gist": {
+    "message": "Saved to your GitHub account"
+  },
+  "opt_saved_to_jsonbin": {
+    "message": "Saved to the free storage service"
+  },
+  "opt_connected_to_custom": {
+    "message": "Connected to your own website"
+  },
+  "opt_connected_to_gist": {
+    "message": "Connected to your GitHub account"
+  },
+  "opt_connected_to_jsonbin": {
+    "message": "Connected to the free storage service"
+  },
+  "opt_never": {
+    "message": "never"
+  },
+  "opt_just_now": {
+    "message": "just now"
+  },
+  "opt_brake_what_one": {
+    "message": "The last sync would have deleted $1 of your $2 bookmark, leaving $3. That looked wrong, so it was stopped."
+  },
+  "opt_brake_what_other": {
+    "message": "The last sync would have deleted $1 of your $2 bookmarks, leaving $3. That looked wrong, so it was stopped."
+  },
+  "opt_brake_keep_confirm": {
+    "message": "Upload the bookmarks in this browser over the saved copy?\n\nYour bookmarks here stay exactly as they are. The saved copy is replaced with them."
+  },
+  "opt_brake_uploading": {
+    "message": "Uploading your bookmarks…"
+  },
+  "opt_brake_done": {
+    "message": "Done — your bookmarks are safe and syncing again."
+  },
+  "opt_did_not_work": {
+    "message": "That did not work: $1"
+  },
+  "opt_unknown_error": {
+    "message": "unknown error"
+  },
+  "opt_brake_accept_confirm_one": {
+    "message": "Delete $1 bookmark from this browser?"
+  },
+  "opt_brake_accept_confirm_other": {
+    "message": "Delete $1 bookmarks from this browser?"
+  },
+  "opt_brake_accept_confirm_unknown": {
+    "message": "Delete many bookmarks from this browser?"
+  },
+  "opt_brake_accept_confirm_2": {
+    "message": "This applies the deletion that was stopped. It cannot be undone from here."
+  },
+  "opt_applying": {
+    "message": "Applying…"
+  },
+  "opt_shared_as": {
+    "message": "shared as “$1”"
+  },
+  "opt_not_synced_yet": {
+    "message": "not synced yet"
+  },
+  "opt_band_not_set_up": {
+    "message": "Not set up yet — about two minutes to finish."
+  },
+  "opt_band_not_set_up_2": {
+    "message": "Choose where it syncs below, or use “Run guided setup” on the left to be walked through it."
+  },
+  "opt_band_nothing_on": {
+    "message": "Connected, but nothing is being synced."
+  },
+  "opt_band_nothing_on_2": {
+    "message": "Turn on Bookmarks, Tabs, or both — each has its own section in the list on the left."
+  },
+  "opt_band_brake": {
+    "message": "A sync was stopped to protect your bookmarks."
+  },
+  "opt_band_brake_2": {
+    "message": "Nothing was changed. Choose what to do below."
+  },
+  "opt_last_sync_unfinished": {
+    "message": "the last sync did not finish"
+  },
+  "opt_band_failed": {
+    "message": "Last sync didn't work."
+  },
+  "opt_band_ok": {
+    "message": "Everything is syncing."
+  },
+  "opt_last_synced": {
+    "message": "last synced $1"
+  },
+  "opt_tag_no_lock": {
+    "message": "no lock"
+  },
+  "opt_tag_set_up": {
+    "message": "set up"
+  },
+  "opt_two_bins": {
+    "message": "two bins on JSONBin.io"
+  },
+  "opt_chip_on": {
+    "message": "🔒 on"
+  },
+  "opt_chip_off_warn": {
+    "message": "⚠ off"
+  },
+  "opt_cred_custom": {
+    "message": "Access code"
+  },
+  "opt_cred_custom_hint": {
+    "message": "The long code inside the file you uploaded. Stored on this computer only, and sent to your own server with every request."
+  },
+  "opt_cred_gist": {
+    "message": "GitHub access token"
+  },
+  "opt_cred_gist_hint": {
+    "message": "Create one at github.com → Settings → Developer settings → Personal access tokens, with the “Gists” permission set to read and write. Stored on this computer only — treat it like a password."
+  },
+  "opt_cred_jsonbin": {
+    "message": "JSONBin API key"
+  },
+  "opt_cred_jsonbin_hint": {
+    "message": "From your JSONBin account menu → API Keys (it calls this the X-Master-Key). Stored on this computer only — treat it like a password."
+  },
+  "opt_summary_gist": {
+    "message": "Needs a free GitHub account and one access token, which takes about two minutes to create. TabbySync makes the private file for you the first time it saves."
+  },
+  "opt_summary_jsonbin": {
+    "message": "Needs a free JSONBin.io account and one API key. TabbySync creates the storage for you the first time it saves — there is nothing to upload."
+  },
+  "opt_preview_fill_in": {
+    "message": "Fill in the boxes above to see where your files will go."
+  },
+  "opt_preview_gist_bm": {
+    "message": "a file named $1 in your private gist"
+  },
+  "opt_preview_gist_tabs": {
+    "message": "a file named $1 in the same gist"
+  },
+  "opt_preview_created_first_save": {
+    "message": "(created automatically on first save)"
+  },
+  "opt_preview_jsonbin": {
+    "message": "$1 and $2 each get their own JSONBin bin"
+  },
+  "opt_preview_jsonbin_hint": {
+    "message": "(created automatically on first save — one profile per API key)"
+  },
+  "opt_url_required": {
+    "message": "Server URL is required."
+  },
+  "opt_x_required": {
+    "message": "$1 is required."
+  },
+  "opt_profile_required": {
+    "message": "Profile name is required (letters, numbers, dots, dashes and underscores)."
+  },
+  "opt_rename_confirm": {
+    "message": "This renames your profile from \"$1\" to \"$2\".\n\nThat starts a separate, empty profile under the new name — your existing data stays right where it is under \"$1\", not moved or merged. If you meant to switch back to an existing profile instead, make sure the name matches exactly, including capitalization.\n\nContinue with \"$2\"?"
+  },
+  "opt_rename_cancelled": {
+    "message": "Not saved — profile name left unchanged."
+  },
+  "opt_saved_syncing": {
+    "message": "Saved — syncing the enabled tools now."
+  },
+  "opt_saved_but": {
+    "message": "Saved, but $1 — sync will fail until you allow it."
+  },
+  "opt_fill_url_first": {
+    "message": "Fill in the Server URL first."
+  },
+  "opt_fill_x_first": {
+    "message": "Fill in the $1 first."
+  },
+  "opt_cant_test": {
+    "message": "Can't test — $1. Click “Check it works” again and choose Allow."
+  },
+  "opt_testing": {
+    "message": "Testing…"
+  },
+  "opt_test_404": {
+    "message": "Reachable — no data stored yet for this profile name (that's expected)."
+  },
+  "opt_test_auth": {
+    "message": "Reached the server but the token was rejected (auth failed)."
+  },
+  "opt_test_found": {
+    "message": "Connected — existing data found for this profile name."
+  },
+  "opt_test_http": {
+    "message": "Server responded HTTP $1."
+  },
+  "opt_test_works_but": {
+    "message": "It works, but: $1"
+  },
+  "opt_test_unreachable": {
+    "message": "Could not reach server: $1 (check URL, token, and that you granted access)."
+  },
+  "opt_test_gh_auth": {
+    "message": "GitHub rejected the token — check it has the “Gists” scope."
+  },
+  "opt_test_gh_ok": {
+    "message": "Token works. Save to create (or reuse) your TabbySync gist."
+  },
+  "opt_test_gh_http": {
+    "message": "GitHub responded HTTP $1."
+  },
+  "opt_test_gh_unreachable": {
+    "message": "Could not reach GitHub: $1"
+  },
+  "opt_test_jsonbin": {
+    "message": "Nothing to verify yet — click “Save & grant access”; the key is checked when your bins are created."
+  },
+  "opt_err_tabs_no_sync": {
+    "message": "the tab lists did not sync"
+  },
+  "opt_err_bm_no_sync": {
+    "message": "the bookmarks did not sync"
+  },
+  "opt_err_sync_running": {
+    "message": "another sync is still running"
+  },
+  "opt_err_bm_not_sent": {
+    "message": "the bookmarks were not sent"
+  },
+  "opt_engine_bm": {
+    "message": "bookmarks"
+  },
+  "opt_engine_tab": {
+    "message": "tab lists"
+  },
+  "opt_lock_nothing_changed_bm": {
+    "message": "Nothing was changed: the bookmarks couldn't sync first ($1). Try again."
+  },
+  "opt_lock_nothing_changed_tab": {
+    "message": "Nothing was changed: the tab lists couldn't sync first ($1). Try again."
+  },
+  "opt_lock_saved_but": {
+    "message": "The password is saved, but $1."
+  },
+  "opt_still_safe_on_custom": {
+    "message": "Nothing was changed: the locked copy is still on your own website, safe, and opens whenever the right password is typed."
+  },
+  "opt_still_safe_on_gist": {
+    "message": "Nothing was changed: the locked copy is still on your GitHub account, safe, and opens whenever the right password is typed."
+  },
+  "opt_still_safe_on_jsonbin": {
+    "message": "Nothing was changed: the locked copy is still on the free storage service, safe, and opens whenever the right password is typed."
+  },
+  "opt_on_another_computer": {
+    "message": "On a computer where sync still works, open TabbySync's settings and go to Sync: press Show to read the password, or save a new one there and type that here."
+  },
+  "opt_off_refused_custom": {
+    "message": "The password on this computer doesn't open the copy on your own website, so turning the lock off would replace it with this browser's data. It was probably changed on another computer."
+  },
+  "opt_off_refused_gist": {
+    "message": "The password on this computer doesn't open the copy on your GitHub account, so turning the lock off would replace it with this browser's data. It was probably changed on another computer."
+  },
+  "opt_off_refused_jsonbin": {
+    "message": "The password on this computer doesn't open the copy on the free storage service, so turning the lock off would replace it with this browser's data. It was probably changed on another computer."
+  },
+  "opt_can_start_fresh": {
+    "message": "If no computer has it any more, you can start fresh instead."
+  },
+  "opt_n_tries": {
+    "message": "That's $1 tries, so this is probably not the right password."
+  },
+  "opt_wrong_password_custom": {
+    "message": "That password doesn't open the copy already on your own website."
+  },
+  "opt_wrong_password_gist": {
+    "message": "That password doesn't open the copy already on your GitHub account."
+  },
+  "opt_wrong_password_jsonbin": {
+    "message": "That password doesn't open the copy already on the free storage service."
+  },
+  "opt_use_other_password": {
+    "message": "Use the password from your other computers."
+  },
+  "opt_case_sensitive": {
+    "message": "Passwords are case-sensitive, so check Caps Lock — and if it was ever changed, use the newest one."
+  },
+  "opt_start_fresh_instead": {
+    "message": "Start fresh instead…"
+  },
+  "opt_fresh_saved_but": {
+    "message": "The new password is saved, but $1. Try Start fresh again."
+  },
+  "opt_fresh_lead": {
+    "message": "This permanently replaces"
+  },
+  "opt_fresh_lead_gist": {
+    "message": "This replaces"
+  },
+  "opt_fresh_replaces_custom_bm": {
+    "message": "$1 the bookmarks stored on your own website with this browser's."
+  },
+  "opt_fresh_replaces_custom_tab": {
+    "message": "$1 the tab lists stored on your own website with this browser's."
+  },
+  "opt_fresh_replaces_custom_both": {
+    "message": "$1 the bookmarks and tab lists stored on your own website with this browser's."
+  },
+  "opt_fresh_replaces_gist_bm": {
+    "message": "$1 the bookmarks stored on your GitHub account with this browser's."
+  },
+  "opt_fresh_replaces_gist_tab": {
+    "message": "$1 the tab lists stored on your GitHub account with this browser's."
+  },
+  "opt_fresh_replaces_gist_both": {
+    "message": "$1 the bookmarks and tab lists stored on your GitHub account with this browser's."
+  },
+  "opt_fresh_replaces_jsonbin_bm": {
+    "message": "$1 the bookmarks stored on the free storage service with this browser's."
+  },
+  "opt_fresh_replaces_jsonbin_tab": {
+    "message": "$1 the tab lists stored on the free storage service with this browser's."
+  },
+  "opt_fresh_replaces_jsonbin_both": {
+    "message": "$1 the bookmarks and tab lists stored on the free storage service with this browser's."
+  },
+  "opt_fresh_profile": {
+    "message": "(profile “$1”)"
+  },
+  "opt_fresh_keeps_custom": {
+    "message": "Your address, access code and profile name stay as they are."
+  },
+  "opt_fresh_keeps_gist": {
+    "message": "Your GitHub token, gist and profile name stay as they are."
+  },
+  "opt_fresh_keeps_jsonbin": {
+    "message": "Your JSONBin key and bins stay as they are."
+  },
+  "opt_fresh_cant_undo": {
+    "message": "TabbySync can't undo this."
+  },
+  "opt_fresh_gist_history": {
+    "message": "GitHub keeps earlier versions of the gist, so the old copy can still be found by hand in its revision history on github.com — but it stays locked with the old password, so it's only any use if you find that password later."
+  },
+  "opt_fresh_no_undo": {
+    "message": "There is no undo."
+  },
+  "opt_fresh_gone": {
+    "message": "What's there now will be gone for good, even if you find the password later."
+  },
+  "opt_fresh_nolock_gist": {
+    "message": "Without a password, GitHub can read your bookmarks and tabs."
+  },
+  "opt_fresh_nolock_jsonbin": {
+    "message": "Without a password, the storage service can read your bookmarks and tabs."
+  },
+  "opt_passwords_dont_match": {
+    "message": "The two passwords don't match."
+  },
+  "opt_fresh_replacing": {
+    "message": "Replacing the copy on the server…"
+  },
+  "opt_fresh_done_locked": {
+    "message": "Started fresh, locked with your new password."
+  },
+  "opt_fresh_done_plain": {
+    "message": "Started fresh, without a password lock."
+  },
+  "opt_fresh_done_others": {
+    "message": "On your other computers, type the new password under Password lock: their bookmarks and tab lists are added in, nothing is deleted."
+  },
+  "opt_error": {
+    "message": "Error: $1"
+  },
+  "opt_hide": {
+    "message": "Hide"
+  },
+  "opt_lock_advice_gist": {
+    "message": "Recommended for GitHub: without a password, GitHub can read your bookmarks and tabs."
+  },
+  "opt_lock_advice_jsonbin": {
+    "message": "Strongly recommended for JSONBin: without a password, the storage service can read your bookmarks and tabs."
+  },
+  "opt_already_locked_on_custom": {
+    "message": "There's already a copy on your own website locked with a password. Type the password you use on your other computers and save it — it's checked against that copy, so a wrong one changes nothing."
+  },
+  "opt_already_locked_on_gist": {
+    "message": "There's already a copy on your GitHub account locked with a password. Type the password you use on your other computers and save it — it's checked against that copy, so a wrong one changes nothing."
+  },
+  "opt_already_locked_on_jsonbin": {
+    "message": "There's already a copy on the free storage service locked with a password. Type the password you use on your other computers and save it — it's checked against that copy, so a wrong one changes nothing."
+  },
+  "opt_lock_is_on": {
+    "message": "Password lock is on"
+  },
+  "opt_lock_type_other": {
+    "message": "Type the password from your other computers"
+  },
+  "opt_lock_is_off": {
+    "message": "Password lock is off"
+  },
+  "opt_lock_type_then_save": {
+    "message": "Type a password, then save it"
+  },
+  "opt_lock_off_confirm": {
+    "message": "Turn the password lock off? Your data will be stored where you chose as readable text again."
+  },
+  "opt_lock_turning_off": {
+    "message": "Turning the lock off and re-uploading as plain text…"
+  },
+  "opt_lock_is_off_done": {
+    "message": "Password lock is off."
+  },
+  "opt_lock_type_first": {
+    "message": "Type a password first, or use “Turn the lock off”."
+  },
+  "opt_lock_mismatch": {
+    "message": "The two passwords don't match. Type them again — there's no reset if one has a typo."
+  },
+  "opt_lock_type_twice": {
+    "message": "Type the password a second time, in the box below it, so a typo can't lock you out."
+  },
+  "opt_lock_checking": {
+    "message": "Checking it against the locked copy…"
+  },
+  "opt_lock_saving": {
+    "message": "Saving, and locking the copies already sent…"
+  },
+  "opt_lock_joined": {
+    "message": "That opens it. Password lock is on, and this browser is syncing with your other computers."
+  },
+  "opt_lock_on_done": {
+    "message": "Password lock is on. Type the same password on your other computers."
+  },
+  "opt_guide_title_gist": {
+    "message": "Setting up GitHub sync"
+  },
+  "opt_guide_title_jsonbin": {
+    "message": "Setting up JSONBin.io sync"
+  },
+  "opt_guide_title_custom": {
+    "message": "Setting up your own website"
+  },
+  "opt_guide_title": {
+    "message": "Setting this up"
+  },
+  "opt_gen_new_token": {
+    "message": "New token generated. Re-download the bundle and upload it, then click “Use this token above”."
+  },
+  "opt_gen_downloaded": {
+    "message": "Downloaded tabbysync-server.zip — upload its contents to your server, then click “Use this token above”."
+  },
+  "opt_gen_failed": {
+    "message": "Could not build the bundle: $1"
+  },
+  "opt_gen_first": {
+    "message": "Generate a token first."
+  },
+  "opt_gen_filled": {
+    "message": "Access code filled in. On the next card, add the web address you uploaded to and click “Save and connect”."
+  },
+  "opt_backup_locked_needs_pass": {
+    "message": "This backup is locked with a password. Type it under “Password for backup files” at the top of this section, then choose Restore again."
+  },
+  "opt_bm_saved_locked": {
+    "message": "Saved a locked bookmark backup. You need its password to restore it."
+  },
+  "opt_bm_saved_html": {
+    "message": "Saved your bookmarks as a file any browser can import."
+  },
+  "opt_backup_failed": {
+    "message": "Backup failed: $1"
+  },
+  "opt_bm_not_backup": {
+    "message": "That file isn't a bookmarks backup — choose a TabbySync backup or a browser's bookmarks export (.html)."
+  },
+  "opt_bm_restore_confirm": {
+    "message": "Restore bookmarks from \"$1\"? They'll be merged into your current bookmarks (no duplicates) and synced."
+  },
+  "opt_restoring": {
+    "message": "Restoring…"
+  },
+  "opt_bm_restored_one": {
+    "message": "Restored — added $1 new bookmark and synced."
+  },
+  "opt_bm_restored_other": {
+    "message": "Restored — added $1 new bookmarks and synced."
+  },
+  "opt_restore_failed": {
+    "message": "Restore failed: $1"
+  },
+  "opt_dupes_removed_one": {
+    "message": "Removed $1 duplicate tab."
+  },
+  "opt_dupes_removed_other": {
+    "message": "Removed $1 duplicate tabs."
+  },
+  "opt_no_dupes": {
+    "message": "No duplicates found."
+  },
+  "opt_tab_saved_locked": {
+    "message": "Saved a locked tab backup. You need its password to restore it."
+  },
+  "opt_tab_saved": {
+    "message": "Saved your tab lists."
+  },
+  "opt_tab_restored_links_one": {
+    "message": "Restored $1 link"
+  },
+  "opt_tab_restored_links_other": {
+    "message": "Restored $1 links"
+  },
+  "opt_tab_restored_skipped_one": {
+    "message": "skipped $1 duplicate"
+  },
+  "opt_tab_restored_skipped_other": {
+    "message": "skipped $1 duplicates"
+  },
+  "opt_danger_one_confirm": {
+    "message": "Permanently delete your $1 data?\n\nThis removes the synced file(s) from $1 itself and clears the credentials TabbySync has saved for it here. Any other device sharing this profile will lose access to that data. Your bookmarks and open tabs in THIS browser are not touched — only the remote copy.\n\nThis can't be undone. Continue?"
+  },
+  "opt_danger_deleting": {
+    "message": "Deleting $1 data…"
+  },
+  "opt_danger_deleted": {
+    "message": "Deleted — $1's remote data is gone, and its saved credentials here were cleared."
+  },
+  "opt_danger_nothing": {
+    "message": "Nothing was saved for $1 — nothing to delete."
+  },
+  "opt_danger_failed": {
+    "message": "Delete failed — nothing was changed: $1"
+  },
+  "opt_wipe_confirm": {
+    "message": "Wipe EVERYTHING?\n\nThis attempts to delete your remote data on every sync method you have ever saved credentials for here (Self-Hosted, GitHub Gist, JSONBin.io — whichever apply), then erases every TabbySync setting stored in this browser and starts over as if freshly installed.\n\nThis does NOT uninstall the extension, and does not touch your actual bookmarks or open tabs in this browser — only TabbySync's own settings and whatever it synced remotely.\n\nThis cannot be undone. Continue?"
+  },
+  "opt_wipe_confirm_2": {
+    "message": "Really wipe everything? There is no undo."
+  },
+  "opt_wipe_clearing": {
+    "message": "Clearing local settings…"
+  },
+  "opt_wipe_deleting": {
+    "message": "Deleting remote data on every configured provider…"
+  },
+  "opt_wipe_partial_alert": {
+    "message": "Local settings are cleared, but some remote deletes failed — you may need to remove these manually:"
+  },
+  "opt_wipe_partial": {
+    "message": "Local settings cleared, with some remote deletes failed (see the popup). Reloading…"
+  },
+  "opt_wipe_done": {
+    "message": "Done — everything deleted and reset. Reloading…"
+  },
+  "opt_set_pass_too_short": {
+    "message": "Enter a passphrase of at least $1 characters — this file holds your access code."
+  },
+  "opt_set_saved_full": {
+    "message": "Saved an encrypted backup of your settings and credentials."
+  },
+  "opt_set_saved_plain": {
+    "message": "Saved your settings. Your access code and password lock are not in this file."
+  },
+  "opt_set_needs_pass": {
+    "message": "That backup is encrypted — put its passphrase in the box above and try again."
+  },
+  "opt_set_bad_pass": {
+    "message": "That passphrase does not open this backup."
+  },
+  "opt_set_cant_restore": {
+    "message": "This backup can't be restored: $1"
+  },
+  "opt_set_unknown_date": {
+    "message": "an unknown date"
+  },
+  "opt_set_no_credentials": {
+    "message": "This backup has no credentials in it, so after restoring you will need to re-enter your access code and password lock."
+  },
+  "opt_set_lock_kept": {
+    "message": "Your password lock saved here is kept."
+  },
+  "opt_set_kept_not_blanked": {
+    "message": "Anything already saved here is kept, not blanked."
+  },
+  "opt_set_has_credentials": {
+    "message": "It carries your credentials, so this should be ready to sync straight away."
+  },
+  "opt_set_restore_confirm_one": {
+    "message": "Restore $1 setting saved on $2?"
+  },
+  "opt_set_restore_confirm_other": {
+    "message": "Restore $1 settings saved on $2?"
+  },
+  "opt_set_restore_confirm_ver_one": {
+    "message": "Restore $1 setting saved on $2 by version $3?"
+  },
+  "opt_set_restore_confirm_ver_other": {
+    "message": "Restore $1 settings saved on $2 by version $3?"
+  },
+  "opt_set_destination": {
+    "message": "Sync destination: $1"
+  },
+  "opt_set_sync_name": {
+    "message": "Sync name: $1"
+  },
+  "opt_set_replaces": {
+    "message": "This replaces the settings on this page. Your saved tab lists and your bookmarks are not touched."
+  },
+  "opt_set_drops_code": {
+    "message": "This backup points to a different server than the one set up here, so the access code saved here will be cleared rather than sent there. Enter the access code for the new server after restoring."
+  },
+  "opt_nothing_changed": {
+    "message": "Nothing was changed."
+  },
+  "opt_set_restored": {
+    "message": "Settings restored. Reloading…"
+  },
+  "opt_wiz_finish": {
+    "message": "Finish"
+  },
+  "opt_wiz_next": {
+    "message": "Next →"
+  },
+  "opt_wiz_step": {
+    "message": "Step $1 of $2"
+  },
+  "opt_wiz_skip_locked": {
+    "message": "Continue without the password?\n\nThe copy on your server is locked, so this computer can't sync until the password is typed. The locked copy stays safe; you can type it later on this page."
+  },
+  "opt_wiz_skip_lock_gist": {
+    "message": "Continue without a password lock?\n\nWithout one, GitHub can read your bookmarks and tabs. You can turn it on later from this page."
+  },
+  "opt_wiz_skip_lock_jsonbin": {
+    "message": "Continue without a password lock?\n\nWithout one, the storage service can read your bookmarks and tabs. You can turn it on later from this page."
+  },
+  "opt_shortcut_saves_all": {
+    "message": "$1 saves every tab in the window."
+  },
+  "opt_shortcut_none": {
+    "message": "No shortcut is set for saving every tab."
+  },
+  "opt_pin_then": {
+    "message": "Then everything TabbySync does is one click away."
+  },
+  "help_shortcuts_firefox": {
+    "message": "about:addons → the ⚙ gear → Manage Extension Shortcuts"
+  },
+  "help_pin_firefox": {
+    "message": "Click the puzzle-piece (Extensions) button in the toolbar, then the ⚙ gear next to TabbySync, and choose “Pin to Toolbar”."
+  },
+  "help_pin_chrome": {
+    "message": "Click the puzzle-piece (Extensions) icon at the top right of the browser, then the pin next to TabbySync."
+  },
+  "bg_stash_msg_one": {
+    "message": "This saves $1 tab from this window as a new list, then closes it."
+  },
+  "bg_stash_msg_other": {
+    "message": "This saves $1 tabs from this window as a new list, then closes them."
+  },
+  "bg_save_and_close": {
+    "message": "Save & close"
+  },
+  "bg_cancel": {
+    "message": "Cancel"
+  },
+  "bg_menu_stash_all": {
+    "message": "Send all tabs to TabbySync"
+  },
+  "bg_menu_stash_this": {
+    "message": "Send only this tab to TabbySync"
+  },
+  "bg_menu_stash_others": {
+    "message": "Send all other tabs to TabbySync"
+  },
+  "bg_menu_stash_left": {
+    "message": "Send tabs to the left"
+  },
+  "bg_menu_stash_right": {
+    "message": "Send tabs to the right"
+  },
+  "bg_menu_open_list": {
+    "message": "Open the TabbySync tab list"
+  },
+  "notify_tabs_failed": {
+    "message": "TabbySync — Tabs sync failed"
+  },
+  "notify_bookmarks_failed": {
+    "message": "TabbySync — Bookmarks sync failed"
+  },
+  "notify_see_popup": {
+    "message": "Open the TabbySync popup for details."
+  },
+  "prov_custom_label": {
+    "message": "Self-hosted (recommended)"
+  },
+  "prov_custom_tokenlabel": {
+    "message": "Bearer token"
+  },
+  "prov_custom_tokenplaceholder": {
+    "message": "the token inside tabbysync.php"
+  },
+  "prov_custom_setuphint": {
+    "message": "Your own web space. Don't have the file yet? TabbySync makes it for you, just below."
+  },
+  "prov_gist_label": {
+    "message": "GitHub Gist (free, no server)"
+  },
+  "prov_gist_tokenlabel": {
+    "message": "GitHub personal access token"
+  },
+  "prov_gist_disclaimer": {
+    "message": "⚠️ Less private than self-hosting: your data is stored on GitHub's servers in a “secret” gist. That means it's unlisted, not truly access-controlled — anyone with the raw link, or anyone who gets your token, can read it. Strongly recommended: turn on the password lock so GitHub only ever sees scrambled text."
+  },
+  "prov_jsonbin_label": {
+    "message": "JSONBin.io (free, no server)"
+  },
+  "prov_jsonbin_tokenlabel": {
+    "message": "JSONBin X-Master-Key"
+  },
+  "prov_jsonbin_tokenplaceholder": {
+    "message": "your JSONBin API key"
+  },
+  "prov_jsonbin_disclaimer": {
+    "message": "⚠️ Least private option: your data is stored on JSONBin's free third-party service, which doesn't offer the durability, access-control or longevity guarantees of your own server or a GitHub account — free bins can also be rate-limited or reclaimed. Strongly recommended: turn on the password lock, and avoid this option for anything sensitive."
+  },
+  "prov_place_website": {
+    "message": "your website"
+  },
+  "prov_place_github": {
+    "message": "GitHub"
+  },
+  "prov_place_jsonbin": {
+    "message": "JSONBin"
+  },
+  "prov_doing_read": {
+    "message": "reading your synced data"
+  },
+  "prov_doing_save": {
+    "message": "saving your synced data"
+  },
+  "prov_doing_delete": {
+    "message": "deleting your synced data"
+  },
+  "prov_doing_create_gist": {
+    "message": "creating the private Gist"
+  },
+  "prov_doing_delete_gist": {
+    "message": "deleting the Gist"
+  },
+  "prov_doing_create_bin": {
+    "message": "creating a storage bin"
+  },
+  "prov_doing_delete_bin": {
+    "message": "deleting a storage bin"
+  },
+  "prov_err_server": {
+    "message": "$1 had a problem on its end while $2 (error $3). TabbySync will try again by itself."
+  },
+  "prov_err_429": {
+    "message": "$1 says TabbySync is syncing too often (error 429). It will try again later by itself."
+  },
+  "prov_err_413": {
+    "message": "Your synced data is too big for $1 to accept (error 413)."
+  },
+  "prov_err_refused": {
+    "message": "$1 turned down the request while $2 (error $3)."
+  },
+  "prov_err_said": {
+    "message": "$1 said: $2"
+  },
+  "prov_custom_auth": {
+    "message": "Your website didn't accept the access code. Check that the access code in Options matches the one inside tabbysync.php."
+  },
+  "prov_no_url": {
+    "message": "No server URL configured (need a base URL + sync name)."
+  },
+  "prov_no_delete": {
+    "message": "Your server script doesn't support deleting yet — download a fresh copy from Options → Self-hosting and re-upload it (it'll keep working with your existing token/data), then try again."
+  },
+  "prov_bad_id": {
+    "message": "The saved $1 ($2) isn't a valid ID, so nothing was sent. If you restored settings from a backup file, that file may have been altered."
+  },
+  "prov_gist_404": {
+    "message": "Gist not found — it may have been deleted, or the token can't see it."
+  },
+  "prov_gist_auth": {
+    "message": "GitHub rejected the token (check it has the “Gists” scope)."
+  },
+  "prov_jsonbin_auth": {
+    "message": "JSONBin rejected the API key."
+  },
+  "prov_unknown": {
+    "message": "Unknown provider."
+  },
+  "prov_offline": {
+    "message": "You're offline. TabbySync will sync again once you're back online."
+  },
+  "prov_unreachable": {
+    "message": "Couldn't reach $1. Check your internet connection — TabbySync will try again by itself."
+  },
+  "prov_not_data": {
+    "message": "Got a web page instead of your synced data. Usually the Wi-Fi wants you to sign in, the internet is down, or $1 is having problems. Nothing was changed; TabbySync will try again."
+  },
+  "sync_bad_kdf": {
+    "message": "This encrypted file asks for an unusual key setting ($1 PBKDF2 rounds) and was not opened. TabbySync never writes that, so the file was not made by TabbySync or has been altered."
+  },
+  "sync_tabs_need_pass": {
+    "message": "Your synced tab lists are locked with a password. Type it under Password lock in Options to open them."
+  },
+  "sync_tabs_bad_pass": {
+    "message": "Wrong password: it doesn't open your synced tab lists. Use the one from your other computers. The locked copy is unchanged."
+  },
+  "sync_plaintext_refused": {
+    "message": "Not read: the synced copy is not encrypted, but the password lock is on here. If you turned the lock off on another computer, turn it off here too. If you didn't, someone else may have written that file — save your password lock again in Options to replace it with an encrypted copy of this browser's data."
+  },
+  "sync_tabs_no_destination": {
+    "message": "No sync destination configured — pick one in Options."
+  },
+  "sync_tabs_not_configured": {
+    "message": "Not configured yet — pick a sync method in Options."
+  },
+  "sync_no_groups": {
+    "message": "No groups found in file"
+  },
+  "sync_backup_needs_pass": {
+    "message": "This backup is encrypted — set your passphrase in Options first."
+  },
+  "sync_backup_needs_backup_pass": {
+    "message": "This backup is encrypted — enter the backup passphrase and use “Import encrypted backup”."
+  },
+  "sync_backup_bad_pass": {
+    "message": "Wrong passphrase for this backup."
+  },
+  "sync_net_read": {
+    "message": "Network error contacting the sync destination: $1"
+  },
+  "sync_bad_json": {
+    "message": "Sync destination returned invalid JSON."
+  },
+  "sync_bm_need_pass": {
+    "message": "Your synced bookmarks are locked with a password. Type it under Password lock in Options to open them."
+  },
+  "sync_bm_bad_pass": {
+    "message": "Wrong password: it doesn't open your synced bookmarks. Use the one from your other computers. The locked copy is unchanged."
+  },
+  "sync_net_write": {
+    "message": "Network error writing to the sync destination: $1"
+  },
+  "sync_bm_busy": {
+    "message": "A sync is already running."
+  },
+  "sync_bm_not_configured": {
+    "message": "Set up a sync method in Options."
+  },
+  "sync_bm_brake": {
+    "message": "Sync stopped: this would have deleted $1 of your $2 bookmarks, leaving $3. Nothing was changed. Open Options to keep your bookmarks or accept the deletion."
+  },
+  "exposure_token": {
+    "message": "Your access code is public: $1 can be opened by anyone and contains it. Delete INSTALL.txt from your server, then make a new access code (Options → “Don't have that file yet?” → Make a new one), upload the new file and use the new code on every computer. The old one may already have been read."
+  },
+  "exposure_data": {
+    "message": "Your synced data can be read without the access code: $1. Your web server is ignoring the .htaccess guard (nginx, Caddy and IIS always do). Block the data/ folder in your server's own configuration, and turn on the password lock so the files are unreadable even if they are fetched."
+  },
+  "exposure_token_title": {
+    "message": "TabbySync — your access code is public"
+  },
+  "exposure_data_title": {
+    "message": "TabbySync — your synced data is public"
+  },
+  "backup_needs_pass": {
+    "message": "A backup containing your access code and password lock must be protected with a passphrase."
+  },
+  "backup_pass_short": {
+    "message": "Use a passphrase of at least $1 characters — this file holds live credentials."
+  },
+  "backup_not_backup": {
+    "message": "That file is not a TabbySync backup."
+  },
+  "backup_not_settings": {
+    "message": "That file is not a TabbySync settings backup. (Saved tab lists are restored from the saved-tabs page, not here.)"
+  },
+  "backup_newer": {
+    "message": "That backup was written by a newer version of TabbySync (format $1, this one reads $2). Update the extension and try again."
+  },
+  "backup_empty": {
+    "message": "That backup has no settings in it."
+  },
+  "backup_not_json": {
+    "message": "That file is not valid JSON, so it is not a backup this extension wrote."
+  },
+  "backup_protected": {
+    "message": "This backup is passphrase-protected. Enter its passphrase to open it."
+  },
+  "backup_bad_pass": {
+    "message": "That passphrase does not open this backup."
+  },
+  "server_bad_token": {
+    "message": "That access code can't be written into the server file — it must be 16 to 256 letters, digits, - or _. Click “Make a new one” to get a fresh one."
+  },
+  "opt_done_dot": {
+    "message": "Done."
+  },
+  "opt_saving_ellipsis": {
+    "message": "Saving…"
+  },
+  "ext_description": {
+    "message": "Self-hosted sync for your bookmarks and your open tabs — two tools in one extension sharing one server, token and sync name."
+  },
+  "cmd_send_all_tabs": {
+    "message": "Send all tabs in this window to TabbySync"
+  },
+  "cmd_open_tabbysync": {
+    "message": "Open the TabbySync tab list"
+  }
+}

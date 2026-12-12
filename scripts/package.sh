@@ -72,6 +72,7 @@ files=(
   privacy.html
   LICENSE
   icons/ shared/ tabs/ bookmarks/
+  _locales/
 )
 
 if [ "$target" = "chrome" ]; then

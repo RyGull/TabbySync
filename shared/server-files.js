@@ -35,8 +35,9 @@
   var TOKEN_RE = /^[A-Za-z0-9_-]{16,256}$/;
   function phpFile(token) {
     if (typeof token !== "string" || !TOKEN_RE.test(token)) {
-      throw new Error("That access code can't be written into the server file — it must be 16 to 256 " +
-        "letters, digits, - or _. Click “Make a new one” to get a fresh one.");
+      var en = "That access code can't be written into the server file — it must be 16 to 256 " +
+        "letters, digits, - or _. Click “Make a new one” to get a fresh one.";
+      throw new Error(self.TabbySyncI18n ? self.TabbySyncI18n.t("server_bad_token") : en);
     }
     return "<?php\n" +
 "/**\n" +

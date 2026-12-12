@@ -13,6 +13,7 @@
 // and browser-compat must come before all of them — it decides what `chrome`
 // means on Firefox.
 import './shared/browser-compat.js';
+import './shared/i18n.js';         // sets self.TabbySyncI18n (menus, notifications, messages)
 import './shared/config.js';       // sets self.TabbySyncConfig
 import './shared/status.js';       // sets self.TabbySyncStatus
 import './shared/providers.js';    // sets self.TabbySyncProviders

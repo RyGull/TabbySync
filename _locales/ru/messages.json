@@ -1,0 +1,2399 @@
+{
+  "popup_tabbysync_open_the_sync_menu": {
+    "message": "TabbySync — открыть меню синхронизации"
+  },
+  "popup_options": {
+    "message": "Настройки"
+  },
+  "popup_bookmarks": {
+    "message": "📑 Закладки"
+  },
+  "popup_sync_bookmarks": {
+    "message": "Синхронизировать закладки"
+  },
+  "popup_tabs": {
+    "message": "🗂️ Вкладки"
+  },
+  "popup_save_tabs": {
+    "message": "Сохранить вкладки"
+  },
+  "popup_my_tabs": {
+    "message": "Мои вкладки"
+  },
+  "popup_sync_tabs": {
+    "message": "Синхронизировать вкладки"
+  },
+  "popup_bookmarks_2": {
+    "message": "Закладки"
+  },
+  "popup_the_same_on_every_computer": {
+    "message": "одинаковые на всех компьютерах"
+  },
+  "popup_turn_bookmark_sync_on_or": {
+    "message": "Включить или выключить синхронизацию закладок"
+  },
+  "popup_bookmark_sync": {
+    "message": "Синхронизация закладок"
+  },
+  "popup_saved": {
+    "message": "Сохранено"
+  },
+  "popup_last_sync": {
+    "message": "Последняя синхронизация"
+  },
+  "popup_hide_this_message": {
+    "message": "Скрыть это сообщение"
+  },
+  "popup_hide_this_bookmarks_message": {
+    "message": "Скрыть это сообщение о закладках"
+  },
+  "popup_sync_problem": {
+    "message": "Проблема с синхронизацией."
+  },
+  "popup_tabs_2": {
+    "message": "Вкладки"
+  },
+  "popup_save_tabs_reopen_anywhere": {
+    "message": "сохраняйте вкладки, открывайте где угодно"
+  },
+  "popup_turn_tab_sync_on_or": {
+    "message": "Включить или выключить синхронизацию вкладок"
+  },
+  "popup_tab_sync": {
+    "message": "Синхронизация вкладок"
+  },
+  "popup_hide_this_tabs_message": {
+    "message": "Скрыть это сообщение о вкладках"
+  },
+  "popup_not_set_up_yet": {
+    "message": "Ещё не настроено"
+  },
+  "popup_takes_about_two_minutes": {
+    "message": "Займёт около двух минут."
+  },
+  "popup_walk_me_through_it": {
+    "message": "Пошаговая настройка"
+  },
+  "popup_set_up_manually": {
+    "message": "Настроить вручную"
+  },
+  "popup_my_profile": {
+    "message": "Мой профиль"
+  },
+  "popup_feedback": {
+    "message": "✉️ Отзыв"
+  },
+  "popup_donate": {
+    "message": "❤️ Поддержать"
+  },
+  "popup_home": {
+    "message": "🏠 Сайт"
+  },
+  "popup_privacy_policy": {
+    "message": "🔒 Политика конфиденциальности"
+  },
+  "popup_back_to_tabbysync": {
+    "message": "Назад в TabbySync"
+  },
+  "popup_get_it_from_github_releases": {
+    "message": "Скачать на GitHub Releases"
+  },
+  "popup_support_tabbysync": {
+    "message": "❤️ Поддержать TabbySync"
+  },
+  "popup_if_this_extension_saves_you": {
+    "message": "Если это расширение экономит вам время или делает работу в браузере удобнее, поддержите проект! Каждое пожертвование помогает покрывать расходы на разработку и выпускать обновления."
+  },
+  "popup_paypal_donation_qr_code_scan": {
+    "message": "QR-код для пожертвования через PayPal — отсканируйте, чтобы поддержать"
+  },
+  "popup_scan_the_code_with_your": {
+    "message": "Отсканируйте код телефоном или:"
+  },
+  "popup_donate_with_paypal": {
+    "message": "Поддержать через PayPal"
+  },
+  "popup_any_amount_is_appreciated_thank": {
+    "message": "Будем рады любой сумме — спасибо! 🙏"
+  },
+  "tl_tabbysync_tabs": {
+    "message": "TabbySync — Вкладки"
+  },
+  "tl_tabs": {
+    "message": "· Вкладки"
+  },
+  "tl_download": {
+    "message": "Скачать"
+  },
+  "tl_sync_tabs": {
+    "message": "Синхронизировать вкладки"
+  },
+  "tl_sync_status": {
+    "message": "Состояние синхронизации"
+  },
+  "tl_search_your_saved_tabs": {
+    "message": "Поиск по сохранённым вкладкам…"
+  },
+  "tl_reopen_everything": {
+    "message": "Открыть всё"
+  },
+  "tl_collapse_all": {
+    "message": "Свернуть все"
+  },
+  "tl_recently_deleted": {
+    "message": "🗑 Недавно удалённые"
+  },
+  "tl_more": {
+    "message": "Ещё"
+  },
+  "tl_when_on_reopening_a_link": {
+    "message": "Если включено, открытая ссылка (или всё сразу) также удаляется из списка. Если выключено — остаётся."
+  },
+  "tl_remove_links_after_opening": {
+    "message": "Удалять ссылки после открытия"
+  },
+  "tl_save_a_backup": {
+    "message": "Сохранить резервную копию…"
+  },
+  "tl_restore_from_a_backup": {
+    "message": "Восстановить из резервной копии…"
+  },
+  "tl_settings": {
+    "message": "Настройки"
+  },
+  "tl_delete_all_my_lists": {
+    "message": "Удалить все мои списки…"
+  },
+  "tl_save_a_backup_2": {
+    "message": "Сохранить резервную копию"
+  },
+  "tl_lock_it_with_my_password": {
+    "message": "Защитить моим паролем"
+  },
+  "tl_save_file": {
+    "message": "Сохранить файл"
+  },
+  "tl_copy": {
+    "message": "Копировать"
+  },
+  "tl_close": {
+    "message": "Закрыть"
+  },
+  "tl_reopen_these_tabs": {
+    "message": "Открыть эти вкладки?"
+  },
+  "tl_open_the_first_25": {
+    "message": "Открыть первые 25"
+  },
+  "tl_open_all_of_them": {
+    "message": "Открыть все"
+  },
+  "tl_cancel": {
+    "message": "Отмена"
+  },
+  "tl_stop": {
+    "message": "Остановить"
+  },
+  "tl_save_and_close_tabs": {
+    "message": "Сохранить и закрыть вкладки?"
+  },
+  "tl_don_t_ask_me_again": {
+    "message": "Больше не спрашивать — это можно изменить в любой момент в Настройки > Вкладки."
+  },
+  "tl_save_close": {
+    "message": "Сохранить и закрыть"
+  },
+  "tl_recently_deleted_2": {
+    "message": "Недавно удалённые"
+  },
+  "tl_delete_these_permanently": {
+    "message": "Удалить навсегда"
+  },
+  "opt_tabbysync_options": {
+    "message": "TabbySync — Настройки"
+  },
+  "opt_download": {
+    "message": "Скачать"
+  },
+  "opt_checking": {
+    "message": "Проверка…"
+  },
+  "opt_a_sync_was_stopped_to": {
+    "message": "Синхронизация остановлена, чтобы защитить ваши закладки"
+  },
+  "opt_nothing_has_been_changed_not": {
+    "message": "Ничего не изменено — ни в этом браузере, ни там, где хранятся ваши данные. Так бывает, когда две копии сильно расходятся, и обычно это признак того, что что-то пошло не так, а не ваше намерение. Укажите TabbySync, какая копия верная:"
+  },
+  "opt_keep_what_s_in_this": {
+    "message": "Оставить то, что в этом браузере"
+  },
+  "opt_accept_the_deletion": {
+    "message": "Подтвердить удаление"
+  },
+  "opt_keep_what_s_in_this_2": {
+    "message": "«Оставить то, что в этом браузере» загружает ваши текущие закладки поверх сохранённой копии. «Подтвердить удаление» позволяет синхронизации продолжиться и удаляет их и здесь. Если не уверены, выберите первый вариант — с ним ничего не потеряется."
+  },
+  "opt_first_keep_tabbysync_where_you": {
+    "message": "Сначала сделайте так, чтобы TabbySync был на виду"
+  },
+  "opt_done": {
+    "message": "Готово"
+  },
+  "opt_settings_sections": {
+    "message": "Разделы настроек"
+  },
+  "opt_sync": {
+    "message": "Синхронизация"
+  },
+  "opt_bookmarks": {
+    "message": "Закладки"
+  },
+  "opt_off": {
+    "message": "выкл."
+  },
+  "opt_tabs": {
+    "message": "Вкладки"
+  },
+  "opt_notifications_shortcuts": {
+    "message": "Уведомления и сочетания клавиш"
+  },
+  "opt_backups": {
+    "message": "Резервные копии"
+  },
+  "opt_advanced": {
+    "message": "Дополнительно"
+  },
+  "opt_need_a_hand": {
+    "message": "Нужна помощь?"
+  },
+  "opt_run_guided_setup": {
+    "message": "Запустить пошаговую настройку"
+  },
+  "opt_you_re_all_set": {
+    "message": "Всё готово"
+  },
+  "opt_tabbysync_is_syncing_take_a": {
+    "message": "TabbySync синхронизирует данные. Загляните в остальные настройки, когда будет удобно — защита паролем, если вы её пропустили, резервные копии и (в Windows) приложение Control Panel для работы с несколькими профилями. Ничто из этого не обязательно."
+  },
+  "opt_setting_up_another_computer_next": {
+    "message": "<b>Будете настраивать ещё один компьютер?</b> «Сохранить всё…» в разделе «Резервные копии» создаёт защищённый файл, в котором уже есть ваш код доступа, имя профиля и защита паролем — восстановите его в начале настройки следующего компьютера, и ничего не придётся вводить заново."
+  },
+  "opt_show_me_the_rest_of": {
+    "message": "Показать остальные настройки"
+  },
+  "opt_save_settings_for_my_next": {
+    "message": "Сохранить настройки для следующего компьютера"
+  },
+  "opt_sync_2": {
+    "message": "🔄 Синхронизация"
+  },
+  "opt_where_your_bookmarks_and_tabs": {
+    "message": "Где хранятся ваши закладки и вкладки, и пароль, который их защищает."
+  },
+  "opt_do_you_have_your_own": {
+    "message": "У вас есть свой сайт?"
+  },
+  "opt_somewhere_you_can_upload_files": {
+    "message": "Место, куда можно загружать файлы, например веб-хостинг с cPanel или FTP. Если не уверены — значит, нет, и это нормально: есть бесплатный вариант, который работает так же хорошо."
+  },
+  "opt_yes_i_have_web_hosting": {
+    "message": "Да, у меня есть хостинг"
+  },
+  "opt_your_data_stays_on_your": {
+    "message": "Ваши данные остаются на вашем сайте. Никто другой не сможет их прочитать."
+  },
+  "opt_no_or_i_m_not": {
+    "message": "Нет, или не уверен"
+  },
+  "opt_use_a_free_github_account": {
+    "message": "Используйте бесплатный аккаунт GitHub. Вы защитите данные паролем, чтобы GitHub не мог их прочитать."
+  },
+  "opt_connected": {
+    "message": "Подключено"
+  },
+  "opt_profile_name": {
+    "message": "Имя профиля"
+  },
+  "opt_files": {
+    "message": "Файлы"
+  },
+  "opt_password_lock": {
+    "message": "Защита паролем"
+  },
+  "opt_check_it_works": {
+    "message": "Проверить работу"
+  },
+  "opt_3_lock_it_with_a": {
+    "message": "<span class=\"step-n\">3</span> Защитите паролем"
+  },
+  "opt_scrambles_your_data_on_this": {
+    "message": "Шифрует ваши данные на этом компьютере <b>до</b> отправки, чтобы тот, кто их хранит, не мог их прочитать. Введите тот же пароль на других компьютерах."
+  },
+  "opt_lock_my_data_with_a": {
+    "message": "Защитить мои данные паролем"
+  },
+  "opt_password_lock_is_off": {
+    "message": "Защита паролем выключена"
+  },
+  "opt_password": {
+    "message": "Пароль"
+  },
+  "opt_a_phrase_only_you_know": {
+    "message": "фраза, которую знаете только вы"
+  },
+  "opt_show": {
+    "message": "Показать"
+  },
+  "opt_type_it_again": {
+    "message": "Введите ещё раз"
+  },
+  "opt_the_same_password_again": {
+    "message": "тот же пароль ещё раз"
+  },
+  "opt_there_is_no_reset_this": {
+    "message": "<b>Сбросить пароль нельзя.</b> Этот пароль никогда не покидает этот компьютер, поэтому если вы его забудете, никто не сможет восстановить защищённые данные — даже мы. Запишите его в надёжном месте."
+  },
+  "opt_save_password": {
+    "message": "Сохранить пароль"
+  },
+  "opt_turn_the_lock_off": {
+    "message": "Отключить защиту"
+  },
+  "opt_change_where_it_syncs_or": {
+    "message": "Изменить место синхронизации или имя профиля"
+  },
+  "opt_1_where_should_your_bookmarks": {
+    "message": "<span class=\"step-n\">1</span> Где хранить ваши закладки и вкладки?"
+  },
+  "opt_tabbysync_keeps_no_copy_of": {
+    "message": "TabbySync не хранит собственных копий и не имеет своего сервера. Вы выбираете место хранения, и ваши данные отправляются только туда. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Политика конфиденциальности →</a>"
+  },
+  "opt_already_set_up_on_another": {
+    "message": "Уже настроили на другом компьютере? Восстановите резервную копию"
+  },
+  "opt_from_save_everything_under_backups": {
+    "message": "Из «Сохранить всё…» в разделе «Резервные копии» на том компьютере. Всё, что ниже, можно пропустить — введите пароль копии, выберите файл, и синхронизация начнётся."
+  },
+  "opt_backup_password": {
+    "message": "Пароль резервной копии"
+  },
+  "opt_the_backup_s_password": {
+    "message": "пароль резервной копии"
+  },
+  "opt_restore_from_a_file": {
+    "message": "Восстановить из файла…"
+  },
+  "opt_sync_method": {
+    "message": "Способ синхронизации"
+  },
+  "opt_where_your_data_is_stored": {
+    "message": "Где хранятся ваши данные"
+  },
+  "opt_my_own_website": {
+    "message": "<span class=\"tick\">✓</span> Мой сайт"
+  },
+  "opt_you_upload_one_small_file": {
+    "message": "Вы загружаете один небольшой файл на свой хостинг. Никто другой не сможет прочитать ваши данные — даже мы."
+  },
+  "opt_most_private_recommended": {
+    "message": "Максимальная приватность · рекомендуется"
+  },
+  "opt_my_github_account": {
+    "message": "<span class=\"tick\">✓</span> Мой аккаунт GitHub"
+  },
+  "opt_free_no_server_needed_github": {
+    "message": "Бесплатно, сервер не нужен. Файл хранится на GitHub, поэтому включите защиту паролем."
+  },
+  "opt_free_less_private": {
+    "message": "Бесплатно · менее приватно"
+  },
+  "opt_just_get_me_going": {
+    "message": "<span class=\"tick\">✓</span> Просто начать"
+  },
+  "opt_a_free_storage_service_holds": {
+    "message": "Данные хранит бесплатный сервис. Быстрее всего настроить, но наименее приватно из трёх — используйте защиту паролем."
+  },
+  "opt_easiest_least_private": {
+    "message": "Проще всего · наименее приватно"
+  },
+  "opt_show_me_how_step_by": {
+    "message": "Покажите, как это сделать, по шагам →"
+  },
+  "opt_2_don_t_have_that": {
+    "message": "<span class=\"step-n\">2</span> Ещё нет этого файла?"
+  },
+  "opt_tabbysync_writes_it_for_you": {
+    "message": "TabbySync создаст его для вас, с новым кодом доступа внутри. Займёт около трёх минут, и делается это один раз."
+  },
+  "opt_already_uploaded_it_from_another": {
+    "message": "<b>Уже загрузили его с другого компьютера?</b> Пропустите этот шаг и используйте тот же веб-адрес, код доступа и имя профиля, что и на том компьютере. Не создавайте новый файл — у него будет другой код доступа. Код находится в <code>tabbysync.php</code> на вашем сервере, в строке <code>const TOKEN = '…';</code>, или в разделе «Синхронизация» на другом компьютере (нажмите <b>Показать</b> рядом с полем «Код доступа»)."
+  },
+  "opt_skip_it_s_already_on": {
+    "message": "Пропустить — он уже на моём сервере"
+  },
+  "opt_download_it": {
+    "message": "Скачайте его."
+  },
+  "opt_make_my_file": {
+    "message": "Создать мой файл →"
+  },
+  "opt_upload_the_whole_tabbysync_folder": {
+    "message": "<b>Загрузите всю папку <code>tabbysync</code></b> на свой хостинг — туда же, где лежат страницы вашего сайта (в cPanel это обычно <code>public_html/</code>). Веб-адрес должен начинаться с <code>https://</code>."
+  },
+  "opt_fill_in_the_access_code": {
+    "message": "<b>Заполните код доступа</b> — он уже создан, осталось скопировать его в поля ниже."
+  },
+  "opt_fill_in_my_access_code": {
+    "message": "Заполнить мой код доступа"
+  },
+  "opt_then_below_paste_the_web": {
+    "message": "Затем ниже: вставьте веб-адрес, куда вы загрузили файл, и нажмите <b>«Сохранить и подключить»</b>, затем <b>«Проверить работу»</b>. Введите тот же адрес, код и имя профиля на других компьютерах."
+  },
+  "opt_the_access_code_tabbysync_generated": {
+    "message": "Код доступа, созданный TabbySync"
+  },
+  "opt_this_is_baked_into_the": {
+    "message": "Он встроен в скачиваемый файл. Если создать новый, файл придётся загрузить заново."
+  },
+  "opt_make_a_new_one": {
+    "message": "Создать новый"
+  },
+  "opt_2_connect_to_it": {
+    "message": "<span class=\"step-n\">2</span> Подключитесь к нему"
+  },
+  "opt_web_address_of_the_file": {
+    "message": "Веб-адрес загруженного файла"
+  },
+  "opt_https_example_com_tabbysync_tabbysync": {
+    "message": "https://example.com/tabbysync/tabbysync.php"
+  },
+  "opt_it_ends_in_tabbysync_php": {
+    "message": "Он заканчивается на <code>tabbysync.php</code>. Он должен начинаться с <code>https://</code>: код доступа отправляется с каждым запросом, поэтому обычный адрес <code>http://</code> раскрыл бы его любому в сети (кроме <code>localhost</code>)."
+  },
+  "opt_access_code": {
+    "message": "Код доступа"
+  },
+  "opt_the_code_inside_tabbysync_php": {
+    "message": "код из файла tabbysync.php"
+  },
+  "opt_show_the_access_code": {
+    "message": "Показать код доступа"
+  },
+  "opt_stored_on_this_computer_only": {
+    "message": "Хранится только на этом компьютере."
+  },
+  "opt_e_g_home_work": {
+    "message": "напр. Дом, Работа"
+  },
+  "opt_just_a_label_for_you": {
+    "message": "Просто метка для вас, которая показывается во всплывающем окне и здесь. Она никуда не отправляется и не влияет на то, где хранятся данные — этот способ привязывает всё к API-ключу выше, поэтому в нём может быть только один профиль."
+  },
+  "opt_type_the_same_word_on": {
+    "message": "Введите одно и то же слово на всех компьютерах, которые должны делить данные — <code>work</code>, <code>home</code>, <code>laptops</code>. Другое слово разделяет их. Только латинские буквы, цифры, точки, дефисы и подчёркивания."
+  },
+  "opt_fill_in_the_boxes_above": {
+    "message": "Заполните поля выше, чтобы увидеть, куда попадут ваши файлы."
+  },
+  "opt_save_and_connect": {
+    "message": "Сохранить и подключить"
+  },
+  "opt_4_what_should_it_keep": {
+    "message": "<span class=\"step-n\">4</span> Что синхронизировать?"
+  },
+  "opt_use_one_or_both_they": {
+    "message": "Используйте одно или оба. Они разделяют всё, что вы настроили выше."
+  },
+  "opt_setting_up_another_computer_restore": {
+    "message": "Настраиваете ещё один компьютер? <a href=\"#backups\" data-go=\"backups\">Восстановите настройки из файла резервной копии →</a>"
+  },
+  "opt_get_it_from_github_releases": {
+    "message": "Скачать на GitHub Releases"
+  },
+  "opt_tabbysync_control_panel_showing_a": {
+    "message": "TabbySync Control Panel с закладками профиля"
+  },
+  "opt_bookmarks_2": {
+    "message": "📑 Закладки"
+  },
+  "opt_keeps_your_bookmarks_the_same": {
+    "message": "Поддерживает одинаковые закладки на всех ваших компьютерах. Изменения, сделанные в двух местах, объединяются, а не перезаписываются, поэтому ничего не теряется незаметно."
+  },
+  "opt_sync_bookmarks": {
+    "message": "Синхронизировать закладки"
+  },
+  "opt_when_it_syncs": {
+    "message": "Когда синхронизировать"
+  },
+  "opt_check_for_changes_every": {
+    "message": "Проверять изменения каждые"
+  },
+  "opt_how_often_it_looks_for": {
+    "message": "Как часто искать изменения, сделанные на других компьютерах."
+  },
+  "opt_minutes": {
+    "message": "мин."
+  },
+  "opt_sync_right_after_i_add": {
+    "message": "Синхронизировать сразу после добавления или изменения закладки"
+  },
+  "opt_when_two_computers_disagree": {
+    "message": "Когда два компьютера расходятся"
+  },
+  "opt_deleted_on_one_computer_edited": {
+    "message": "Удалено на одном компьютере, изменено на другом: удалить"
+  },
+  "opt_off_the_edit_wins_so": {
+    "message": "Выкл.: побеждает изменение, поэтому ничего не исчезает неожиданно."
+  },
+  "opt_bookmark_backups_are_under_backups": {
+    "message": "Резервные копии закладок — в разделе <a href=\"#backups\" data-go=\"backups\">Резервные копии</a>. Уведомления — в разделе <a href=\"#alerts\" data-go=\"alerts\">Уведомления и сочетания клавиш</a>."
+  },
+  "opt_tabs_2": {
+    "message": "🗂️ Вкладки"
+  },
+  "opt_closes_the_tabs_you_re": {
+    "message": "Закрывает ненужные вкладки и сохраняет их списком, который можно открыть на любом из ваших компьютеров — одну ссылку, один список или все сразу."
+  },
+  "opt_sync_tabs": {
+    "message": "Синхронизировать вкладки"
+  },
+  "opt_0_stops_checking_in_the": {
+    "message": "0 отключает фоновую проверку — синхронизировать можно в любой момент из всплывающего окна."
+  },
+  "opt_saving": {
+    "message": "Сохранение"
+  },
+  "opt_if_a_tab_is_already": {
+    "message": "Если вкладка уже сохранена"
+  },
+  "opt_a_skipped_tab_still_closes": {
+    "message": "Пропущенная вкладка всё равно закрывается — просто не сохраняется дважды. «Не сохранять повторно» проверяет всё, что уже сохранено; «в рамках одного действия» проверяет только вкладки этого сохранения."
+  },
+  "opt_don_t_save_it_twice": {
+    "message": "Не сохранять повторно"
+  },
+  "opt_don_t_save_it_twice_2": {
+    "message": "Не сохранять повторно в рамках одного действия"
+  },
+  "opt_save_it_again_anyway": {
+    "message": "Всё равно сохранить снова"
+  },
+  "opt_duplicates_already_saved": {
+    "message": "Уже сохранённые дубликаты"
+  },
+  "opt_clean_up_duplicates": {
+    "message": "Удалить дубликаты"
+  },
+  "opt_ask_before_saving_closing_more": {
+    "message": "Спрашивать перед сохранением и закрытием более"
+  },
+  "opt_0_never_asks_the_question": {
+    "message": "0 — никогда не спрашивать. Вопрос показывается на странице сохранённых вкладок, поэтому работает одинаково из всплывающего окна, по сочетанию клавиш и из контекстного меню."
+  },
+  "opt_tabs_at_once": {
+    "message": "вкладок за раз"
+  },
+  "opt_never_save_tabs_from_these": {
+    "message": "Никогда не сохранять вкладки с этих сайтов"
+  },
+  "opt_one_site_per_line_or": {
+    "message": "По одному сайту на строку или через запятую. Поддомены тоже учитываются. Такие вкладки остаются как есть — не сохраняются и не закрываются."
+  },
+  "opt_reopening": {
+    "message": "Открытие"
+  },
+  "opt_reopen_each_list_as_a": {
+    "message": "Открывать каждый список как группу вкладок браузера"
+  },
+  "opt_remove_links_from_the_list": {
+    "message": "Удалять ссылки из списка после открытия"
+  },
+  "opt_off_reopening_leaves_the_list": {
+    "message": "Выкл.: после открытия список остаётся как был."
+  },
+  "opt_keep_the_saved_tabs_page": {
+    "message": "Держать страницу сохранённых вкладок закреплённой"
+  },
+  "opt_recently_deleted": {
+    "message": "Недавно удалённые"
+  },
+  "opt_keep_a_deleted_list_around": {
+    "message": "Хранить удалённый список"
+  },
+  "opt_after_that_it_s_gone": {
+    "message": "После этого он удаляется навсегда."
+  },
+  "opt_days": {
+    "message": "дн."
+  },
+  "opt_tab_backups_are_under_backups": {
+    "message": "Резервные копии вкладок — в разделе <a href=\"#backups\" data-go=\"backups\">Резервные копии</a>. Сочетание клавиш — в разделе <a href=\"#alerts\" data-go=\"alerts\">Уведомления и сочетания клавиш</a>."
+  },
+  "opt_notifications_shortcuts_2": {
+    "message": "🔔 Уведомления и сочетания клавиш"
+  },
+  "opt_the_popup_always_shows_when": {
+    "message": "Всплывающее окно всегда показывает, если что-то не так. Уведомления — на случай, когда оно закрыто."
+  },
+  "opt_desktop_notifications_only_for_problems": {
+    "message": "Уведомления на рабочем столе <small>только о проблемах, требующих вашего внимания, и никогда — об отсутствии сети</small>"
+  },
+  "opt_notify_me_if_bookmark_sync": {
+    "message": "Уведомлять, если синхронизация закладок не удалась"
+  },
+  "opt_notify_me_if_tab_sync": {
+    "message": "Уведомлять, если синхронизация вкладок не удалась"
+  },
+  "opt_keyboard_shortcut": {
+    "message": "Сочетание клавиш"
+  },
+  "opt_alt_shift_o_saves_every": {
+    "message": "Alt+Shift+O сохраняет все вкладки окна."
+  },
+  "opt_right_click_the_toolbar_icon": {
+    "message": "Щёлкните правой кнопкой по значку на панели инструментов, чтобы увидеть больше вариантов (эта вкладка, остальные, слева или справа). Изменить сочетание можно здесь:"
+  },
+  "opt_backups_2": {
+    "message": "💾 Резервные копии"
+  },
+  "opt_files_saved_to_your_computer": {
+    "message": "Файлы, сохраняемые на ваш компьютер, отдельно от синхронизации. Восстановление <b>добавляет</b> к тому, что есть, — оно никогда не заменяет ваши закладки или сохранённые вкладки."
+  },
+  "opt_password_for_backup_files_optional": {
+    "message": "Пароль для файлов резервных копий <small>необязательно</small>"
+  },
+  "opt_lock_the_files_below_with": {
+    "message": "Защитить файлы ниже паролем"
+  },
+  "opt_only_for_these_files_not": {
+    "message": "Только для этих файлов, а не для защиты паролем в разделе «Синхронизация». Он понадобится для восстановления. Оставьте пустым для обычных файлов."
+  },
+  "opt_a_password_for_backup_files": {
+    "message": "пароль для файлов резервных копий"
+  },
+  "opt_use_a_different_password_for": {
+    "message": "Отдельный пароль для каждого типа файлов"
+  },
+  "opt_off_one_password_for_every": {
+    "message": "Выкл.: один пароль для всех типов файлов."
+  },
+  "opt_a_file_any_browser_can": {
+    "message": "Файл, который может импортировать любой браузер. С паролем — защищённый файл. Восстановление объединяет по веб-адресам, без дубликатов, затем синхронизирует."
+  },
+  "opt_save_a_backup": {
+    "message": "Сохранить резервную копию"
+  },
+  "opt_restore": {
+    "message": "Восстановить…"
+  },
+  "opt_password_for_bookmark_backups": {
+    "message": "Пароль для резервных копий закладок"
+  },
+  "opt_empty_for_a_plain_file": {
+    "message": "пусто — обычный файл"
+  },
+  "opt_every_saved_list_restoring_merges": {
+    "message": "Все сохранённые списки. Восстановление объединяет по веб-адресам, затем синхронизирует. Подойдёт и простой список веб-адресов — пустая строка начинает новый список."
+  },
+  "opt_password_for_tab_backups": {
+    "message": "Пароль для резервных копий вкладок"
+  },
+  "opt_these_settings": {
+    "message": "⚙️ Эти настройки"
+  },
+  "opt_where_you_sync_your_profile": {
+    "message": "Место синхронизации, имя профиля и все параметры этой страницы. Кода доступа и защиты паролем в нём нет, поэтому его можно хранить где угодно — эти два значения вы вводите заново после восстановления."
+  },
+  "opt_save_settings": {
+    "message": "Сохранить настройки"
+  },
+  "opt_settings_and_sign_in_details": {
+    "message": "🔐 Настройки и данные для входа"
+  },
+  "opt_also_your_access_code_and": {
+    "message": "А также код доступа и защита паролем, чтобы на новом компьютере ничего не пришлось вводить заново. Всегда защищён: нужен пароль резервной копии не короче 8 символов. Восстановите его кнопкой «Восстановить…» выше."
+  },
+  "opt_save_everything": {
+    "message": "Сохранить всё…"
+  },
+  "opt_password_for_settings_backups": {
+    "message": "Пароль для резервных копий настроек"
+  },
+  "opt_at_least_8_characters_forget": {
+    "message": "Не меньше 8 символов. Если забудете, файл не откроется — сброса нет."
+  },
+  "opt_at_least_8_characters": {
+    "message": "не меньше 8 символов"
+  },
+  "opt_advanced_2": {
+    "message": "⚠️ Дополнительно"
+  },
+  "opt_deleting_synced_data_and_starting": {
+    "message": "Удаление синхронизированных данных и начало с нуля. Введите <code>DELETE</code>, чтобы включить кнопки; каждая переспросит перед выполнением."
+  },
+  "opt_this_permanently_deletes_your_synced": {
+    "message": "<b>Это навсегда удаляет ваши синхронизированные данные там, где они хранятся</b> — на вашем сайте, в GitHub или в бесплатном хранилище. Закладки и вкладки в этом браузере это <b>не</b> затрагивает, только копию, с которой синхронизировался TabbySync. Отменить нельзя."
+  },
+  "opt_type_delete_to_switch_the": {
+    "message": "Введите <code>DELETE</code>, чтобы включить кнопки"
+  },
+  "opt_delete_synced_data": {
+    "message": "Удалить синхронизированные данные"
+  },
+  "opt_what_s_on_my_website": {
+    "message": "Данные на моём сайте"
+  },
+  "opt_delete_what_s_on_my": {
+    "message": "Удалить данные на моём сайте"
+  },
+  "opt_what_s_on_github": {
+    "message": "Данные в GitHub"
+  },
+  "opt_delete_what_s_on_github": {
+    "message": "Удалить данные в GitHub"
+  },
+  "opt_what_s_on_jsonbin_io": {
+    "message": "Данные в JSONBin.io"
+  },
+  "opt_delete_what_s_on_jsonbin": {
+    "message": "Удалить данные в JSONBin.io"
+  },
+  "opt_start_over_from_scratch": {
+    "message": "Начать с нуля"
+  },
+  "opt_delete_everything_and_start_over": {
+    "message": "Удалить всё и начать с нуля"
+  },
+  "opt_deletes_the_synced_data_everywhere": {
+    "message": "Удаляет синхронизированные данные во всех местах, которые вы здесь когда-либо настраивали, стирает все настройки TabbySync в этом браузере, включая сохранённые здесь списки вкладок, и начинает заново, как после установки. Ваши закладки и открытые вкладки остаются, а расширение не удаляется."
+  },
+  "opt_start_over": {
+    "message": "Начать заново"
+  },
+  "opt_back": {
+    "message": "← Назад"
+  },
+  "opt_step_1_of_4": {
+    "message": "Шаг 1 из 4"
+  },
+  "opt_next": {
+    "message": "Далее →"
+  },
+  "opt_tabbysync_collects_no_analytics_and": {
+    "message": "TabbySync не собирает аналитику и никогда не обращается к нашим серверам. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Политика конфиденциальности</a>"
+  },
+  "opt_setting_this_up": {
+    "message": "Как это настроить"
+  },
+  "opt_close": {
+    "message": "Закрыть"
+  },
+  "opt_github_gives_every_account_a": {
+    "message": "GitHub даёт каждому аккаунту место для хранения небольших приватных файлов — <b>gist</b>. TabbySync создаст его для вас и будет хранить в нём закладки и вкладки. Вам понадобятся бесплатный аккаунт GitHub и один «токен доступа» — пароль, который позволяет TabbySync работать только с этими файлами и больше ни с чем."
+  },
+  "opt_worth_knowing_first_a_private": {
+    "message": "<b>Что важно знать заранее.</b> Приватный gist <i>скрыт из списков</i>, но не защищён по-настоящему: любой, кто получит прямую ссылку или ваш токен, сможет его прочитать. GitHub тоже может его читать. Поэтому защита паролем — в разделе «Синхронизация» на странице настроек — здесь гораздо важнее, чем на вашем собственном сайте. Включите её."
+  },
+  "opt_make_the_token": {
+    "message": "Создайте токен"
+  },
+  "opt_sign_in_at_github_com": {
+    "message": "Войдите на <b>github.com</b>. Если аккаунта нет, создайте его — это бесплатно."
+  },
+  "opt_go_to_github_com_settings": {
+    "message": "Перейдите на <a href=\"https://github.com/settings/personal-access-tokens/new\" target=\"_blank\" rel=\"noopener\">github.com/settings/personal-access-tokens/new</a>. (Длинный путь: нажмите на свой аватар вверху справа → <b>Settings</b> → прокрутите до <b>Developer settings</b> внизу левого меню → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.)"
+  },
+  "opt_token_name_type_anything_you": {
+    "message": "<b>Token name</b> — введите что-нибудь узнаваемое, например <code>TabbySync</code>."
+  },
+  "opt_expiration_choose_no_expiration_tabbysyn": {
+    "message": "<b>Expiration</b> — выберите <b>No expiration</b>. TabbySync не может сам продлить токен, поэтому с истекающим токеном синхронизация молча перестанет работать в день окончания срока, пока вы не создадите новый."
+  },
+  "opt_repository_access_leave_it_exactly": {
+    "message": "<b>Repository access</b> — оставьте как есть. Gist не является репозиторием, поэтому этот параметр ни на что не влияет."
+  },
+  "opt_permissions_this_is_the_only": {
+    "message": "<b>Permissions</b> — единственное, что действительно важно. Найдите раздел <b>Account permissions</b>, нажмите <b>Gists</b> и установите <b>Read and write</b>. Больше ничего не выдавайте — TabbySync больше ничего не нужно."
+  },
+  "opt_click_generate_token_at_the": {
+    "message": "Нажмите <b>Generate token</b> внизу."
+  },
+  "opt_github_shows_the_token_once": {
+    "message": "GitHub покажет токен <b>только один раз</b> — длинную строку, начинающуюся с <code>github_pat_</code>. Скопируйте его сейчас — снова увидеть его нельзя, только заменить."
+  },
+  "opt_put_it_into_tabbysync": {
+    "message": "Вставьте его в TabbySync"
+  },
+  "opt_back_on_this_page_paste": {
+    "message": "Вернитесь на эту страницу и вставьте его в поле <b>Токен доступа GitHub</b>."
+  },
+  "opt_fill_in_profile_name_any": {
+    "message": "Заполните <b>Имя профиля</b> — любое слово, например <code>home</code>. Используйте то же слово на других компьютерах, чтобы делить одни и те же данные."
+  },
+  "opt_turn_on_the_password_lock": {
+    "message": "Включите <b>защиту паролем</b> — в разделе «Синхронизация» на странице настроек — и задайте пароль. Тогда GitHub будет хранить только зашифрованный текст, который не сможет прочитать."
+  },
+  "opt_click_save_and_connect_then": {
+    "message": "Нажмите <b>Сохранить и подключить</b>, затем <b>Проверить работу</b>. TabbySync создаст приватный gist при первом сохранении — создавать его самим не нужно."
+  },
+  "opt_if_something_goes_wrong": {
+    "message": "Если что-то пошло не так"
+  },
+  "opt_github_rejected_the_token_the": {
+    "message": "<b>«GitHub отклонил токен»</b> — нет права <b>Gists</b> или оно только на чтение. Создайте новый токен с правом <b>Read and write</b>."
+  },
+  "opt_sync_stopped_after_a_while": {
+    "message": "<b>Синхронизация через некоторое время остановилась</b> — срок токена истёк. Создайте новый и вставьте его."
+  },
+  "opt_you_want_it_gone_delete": {
+    "message": "<b>Хотите всё удалить</b> — удалите токен на github.com на той же странице Settings и воспользуйтесь разделом <b>Дополнительно</b> в списке слева на странице настроек, чтобы удалить данные."
+  },
+  "opt_jsonbin_io_is_a_free": {
+    "message": "JSONBin.io — бесплатный сервис для хранения небольших файлов, называемых <b>bin</b>. TabbySync создаёт их сам; вам нужно получить только один ключ. Никакого сервера и ничего не нужно загружать."
+  },
+  "opt_worth_knowing_first_this_is": {
+    "message": "<b>Что важно знать заранее.</b> Это наименее приватный из трёх вариантов: ваши данные хранятся в бесплатном стороннем сервисе без обещаний о сроке хранения, а бесплатные bin могут ограничиваться или удаляться. Включите <b>защиту паролем</b> — в разделе «Синхронизация» на странице настроек — чтобы JSONBin хранил только зашифрованный текст, и не используйте этот вариант для чего-либо важного."
+  },
+  "opt_get_the_key": {
+    "message": "Получите ключ"
+  },
+  "opt_go_to_jsonbin_io_and": {
+    "message": "Перейдите на <a href=\"https://jsonbin.io/login\" target=\"_blank\" rel=\"noopener\">jsonbin.io</a> и зарегистрируйтесь или войдите, если аккаунт уже есть. Бесплатного тарифа достаточно."
+  },
+  "opt_click_your_account_name_in": {
+    "message": "Нажмите на имя аккаунта в правом верхнем углу и выберите <b>API Keys</b>."
+  },
+  "opt_you_ll_see_a_key": {
+    "message": "Вы увидите ключ с подписью <b>X-Master-Key</b>. Нажмите, чтобы показать его, и скопируйте. Если ключа ещё нет, сначала создайте его."
+  },
+  "opt_back_on_this_page_paste_2": {
+    "message": "Вернитесь на эту страницу и вставьте его в поле <b>API-ключ JSONBin</b>."
+  },
+  "opt_profile_name_is_only_a": {
+    "message": "<b>Имя профиля</b> — просто метка для вас, оно не меняет место хранения. Этот способ привязывает всё к самому API-ключу, поэтому один ключ — один профиль; используйте свой сайт или GitHub, если нужны отдельные наборы <code>work</code> и <code>home</code>."
+  },
+  "opt_turn_on_the_password_lock_2": {
+    "message": "Включите <b>защиту паролем</b> — в разделе «Синхронизация» на странице настроек — и задайте пароль."
+  },
+  "opt_click_save_and_connect_the": {
+    "message": "Нажмите <b>Сохранить и подключить</b>. Bin создаются при первом сохранении, и только тогда ключ действительно проверяется — поэтому до этого момента «Проверить работу» проверять нечего."
+  },
+  "opt_saving_fails_right_after_you": {
+    "message": "<b>Сохранение не удаётся сразу после вставки ключа</b> — ключ неверный или скопирован с пробелом в конце. Скопируйте его снова со страницы API Keys."
+  },
+  "opt_it_worked_and_then_stopped": {
+    "message": "<b>Сначала работало, потом перестало</b> — у бесплатных аккаунтов есть лимит запросов. Если увеличить интервал «Проверять изменения каждые» в разделах «Закладки» и «Вкладки», TabbySync будет обращаться гораздо реже."
+  },
+  "opt_your_own_website_is_the": {
+    "message": "Собственный сайт — самый приватный вариант: данные никогда не попадают на чужие компьютеры. Полная инструкция уже есть на этой странице — см. <b>Ещё нет этого файла?</b>, где файл создаётся для вас с уже готовым кодом доступа."
+  },
+  "opt_start_fresh": {
+    "message": "Начать заново?"
+  },
+  "opt_is_another_computer_still_syncing": {
+    "message": "<b>Другой компьютер всё ещё синхронизирует этот профиль?</b> Тогда это не нужно, и ничего не потеряно: на том компьютере откройте настройки TabbySync и перейдите в «Синхронизация». Нажмите <b>Показать</b>, чтобы увидеть пароль, или сохраните там новый, а затем введите его здесь."
+  },
+  "opt_starting_fresh_anyway_if_another": {
+    "message": "<b>Всё равно начинаете заново?</b> Если на другом компьютере есть эти закладки, сначала сохраните там резервную копию (Резервные копии → Сохранить резервную копию). Когда позже вы введёте на нём новый пароль, его закладки и списки вкладок будут добавлены обратно — на нём ничего не удалится."
+  },
+  "opt_what_s_there_now_will": {
+    "message": "То, что там сейчас, будет удалено навсегда, даже если вы потом вспомните пароль. <b>Отменить нельзя.</b>"
+  },
+  "opt_your_address_access_code_and": {
+    "message": "Ваш адрес, код доступа и имя профиля останутся без изменений."
+  },
+  "opt_new_password_leave_empty_to": {
+    "message": "Новый пароль <span class=\"opt\">— оставьте пустым, чтобы начать без защиты</span>"
+  },
+  "opt_type_replace_to_continue": {
+    "message": "Введите <code>REPLACE</code>, чтобы продолжить"
+  },
+  "opt_keep_the_locked_copy": {
+    "message": "Оставить защищённую копию"
+  },
+  "opt_replace_it_and_start_fresh": {
+    "message": "Заменить и начать заново"
+  },
+  "lang_picker_title": {
+    "message": "Язык"
+  },
+  "lang_auto": {
+    "message": "Язык браузера"
+  },
+  "theme_light": {
+    "message": "Светлая"
+  },
+  "theme_dark": {
+    "message": "Тёмная"
+  },
+  "theme_system": {
+    "message": "Системная"
+  },
+  "theme_title": {
+    "message": "Тема: светлая, тёмная или системная"
+  },
+  "popup_never": {
+    "message": "никогда"
+  },
+  "popup_off": {
+    "message": "выключено"
+  },
+  "popup_will_retry": {
+    "message": "Будет повторено."
+  },
+  "popup_same_problem_as_bookmarks": {
+    "message": "Та же проблема, что и с закладками."
+  },
+  "popup_n_bookmarks_one": {
+    "message": "$1 закладка"
+  },
+  "popup_n_bookmarks_few": {
+    "message": "$1 закладки"
+  },
+  "popup_n_bookmarks_many": {
+    "message": "$1 закладок"
+  },
+  "popup_n_bookmarks_other": {
+    "message": "$1 закладки"
+  },
+  "popup_in_n_folders_one": {
+    "message": "в $1 папке"
+  },
+  "popup_in_n_folders_few": {
+    "message": "в $1 папках"
+  },
+  "popup_in_n_folders_many": {
+    "message": "в $1 папках"
+  },
+  "popup_in_n_folders_other": {
+    "message": "в $1 папках"
+  },
+  "popup_n_links_one": {
+    "message": "$1 ссылка"
+  },
+  "popup_n_links_few": {
+    "message": "$1 ссылки"
+  },
+  "popup_n_links_many": {
+    "message": "$1 ссылок"
+  },
+  "popup_n_links_other": {
+    "message": "$1 ссылки"
+  },
+  "popup_in_n_lists_one": {
+    "message": "в $1 списке"
+  },
+  "popup_in_n_lists_few": {
+    "message": "в $1 списках"
+  },
+  "popup_in_n_lists_many": {
+    "message": "в $1 списках"
+  },
+  "popup_in_n_lists_other": {
+    "message": "в $1 списках"
+  },
+  "popup_lock_on": {
+    "message": "🔒 Защита паролем включена"
+  },
+  "popup_lock_on_title": {
+    "message": "Ваши данные шифруются до того, как покинут этот компьютер. Нажмите, чтобы управлять этим в настройках."
+  },
+  "popup_lock_off": {
+    "message": "⚠️ Нет защиты паролем"
+  },
+  "popup_lock_off_title": {
+    "message": "Тот, кто хранит ваши данные, может их прочитать. Нажмите, чтобы включить защиту паролем в настройках."
+  },
+  "popup_syncing": {
+    "message": "Синхронизация…"
+  },
+  "desk_tagline": {
+    "message": "Управляйте всеми профилями синхронизации из одного окна, без браузера."
+  },
+  "desk_pitch": {
+    "message": "Используете несколько профилей синхронизации — рабочий, личный, домашний сервер? $1 — бесплатное приложение для Windows, которое открывает их все рядом, чтобы вы могли перемещать и копировать закладки и сохранённые списки вкладок между профилями. Те же места хранения, то же слияние и то же шифрование, что и в этом расширении. Полностью необязательно: здесь ничто от него не зависит."
+  },
+  "desk_which_release": {
+    "message": "Выберите самый новый выпуск с меткой control-panel-v…"
+  },
+  "tl_expand_all": {
+    "message": "Развернуть все"
+  },
+  "tl_collapse_all_title": {
+    "message": "Свернуть все списки, чтобы видеть их сразу"
+  },
+  "tl_expand_all_title": {
+    "message": "Снова развернуть все списки"
+  },
+  "tl_profile": {
+    "message": "Профиль"
+  },
+  "tl_no_lists_yet": {
+    "message": "списков пока нет"
+  },
+  "tl_n_tabs_one": {
+    "message": "$1 вкладка"
+  },
+  "tl_n_tabs_few": {
+    "message": "$1 вкладки"
+  },
+  "tl_n_tabs_many": {
+    "message": "$1 вкладок"
+  },
+  "tl_n_tabs_other": {
+    "message": "$1 вкладки"
+  },
+  "tl_in_n_lists_one": {
+    "message": "в $1 списке"
+  },
+  "tl_in_n_lists_few": {
+    "message": "в $1 списках"
+  },
+  "tl_in_n_lists_many": {
+    "message": "в $1 списках"
+  },
+  "tl_in_n_lists_other": {
+    "message": "в $1 списках"
+  },
+  "tl_saved_to_website": {
+    "message": "Сохраняется на вашем сайте"
+  },
+  "tl_saved_to_github": {
+    "message": "Сохраняется в вашем GitHub"
+  },
+  "tl_saved_to_free_storage": {
+    "message": "Сохраняется в бесплатном хранилище"
+  },
+  "tl_not_syncing_yet": {
+    "message": "Синхронизация ещё не настроена."
+  },
+  "tl_everything_is_saved": {
+    "message": "Всё сохранено."
+  },
+  "tl_last_save_failed": {
+    "message": "Последнее сохранение не удалось."
+  },
+  "tl_nothing_saved_yet": {
+    "message": "Пока ничего не сохранено."
+  },
+  "tl_only_on_this_computer": {
+    "message": "Ваши списки хранятся только на этом компьютере, пока вы не выберете, где их держать."
+  },
+  "tl_set_up_sync": {
+    "message": "Настроить синхронизацию →"
+  },
+  "tl_shared_as": {
+    "message": "общее имя «$1»"
+  },
+  "tl_lock_on": {
+    "message": "защита паролем включена"
+  },
+  "tl_lock_off": {
+    "message": "нет защиты паролем"
+  },
+  "tl_last_synced": {
+    "message": "последняя синхронизация $1"
+  },
+  "tl_saving": {
+    "message": "Сохранение…"
+  },
+  "tl_bulk_title_one": {
+    "message": "Открыть $1 вкладку?"
+  },
+  "tl_bulk_title_few": {
+    "message": "Открыть $1 вкладки?"
+  },
+  "tl_bulk_title_many": {
+    "message": "Открыть $1 вкладок?"
+  },
+  "tl_bulk_title_other": {
+    "message": "Открыть $1 вкладки?"
+  },
+  "tl_bulk_msg_list_one": {
+    "message": "Этот список откроет сразу $1 вкладку. Этого достаточно, чтобы большинство браузеров стали тормозить, а компьютеру может не хватить памяти. В любом случае из ваших списков ничего не удаляется."
+  },
+  "tl_bulk_msg_list_few": {
+    "message": "Этот список откроет сразу $1 вкладки. Этого достаточно, чтобы большинство браузеров стали тормозить, а компьютеру может не хватить памяти. В любом случае из ваших списков ничего не удаляется."
+  },
+  "tl_bulk_msg_list_many": {
+    "message": "Этот список откроет сразу $1 вкладок. Этого достаточно, чтобы большинство браузеров стали тормозить, а компьютеру может не хватить памяти. В любом случае из ваших списков ничего не удаляется."
+  },
+  "tl_bulk_msg_list_other": {
+    "message": "Этот список откроет сразу $1 вкладки. Этого достаточно, чтобы большинство браузеров стали тормозить, а компьютеру может не хватить памяти. В любом случае из ваших списков ничего не удаляется."
+  },
+  "tl_bulk_msg_all_one": {
+    "message": "Если открыть всё, откроется сразу $1 вкладка. Этого достаточно, чтобы большинство браузеров стали тормозить, а компьютеру может не хватить памяти. В любом случае из ваших списков ничего не удаляется."
+  },
+  "tl_bulk_msg_all_few": {
+    "message": "Если открыть всё, откроются сразу $1 вкладки. Этого достаточно, чтобы большинство браузеров стали тормозить, а компьютеру может не хватить памяти. В любом случае из ваших списков ничего не удаляется."
+  },
+  "tl_bulk_msg_all_many": {
+    "message": "Если открыть всё, откроются сразу $1 вкладок. Этого достаточно, чтобы большинство браузеров стали тормозить, а компьютеру может не хватить памяти. В любом случае из ваших списков ничего не удаляется."
+  },
+  "tl_bulk_msg_all_other": {
+    "message": "Если открыть всё, откроются сразу $1 вкладки. Этого достаточно, чтобы большинство браузеров стали тормозить, а компьютеру может не хватить памяти. В любом случае из ваших списков ничего не удаляется."
+  },
+  "tl_bulk_some": {
+    "message": "Открыть первые $1"
+  },
+  "tl_bulk_all": {
+    "message": "Открыть все ($1)"
+  },
+  "tl_bulk_count": {
+    "message": "Открыто $1 из $2…"
+  },
+  "tl_stash_title_one": {
+    "message": "Сохранить и закрыть $1 вкладку?"
+  },
+  "tl_stash_title_few": {
+    "message": "Сохранить и закрыть $1 вкладки?"
+  },
+  "tl_stash_title_many": {
+    "message": "Сохранить и закрыть $1 вкладок?"
+  },
+  "tl_stash_title_other": {
+    "message": "Сохранить и закрыть $1 вкладки?"
+  },
+  "tl_stash_msg_one": {
+    "message": "$1 вкладка из того окна будет сохранена как новый список, а затем закрыта."
+  },
+  "tl_stash_msg_few": {
+    "message": "$1 вкладки из того окна будут сохранены как новый список, а затем закрыты."
+  },
+  "tl_stash_msg_many": {
+    "message": "$1 вкладок из того окна будут сохранены как новый список, а затем закрыты."
+  },
+  "tl_stash_msg_other": {
+    "message": "$1 вкладки из того окна будут сохранены как новый список, а затем закрыты."
+  },
+  "tl_delete_unlocked_confirm_one": {
+    "message": "Удалить $1 незаблокированный список?"
+  },
+  "tl_delete_unlocked_confirm_few": {
+    "message": "Удалить все $1 незаблокированных списка?"
+  },
+  "tl_delete_unlocked_confirm_many": {
+    "message": "Удалить все $1 незаблокированных списков?"
+  },
+  "tl_delete_unlocked_confirm_other": {
+    "message": "Удалить все $1 незаблокированных списка?"
+  },
+  "tl_kept_in_trash_for_one": {
+    "message": "Заблокированные списки останутся, а эти можно вернуть из «Недавно удалённых» в течение $1 дня."
+  },
+  "tl_kept_in_trash_for_few": {
+    "message": "Заблокированные списки останутся, а эти можно вернуть из «Недавно удалённых» в течение $1 дней."
+  },
+  "tl_kept_in_trash_for_many": {
+    "message": "Заблокированные списки останутся, а эти можно вернуть из «Недавно удалённых» в течение $1 дней."
+  },
+  "tl_kept_in_trash_for_other": {
+    "message": "Заблокированные списки останутся, а эти можно вернуть из «Недавно удалённых» в течение $1 дня."
+  },
+  "tl_no_saved_tabs_yet": {
+    "message": "Сохранённых вкладок пока нет"
+  },
+  "tl_empty_click_icon": {
+    "message": "Нажмите значок TabbySync на панели инструментов и выберите"
+  },
+  "tl_save_tabs": {
+    "message": "Сохранить вкладки"
+  },
+  "tl_empty_then": {
+    "message": ". Вкладки этого окна закроются и появятся здесь, готовые к открытию на любом из ваших компьютеров."
+  },
+  "tl_or_press": {
+    "message": ", или нажмите"
+  },
+  "tl_pinned_to_top": {
+    "message": "📌 Закреплены вверху"
+  },
+  "tl_your_lists": {
+    "message": "Ваши списки"
+  },
+  "tl_n_matches_for_one": {
+    "message": "$1 совпадение для «$2»"
+  },
+  "tl_n_matches_for_few": {
+    "message": "$1 совпадения для «$2»"
+  },
+  "tl_n_matches_for_many": {
+    "message": "$1 совпадений для «$2»"
+  },
+  "tl_n_matches_for_other": {
+    "message": "$1 совпадения для «$2»"
+  },
+  "tl_open_this_list": {
+    "message": "Развернуть этот список"
+  },
+  "tl_fold_this_list": {
+    "message": "Свернуть этот список"
+  },
+  "tl_open_named": {
+    "message": "Развернуть $1"
+  },
+  "tl_fold_named": {
+    "message": "Свернуть $1"
+  },
+  "tl_drag_list": {
+    "message": "Перетащите, чтобы переместить список вверх или вниз"
+  },
+  "tl_unpin": {
+    "message": "Открепить этот список"
+  },
+  "tl_pin": {
+    "message": "Закрепить этот список вверху"
+  },
+  "tl_locked_title": {
+    "message": "Заблокирован от случайного удаления — нажмите, чтобы разблокировать"
+  },
+  "tl_lock_title": {
+    "message": "Заблокировать этот список от случайного удаления"
+  },
+  "tl_name_placeholder": {
+    "message": "Назовите этот список…"
+  },
+  "tl_name_title": {
+    "message": "Дайте списку узнаваемое название"
+  },
+  "tl_locked": {
+    "message": "Заблокирован"
+  },
+  "tl_reopen": {
+    "message": "Открыть"
+  },
+  "tl_reopen_and_clear": {
+    "message": "Открыть эти вкладки и очистить список"
+  },
+  "tl_reopen_and_keep": {
+    "message": "Открыть эти вкладки и сохранить список"
+  },
+  "tl_more_for_list": {
+    "message": "Другие действия со списком"
+  },
+  "tl_reopen_as_group": {
+    "message": "Открыть как группу вкладок браузера"
+  },
+  "tl_backup_this_list": {
+    "message": "Сохранить резервную копию этого списка…"
+  },
+  "tl_delete_this_list": {
+    "message": "Удалить этот список"
+  },
+  "tl_deleted_stay_for_one": {
+    "message": "Удалённые списки хранятся в «Недавно удалённых» $1 день"
+  },
+  "tl_deleted_stay_for_few": {
+    "message": "Удалённые списки хранятся в «Недавно удалённых» $1 дня"
+  },
+  "tl_deleted_stay_for_many": {
+    "message": "Удалённые списки хранятся в «Недавно удалённых» $1 дней"
+  },
+  "tl_deleted_stay_for_other": {
+    "message": "Удалённые списки хранятся в «Недавно удалённых» $1 дня"
+  },
+  "tl_link_opens_and_removed": {
+    "message": "(откроется в фоновой вкладке; удалится из списка, как при восстановлении)"
+  },
+  "tl_link_opens_and_stays": {
+    "message": "(откроется в фоновой вкладке; останется в списке)"
+  },
+  "tl_link_not_opened": {
+    "message": "(не открывается: ссылки-скрипты и встроенные документы никогда не восстанавливаются)"
+  },
+  "tl_drag_link": {
+    "message": "Перетащите, чтобы переместить ссылку"
+  },
+  "tl_remove_link": {
+    "message": "Удалить эту ссылку из списка"
+  },
+  "tl_all_your_lists": {
+    "message": "все ваши списки"
+  },
+  "tl_backup_of": {
+    "message": "Резервная копия: $1"
+  },
+  "tl_saved": {
+    "message": "Сохранено"
+  },
+  "tl_copied": {
+    "message": "Скопировано!"
+  },
+  "tl_backup_encrypted_help": {
+    "message": "Зашифровано вашей парольной фразой — для восстановления понадобится та же фраза."
+  },
+  "tl_encrypting": {
+    "message": "Шифрование…"
+  },
+  "tl_backup_all_help": {
+    "message": "Все списки в одном файле, который можно сохранить. Восстановите его здесь или в другом профиле через «Восстановить из резервной копии…»."
+  },
+  "tl_backup_one_help": {
+    "message": "Только этот список, в виде файла. В другом профиле выберите «Восстановить из резервной копии…» и откройте его — или скопируйте и вставьте."
+  },
+  "tl_restore_from_backup": {
+    "message": "Восстановить из резервной копии"
+  },
+  "tl_restore_help": {
+    "message": "Откройте файл резервной копии или вставьте его содержимое (или простой список URL, по одному на строку, при желании в виде 'url | заголовок'; пустая строка начинает новый список). Списки добавляются в начало этого профиля."
+  },
+  "tl_could_not_restore": {
+    "message": "Не удалось восстановить: $1"
+  },
+  "tl_open_a_file": {
+    "message": "Открыть файл…"
+  },
+  "tl_file_too_big": {
+    "message": "Этот файл слишком большой для резервной копии TabbySync."
+  },
+  "tl_could_not_read_file": {
+    "message": "Не удалось прочитать этот файл."
+  },
+  "tl_restore_pasted": {
+    "message": "Восстановить вставленный текст"
+  },
+  "tl_nothing_pasted": {
+    "message": "Пока ничего не вставлено."
+  },
+  "tl_just_now": {
+    "message": "только что"
+  },
+  "tl_trash_help_one": {
+    "message": "Всё, что вы удаляете, хранится здесь $1 день на всех компьютерах с общим профилем. Восстановленный элемент снова добавляется в ваши списки."
+  },
+  "tl_trash_help_few": {
+    "message": "Всё, что вы удаляете, хранится здесь $1 дня на всех компьютерах с общим профилем. Восстановленный элемент снова добавляется в ваши списки."
+  },
+  "tl_trash_help_many": {
+    "message": "Всё, что вы удаляете, хранится здесь $1 дней на всех компьютерах с общим профилем. Восстановленный элемент снова добавляется в ваши списки."
+  },
+  "tl_trash_help_other": {
+    "message": "Всё, что вы удаляете, хранится здесь $1 дня на всех компьютерах с общим профилем. Восстановленный элемент снова добавляется в ваши списки."
+  },
+  "tl_nothing_deleted": {
+    "message": "Недавно ничего не удалялось."
+  },
+  "tl_kind_link": {
+    "message": "ссылка"
+  },
+  "tl_kind_list": {
+    "message": "список"
+  },
+  "tl_untitled": {
+    "message": "(без названия)"
+  },
+  "tl_n_links_one": {
+    "message": "$1 ссылка"
+  },
+  "tl_n_links_few": {
+    "message": "$1 ссылки"
+  },
+  "tl_n_links_many": {
+    "message": "$1 ссылок"
+  },
+  "tl_n_links_other": {
+    "message": "$1 ссылки"
+  },
+  "tl_from": {
+    "message": "из $1"
+  },
+  "tl_deleted_when": {
+    "message": "удалено $1"
+  },
+  "tl_restore": {
+    "message": "Восстановить"
+  },
+  "tl_remove": {
+    "message": "Убрать"
+  },
+  "tl_delete_permanently": {
+    "message": "Удалить навсегда"
+  },
+  "tl_empty_trash_confirm": {
+    "message": "Удалить навсегда всё из «Недавно удалённых»? Это нельзя отменить."
+  },
+  "opt_err_url_not_full": {
+    "message": "URL сервера должен быть полным адресом, например https://example.com/tabbysync/tabbysync.php"
+  },
+  "opt_err_url_http": {
+    "message": "URL сервера должен использовать https:// — токен отправляется с каждым запросом и передавался бы по сети в открытом виде. http:// допускается только для localhost."
+  },
+  "opt_err_url_protocol": {
+    "message": "URL сервера должен использовать https:// (здесь используется «$1»)."
+  },
+  "opt_access_not_granted_why": {
+    "message": "доступ не предоставлен ($1)"
+  },
+  "opt_access_not_granted": {
+    "message": "доступ не предоставлен"
+  },
+  "opt_saved_to_custom": {
+    "message": "Сохраняется на вашем сайте"
+  },
+  "opt_saved_to_gist": {
+    "message": "Сохраняется в вашем аккаунте GitHub"
+  },
+  "opt_saved_to_jsonbin": {
+    "message": "Сохраняется в бесплатном хранилище"
+  },
+  "opt_connected_to_custom": {
+    "message": "Подключено к вашему сайту"
+  },
+  "opt_connected_to_gist": {
+    "message": "Подключено к вашему аккаунту GitHub"
+  },
+  "opt_connected_to_jsonbin": {
+    "message": "Подключено к бесплатному хранилищу"
+  },
+  "opt_never": {
+    "message": "никогда"
+  },
+  "opt_just_now": {
+    "message": "только что"
+  },
+  "opt_brake_what_one": {
+    "message": "Последняя синхронизация удалила бы $1 из вашей $2 закладки, оставив $3. Это выглядело ошибкой, поэтому она остановлена."
+  },
+  "opt_brake_what_few": {
+    "message": "Последняя синхронизация удалила бы $1 из ваших $2 закладок, оставив $3. Это выглядело ошибкой, поэтому она остановлена."
+  },
+  "opt_brake_what_many": {
+    "message": "Последняя синхронизация удалила бы $1 из ваших $2 закладок, оставив $3. Это выглядело ошибкой, поэтому она остановлена."
+  },
+  "opt_brake_what_other": {
+    "message": "Последняя синхронизация удалила бы $1 из ваших $2 закладок, оставив $3. Это выглядело ошибкой, поэтому она остановлена."
+  },
+  "opt_brake_keep_confirm": {
+    "message": "Загрузить закладки этого браузера поверх сохранённой копии?\n\nВаши закладки здесь останутся без изменений. Сохранённая копия будет заменена ими."
+  },
+  "opt_brake_uploading": {
+    "message": "Загрузка закладок…"
+  },
+  "opt_brake_done": {
+    "message": "Готово — ваши закладки в безопасности и снова синхронизируются."
+  },
+  "opt_did_not_work": {
+    "message": "Не получилось: $1"
+  },
+  "opt_unknown_error": {
+    "message": "неизвестная ошибка"
+  },
+  "opt_brake_accept_confirm_one": {
+    "message": "Удалить $1 закладку из этого браузера?"
+  },
+  "opt_brake_accept_confirm_few": {
+    "message": "Удалить $1 закладки из этого браузера?"
+  },
+  "opt_brake_accept_confirm_many": {
+    "message": "Удалить $1 закладок из этого браузера?"
+  },
+  "opt_brake_accept_confirm_other": {
+    "message": "Удалить $1 закладки из этого браузера?"
+  },
+  "opt_brake_accept_confirm_unknown": {
+    "message": "Удалить много закладок из этого браузера?"
+  },
+  "opt_brake_accept_confirm_2": {
+    "message": "Это применит остановленное удаление. Отменить его отсюда нельзя."
+  },
+  "opt_applying": {
+    "message": "Применение…"
+  },
+  "opt_shared_as": {
+    "message": "общее имя «$1»"
+  },
+  "opt_not_synced_yet": {
+    "message": "ещё не синхронизировано"
+  },
+  "opt_band_not_set_up": {
+    "message": "Ещё не настроено — осталось около двух минут."
+  },
+  "opt_band_not_set_up_2": {
+    "message": "Выберите ниже, куда синхронизировать, или нажмите «Запустить пошаговую настройку» слева."
+  },
+  "opt_band_nothing_on": {
+    "message": "Подключено, но ничего не синхронизируется."
+  },
+  "opt_band_nothing_on_2": {
+    "message": "Включите закладки, вкладки или и то, и другое — у каждого свой раздел в списке слева."
+  },
+  "opt_band_brake": {
+    "message": "Синхронизация остановлена, чтобы защитить ваши закладки."
+  },
+  "opt_band_brake_2": {
+    "message": "Ничего не изменено. Выберите действие ниже."
+  },
+  "opt_last_sync_unfinished": {
+    "message": "последняя синхронизация не завершилась"
+  },
+  "opt_band_failed": {
+    "message": "Последняя синхронизация не удалась."
+  },
+  "opt_band_ok": {
+    "message": "Всё синхронизируется."
+  },
+  "opt_last_synced": {
+    "message": "последняя синхронизация $1"
+  },
+  "opt_tag_no_lock": {
+    "message": "без защиты"
+  },
+  "opt_tag_set_up": {
+    "message": "настроено"
+  },
+  "opt_two_bins": {
+    "message": "два bin в JSONBin.io"
+  },
+  "opt_chip_on": {
+    "message": "🔒 вкл."
+  },
+  "opt_chip_off_warn": {
+    "message": "⚠ выкл."
+  },
+  "opt_cred_custom": {
+    "message": "Код доступа"
+  },
+  "opt_cred_custom_hint": {
+    "message": "Длинный код из загруженного вами файла. Хранится только на этом компьютере и отправляется на ваш сервер с каждым запросом."
+  },
+  "opt_cred_gist": {
+    "message": "Токен доступа GitHub"
+  },
+  "opt_cred_gist_hint": {
+    "message": "Создайте его на github.com → Settings → Developer settings → Personal access tokens с правом «Gists» на чтение и запись. Хранится только на этом компьютере — обращайтесь с ним как с паролем."
+  },
+  "opt_cred_jsonbin": {
+    "message": "API-ключ JSONBin"
+  },
+  "opt_cred_jsonbin_hint": {
+    "message": "В меню аккаунта JSONBin → API Keys (там он называется X-Master-Key). Хранится только на этом компьютере — обращайтесь с ним как с паролем."
+  },
+  "opt_summary_gist": {
+    "message": "Нужны бесплатный аккаунт GitHub и один токен доступа — его создание занимает около двух минут. TabbySync сам создаст приватный файл при первом сохранении."
+  },
+  "opt_summary_jsonbin": {
+    "message": "Нужны бесплатный аккаунт JSONBin.io и один API-ключ. TabbySync сам создаст хранилище при первом сохранении — загружать ничего не нужно."
+  },
+  "opt_preview_fill_in": {
+    "message": "Заполните поля выше, чтобы увидеть, куда попадут ваши файлы."
+  },
+  "opt_preview_gist_bm": {
+    "message": "файл $1 в вашем приватном gist"
+  },
+  "opt_preview_gist_tabs": {
+    "message": "файл $1 в том же gist"
+  },
+  "opt_preview_created_first_save": {
+    "message": "(создаётся автоматически при первом сохранении)"
+  },
+  "opt_preview_jsonbin": {
+    "message": "$1 и $2 получают каждый свой bin в JSONBin"
+  },
+  "opt_preview_jsonbin_hint": {
+    "message": "(создаются автоматически при первом сохранении — один профиль на API-ключ)"
+  },
+  "opt_url_required": {
+    "message": "Укажите URL сервера."
+  },
+  "opt_x_required": {
+    "message": "Обязательное поле: $1."
+  },
+  "opt_profile_required": {
+    "message": "Укажите имя профиля (латинские буквы, цифры, точки, дефисы и подчёркивания)."
+  },
+  "opt_rename_confirm": {
+    "message": "Имя профиля будет изменено с «$1» на «$2».\n\nЭто создаст отдельный пустой профиль под новым именем — ваши данные останутся на месте под «$1», без перемещения и слияния. Если вы хотели вернуться к существующему профилю, убедитесь, что имя совпадает точно, с учётом регистра.\n\nПродолжить с «$2»?"
+  },
+  "opt_rename_cancelled": {
+    "message": "Не сохранено — имя профиля не изменилось."
+  },
+  "opt_saved_syncing": {
+    "message": "Сохранено — включённые инструменты синхронизируются."
+  },
+  "opt_saved_but": {
+    "message": "Сохранено, но $1 — синхронизация не будет работать, пока вы не разрешите доступ."
+  },
+  "opt_fill_url_first": {
+    "message": "Сначала укажите URL сервера."
+  },
+  "opt_fill_x_first": {
+    "message": "Сначала заполните поле: $1."
+  },
+  "opt_cant_test": {
+    "message": "Проверка невозможна — $1. Нажмите «Проверить работу» ещё раз и выберите «Разрешить»."
+  },
+  "opt_testing": {
+    "message": "Проверка…"
+  },
+  "opt_test_404": {
+    "message": "Сервер доступен — для этого имени профиля пока нет данных (так и должно быть)."
+  },
+  "opt_test_auth": {
+    "message": "Сервер доступен, но токен отклонён (ошибка авторизации)."
+  },
+  "opt_test_found": {
+    "message": "Подключено — для этого имени профиля найдены данные."
+  },
+  "opt_test_http": {
+    "message": "Сервер ответил HTTP $1."
+  },
+  "opt_test_works_but": {
+    "message": "Работает, но: $1"
+  },
+  "opt_test_unreachable": {
+    "message": "Не удалось связаться с сервером: $1 (проверьте URL, токен и то, что вы разрешили доступ)."
+  },
+  "opt_test_gh_auth": {
+    "message": "GitHub отклонил токен — проверьте, что у него есть право «Gists»."
+  },
+  "opt_test_gh_ok": {
+    "message": "Токен работает. Сохраните, чтобы создать (или использовать существующий) gist TabbySync."
+  },
+  "opt_test_gh_http": {
+    "message": "GitHub ответил HTTP $1."
+  },
+  "opt_test_gh_unreachable": {
+    "message": "Не удалось связаться с GitHub: $1"
+  },
+  "opt_test_jsonbin": {
+    "message": "Проверять пока нечего — нажмите «Сохранить и подключить»; ключ проверяется при создании bin."
+  },
+  "opt_err_tabs_no_sync": {
+    "message": "списки вкладок не синхронизировались"
+  },
+  "opt_err_bm_no_sync": {
+    "message": "закладки не синхронизировались"
+  },
+  "opt_err_sync_running": {
+    "message": "ещё выполняется другая синхронизация"
+  },
+  "opt_err_bm_not_sent": {
+    "message": "закладки не отправлены"
+  },
+  "opt_engine_bm": {
+    "message": "закладки"
+  },
+  "opt_engine_tab": {
+    "message": "списки вкладок"
+  },
+  "opt_lock_nothing_changed_bm": {
+    "message": "Ничего не изменено: сначала не удалось синхронизировать закладки ($1). Попробуйте ещё раз."
+  },
+  "opt_lock_nothing_changed_tab": {
+    "message": "Ничего не изменено: сначала не удалось синхронизировать списки вкладок ($1). Попробуйте ещё раз."
+  },
+  "opt_lock_saved_but": {
+    "message": "Пароль сохранён, но $1."
+  },
+  "opt_still_safe_on_custom": {
+    "message": "Ничего не изменено: защищённая копия по-прежнему на вашем сайте, в безопасности, и откроется, как только будет введён правильный пароль."
+  },
+  "opt_still_safe_on_gist": {
+    "message": "Ничего не изменено: защищённая копия по-прежнему в вашем аккаунте GitHub, в безопасности, и откроется, как только будет введён правильный пароль."
+  },
+  "opt_still_safe_on_jsonbin": {
+    "message": "Ничего не изменено: защищённая копия по-прежнему в бесплатном хранилище, в безопасности, и откроется, как только будет введён правильный пароль."
+  },
+  "opt_on_another_computer": {
+    "message": "На компьютере, где синхронизация ещё работает, откройте настройки TabbySync и перейдите в «Синхронизация»: нажмите «Показать», чтобы увидеть пароль, или сохраните там новый и введите его здесь."
+  },
+  "opt_off_refused_custom": {
+    "message": "Пароль на этом компьютере не открывает копию на вашем сайте, поэтому отключение защиты заменило бы её данными этого браузера. Вероятно, пароль изменили на другом компьютере."
+  },
+  "opt_off_refused_gist": {
+    "message": "Пароль на этом компьютере не открывает копию в вашем аккаунте GitHub, поэтому отключение защиты заменило бы её данными этого браузера. Вероятно, пароль изменили на другом компьютере."
+  },
+  "opt_off_refused_jsonbin": {
+    "message": "Пароль на этом компьютере не открывает копию в бесплатном хранилище, поэтому отключение защиты заменило бы её данными этого браузера. Вероятно, пароль изменили на другом компьютере."
+  },
+  "opt_can_start_fresh": {
+    "message": "Если ни на одном компьютере его больше нет, можно начать заново."
+  },
+  "opt_n_tries": {
+    "message": "Попыток: $1, так что, скорее всего, это не тот пароль."
+  },
+  "opt_wrong_password_custom": {
+    "message": "Этот пароль не открывает копию, которая уже есть на вашем сайте."
+  },
+  "opt_wrong_password_gist": {
+    "message": "Этот пароль не открывает копию, которая уже есть в вашем аккаунте GitHub."
+  },
+  "opt_wrong_password_jsonbin": {
+    "message": "Этот пароль не открывает копию, которая уже есть в бесплатном хранилище."
+  },
+  "opt_use_other_password": {
+    "message": "Используйте пароль с других ваших компьютеров."
+  },
+  "opt_case_sensitive": {
+    "message": "Пароли чувствительны к регистру, проверьте Caps Lock и раскладку — а если пароль когда-либо меняли, используйте самый новый."
+  },
+  "opt_start_fresh_instead": {
+    "message": "Начать заново…"
+  },
+  "opt_fresh_saved_but": {
+    "message": "Новый пароль сохранён, но $1. Попробуйте «Начать заново» ещё раз."
+  },
+  "opt_fresh_lead": {
+    "message": "Это навсегда заменит"
+  },
+  "opt_fresh_lead_gist": {
+    "message": "Это заменит"
+  },
+  "opt_fresh_replaces_custom_bm": {
+    "message": "$1 закладки на вашем сайте закладками этого браузера."
+  },
+  "opt_fresh_replaces_custom_tab": {
+    "message": "$1 списки вкладок на вашем сайте списками этого браузера."
+  },
+  "opt_fresh_replaces_custom_both": {
+    "message": "$1 закладки и списки вкладок на вашем сайте данными этого браузера."
+  },
+  "opt_fresh_replaces_gist_bm": {
+    "message": "$1 закладки в вашем аккаунте GitHub закладками этого браузера."
+  },
+  "opt_fresh_replaces_gist_tab": {
+    "message": "$1 списки вкладок в вашем аккаунте GitHub списками этого браузера."
+  },
+  "opt_fresh_replaces_gist_both": {
+    "message": "$1 закладки и списки вкладок в вашем аккаунте GitHub данными этого браузера."
+  },
+  "opt_fresh_replaces_jsonbin_bm": {
+    "message": "$1 закладки в бесплатном хранилище закладками этого браузера."
+  },
+  "opt_fresh_replaces_jsonbin_tab": {
+    "message": "$1 списки вкладок в бесплатном хранилище списками этого браузера."
+  },
+  "opt_fresh_replaces_jsonbin_both": {
+    "message": "$1 закладки и списки вкладок в бесплатном хранилище данными этого браузера."
+  },
+  "opt_fresh_profile": {
+    "message": "(профиль «$1»)"
+  },
+  "opt_fresh_keeps_custom": {
+    "message": "Ваш адрес, код доступа и имя профиля останутся без изменений."
+  },
+  "opt_fresh_keeps_gist": {
+    "message": "Ваш токен GitHub, gist и имя профиля останутся без изменений."
+  },
+  "opt_fresh_keeps_jsonbin": {
+    "message": "Ваш ключ JSONBin и bin останутся без изменений."
+  },
+  "opt_fresh_cant_undo": {
+    "message": "TabbySync не сможет это отменить."
+  },
+  "opt_fresh_gist_history": {
+    "message": "GitHub хранит прежние версии gist, поэтому старую копию ещё можно найти вручную в истории изменений на github.com — но она останется защищённой старым паролем и пригодится, только если вы позже его вспомните."
+  },
+  "opt_fresh_no_undo": {
+    "message": "Отменить нельзя."
+  },
+  "opt_fresh_gone": {
+    "message": "То, что там сейчас, будет удалено навсегда, даже если вы потом вспомните пароль."
+  },
+  "opt_fresh_nolock_gist": {
+    "message": "Без пароля GitHub может читать ваши закладки и вкладки."
+  },
+  "opt_fresh_nolock_jsonbin": {
+    "message": "Без пароля хранилище может читать ваши закладки и вкладки."
+  },
+  "opt_passwords_dont_match": {
+    "message": "Пароли не совпадают."
+  },
+  "opt_fresh_replacing": {
+    "message": "Замена копии на сервере…"
+  },
+  "opt_fresh_done_locked": {
+    "message": "Начато заново, с защитой новым паролем."
+  },
+  "opt_fresh_done_plain": {
+    "message": "Начато заново, без защиты паролем."
+  },
+  "opt_fresh_done_others": {
+    "message": "На других компьютерах введите новый пароль в разделе «Защита паролем»: их закладки и списки вкладок будут добавлены, ничего не удалится."
+  },
+  "opt_error": {
+    "message": "Ошибка: $1"
+  },
+  "opt_hide": {
+    "message": "Скрыть"
+  },
+  "opt_lock_advice_gist": {
+    "message": "Рекомендуется для GitHub: без пароля GitHub может читать ваши закладки и вкладки."
+  },
+  "opt_lock_advice_jsonbin": {
+    "message": "Настоятельно рекомендуется для JSONBin: без пароля хранилище может читать ваши закладки и вкладки."
+  },
+  "opt_already_locked_on_custom": {
+    "message": "На вашем сайте уже есть копия, защищённая паролем. Введите пароль, который вы используете на других компьютерах, и сохраните его — он проверяется по этой копии, поэтому неверный пароль ничего не изменит."
+  },
+  "opt_already_locked_on_gist": {
+    "message": "В вашем аккаунте GitHub уже есть копия, защищённая паролем. Введите пароль, который вы используете на других компьютерах, и сохраните его — он проверяется по этой копии, поэтому неверный пароль ничего не изменит."
+  },
+  "opt_already_locked_on_jsonbin": {
+    "message": "В бесплатном хранилище уже есть копия, защищённая паролем. Введите пароль, который вы используете на других компьютерах, и сохраните его — он проверяется по этой копии, поэтому неверный пароль ничего не изменит."
+  },
+  "opt_lock_is_on": {
+    "message": "Защита паролем включена"
+  },
+  "opt_lock_type_other": {
+    "message": "Введите пароль с других компьютеров"
+  },
+  "opt_lock_is_off": {
+    "message": "Защита паролем выключена"
+  },
+  "opt_lock_type_then_save": {
+    "message": "Введите пароль и сохраните его"
+  },
+  "opt_lock_off_confirm": {
+    "message": "Отключить защиту паролем? Ваши данные снова будут храниться в выбранном месте в читаемом виде."
+  },
+  "opt_lock_turning_off": {
+    "message": "Отключение защиты и повторная загрузка в открытом виде…"
+  },
+  "opt_lock_is_off_done": {
+    "message": "Защита паролем выключена."
+  },
+  "opt_lock_type_first": {
+    "message": "Сначала введите пароль или нажмите «Отключить защиту»."
+  },
+  "opt_lock_mismatch": {
+    "message": "Пароли не совпадают. Введите их ещё раз — если в одном опечатка, сбросить его будет нельзя."
+  },
+  "opt_lock_type_twice": {
+    "message": "Введите пароль ещё раз в поле ниже, чтобы опечатка не лишила вас доступа."
+  },
+  "opt_lock_checking": {
+    "message": "Проверка по защищённой копии…"
+  },
+  "opt_lock_saving": {
+    "message": "Сохранение и шифрование уже отправленных копий…"
+  },
+  "opt_lock_joined": {
+    "message": "Пароль подошёл. Защита паролем включена, и этот браузер синхронизируется с другими вашими компьютерами."
+  },
+  "opt_lock_on_done": {
+    "message": "Защита паролем включена. Введите тот же пароль на других компьютерах."
+  },
+  "opt_guide_title_gist": {
+    "message": "Настройка синхронизации через GitHub"
+  },
+  "opt_guide_title_jsonbin": {
+    "message": "Настройка синхронизации через JSONBin.io"
+  },
+  "opt_guide_title_custom": {
+    "message": "Настройка собственного сайта"
+  },
+  "opt_guide_title": {
+    "message": "Как это настроить"
+  },
+  "opt_gen_new_token": {
+    "message": "Создан новый токен. Скачайте архив заново, загрузите его, затем нажмите «Использовать этот токен выше»."
+  },
+  "opt_gen_downloaded": {
+    "message": "Скачан tabbysync-server.zip — загрузите его содержимое на сервер, затем нажмите «Использовать этот токен выше»."
+  },
+  "opt_gen_failed": {
+    "message": "Не удалось собрать архив: $1"
+  },
+  "opt_gen_first": {
+    "message": "Сначала создайте токен."
+  },
+  "opt_gen_filled": {
+    "message": "Код доступа заполнен. На следующей карточке укажите веб-адрес, куда вы загрузили файл, и нажмите «Сохранить и подключить»."
+  },
+  "opt_backup_locked_needs_pass": {
+    "message": "Эта резервная копия защищена паролем. Введите его в поле «Пароль для файлов резервных копий» в начале этого раздела и снова выберите «Восстановить»."
+  },
+  "opt_bm_saved_locked": {
+    "message": "Сохранена защищённая резервная копия закладок. Для восстановления понадобится её пароль."
+  },
+  "opt_bm_saved_html": {
+    "message": "Закладки сохранены в файл, который может импортировать любой браузер."
+  },
+  "opt_backup_failed": {
+    "message": "Не удалось создать резервную копию: $1"
+  },
+  "opt_bm_not_backup": {
+    "message": "Это не резервная копия закладок — выберите копию TabbySync или экспорт закладок из браузера (.html)."
+  },
+  "opt_bm_restore_confirm": {
+    "message": "Восстановить закладки из «$1»? Они будут объединены с текущими закладками (без дубликатов) и синхронизированы."
+  },
+  "opt_restoring": {
+    "message": "Восстановление…"
+  },
+  "opt_bm_restored_one": {
+    "message": "Восстановлено — добавлена $1 новая закладка, синхронизация выполнена."
+  },
+  "opt_bm_restored_few": {
+    "message": "Восстановлено — добавлено $1 новые закладки, синхронизация выполнена."
+  },
+  "opt_bm_restored_many": {
+    "message": "Восстановлено — добавлено $1 новых закладок, синхронизация выполнена."
+  },
+  "opt_bm_restored_other": {
+    "message": "Восстановлено — добавлено $1 новой закладки, синхронизация выполнена."
+  },
+  "opt_restore_failed": {
+    "message": "Не удалось восстановить: $1"
+  },
+  "opt_dupes_removed_one": {
+    "message": "Удалена $1 повторяющаяся вкладка."
+  },
+  "opt_dupes_removed_few": {
+    "message": "Удалено $1 повторяющиеся вкладки."
+  },
+  "opt_dupes_removed_many": {
+    "message": "Удалено $1 повторяющихся вкладок."
+  },
+  "opt_dupes_removed_other": {
+    "message": "Удалено $1 повторяющейся вкладки."
+  },
+  "opt_no_dupes": {
+    "message": "Дубликатов не найдено."
+  },
+  "opt_tab_saved_locked": {
+    "message": "Сохранена защищённая резервная копия вкладок. Для восстановления понадобится её пароль."
+  },
+  "opt_tab_saved": {
+    "message": "Списки вкладок сохранены."
+  },
+  "opt_tab_restored_links_one": {
+    "message": "Восстановлена $1 ссылка"
+  },
+  "opt_tab_restored_links_few": {
+    "message": "Восстановлено $1 ссылки"
+  },
+  "opt_tab_restored_links_many": {
+    "message": "Восстановлено $1 ссылок"
+  },
+  "opt_tab_restored_links_other": {
+    "message": "Восстановлено $1 ссылки"
+  },
+  "opt_tab_restored_skipped_one": {
+    "message": "пропущен $1 дубликат"
+  },
+  "opt_tab_restored_skipped_few": {
+    "message": "пропущено $1 дубликата"
+  },
+  "opt_tab_restored_skipped_many": {
+    "message": "пропущено $1 дубликатов"
+  },
+  "opt_tab_restored_skipped_other": {
+    "message": "пропущено $1 дубликата"
+  },
+  "opt_danger_one_confirm": {
+    "message": "Удалить навсегда ваши данные в $1?\n\nЭто удалит синхронизированные файлы из самого $1 и сотрёт учётные данные, которые TabbySync сохранил здесь для него. Другие устройства с этим профилем потеряют доступ к этим данным. Закладки и открытые вкладки в ЭТОМ браузере не затрагиваются — только удалённая копия.\n\nОтменить нельзя. Продолжить?"
+  },
+  "opt_danger_deleting": {
+    "message": "Удаление данных в $1…"
+  },
+  "opt_danger_deleted": {
+    "message": "Удалено — удалённых данных в $1 больше нет, сохранённые здесь учётные данные стёрты."
+  },
+  "opt_danger_nothing": {
+    "message": "Для $1 ничего не сохранено — удалять нечего."
+  },
+  "opt_danger_failed": {
+    "message": "Удаление не удалось — ничего не изменено: $1"
+  },
+  "opt_wipe_confirm": {
+    "message": "Стереть ВСЁ?\n\nБудет предпринята попытка удалить ваши удалённые данные во всех способах синхронизации, для которых здесь когда-либо сохранялись учётные данные (свой сервер, GitHub Gist, JSONBin.io — какие применимы), затем будут стёрты все настройки TabbySync в этом браузере, и всё начнётся заново, как после установки.\n\nЭто НЕ удаляет расширение и не затрагивает ваши закладки и открытые вкладки в этом браузере — только собственные настройки TabbySync и то, что он синхронизировал удалённо.\n\nОтменить нельзя. Продолжить?"
+  },
+  "opt_wipe_confirm_2": {
+    "message": "Точно стереть всё? Отменить нельзя."
+  },
+  "opt_wipe_clearing": {
+    "message": "Очистка локальных настроек…"
+  },
+  "opt_wipe_deleting": {
+    "message": "Удаление удалённых данных у всех настроенных провайдеров…"
+  },
+  "opt_wipe_partial_alert": {
+    "message": "Локальные настройки очищены, но часть удалённых данных удалить не удалось — возможно, их придётся удалить вручную:"
+  },
+  "opt_wipe_partial": {
+    "message": "Локальные настройки очищены, но часть удалённых данных удалить не удалось (см. всплывающее окно). Перезагрузка…"
+  },
+  "opt_wipe_done": {
+    "message": "Готово — всё удалено и сброшено. Перезагрузка…"
+  },
+  "opt_set_pass_too_short": {
+    "message": "Введите парольную фразу не короче $1 символов — в этом файле ваш код доступа."
+  },
+  "opt_set_saved_full": {
+    "message": "Сохранена зашифрованная резервная копия настроек и учётных данных."
+  },
+  "opt_set_saved_plain": {
+    "message": "Настройки сохранены. Кода доступа и защиты паролем в этом файле нет."
+  },
+  "opt_set_needs_pass": {
+    "message": "Эта резервная копия зашифрована — введите её парольную фразу в поле выше и повторите попытку."
+  },
+  "opt_set_bad_pass": {
+    "message": "Эта парольная фраза не открывает резервную копию."
+  },
+  "opt_set_cant_restore": {
+    "message": "Эту резервную копию нельзя восстановить: $1"
+  },
+  "opt_set_unknown_date": {
+    "message": "неизвестную дату"
+  },
+  "opt_set_no_credentials": {
+    "message": "В этой резервной копии нет учётных данных, поэтому после восстановления нужно будет снова ввести код доступа и пароль защиты."
+  },
+  "opt_set_lock_kept": {
+    "message": "Сохранённая здесь защита паролем остаётся."
+  },
+  "opt_set_kept_not_blanked": {
+    "message": "Всё, что уже сохранено здесь, остаётся и не стирается."
+  },
+  "opt_set_has_credentials": {
+    "message": "В ней есть ваши учётные данные, поэтому синхронизация должна заработать сразу."
+  },
+  "opt_set_restore_confirm_one": {
+    "message": "Восстановить $1 настройку, сохранённую $2?"
+  },
+  "opt_set_restore_confirm_few": {
+    "message": "Восстановить $1 настройки, сохранённые $2?"
+  },
+  "opt_set_restore_confirm_many": {
+    "message": "Восстановить $1 настроек, сохранённых $2?"
+  },
+  "opt_set_restore_confirm_other": {
+    "message": "Восстановить $1 настройки, сохранённые $2?"
+  },
+  "opt_set_restore_confirm_ver_one": {
+    "message": "Восстановить $1 настройку, сохранённую $2 версией $3?"
+  },
+  "opt_set_restore_confirm_ver_few": {
+    "message": "Восстановить $1 настройки, сохранённые $2 версией $3?"
+  },
+  "opt_set_restore_confirm_ver_many": {
+    "message": "Восстановить $1 настроек, сохранённых $2 версией $3?"
+  },
+  "opt_set_restore_confirm_ver_other": {
+    "message": "Восстановить $1 настройки, сохранённые $2 версией $3?"
+  },
+  "opt_set_destination": {
+    "message": "Место синхронизации: $1"
+  },
+  "opt_set_sync_name": {
+    "message": "Имя синхронизации: $1"
+  },
+  "opt_set_replaces": {
+    "message": "Это заменит настройки на этой странице. Сохранённые списки вкладок и закладки не затрагиваются."
+  },
+  "opt_set_drops_code": {
+    "message": "Эта резервная копия указывает на другой сервер, чем настроенный здесь, поэтому сохранённый здесь код доступа будет стёрт, а не отправлен туда. После восстановления введите код доступа для нового сервера."
+  },
+  "opt_nothing_changed": {
+    "message": "Ничего не изменено."
+  },
+  "opt_set_restored": {
+    "message": "Настройки восстановлены. Перезагрузка…"
+  },
+  "opt_wiz_finish": {
+    "message": "Готово"
+  },
+  "opt_wiz_next": {
+    "message": "Далее →"
+  },
+  "opt_wiz_step": {
+    "message": "Шаг $1 из $2"
+  },
+  "opt_wiz_skip_locked": {
+    "message": "Продолжить без пароля?\n\nКопия на вашем сервере защищена, поэтому этот компьютер не сможет синхронизироваться, пока не будет введён пароль. Защищённая копия в безопасности; пароль можно ввести позже на этой странице."
+  },
+  "opt_wiz_skip_lock_gist": {
+    "message": "Продолжить без защиты паролем?\n\nБез неё GitHub может читать ваши закладки и вкладки. Включить её можно позже на этой странице."
+  },
+  "opt_wiz_skip_lock_jsonbin": {
+    "message": "Продолжить без защиты паролем?\n\nБез неё хранилище может читать ваши закладки и вкладки. Включить её можно позже на этой странице."
+  },
+  "opt_shortcut_saves_all": {
+    "message": "$1 сохраняет все вкладки окна."
+  },
+  "opt_shortcut_none": {
+    "message": "Сочетание клавиш для сохранения всех вкладок не задано."
+  },
+  "opt_pin_then": {
+    "message": "Тогда всё, что делает TabbySync, будет в одном клике."
+  },
+  "help_shortcuts_firefox": {
+    "message": "about:addons → шестерёнка ⚙ → Управление горячими клавишами расширений"
+  },
+  "help_pin_firefox": {
+    "message": "Нажмите кнопку с кусочком пазла (Расширения) на панели инструментов, затем шестерёнку ⚙ рядом с TabbySync и выберите «Прикрепить к панели инструментов»."
+  },
+  "help_pin_chrome": {
+    "message": "Нажмите значок с кусочком пазла (Расширения) в правом верхнем углу браузера, затем булавку рядом с TabbySync."
+  },
+  "bg_stash_msg_one": {
+    "message": "$1 вкладка из этого окна будет сохранена как новый список, а затем закрыта."
+  },
+  "bg_stash_msg_few": {
+    "message": "$1 вкладки из этого окна будут сохранены как новый список, а затем закрыты."
+  },
+  "bg_stash_msg_many": {
+    "message": "$1 вкладок из этого окна будут сохранены как новый список, а затем закрыты."
+  },
+  "bg_stash_msg_other": {
+    "message": "$1 вкладки из этого окна будут сохранены как новый список, а затем закрыты."
+  },
+  "bg_save_and_close": {
+    "message": "Сохранить и закрыть"
+  },
+  "bg_cancel": {
+    "message": "Отмена"
+  },
+  "bg_menu_stash_all": {
+    "message": "Отправить все вкладки в TabbySync"
+  },
+  "bg_menu_stash_this": {
+    "message": "Отправить только эту вкладку в TabbySync"
+  },
+  "bg_menu_stash_others": {
+    "message": "Отправить все остальные вкладки в TabbySync"
+  },
+  "bg_menu_stash_left": {
+    "message": "Отправить вкладки слева"
+  },
+  "bg_menu_stash_right": {
+    "message": "Отправить вкладки справа"
+  },
+  "bg_menu_open_list": {
+    "message": "Открыть список вкладок TabbySync"
+  },
+  "notify_tabs_failed": {
+    "message": "TabbySync — ошибка синхронизации вкладок"
+  },
+  "notify_bookmarks_failed": {
+    "message": "TabbySync — ошибка синхронизации закладок"
+  },
+  "notify_see_popup": {
+    "message": "Откройте окно TabbySync, чтобы узнать подробности."
+  },
+  "prov_custom_label": {
+    "message": "Свой сервер (рекомендуется)"
+  },
+  "prov_custom_tokenlabel": {
+    "message": "Bearer-токен"
+  },
+  "prov_custom_tokenplaceholder": {
+    "message": "токен из файла tabbysync.php"
+  },
+  "prov_custom_setuphint": {
+    "message": "Ваш собственный веб-хостинг. Ещё нет файла? TabbySync создаст его для вас — чуть ниже."
+  },
+  "prov_gist_label": {
+    "message": "GitHub Gist (бесплатно, без сервера)"
+  },
+  "prov_gist_tokenlabel": {
+    "message": "Персональный токен доступа GitHub"
+  },
+  "prov_gist_disclaimer": {
+    "message": "⚠️ Менее приватно, чем свой сервер: данные хранятся на серверах GitHub в «секретном» gist. Он не виден в списках, но настоящего контроля доступа нет — любой, у кого есть прямая ссылка или ваш токен, может его прочитать. Настоятельно рекомендуем включить защиту паролем, чтобы GitHub видел только зашифрованный текст."
+  },
+  "prov_jsonbin_label": {
+    "message": "JSONBin.io (бесплатно, без сервера)"
+  },
+  "prov_jsonbin_tokenlabel": {
+    "message": "X-Master-Key JSONBin"
+  },
+  "prov_jsonbin_tokenplaceholder": {
+    "message": "ваш API-ключ JSONBin"
+  },
+  "prov_jsonbin_disclaimer": {
+    "message": "⚠️ Наименее приватный вариант: данные хранятся в бесплатном стороннем сервисе JSONBin, который не даёт гарантий надёжности, контроля доступа и долговечности, как ваш собственный сервер или аккаунт GitHub — бесплатные bin также могут ограничиваться или удаляться. Настоятельно рекомендуем включить защиту паролем и не использовать этот вариант для чего-либо важного."
+  },
+  "prov_place_website": {
+    "message": "ваш сайт"
+  },
+  "prov_place_github": {
+    "message": "GitHub"
+  },
+  "prov_place_jsonbin": {
+    "message": "JSONBin"
+  },
+  "prov_doing_read": {
+    "message": "чтении синхронизированных данных"
+  },
+  "prov_doing_save": {
+    "message": "сохранении синхронизированных данных"
+  },
+  "prov_doing_delete": {
+    "message": "удалении синхронизированных данных"
+  },
+  "prov_doing_create_gist": {
+    "message": "создании приватного Gist"
+  },
+  "prov_doing_delete_gist": {
+    "message": "удалении Gist"
+  },
+  "prov_doing_create_bin": {
+    "message": "создании хранилища (bin)"
+  },
+  "prov_doing_delete_bin": {
+    "message": "удалении хранилища (bin)"
+  },
+  "prov_err_server": {
+    "message": "$1: проблема на стороне сервера при $2 (ошибка $3). TabbySync повторит попытку сам."
+  },
+  "prov_err_429": {
+    "message": "$1 сообщает, что TabbySync синхронизируется слишком часто (ошибка 429). Повторная попытка будет позже автоматически."
+  },
+  "prov_err_413": {
+    "message": "Синхронизированные данные слишком велики, $1 не может их принять (ошибка 413)."
+  },
+  "prov_err_refused": {
+    "message": "$1 отклонил запрос при $2 (ошибка $3)."
+  },
+  "prov_err_said": {
+    "message": "$1 ответил: $2"
+  },
+  "prov_custom_auth": {
+    "message": "Ваш сайт не принял код доступа. Проверьте, что код доступа в настройках совпадает с кодом в файле tabbysync.php."
+  },
+  "prov_no_url": {
+    "message": "URL сервера не настроен (нужны базовый URL и имя синхронизации)."
+  },
+  "prov_no_delete": {
+    "message": "Скрипт на вашем сервере пока не поддерживает удаление — скачайте свежую копию в Настройки → Свой сервер и загрузите её заново (она продолжит работать с вашим токеном и данными), затем повторите попытку."
+  },
+  "prov_bad_id": {
+    "message": "Сохранённый $1 ($2) не является допустимым ID, поэтому ничего не отправлено. Если вы восстанавливали настройки из файла резервной копии, этот файл мог быть изменён."
+  },
+  "prov_gist_404": {
+    "message": "Gist не найден — возможно, он удалён или токен не имеет к нему доступа."
+  },
+  "prov_gist_auth": {
+    "message": "GitHub отклонил токен (проверьте, что у него есть право «Gists»)."
+  },
+  "prov_jsonbin_auth": {
+    "message": "JSONBin отклонил API-ключ."
+  },
+  "prov_unknown": {
+    "message": "Неизвестный провайдер."
+  },
+  "prov_offline": {
+    "message": "Нет подключения к интернету. TabbySync снова синхронизируется, когда связь восстановится."
+  },
+  "prov_unreachable": {
+    "message": "Не удалось связаться с $1. Проверьте подключение к интернету — TabbySync повторит попытку сам."
+  },
+  "prov_not_data": {
+    "message": "Вместо синхронизированных данных пришла веб-страница. Обычно это значит, что Wi-Fi требует входа, интернет не работает или у $1 проблемы. Ничего не изменено; TabbySync повторит попытку."
+  },
+  "sync_bad_kdf": {
+    "message": "Этот зашифрованный файл требует необычного параметра ключа ($1 раундов PBKDF2) и не был открыт. TabbySync никогда такого не записывает, значит файл создан не TabbySync или был изменён."
+  },
+  "sync_tabs_need_pass": {
+    "message": "Синхронизированные списки вкладок защищены паролем. Введите его в разделе «Защита паролем» в настройках, чтобы открыть их."
+  },
+  "sync_tabs_bad_pass": {
+    "message": "Неверный пароль: он не открывает синхронизированные списки вкладок. Используйте пароль с других ваших компьютеров. Защищённая копия не изменилась."
+  },
+  "sync_plaintext_refused": {
+    "message": "Не прочитано: синхронизированная копия не зашифрована, а здесь включена защита паролем. Если вы отключили защиту на другом компьютере, отключите её и здесь. Если нет, этот файл мог записать кто-то другой — сохраните защиту паролем заново в настройках, чтобы заменить его зашифрованной копией данных этого браузера."
+  },
+  "sync_tabs_no_destination": {
+    "message": "Место синхронизации не настроено — выберите его в настройках."
+  },
+  "sync_tabs_not_configured": {
+    "message": "Ещё не настроено — выберите способ синхронизации в настройках."
+  },
+  "sync_no_groups": {
+    "message": "В файле не найдено групп"
+  },
+  "sync_backup_needs_pass": {
+    "message": "Эта резервная копия зашифрована — сначала задайте парольную фразу в настройках."
+  },
+  "sync_backup_needs_backup_pass": {
+    "message": "Эта резервная копия зашифрована — введите парольную фразу копии и используйте «Импорт зашифрованной копии»."
+  },
+  "sync_backup_bad_pass": {
+    "message": "Неверная парольная фраза для этой резервной копии."
+  },
+  "sync_net_read": {
+    "message": "Ошибка сети при обращении к месту синхронизации: $1"
+  },
+  "sync_bad_json": {
+    "message": "Место синхронизации вернуло некорректный JSON."
+  },
+  "sync_bm_need_pass": {
+    "message": "Синхронизированные закладки защищены паролем. Введите его в разделе «Защита паролем» в настройках, чтобы открыть их."
+  },
+  "sync_bm_bad_pass": {
+    "message": "Неверный пароль: он не открывает синхронизированные закладки. Используйте пароль с других ваших компьютеров. Защищённая копия не изменилась."
+  },
+  "sync_net_write": {
+    "message": "Ошибка сети при записи в место синхронизации: $1"
+  },
+  "sync_bm_busy": {
+    "message": "Синхронизация уже выполняется."
+  },
+  "sync_bm_not_configured": {
+    "message": "Настройте способ синхронизации в настройках."
+  },
+  "sync_bm_brake": {
+    "message": "Синхронизация остановлена: она удалила бы $1 из ваших $2 закладок, оставив $3. Ничего не изменено. Откройте настройки, чтобы сохранить закладки или подтвердить удаление."
+  },
+  "exposure_token": {
+    "message": "Ваш код доступа общедоступен: $1 может открыть кто угодно, и он содержит код. Удалите INSTALL.txt с сервера, затем создайте новый код доступа (Настройки → «Ещё нет этого файла?» → Создать новый), загрузите новый файл и используйте новый код на всех компьютерах. Старый код уже мог быть прочитан."
+  },
+  "exposure_data": {
+    "message": "Ваши синхронизированные данные можно прочитать без кода доступа: $1. Ваш веб-сервер игнорирует защиту .htaccess (nginx, Caddy и IIS всегда так делают). Закройте доступ к папке data/ в конфигурации самого сервера и включите защиту паролем, чтобы файлы оставались нечитаемыми, даже если их скачают."
+  },
+  "exposure_token_title": {
+    "message": "TabbySync — ваш код доступа общедоступен"
+  },
+  "exposure_data_title": {
+    "message": "TabbySync — ваши синхронизированные данные общедоступны"
+  },
+  "backup_needs_pass": {
+    "message": "Резервная копия, содержащая ваш код доступа и защиту паролем, должна быть защищена парольной фразой."
+  },
+  "backup_pass_short": {
+    "message": "Используйте парольную фразу не короче $1 символов — в этом файле действующие учётные данные."
+  },
+  "backup_not_backup": {
+    "message": "Этот файл не является резервной копией TabbySync."
+  },
+  "backup_not_settings": {
+    "message": "Этот файл не является резервной копией настроек TabbySync. (Сохранённые списки вкладок восстанавливаются на странице сохранённых вкладок, а не здесь.)"
+  },
+  "backup_newer": {
+    "message": "Эта резервная копия создана более новой версией TabbySync (формат $1, эта версия читает $2). Обновите расширение и повторите попытку."
+  },
+  "backup_empty": {
+    "message": "В этой резервной копии нет настроек."
+  },
+  "backup_not_json": {
+    "message": "Этот файл не является корректным JSON, значит это не резервная копия этого расширения."
+  },
+  "backup_protected": {
+    "message": "Эта резервная копия защищена парольной фразой. Введите её, чтобы открыть копию."
+  },
+  "backup_bad_pass": {
+    "message": "Эта парольная фраза не открывает резервную копию."
+  },
+  "server_bad_token": {
+    "message": "Этот код доступа нельзя записать в серверный файл — он должен содержать от 16 до 256 букв, цифр, - или _. Нажмите «Создать новый», чтобы получить новый."
+  },
+  "opt_done_dot": {
+    "message": "Готово."
+  },
+  "opt_saving_ellipsis": {
+    "message": "Сохранение…"
+  },
+  "ext_description": {
+    "message": "Синхронизация закладок и открытых вкладок через свой сервер — два инструмента в одном расширении с общим сервером, токеном и именем."
+  },
+  "cmd_send_all_tabs": {
+    "message": "Отправить все вкладки этого окна в TabbySync"
+  },
+  "cmd_open_tabbysync": {
+    "message": "Открыть список вкладок TabbySync"
+  }
+}

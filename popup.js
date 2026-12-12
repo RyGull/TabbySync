@@ -6,6 +6,12 @@
 // messages to the worker for status + actions.
 "use strict";
 
+// Loaded as a module so it can wait here: every string below is looked up
+// in the chosen language, and the markup is swapped before anything runs.
+await self.TabbySyncI18n.ready;
+self.TabbySyncI18n.apply();
+var T = self.TabbySyncI18n.t, TN = self.TabbySyncI18n.tn;
+
 var $ = function (id) { return document.getElementById(id); };
 
 // Promise-style on purpose: Chrome answers a promise when the callback is
@@ -23,8 +29,8 @@ function send(msg) {
 
 // Absolute date + time, e.g. "Aug 30, 5:59 PM".
 function fmtStamp(ts) {
-  if (!ts) return "never";
-  return new Date(ts).toLocaleString(undefined, {
+  if (!ts) return T("popup_never");
+  return new Date(ts).toLocaleString(self.TabbySyncI18n.locale(), {
     month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
   });
 }
@@ -81,8 +87,8 @@ async function drawMessages() {
     if (!m) { row.hidden = true; return; }
     var same = engine === "tab" && visible.bm && visible.bm.text === m.text;
     row.classList.toggle("wait", m.transient);
-    $(engine + "ErrTitle").textContent = m.transient ? "Will retry." : "Sync problem.";
-    $(engine + "Err").textContent = same ? "Same problem as Bookmarks." : m.text;
+    $(engine + "ErrTitle").textContent = m.transient ? T("popup_will_retry") : T("popup_sync_problem");
+    $(engine + "Err").textContent = same ? T("popup_same_problem_as_bookmarks") : m.text;
     $(engine + "Err").title = same ? m.text : "";
     $(engine + "ErrOk").onclick = async function () {
       var all = await readDismissed();
@@ -137,10 +143,9 @@ async function refreshBookmarks() {
   $("bmEnable").checked = !!s.enabled;
   $("bmCard").classList.toggle("off", !s.enabled);
   $("bmCount").textContent = s.enabled
-    ? (s.bookmarks + " bookmark" + (s.bookmarks === 1 ? "" : "s") +
-       (s.folders ? " in " + s.folders + " folder" + (s.folders === 1 ? "" : "s") : ""))
-    : "off";
-  $("bmLast").textContent = s.enabled ? fmtStamp(s.lastSync) : "off";
+    ? (TN("popup_n_bookmarks", s.bookmarks) + (s.folders ? " " + TN("popup_in_n_folders", s.folders) : ""))
+    : T("popup_off");
+  $("bmLast").textContent = s.enabled ? fmtStamp(s.lastSync) : T("popup_off");
   var kind = !s.enabled ? "" : s.lastStatus === "ok" ? "ok" : s.lastStatus === "error" ? "err" : "";
   setDot($("bmDot"), kind);
   setDot($("menuBmDot"), kind);
@@ -158,12 +163,12 @@ async function refreshTabs() {
   $("tabEnable").checked = !!s.enabled;
   $("tabCard").classList.toggle("off", !s.enabled);
   $("tabCount").textContent = s.enabled
-    ? (s.links + " link" + (s.links === 1 ? "" : "s") + " in " + s.groups + " list" + (s.groups === 1 ? "" : "s"))
-    : "off";
+    ? (TN("popup_n_links", s.links) + " " + TN("popup_in_n_lists", s.groups))
+    : T("popup_off");
   // The last sync that worked, not the last attempt: a day offline must not
   // read as "Last sync: just now". (lastAt stands in for a status saved
   // before lastOkAt existed, and only when that status was a success.)
-  $("tabLast").textContent = s.enabled ? fmtStamp(s.lastOkAt || (s.lastStatus === "ok" ? s.lastAt : 0)) : "off";
+  $("tabLast").textContent = s.enabled ? fmtStamp(s.lastOkAt || (s.lastStatus === "ok" ? s.lastAt : 0)) : T("popup_off");
   var kind = !s.enabled || !s.configured ? ""
     : s.lastStatus === "error" ? "err" : "ok";
   setDot($("tabDot"), kind);
@@ -199,12 +204,12 @@ async function refreshBanner() {
   var badge = $("encBadge");
   if (c.passphrase) {
     badge.className = "encBadge on";
-    badge.textContent = "🔒 Password lock on";
-    badge.title = "Your data is scrambled before it leaves this computer. Click to manage it in settings.";
+    badge.textContent = T("popup_lock_on");
+    badge.title = T("popup_lock_on_title");
   } else {
     badge.className = "encBadge off";
-    badge.textContent = "⚠️ No password lock";
-    badge.title = "Whoever stores your data can read it. Click to turn the password lock on in settings.";
+    badge.textContent = T("popup_lock_off");
+    badge.title = T("popup_lock_off_title");
   }
   // The badge itself never changes identity, so wire the click once rather
   // than re-binding a fresh listener on every refresh.
@@ -258,9 +263,9 @@ $("tabEnable").addEventListener("change", async function () {
 
 $("bmSync").addEventListener("click", async function () {
   $("bmSync").disabled = true; $("menuSyncBm").disabled = true;
-  $("bmSync").textContent = "Syncing…"; setDot($("bmDot"), "busy"); setDot($("menuBmDot"), "busy");
+  $("bmSync").textContent = T("popup_syncing"); setDot($("bmDot"), "busy"); setDot($("menuBmDot"), "busy");
   await send({ type: "syncNow" });
-  $("bmSync").textContent = "Sync Bookmarks";
+  $("bmSync").textContent = T("popup_sync_bookmarks");
   await refreshBookmarks();
 });
 
@@ -277,7 +282,7 @@ $("tabSync").addEventListener("click", async function () {
   $("tabSync").disabled = true; $("menuSyncTabs").disabled = true;
   $("tabSync").textContent = "…"; setDot($("tabDot"), "busy"); setDot($("menuTabDot"), "busy");
   await send({ type: "tabbysync-sync" });
-  $("tabSync").textContent = "Sync Tabs";
+  $("tabSync").textContent = T("popup_sync_tabs");
   await refreshTabs();
 });
 

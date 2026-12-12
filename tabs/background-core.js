@@ -13,6 +13,19 @@
 (function () {
   "use strict";
 
+  // In the language the user chose (shared/i18n.js); English wherever that
+  // isn't loaded, such as the tests.
+  function tr(key, en, subs) {
+    var I = self.TabbySyncI18n;
+    if (I) return I.t(key, subs);
+    if (subs != null && !Array.isArray(subs)) subs = [subs];
+    return en.replace(/\$([1-9])/g, function (m, d) { return subs && subs[d - 1] != null ? String(subs[d - 1]) : ""; });
+  }
+  function trn(key, n, en) {
+    var I = self.TabbySyncI18n;
+    return I ? I.tn(key, n) : tr(key, en, [n]);
+  }
+
   var LIST_URL = chrome.runtime.getURL("tabs/tablist.html");
   var POLL_ALARM = "sl.tab.poll";
 
@@ -124,9 +137,9 @@
       chrome.notifications.create(id, {
         type: "basic",
         iconUrl: chrome.runtime.getURL("icons/icon-128.png"),
-        title: "Save and close " + count + " tabs?",
-        message: "This saves " + count + " tabs from this window as a new list, then closes them.",
-        buttons: [{ title: "Save & close" }, { title: "Cancel" }],
+        title: trn("tl_stash_title", count, "Save and close $1 tabs?"),
+        message: trn("bg_stash_msg", count, "This saves $1 tabs from this window as a new list, then closes them."),
+        buttons: [{ title: tr("bg_save_and_close", "Save & close") }, { title: tr("bg_cancel", "Cancel") }],
         requireInteraction: true
       }, function () { void chrome.runtime.lastError; });
     });
@@ -213,23 +226,30 @@
   });
 
   var MENU = [
-    { id: "sl-stash-all", title: "Send all tabs to TabbySync" },
-    { id: "sl-stash-this", title: "Send only this tab to TabbySync" },
-    { id: "sl-stash-others", title: "Send all other tabs to TabbySync" },
-    { id: "sl-stash-left", title: "Send tabs to the left" },
-    { id: "sl-stash-right", title: "Send tabs to the right" },
+    { id: "sl-stash-all", key: "bg_menu_stash_all", title: "Send all tabs to TabbySync" },
+    { id: "sl-stash-this", key: "bg_menu_stash_this", title: "Send only this tab to TabbySync" },
+    { id: "sl-stash-others", key: "bg_menu_stash_others", title: "Send all other tabs to TabbySync" },
+    { id: "sl-stash-left", key: "bg_menu_stash_left", title: "Send tabs to the left" },
+    { id: "sl-stash-right", key: "bg_menu_stash_right", title: "Send tabs to the right" },
     { id: "sl-sep", type: "separator" },
-    { id: "sl-open-list", title: "Open the TabbySync tab list" }
+    { id: "sl-open-list", key: "bg_menu_open_list", title: "Open the TabbySync tab list" }
   ];
 
+  // Built once the chosen language has loaded, and again whenever it changes.
   function buildMenus() {
+    var I = self.TabbySyncI18n;
+    Promise.resolve(I && I.ready).then(buildMenusNow);
+  }
+  if (self.TabbySyncI18n) self.TabbySyncI18n.onChange(buildMenus);
+
+  function buildMenusNow() {
     chrome.contextMenus.removeAll(function () {
       void chrome.runtime.lastError;
       tabsEnabled().then(function (enabled) {
         if (!enabled) return;
         MENU.forEach(function (m) {
           chrome.contextMenus.create({
-            id: m.id, title: m.title, type: m.type || "normal",
+            id: m.id, title: m.key ? tr(m.key, m.title) : undefined, type: m.type || "normal",
             contexts: ["action", "page"]
           }, function () { void chrome.runtime.lastError; });
         });

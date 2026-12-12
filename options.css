@@ -55,7 +55,7 @@ a:hover { text-decoration:underline; }
 :root[data-theme="dark"]  .olo-dark  { display:block; }
 :root[data-theme="light"] .olo-light { display:block; }
 :root[data-theme="light"] .olo-dark  { display:none; }
-#sl-theme { margin-left:8px; }
+#sl-theme, #sl-lang { margin-left:8px; }
 
 /* The Windows app mention: a label plus its own download button — see
    tabs/tablist.css for why this isn't one button carrying both. */

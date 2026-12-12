@@ -19,6 +19,8 @@
 (function () {
   "use strict";
 
+  function tr(key, en) { return self.TabbySyncI18n ? self.TabbySyncI18n.t(key) : en; }
+
   function syncError(engineLabel, message) {
     if (!(self.chrome && chrome.notifications && chrome.notifications.create)) return;
     var id = "tabbysync-sync-error-" + engineLabel.toLowerCase() + "-" + Date.now();
@@ -26,8 +28,10 @@
       chrome.notifications.create(id, {
         type: "basic",
         iconUrl: chrome.runtime.getURL("icons/icon-128.png"),
-        title: "TabbySync — " + engineLabel + " sync failed",
-        message: message || "Open the TabbySync popup for details.",
+        title: engineLabel === "Tabs"
+          ? tr("notify_tabs_failed", "TabbySync — Tabs sync failed")
+          : tr("notify_bookmarks_failed", "TabbySync — " + engineLabel + " sync failed"),
+        message: message || tr("notify_see_popup", "Open the TabbySync popup for details."),
       }, function () { void chrome.runtime.lastError; });
     } catch (e) { /* notifications unavailable in this context — not fatal */ }
   }

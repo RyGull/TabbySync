@@ -19,6 +19,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const EN = JSON.parse(read('_locales/en/messages.json'));
+const en = (key) => EN[key].message;
 
 globalThis.self = globalThis;
 let BASE = 'chrome-extension://abc/';
@@ -76,14 +78,16 @@ test('guided setup asks about a website first, and only before anything is set u
   // "No" leads to the lock switch already on, and skipping it asks first.
   assert.match(js, /suggestLock = provider !== 'custom';/);
   assert.match(js, /if \(steps\[stepIndex\] === 'encCard' && suggestLock && !savedPassphrase/);
-  assert.match(js, /confirm\(`Continue without a password lock\?/);
+  assert.match(js, /confirm\(T\(currentProvider\(\) === 'gist' \? 'opt_wiz_skip_lock_gist' : 'opt_wiz_skip_lock_jsonbin'\)\)/);
+  assert.match(en('opt_wiz_skip_lock_gist'), /^Continue without a password lock\?/);
   // Finish never leaves the question on the page.
   assert.match(js, /\$\(QUESTION\)\.hidden = true;/);
 });
 
 test('the tab list says when nothing is syncing, and links to setup', () => {
   const js = read('tabs/tablist.js');
-  assert.match(js, /var headline = !configured && st\.status !== "error" \? "Not syncing yet\."/);
+  assert.match(js, /var headline = !configured && st\.status !== "error" \? T\("tl_not_syncing_yet"\)/);
+  assert.equal(en('tl_not_syncing_yet'), 'Not syncing yet.');
   assert.match(js, /setup\.href = chrome\.runtime\.getURL\("options\.html\?wizard=1"\);/);
   assert.doesNotMatch(js, /<kbd>Alt<\/kbd>\+<kbd>Shift<\/kbd>\+<kbd>O<\/kbd>/, 'shortcut must come from the browser');
   assert.match(read('tabs/tablist.html'), /<script src="\.\.\/shared\/browser-help\.js"><\/script>/);
@@ -105,7 +109,7 @@ test('a new password lock is typed twice, and can be shown', () => {
   const html = read('options.html');
   const js = read('options.js');
   assert.match(html, /<input type="password" id="enc-pass2"/);
-  assert.match(html, /<button class="btn outline" id="enc-show" type="button" aria-pressed="false">Show<\/button>/);
+  assert.match(html, /<button class="btn outline" id="enc-show" type="button" aria-pressed="false" data-i18n="opt_show">Show<\/button>/);
   // Except when joining a locked copy, which checks the password itself.
   assert.match(js, /if \(p !== savedPassphrase && !serverLocked && p !== \$\('enc-pass2'\)\.value\) \{/);
   assert.match(js, /savedPassphrase = p;/);

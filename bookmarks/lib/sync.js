@@ -27,6 +27,15 @@ export const PLAINTEXT_REFUSED_MESSAGE = "Not read: the synced copy is not encry
 export const NEED_PASS_MESSAGE = 'Your synced bookmarks are locked with a password. Type it under Password lock in Options to open them.';
 export const BAD_PASS_MESSAGE = "Wrong password: it doesn't open your synced bookmarks. Use the one from your other computers. The locked copy is unchanged.";
 
+// Words for people, in the language they chose (shared/i18n.js), where it is
+// loaded. The Control Panel and the tests load this file without it, and get
+// the English here, which is also the English in _locales/en.
+function tr(key, en, subs = []) {
+  const I = globalThis.self && self.TabbySyncI18n;
+  if (I) return I.t(key, subs);
+  return en.replace(/\$([1-9])/g, (m, d) => (subs[d - 1] != null ? String(subs[d - 1]) : ''));
+}
+
 // Returns the remote bookmark tree, or null if nothing stored yet.
 export async function getRemote(cfg) {
   let r;
@@ -36,18 +45,18 @@ export async function getRemote(cfg) {
     // Rethrown as-is when it has a message: the provider layer's code and
     // `transient` flag decide whether a notification goes out.
     if (e && e.message) throw e;
-    throw new Error(`Network error contacting the sync destination: ${e}`);
+    throw new Error(tr('sync_net_read', 'Network error contacting the sync destination: $1', [e]));
   }
   const text = (r && r.text != null) ? r.text.trim() : '';
   if (!text) return null;
   let payload;
-  try { payload = JSON.parse(text); } catch { throw new Error('Sync destination returned invalid JSON.'); }
+  try { payload = JSON.parse(text); } catch { throw new Error(tr('sync_bad_json', 'Sync destination returned invalid JSON.')); }
 
   if (isEncrypted(payload)) {
     // Flagged, so Options can tell "locked, and this isn't the password" from
     // a server that didn't answer. Either way the locked copy is left alone.
     if (!cfg.passphrase) {
-      const e = new Error(NEED_PASS_MESSAGE);
+      const e = new Error(tr('sync_bm_need_pass', NEED_PASS_MESSAGE));
       e.needPass = true;
       throw e;
     }
@@ -55,7 +64,7 @@ export async function getRemote(cfg) {
       return await decryptJSON(payload, cfg.passphrase);
     } catch (err) {
       if (err && err.code === 'KDF_REFUSED') throw err;
-      const e = new Error(BAD_PASS_MESSAGE);
+      const e = new Error(tr('sync_bm_bad_pass', BAD_PASS_MESSAGE));
       e.badPass = true;
       throw e;
     }
@@ -67,7 +76,7 @@ export async function getRemote(cfg) {
   // Turning the lock on or off never reads through here — Options syncs with
   // the old passphrase first, then overwrites ('bmOverwrite').
   if (cfg.passphrase) {
-    const e = new Error(PLAINTEXT_REFUSED_MESSAGE);
+    const e = new Error(tr('sync_plaintext_refused', PLAINTEXT_REFUSED_MESSAGE));
     e.plaintextRefused = true;
     throw e;
   }
@@ -81,7 +90,7 @@ export async function putRemote(cfg, tree) {
     await self.TabbySyncProviders.put(cfg, fileName(cfg), JSON.stringify(body));
   } catch (e) {
     if (e && e.message) throw e;
-    throw new Error(`Network error writing to the sync destination: ${e}`);
+    throw new Error(tr('sync_net_write', 'Network error writing to the sync destination: $1', [e]));
   }
   return true;
 }

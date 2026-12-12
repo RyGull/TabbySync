@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "TabbySync",
   "version": "1.7.0",
-  "description": "Self-hosted sync for your bookmarks and your open tabs — two tools in one extension sharing one server, token and sync name.",
+  "description": "__MSG_ext_description__",
+  "default_locale": "en",
   "permissions": [
     "bookmarks",
     "tabs",
@@ -51,10 +52,10 @@
         "default": "Alt+Shift+O",
         "mac": "Alt+Shift+O"
       },
-      "description": "Send all tabs in this window to TabbySync"
+      "description": "__MSG_cmd_send_all_tabs__"
     },
     "open-tabbysync": {
-      "description": "Open the TabbySync tab list"
+      "description": "__MSG_cmd_open_tabbysync__"
     }
   }
 }

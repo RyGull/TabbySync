@@ -15,10 +15,13 @@
   "use strict";
   var KEY = "sl.theme";
   var MODES = [
-    { id: "light",  icon: "☀️", label: "Light" },
-    { id: "dark",   icon: "🌙", label: "Dark" },
-    { id: "system", icon: "🖥️", label: "System" },
+    { id: "light",  icon: "☀️", label: "Light",  key: "theme_light" },
+    { id: "dark",   icon: "🌙", label: "Dark",   key: "theme_dark" },
+    { id: "system", icon: "🖥️", label: "System", key: "theme_system" },
   ];
+  // The website loads this file too, without shared/i18n.js: there it stays
+  // in English.
+  function tr(key, en) { return self.TabbySyncI18n ? self.TabbySyncI18n.t(key) : en; }
   var controls = [];
 
   function get() { try { return localStorage.getItem(KEY) || "system"; } catch (e) { return "system"; } }
@@ -77,10 +80,13 @@
     var cur = get();
     controls.forEach(function (c) {
       var m = info(cur);
-      c.label.textContent = m.label;
+      c.label.textContent = tr(m.key, m.label);
+      c.btn.title = tr("theme_title", "Theme: Light, Dark, or System");
       c.icon.textContent = m.icon;
       Array.prototype.forEach.call(c.menu.querySelectorAll(".sl-theme-item"), function (it) {
         it.classList.toggle("active", it.dataset.mode === cur);
+        var mm = info(it.dataset.mode);
+        it.querySelector(".lbl").textContent = tr(mm.key, mm.label);
       });
     });
   }
@@ -121,6 +127,7 @@
       ic.className = "ic";
       ic.textContent = m.icon;
       var lb = document.createElement("span");
+      lb.className = "lbl";
       lb.textContent = m.label;
       var chk = document.createElement("span");
       chk.className = "chk";
@@ -134,6 +141,7 @@
       e.stopPropagation();
       var willOpen = menu.hidden;
       closeAll();
+      if (self.TabbySyncI18n && self.TabbySyncI18n.close) self.TabbySyncI18n.close();
       menu.hidden = !willOpen;
       btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
     });
@@ -158,5 +166,5 @@
     if (m) mount(m);
   });
 
-  self.TabbySyncTheme = { get: get, set: set, apply: apply, mount: mount };
+  self.TabbySyncTheme = { get: get, set: set, apply: apply, mount: mount, close: closeAll };
 })();

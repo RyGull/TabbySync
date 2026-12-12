@@ -46,6 +46,13 @@ export const BACKUP_VERSION = 1;
 /** Shortest passphrase that may seal a file containing live credentials. */
 export const MIN_PASSPHRASE_LENGTH = 8;
 
+// In the language the user chose (shared/i18n.js); English without it.
+function tr(key, en, subs = []) {
+  const I = globalThis.self && self.TabbySyncI18n;
+  if (I) return I.t(key, subs);
+  return en.replace(/\$([1-9])/g, (m, d) => (subs[d - 1] != null ? String(subs[d - 1]) : ''));
+}
+
 /**
  * The storage keys that are credentials, by the only test that matters: would
  * handing this string to a stranger let them read or write your synced data,
@@ -138,10 +145,10 @@ export function buildSettingsBackup({ stored = {}, includeSecrets = false, appVe
  */
 export async function serializeSettingsBackup(payload, passphrase = '') {
   if (payload.includesSecrets && !passphrase) {
-    throw new Error('A backup containing your access code and password lock must be protected with a passphrase.');
+    throw new Error(tr('backup_needs_pass', 'A backup containing your access code and password lock must be protected with a passphrase.'));
   }
   if (payload.includesSecrets && passphrase.length < MIN_PASSPHRASE_LENGTH) {
-    throw new Error(`Use a passphrase of at least ${MIN_PASSPHRASE_LENGTH} characters — this file holds live credentials.`);
+    throw new Error(tr('backup_pass_short', 'Use a passphrase of at least $1 characters — this file holds live credentials.', [MIN_PASSPHRASE_LENGTH]));
   }
   const body = passphrase ? await encryptJSON(payload, passphrase) : payload;
   return JSON.stringify(body, null, 2);
@@ -153,15 +160,15 @@ export function backupIsEncrypted(text) {
 }
 
 function validate(payload) {
-  if (!payload || typeof payload !== 'object') throw new Error('That file is not a TabbySync backup.');
+  if (!payload || typeof payload !== 'object') throw new Error(tr('backup_not_backup', 'That file is not a TabbySync backup.'));
   if (payload.kind !== BACKUP_KIND) {
-    throw new Error('That file is not a TabbySync settings backup. (Saved tab lists are restored from the saved-tabs page, not here.)');
+    throw new Error(tr('backup_not_settings', 'That file is not a TabbySync settings backup. (Saved tab lists are restored from the saved-tabs page, not here.)'));
   }
   if (payload.version > BACKUP_VERSION) {
-    throw new Error(`That backup was written by a newer version of TabbySync (format ${payload.version}, this one reads ${BACKUP_VERSION}). Update the extension and try again.`);
+    throw new Error(tr('backup_newer', 'That backup was written by a newer version of TabbySync (format $1, this one reads $2). Update the extension and try again.', [payload.version, BACKUP_VERSION]));
   }
   if (!payload.settings || typeof payload.settings !== 'object') {
-    throw new Error('That backup has no settings in it.');
+    throw new Error(tr('backup_empty', 'That backup has no settings in it.'));
   }
   return payload;
 }
@@ -172,11 +179,11 @@ export async function parseSettingsBackup(text, passphrase = '') {
   try {
     body = JSON.parse(text);
   } catch {
-    throw new Error('That file is not valid JSON, so it is not a backup this extension wrote.');
+    throw new Error(tr('backup_not_json', 'That file is not valid JSON, so it is not a backup this extension wrote.'));
   }
   if (isEncrypted(body)) {
     if (!passphrase) {
-      const e = new Error('This backup is passphrase-protected. Enter its passphrase to open it.');
+      const e = new Error(tr('backup_protected', 'This backup is passphrase-protected. Enter its passphrase to open it.'));
       e.code = 'PASSPHRASE_REQUIRED';
       throw e;
     }
@@ -190,7 +197,7 @@ export async function parseSettingsBackup(text, passphrase = '') {
       if (err && err.code === 'KDF_REFUSED') throw err;
       // Otherwise decryptJSON threw because AES-GCM failed its tag check,
       // which is exactly the signal wanted — say so in words someone can act on.
-      const e = new Error('That passphrase does not open this backup.');
+      const e = new Error(tr('backup_bad_pass', 'That passphrase does not open this backup.'));
       e.code = 'BAD_PASSPHRASE';
       throw e;
     }

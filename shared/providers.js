@@ -36,6 +36,17 @@
 
   function shared() { return self.TabbySyncConfig; }
 
+  // Words for people, in the language they chose (shared/i18n.js), where it
+  // is loaded. The Control Panel and the tests load this file without it, and
+  // get the English here, which is also the English in _locales/en.
+  function i18n() { return self.TabbySyncI18n || null; }
+  function tr(key, en, subs) {
+    var I = i18n();
+    if (I) return I.t(key, subs);
+    if (subs != null && !Array.isArray(subs)) subs = [subs];
+    return en.replace(/\$([1-9])/g, function (m, d) { return subs && subs[d - 1] != null ? String(subs[d - 1]) : ""; });
+  }
+
   // ---- provider metadata, for the Options UI --------------------------------
   // `disclaimer` is shown next to the picker for anything that isn't your own
   // server — these are third-party services with their own access + retention
@@ -95,7 +106,18 @@
     }
   };
 
-  function providerMeta(id) { return PROVIDERS[id] || PROVIDERS.custom; }
+  var META_TEXT = ["label", "tokenLabel", "tokenPlaceholder", "setupHint", "disclaimer"];
+  function providerMeta(id) {
+    var m = PROVIDERS[id] || PROVIDERS.custom;
+    var I = i18n();
+    if (!I) return m;
+    var out = Object.assign({}, m);
+    META_TEXT.forEach(function (k) {
+      var key = "prov_" + m.id + "_" + k.toLowerCase();
+      if (m[k] && I.has(key)) out[k] = I.t(key);
+    });
+    return out;
+  }
 
   // ---- shared helpers --------------------------------------------------------
   function jsonHeaders(extra) { return Object.assign({ "Content-Type": "application/json" }, extra || {}); }
@@ -143,7 +165,22 @@
   }
   // A refused request, in words. The status code stays in the message — it's
   // what anyone helping you will ask for — but it isn't the whole message.
+  var PLACE_KEY = { "your website": "prov_place_website", "GitHub": "prov_place_github", "JSONBin": "prov_place_jsonbin" };
+  var DOING_KEY = {
+    "reading your synced data": "prov_doing_read", "saving your synced data": "prov_doing_save",
+    "deleting your synced data": "prov_doing_delete", "creating the private Gist": "prov_doing_create_gist",
+    "deleting the Gist": "prov_doing_delete_gist", "creating a storage bin": "prov_doing_create_bin",
+    "deleting a storage bin": "prov_doing_delete_bin",
+  };
   function statusError(place, doing, status, detail) {
+    var I = i18n();
+    if (I) {
+      var p = I.t(PLACE_KEY[place] || "prov_place_website");
+      var d = I.t(DOING_KEY[doing] || "prov_doing_read");
+      var key = status >= 500 ? "prov_err_server" : status === 429 ? "prov_err_429"
+        : status === 413 ? "prov_err_413" : "prov_err_refused";
+      return new Error(I.t(key, [p, d, status]) + (detail ? " " + I.t("prov_err_said", [p, detail]) : ""));
+    }
     var Place = place.charAt(0).toUpperCase() + place.slice(1);
     var msg;
     if (status >= 500) {
@@ -158,15 +195,17 @@
     }
     return new Error(msg + (detail ? " " + Place + " said: " + detail : ""));
   }
-  var CUSTOM_AUTH = "Your website didn't accept the access code. Check that the access code in Options matches " +
-    "the one inside tabbysync.php.";
+  function customAuthError() {
+    return new Error(tr("prov_custom_auth", "Your website didn't accept the access code. Check that the access code in Options matches " +
+      "the one inside tabbysync.php."));
+  }
 
   function customGet(cfg, fileName) {
     var url = customEndpoint(cfg, fileName);
     if (!url) return Promise.resolve({ text: null, etag: "" });
     return fetch(url, { method: "GET", headers: customAuth(cfg), cache: "no-store" }).then(function (res) {
       if (res.status === 404) return { text: null, etag: "" };
-      if (res.status === 401 || res.status === 403) throw new Error(CUSTOM_AUTH);
+      if (res.status === 401 || res.status === 403) throw customAuthError();
       if (!res.ok) throw statusError("your website", "reading your synced data", res.status);
       var etag = normalizeEtag(res.headers.get("ETag"));
       return res.text().then(function (t) { return { text: t, etag: etag }; });
@@ -174,13 +213,13 @@
   }
   function customPut(cfg, fileName, text, etag) {
     var url = customEndpoint(cfg, fileName);
-    if (!url) return Promise.reject(new Error("No server URL configured (need a base URL + sync name)."));
+    if (!url) return Promise.reject(new Error(tr("prov_no_url", "No server URL configured (need a base URL + sync name).")));
     var headers = customAuth(cfg, { "Content-Type": "application/json" });
     var want = normalizeEtag(etag);
     if (want) headers["If-Match"] = want;
     return fetch(url, { method: "PUT", headers: headers, body: text }).then(function (res) {
       if (res.status === 412) { var e = new Error("conflict"); e.conflict = true; throw e; }
-      if (res.status === 401 || res.status === 403) throw new Error(CUSTOM_AUTH);
+      if (res.status === 401 || res.status === 403) throw customAuthError();
       if (!res.ok) throw statusError("your website", "saving your synced data", res.status);
       return { etag: normalizeEtag(res.headers.get("ETag")) };
     });
@@ -194,9 +233,9 @@
     if (!url) return Promise.resolve();
     return fetch(url, { method: "DELETE", headers: customAuth(cfg) }).then(function (res) {
       if (res.status === 404) return; // already gone
-      if (res.status === 401 || res.status === 403) throw new Error(CUSTOM_AUTH);
-      if (res.status === 405) throw new Error("Your server script doesn't support deleting yet — download a fresh " +
-        "copy from Options → Self-hosting and re-upload it (it'll keep working with your existing token/data), then try again.");
+      if (res.status === 401 || res.status === 403) throw customAuthError();
+      if (res.status === 405) throw new Error(tr("prov_no_delete", "Your server script doesn't support deleting yet — download a fresh " +
+        "copy from Options → Self-hosting and re-upload it (it'll keep working with your existing token/data), then try again."));
       if (!res.ok) throw statusError("your website", "deleting your synced data", res.status);
     });
   }
@@ -210,8 +249,8 @@
   // hex — so anything else is refused before a request is made.
   var REMOTE_ID_RE = /^[A-Za-z0-9]{1,64}$/;
   function badRemoteId(what, id) {
-    return Promise.reject(new Error("The saved " + what + " (" + String(id).slice(0, 40) + ") isn't a valid ID, " +
-      "so nothing was sent. If you restored settings from a backup file, that file may have been altered."));
+    return Promise.reject(new Error(tr("prov_bad_id", "The saved $1 ($2) isn't a valid ID, " +
+      "so nothing was sent. If you restored settings from a backup file, that file may have been altered.", [what, String(id).slice(0, 40)])));
   }
 
   // ---- GitHub Gist ------------------------------------------------------------
@@ -228,7 +267,7 @@
       headers: ghHeaders(cfg, jsonHeaders()),
       body: JSON.stringify({ description: "TabbySync data (private)", public: false, files: files })
     }).then(function (res) {
-      if (res.status === 401 || res.status === 403) throw new Error("GitHub rejected the token (check it has the “Gists” scope).");
+      if (res.status === 401 || res.status === 403) throw new Error(tr("prov_gist_auth", "GitHub rejected the token (check it has the “Gists” scope)."));
       if (!res.ok) throw statusError("GitHub", "creating the private Gist", res.status);
       return res.json();
     }).then(function (g) {
@@ -240,8 +279,8 @@
     if (!REMOTE_ID_RE.test(cfg.gistId)) return badRemoteId("Gist ID", cfg.gistId);
     return fetch(GIST_API + "/gists/" + cfg.gistId, { method: "GET", headers: ghHeaders(cfg), cache: "no-store" })
       .then(function (res) {
-        if (res.status === 404) throw new Error("Gist not found — it may have been deleted, or the token can't see it.");
-        if (res.status === 401 || res.status === 403) throw new Error("GitHub rejected the token (check it has the “Gists” scope).");
+        if (res.status === 404) throw new Error(tr("prov_gist_404", "Gist not found — it may have been deleted, or the token can't see it."));
+        if (res.status === 401 || res.status === 403) throw new Error(tr("prov_gist_auth", "GitHub rejected the token (check it has the “Gists” scope)."));
         if (!res.ok) throw statusError("GitHub", "reading your synced data", res.status);
         return res.json();
       })
@@ -264,7 +303,7 @@
         headers: ghHeaders(cfg, jsonHeaders()),
         body: JSON.stringify({ files: files })
       }).then(function (res) {
-        if (res.status === 401 || res.status === 403) throw new Error("GitHub rejected the token (check it has the “Gists” scope).");
+        if (res.status === 401 || res.status === 403) throw new Error(tr("prov_gist_auth", "GitHub rejected the token (check it has the “Gists” scope)."));
         if (!res.ok) throw statusError("GitHub", "saving your synced data", res.status);
         return { etag: "" };
       });
@@ -279,7 +318,7 @@
     if (!REMOTE_ID_RE.test(cfg.gistId)) return badRemoteId("Gist ID", cfg.gistId);
     return fetch(GIST_API + "/gists/" + cfg.gistId, { method: "DELETE", headers: ghHeaders(cfg) }).then(function (res) {
       if (res.status === 404) return; // already gone
-      if (res.status === 401 || res.status === 403) throw new Error("GitHub rejected the token (check it has the “Gists” scope).");
+      if (res.status === 401 || res.status === 403) throw new Error(tr("prov_gist_auth", "GitHub rejected the token (check it has the “Gists” scope)."));
       if (!res.ok) throw statusError("GitHub", "deleting the Gist", res.status);
     });
   }
@@ -319,7 +358,7 @@
       // content right after creating the bin (see the write() call below).
       body: "{\"tabbysync\":true}"
     }).then(function (res) {
-      if (res.status === 401 || res.status === 403) throw new Error("JSONBin rejected the API key.");
+      if (res.status === 401 || res.status === 403) throw new Error(tr("prov_jsonbin_auth", "JSONBin rejected the API key."));
       if (!res.ok) return jsonbinFail(res, "creating a storage bin");
       return res.json();
     }).then(function (r) {
@@ -334,7 +373,7 @@
     return fetch(JSONBIN_API + "/b/" + id + "/latest", { method: "GET", headers: jsonbinHeaders(cfg), cache: "no-store" })
       .then(function (res) {
         if (res.status === 404) return null;
-        if (res.status === 401 || res.status === 403) throw new Error("JSONBin rejected the API key.");
+        if (res.status === 401 || res.status === 403) throw new Error(tr("prov_jsonbin_auth", "JSONBin rejected the API key."));
         if (!res.ok) return jsonbinFail(res, "reading your synced data");
         return res.json();
       })
@@ -349,7 +388,7 @@
         headers: jsonbinHeaders(cfg, jsonHeaders()),
         body: text
       }).then(function (res) {
-        if (res.status === 401 || res.status === 403) throw new Error("JSONBin rejected the API key.");
+        if (res.status === 401 || res.status === 403) throw new Error(tr("prov_jsonbin_auth", "JSONBin rejected the API key."));
         if (!res.ok) return jsonbinFail(res, "saving your synced data");
         return { etag: "" };
       });
@@ -363,7 +402,7 @@
     if (!REMOTE_ID_RE.test(id)) return badRemoteId("JSONBin bin ID", id);
     return fetch(JSONBIN_API + "/b/" + id, { method: "DELETE", headers: jsonbinHeaders(cfg) }).then(function (res) {
       if (res.status === 404) return; // already gone
-      if (res.status === 401 || res.status === 403) throw new Error("JSONBin rejected the API key.");
+      if (res.status === 401 || res.status === 403) throw new Error(tr("prov_jsonbin_auth", "JSONBin rejected the API key."));
       if (!res.ok) return jsonbinFail(res, "deleting a storage bin");
     });
   }
@@ -400,7 +439,7 @@
   var DELETE_ALL = { custom: customDeleteAll, gist: gistDeleteAll, jsonbin: jsonbinDeleteAll };
   function deleteProviderData(fullCfg, providerId) {
     var fn = DELETE_ALL[providerId];
-    if (!fn) return Promise.reject(new Error("Unknown provider."));
+    if (!fn) return Promise.reject(new Error(tr("prov_unknown", "Unknown provider.")));
     return Promise.resolve().then(function () { return fn(fullCfg); }).catch(friendly({ provider: providerId }));
   }
 
@@ -450,15 +489,20 @@
     e.transient = true;
     return e;
   }
+  var PLACE_KEY_BY_PROVIDER = { custom: "prov_place_website", gist: "prov_place_github", jsonbin: "prov_place_jsonbin" };
+  function placeName(cfg) {
+    var I = i18n();
+    return I ? I.t(PLACE_KEY_BY_PROVIDER[cfg && cfg.provider] || "prov_place_website") : placeOf(cfg);
+  }
   function offlineError(cfg) {
     return transientError("OFFLINE", looksOffline()
-      ? "You're offline. TabbySync will sync again once you're back online."
-      : "Couldn't reach " + placeOf(cfg) + ". Check your internet connection — TabbySync will try again by itself.");
+      ? tr("prov_offline", "You're offline. TabbySync will sync again once you're back online.")
+      : tr("prov_unreachable", "Couldn't reach $1. Check your internet connection — TabbySync will try again by itself.", placeName(cfg)));
   }
   function notDataError(cfg) {
-    return transientError("NOT_DATA", "Got a web page instead of your synced data. Usually the Wi-Fi wants you " +
-      "to sign in, the internet is down, or " + placeOf(cfg) + " is having problems. Nothing was changed; " +
-      "TabbySync will try again.");
+    return transientError("NOT_DATA", tr("prov_not_data", "Got a web page instead of your synced data. Usually the Wi-Fi wants you " +
+      "to sign in, the internet is down, or $1 is having problems. Nothing was changed; " +
+      "TabbySync will try again.", placeName(cfg)));
   }
   // A SyntaxError here can only come from res.json() on a reply that wasn't
   // JSON (GitHub's and JSONBin's APIs always answer in JSON), which is the

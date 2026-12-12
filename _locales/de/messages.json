@@ -1,0 +1,2243 @@
+{
+  "popup_tabbysync_open_the_sync_menu": {
+    "message": "TabbySync — Sync-Menü öffnen"
+  },
+  "popup_options": {
+    "message": "Optionen"
+  },
+  "popup_bookmarks": {
+    "message": "📑 Lesezeichen"
+  },
+  "popup_sync_bookmarks": {
+    "message": "Lesezeichen synchronisieren"
+  },
+  "popup_tabs": {
+    "message": "🗂️ Tabs"
+  },
+  "popup_save_tabs": {
+    "message": "Tabs speichern"
+  },
+  "popup_my_tabs": {
+    "message": "Meine Tabs"
+  },
+  "popup_sync_tabs": {
+    "message": "Tabs synchronisieren"
+  },
+  "popup_bookmarks_2": {
+    "message": "Lesezeichen"
+  },
+  "popup_the_same_on_every_computer": {
+    "message": "auf jedem Computer gleich"
+  },
+  "popup_turn_bookmark_sync_on_or": {
+    "message": "Lesezeichen-Sync ein- oder ausschalten"
+  },
+  "popup_bookmark_sync": {
+    "message": "Lesezeichen-Sync"
+  },
+  "popup_saved": {
+    "message": "Gespeichert"
+  },
+  "popup_last_sync": {
+    "message": "Letzter Sync"
+  },
+  "popup_hide_this_message": {
+    "message": "Diese Meldung ausblenden"
+  },
+  "popup_hide_this_bookmarks_message": {
+    "message": "Diese Lesezeichen-Meldung ausblenden"
+  },
+  "popup_sync_problem": {
+    "message": "Sync-Problem."
+  },
+  "popup_tabs_2": {
+    "message": "Tabs"
+  },
+  "popup_save_tabs_reopen_anywhere": {
+    "message": "Tabs speichern, überall wieder öffnen"
+  },
+  "popup_turn_tab_sync_on_or": {
+    "message": "Tab-Sync ein- oder ausschalten"
+  },
+  "popup_tab_sync": {
+    "message": "Tab-Sync"
+  },
+  "popup_hide_this_tabs_message": {
+    "message": "Diese Tab-Meldung ausblenden"
+  },
+  "popup_not_set_up_yet": {
+    "message": "Noch nicht eingerichtet"
+  },
+  "popup_takes_about_two_minutes": {
+    "message": "Dauert etwa zwei Minuten."
+  },
+  "popup_walk_me_through_it": {
+    "message": "Schritt für Schritt einrichten"
+  },
+  "popup_set_up_manually": {
+    "message": "Manuell einrichten"
+  },
+  "popup_my_profile": {
+    "message": "Mein Profil"
+  },
+  "popup_feedback": {
+    "message": "✉️ Feedback"
+  },
+  "popup_donate": {
+    "message": "❤️ Spenden"
+  },
+  "popup_home": {
+    "message": "🏠 Startseite"
+  },
+  "popup_privacy_policy": {
+    "message": "🔒 Datenschutz"
+  },
+  "popup_back_to_tabbysync": {
+    "message": "Zurück zu TabbySync"
+  },
+  "popup_get_it_from_github_releases": {
+    "message": "Von GitHub Releases herunterladen"
+  },
+  "popup_support_tabbysync": {
+    "message": "❤️ TabbySync unterstützen"
+  },
+  "popup_if_this_extension_saves_you": {
+    "message": "Wenn Ihnen diese Erweiterung Zeit spart oder das Surfen angenehmer macht, freue ich mich über einen Beitrag! Jede Spende hilft, die Entwicklungskosten zu decken, und hält die Updates am Laufen."
+  },
+  "popup_paypal_donation_qr_code_scan": {
+    "message": "PayPal-Spenden-QR-Code — zum Spenden scannen"
+  },
+  "popup_scan_the_code_with_your": {
+    "message": "Scannen Sie den Code mit dem Handy, oder:"
+  },
+  "popup_donate_with_paypal": {
+    "message": "Mit PayPal spenden"
+  },
+  "popup_any_amount_is_appreciated_thank": {
+    "message": "Jeder Betrag hilft — vielen Dank! 🙏"
+  },
+  "tl_tabbysync_tabs": {
+    "message": "TabbySync — Tabs"
+  },
+  "tl_tabs": {
+    "message": "· Tabs"
+  },
+  "tl_download": {
+    "message": "Herunterladen"
+  },
+  "tl_sync_tabs": {
+    "message": "Tabs synchronisieren"
+  },
+  "tl_sync_status": {
+    "message": "Sync-Status"
+  },
+  "tl_search_your_saved_tabs": {
+    "message": "Gespeicherte Tabs durchsuchen…"
+  },
+  "tl_reopen_everything": {
+    "message": "Alles wieder öffnen"
+  },
+  "tl_collapse_all": {
+    "message": "Alle einklappen"
+  },
+  "tl_recently_deleted": {
+    "message": "🗑 Kürzlich gelöscht"
+  },
+  "tl_more": {
+    "message": "Mehr"
+  },
+  "tl_when_on_reopening_a_link": {
+    "message": "Wenn aktiv, wird ein Link (oder alles) beim Wiederöffnen aus der Liste entfernt. Wenn aus, bleibt er erhalten."
+  },
+  "tl_remove_links_after_opening": {
+    "message": "Links nach dem Öffnen entfernen"
+  },
+  "tl_save_a_backup": {
+    "message": "Sicherung speichern…"
+  },
+  "tl_restore_from_a_backup": {
+    "message": "Aus Sicherung wiederherstellen…"
+  },
+  "tl_settings": {
+    "message": "Einstellungen"
+  },
+  "tl_delete_all_my_lists": {
+    "message": "Alle meine Listen löschen…"
+  },
+  "tl_save_a_backup_2": {
+    "message": "Sicherung speichern"
+  },
+  "tl_lock_it_with_my_password": {
+    "message": "Mit meinem Passwort sperren"
+  },
+  "tl_save_file": {
+    "message": "Datei speichern"
+  },
+  "tl_copy": {
+    "message": "Kopieren"
+  },
+  "tl_close": {
+    "message": "Schließen"
+  },
+  "tl_reopen_these_tabs": {
+    "message": "Diese Tabs wieder öffnen?"
+  },
+  "tl_open_the_first_25": {
+    "message": "Die ersten 25 öffnen"
+  },
+  "tl_open_all_of_them": {
+    "message": "Alle öffnen"
+  },
+  "tl_cancel": {
+    "message": "Abbrechen"
+  },
+  "tl_stop": {
+    "message": "Stopp"
+  },
+  "tl_save_and_close_tabs": {
+    "message": "Tabs speichern und schließen?"
+  },
+  "tl_don_t_ask_me_again": {
+    "message": "Nicht mehr fragen — jederzeit änderbar unter Optionen > Tabs."
+  },
+  "tl_save_close": {
+    "message": "Speichern & schließen"
+  },
+  "tl_recently_deleted_2": {
+    "message": "Kürzlich gelöscht"
+  },
+  "tl_delete_these_permanently": {
+    "message": "Endgültig löschen"
+  },
+  "opt_tabbysync_options": {
+    "message": "TabbySync — Optionen"
+  },
+  "opt_download": {
+    "message": "Herunterladen"
+  },
+  "opt_checking": {
+    "message": "Wird geprüft…"
+  },
+  "opt_a_sync_was_stopped_to": {
+    "message": "Ein Sync wurde angehalten, um Ihre Lesezeichen zu schützen"
+  },
+  "opt_nothing_has_been_changed_not": {
+    "message": "Es wurde nichts geändert — weder in diesem Browser noch dort, wo Ihre Daten gespeichert sind. Das passiert, wenn die beiden Kopien stark voneinander abweichen, was meist auf einen Fehler hindeutet und nicht auf Absicht. Sagen Sie TabbySync, welche richtig ist:"
+  },
+  "opt_keep_what_s_in_this": {
+    "message": "Behalten, was in diesem Browser ist"
+  },
+  "opt_accept_the_deletion": {
+    "message": "Löschung übernehmen"
+  },
+  "opt_keep_what_s_in_this_2": {
+    "message": "„Behalten, was in diesem Browser ist“ lädt Ihre aktuellen Lesezeichen über die gespeicherte Kopie hoch. „Löschung übernehmen“ lässt den Sync weiterlaufen und entfernt sie auch hier. Wenn Sie unsicher sind, wählen Sie die erste Option — damit geht nichts verloren."
+  },
+  "opt_first_keep_tabbysync_where_you": {
+    "message": "Zuerst: TabbySync sichtbar machen"
+  },
+  "opt_done": {
+    "message": "Fertig"
+  },
+  "opt_settings_sections": {
+    "message": "Einstellungsbereiche"
+  },
+  "opt_sync": {
+    "message": "Sync"
+  },
+  "opt_bookmarks": {
+    "message": "Lesezeichen"
+  },
+  "opt_off": {
+    "message": "aus"
+  },
+  "opt_tabs": {
+    "message": "Tabs"
+  },
+  "opt_notifications_shortcuts": {
+    "message": "Benachrichtigungen & Tastenkürzel"
+  },
+  "opt_backups": {
+    "message": "Sicherungen"
+  },
+  "opt_advanced": {
+    "message": "Erweitert"
+  },
+  "opt_need_a_hand": {
+    "message": "Brauchen Sie Hilfe?"
+  },
+  "opt_run_guided_setup": {
+    "message": "Geführte Einrichtung starten"
+  },
+  "opt_you_re_all_set": {
+    "message": "Alles bereit"
+  },
+  "opt_tabbysync_is_syncing_take_a": {
+    "message": "TabbySync synchronisiert. Sehen Sie sich die übrigen Einstellungen an, wann immer Sie möchten — eine Passwortsperre, falls Sie sie übersprungen haben, Sicherungen und (unter Windows) die Control-Panel-App für mehrere Profile. Nichts davon ist Pflicht."
+  },
+  "opt_setting_up_another_computer_next": {
+    "message": "<b>Als Nächstes einen weiteren Computer einrichten?</b> „Alles speichern“ unter Sicherungen erstellt eine gesperrte Datei, die Zugangscode, Profilname und Passwortsperre bereits enthält — stellen Sie sie zu Beginn der Einrichtung auf dem nächsten Computer wieder her, und Sie müssen nichts erneut eintippen."
+  },
+  "opt_show_me_the_rest_of": {
+    "message": "Restliche Einstellungen anzeigen"
+  },
+  "opt_save_settings_for_my_next": {
+    "message": "Einstellungen für den nächsten Computer speichern"
+  },
+  "opt_sync_2": {
+    "message": "🔄 Sync"
+  },
+  "opt_where_your_bookmarks_and_tabs": {
+    "message": "Wo Ihre Lesezeichen und Tabs aufbewahrt werden, und das Passwort, das sie sperrt."
+  },
+  "opt_do_you_have_your_own": {
+    "message": "Haben Sie eine eigene Website?"
+  },
+  "opt_somewhere_you_can_upload_files": {
+    "message": "Einen Ort, an den Sie Dateien hochladen können, etwa Webhosting mit cPanel oder FTP. Wenn Sie unsicher sind, haben Sie keine — und das ist in Ordnung: Es gibt eine kostenlose Option, die genauso gut funktioniert."
+  },
+  "opt_yes_i_have_web_hosting": {
+    "message": "Ja, ich habe Webhosting"
+  },
+  "opt_your_data_stays_on_your": {
+    "message": "Ihre Daten bleiben auf Ihrer eigenen Website. Niemand sonst kann sie lesen."
+  },
+  "opt_no_or_i_m_not": {
+    "message": "Nein, oder ich bin unsicher"
+  },
+  "opt_use_a_free_github_account": {
+    "message": "Nutzen Sie stattdessen ein kostenloses GitHub-Konto. Sie sperren es mit einem Passwort, damit GitHub es nicht lesen kann."
+  },
+  "opt_connected": {
+    "message": "Verbunden"
+  },
+  "opt_profile_name": {
+    "message": "Profilname"
+  },
+  "opt_files": {
+    "message": "Dateien"
+  },
+  "opt_password_lock": {
+    "message": "Passwortsperre"
+  },
+  "opt_check_it_works": {
+    "message": "Funktion prüfen"
+  },
+  "opt_3_lock_it_with_a": {
+    "message": "<span class=\"step-n\">3</span> Mit einem Passwort sperren"
+  },
+  "opt_scrambles_your_data_on_this": {
+    "message": "Verschlüsselt Ihre Daten auf diesem Computer, <b>bevor</b> sie gesendet werden, sodass niemand, der sie speichert, sie lesen kann. Geben Sie auf Ihren anderen Computern dasselbe Passwort ein."
+  },
+  "opt_lock_my_data_with_a": {
+    "message": "Meine Daten mit einem Passwort sperren"
+  },
+  "opt_password_lock_is_off": {
+    "message": "Passwortsperre ist aus"
+  },
+  "opt_password": {
+    "message": "Passwort"
+  },
+  "opt_a_phrase_only_you_know": {
+    "message": "ein Satz, den nur Sie kennen"
+  },
+  "opt_show": {
+    "message": "Anzeigen"
+  },
+  "opt_type_it_again": {
+    "message": "Noch einmal eingeben"
+  },
+  "opt_the_same_password_again": {
+    "message": "dasselbe Passwort noch einmal"
+  },
+  "opt_there_is_no_reset_this": {
+    "message": "<b>Es gibt kein Zurücksetzen.</b> Dieses Passwort verlässt diesen Computer nie. Wenn Sie es vergessen, kann niemand die gesperrten Daten wiederherstellen — auch wir nicht. Schreiben Sie es an einem sicheren Ort auf."
+  },
+  "opt_save_password": {
+    "message": "Passwort speichern"
+  },
+  "opt_turn_the_lock_off": {
+    "message": "Sperre ausschalten"
+  },
+  "opt_change_where_it_syncs_or": {
+    "message": "Sync-Ziel oder Profilnamen ändern"
+  },
+  "opt_1_where_should_your_bookmarks": {
+    "message": "<span class=\"step-n\">1</span> Wo sollen Ihre Lesezeichen und Tabs liegen?"
+  },
+  "opt_tabbysync_keeps_no_copy_of": {
+    "message": "TabbySync behält keine eigene Kopie und betreibt keinen Server. Sie wählen das Ziel, und Ihre Daten gehen nur dorthin. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung lesen →</a>"
+  },
+  "opt_already_set_up_on_another": {
+    "message": "Schon auf einem anderen Computer eingerichtet? Stellen Sie stattdessen Ihre Sicherung wieder her"
+  },
+  "opt_from_save_everything_under_backups": {
+    "message": "Aus „Alles speichern“ unter Sicherungen auf jenem Computer. Überspringt alles darunter — Passwort der Sicherung eingeben, Datei wählen, und der Sync läuft."
+  },
+  "opt_backup_password": {
+    "message": "Sicherungspasswort"
+  },
+  "opt_the_backup_s_password": {
+    "message": "das Passwort der Sicherung"
+  },
+  "opt_restore_from_a_file": {
+    "message": "Aus Datei wiederherstellen…"
+  },
+  "opt_sync_method": {
+    "message": "Sync-Methode"
+  },
+  "opt_where_your_data_is_stored": {
+    "message": "Wo Ihre Daten gespeichert werden"
+  },
+  "opt_my_own_website": {
+    "message": "<span class=\"tick\">✓</span> Meine eigene Website"
+  },
+  "opt_you_upload_one_small_file": {
+    "message": "Sie laden eine kleine Datei auf Ihren Webspace. Niemand sonst kann Ihre Daten lesen — nicht einmal wir."
+  },
+  "opt_most_private_recommended": {
+    "message": "Am privatesten · empfohlen"
+  },
+  "opt_my_github_account": {
+    "message": "<span class=\"tick\">✓</span> Mein GitHub-Konto"
+  },
+  "opt_free_no_server_needed_github": {
+    "message": "Kostenlos, kein Server nötig. GitHub verwahrt die Datei, also schalten Sie die Passwortsperre ein."
+  },
+  "opt_free_less_private": {
+    "message": "Kostenlos · weniger privat"
+  },
+  "opt_just_get_me_going": {
+    "message": "<span class=\"tick\">✓</span> Einfach loslegen"
+  },
+  "opt_a_free_storage_service_holds": {
+    "message": "Ein kostenloser Speicherdienst verwahrt sie. Am schnellsten eingerichtet, am wenigsten privat — nutzen Sie die Passwortsperre."
+  },
+  "opt_easiest_least_private": {
+    "message": "Am einfachsten · am wenigsten privat"
+  },
+  "opt_show_me_how_step_by": {
+    "message": "Zeigen Sie mir, wie es geht, Schritt für Schritt →"
+  },
+  "opt_2_don_t_have_that": {
+    "message": "<span class=\"step-n\">2</span> Sie haben die Datei noch nicht?"
+  },
+  "opt_tabbysync_writes_it_for_you": {
+    "message": "TabbySync erstellt sie für Sie, mit einem neuen Zugangscode darin. Dauert etwa drei Minuten, und Sie machen das nur einmal."
+  },
+  "opt_already_uploaded_it_from_another": {
+    "message": "<b>Schon von einem anderen Computer hochgeladen?</b> Überspringen Sie diesen Schritt und verwenden Sie dieselbe Webadresse, denselben Zugangscode und Profilnamen wie dort. Erstellen Sie keine neue Datei — sie käme mit einem anderen Zugangscode. Der Code steht in <code>tabbysync.php</code> auf Ihrem Server in der Zeile <code>const TOKEN = '…';</code> oder unter Sync auf dem anderen Computer (klicken Sie neben Zugangscode auf <b>Anzeigen</b>)."
+  },
+  "opt_skip_it_s_already_on": {
+    "message": "Überspringen — sie ist schon auf meinem Server"
+  },
+  "opt_download_it": {
+    "message": "Herunterladen."
+  },
+  "opt_make_my_file": {
+    "message": "Meine Datei erstellen →"
+  },
+  "opt_upload_the_whole_tabbysync_folder": {
+    "message": "<b>Laden Sie den ganzen Ordner <code>tabbysync</code></b> auf Ihren Webspace — dorthin, wo auch die Seiten Ihrer Website liegen (bei cPanel meist <code>public_html/</code>). Ihre Webadresse muss mit <code>https://</code> beginnen."
+  },
+  "opt_fill_in_the_access_code": {
+    "message": "<b>Zugangscode eintragen</b> — er ist schon erzeugt und muss nur in die Felder unten übernommen werden."
+  },
+  "opt_fill_in_my_access_code": {
+    "message": "Meinen Zugangscode eintragen"
+  },
+  "opt_then_below_paste_the_web": {
+    "message": "Fügen Sie dann unten die Webadresse ein, an die Sie hochgeladen haben, und klicken Sie auf <b>„Speichern und verbinden“</b>, dann auf <b>„Funktion prüfen“</b>. Verwenden Sie auf Ihren anderen Computern dieselbe Adresse, denselben Code und Profilnamen."
+  },
+  "opt_the_access_code_tabbysync_generated": {
+    "message": "Der von TabbySync erzeugte Zugangscode"
+  },
+  "opt_this_is_baked_into_the": {
+    "message": "Er steckt in der Datei, die Sie herunterladen. Ein neuer bedeutet, die Datei erneut hochzuladen."
+  },
+  "opt_make_a_new_one": {
+    "message": "Neu erstellen"
+  },
+  "opt_2_connect_to_it": {
+    "message": "<span class=\"step-n\">2</span> Verbinden"
+  },
+  "opt_web_address_of_the_file": {
+    "message": "Webadresse der hochgeladenen Datei"
+  },
+  "opt_https_example_com_tabbysync_tabbysync": {
+    "message": "https://example.com/tabbysync/tabbysync.php"
+  },
+  "opt_it_ends_in_tabbysync_php": {
+    "message": "Sie endet auf <code>tabbysync.php</code>. Sie muss mit <code>https://</code> beginnen: Ihr Zugangscode wird bei jeder Anfrage mitgesendet, daher würde eine einfache <code>http://</code>-Adresse ihn für jeden im Netzwerk sichtbar machen (<code>localhost</code> ausgenommen)."
+  },
+  "opt_access_code": {
+    "message": "Zugangscode"
+  },
+  "opt_the_code_inside_tabbysync_php": {
+    "message": "der Code in tabbysync.php"
+  },
+  "opt_show_the_access_code": {
+    "message": "Zugangscode anzeigen"
+  },
+  "opt_stored_on_this_computer_only": {
+    "message": "Nur auf diesem Computer gespeichert."
+  },
+  "opt_e_g_home_work": {
+    "message": "z. B. Zuhause, Arbeit"
+  },
+  "opt_just_a_label_for_you": {
+    "message": "Nur eine Bezeichnung für Sie, angezeigt im Popup und hier. Sie wird nirgendwohin gesendet und ändert nicht, wohin Ihre Daten gehen — diese Methode richtet alles nach dem API-Schlüssel oben aus und kann daher nur ein Profil halten."
+  },
+  "opt_type_the_same_word_on": {
+    "message": "Geben Sie auf jedem Computer, der teilen soll, dasselbe Wort ein — <code>work</code>, <code>home</code>, <code>laptops</code>. Ein anderes Wort hält sie getrennt. Nur Buchstaben, Ziffern, Punkte, Binde- und Unterstriche."
+  },
+  "opt_fill_in_the_boxes_above": {
+    "message": "Füllen Sie die Felder oben aus, um zu sehen, wohin Ihre Dateien kommen."
+  },
+  "opt_save_and_connect": {
+    "message": "Speichern und verbinden"
+  },
+  "opt_4_what_should_it_keep": {
+    "message": "<span class=\"step-n\">4</span> Was soll synchron bleiben?"
+  },
+  "opt_use_one_or_both_they": {
+    "message": "Nutzen Sie eines oder beides. Beide teilen alles, was Sie davor eingestellt haben."
+  },
+  "opt_setting_up_another_computer_restore": {
+    "message": "Richten Sie einen weiteren Computer ein? <a href=\"#backups\" data-go=\"backups\">Einstellungen aus einer Sicherungsdatei wiederherstellen →</a>"
+  },
+  "opt_get_it_from_github_releases": {
+    "message": "Von GitHub Releases herunterladen"
+  },
+  "opt_tabbysync_control_panel_showing_a": {
+    "message": "TabbySync Control Panel mit den Lesezeichen eines Profils"
+  },
+  "opt_bookmarks_2": {
+    "message": "📑 Lesezeichen"
+  },
+  "opt_keeps_your_bookmarks_the_same": {
+    "message": "Hält Ihre Lesezeichen auf jedem Computer gleich. Änderungen an zwei Stellen werden zusammengeführt, nicht überschrieben, sodass nichts unbemerkt verloren geht."
+  },
+  "opt_sync_bookmarks": {
+    "message": "Lesezeichen synchronisieren"
+  },
+  "opt_when_it_syncs": {
+    "message": "Wann synchronisiert wird"
+  },
+  "opt_check_for_changes_every": {
+    "message": "Nach Änderungen suchen alle"
+  },
+  "opt_how_often_it_looks_for": {
+    "message": "Wie oft nach Änderungen von Ihren anderen Computern gesucht wird."
+  },
+  "opt_minutes": {
+    "message": "Minuten"
+  },
+  "opt_sync_right_after_i_add": {
+    "message": "Sofort synchronisieren, wenn ich ein Lesezeichen hinzufüge oder ändere"
+  },
+  "opt_when_two_computers_disagree": {
+    "message": "Wenn zwei Computer sich widersprechen"
+  },
+  "opt_deleted_on_one_computer_edited": {
+    "message": "Auf einem Computer gelöscht, auf einem anderen bearbeitet: löschen"
+  },
+  "opt_off_the_edit_wins_so": {
+    "message": "Aus: Die Bearbeitung gewinnt, damit nichts überraschend verschwindet."
+  },
+  "opt_bookmark_backups_are_under_backups": {
+    "message": "Lesezeichen-Sicherungen finden Sie unter <a href=\"#backups\" data-go=\"backups\">Sicherungen</a>. Benachrichtigungen unter <a href=\"#alerts\" data-go=\"alerts\">Benachrichtigungen &amp; Tastenkürzel</a>."
+  },
+  "opt_tabs_2": {
+    "message": "🗂️ Tabs"
+  },
+  "opt_closes_the_tabs_you_re": {
+    "message": "Schließt die Tabs, mit denen Sie fertig sind, und speichert sie als Liste, die Sie auf jedem Ihrer Computer wieder öffnen können — einen Link, eine Liste oder alle."
+  },
+  "opt_sync_tabs": {
+    "message": "Tabs synchronisieren"
+  },
+  "opt_0_stops_checking_in_the": {
+    "message": "0 beendet die Suche im Hintergrund — Sie können jederzeit über das Popup synchronisieren."
+  },
+  "opt_saving": {
+    "message": "Speichern"
+  },
+  "opt_if_a_tab_is_already": {
+    "message": "Wenn ein Tab schon gespeichert ist"
+  },
+  "opt_a_skipped_tab_still_closes": {
+    "message": "Ein übersprungener Tab wird trotzdem geschlossen — er wird nur nicht doppelt gespeichert. „Nicht doppelt speichern“ prüft alles bereits Gespeicherte; „im selben Vorgang“ prüft nur die Tabs dieses einen Speicherns."
+  },
+  "opt_don_t_save_it_twice": {
+    "message": "Nicht doppelt speichern"
+  },
+  "opt_don_t_save_it_twice_2": {
+    "message": "Nicht doppelt im selben Vorgang speichern"
+  },
+  "opt_save_it_again_anyway": {
+    "message": "Trotzdem erneut speichern"
+  },
+  "opt_duplicates_already_saved": {
+    "message": "Bereits gespeicherte Duplikate"
+  },
+  "opt_clean_up_duplicates": {
+    "message": "Duplikate bereinigen"
+  },
+  "opt_ask_before_saving_closing_more": {
+    "message": "Fragen, bevor mehr gespeichert & geschlossen werden als"
+  },
+  "opt_0_never_asks_the_question": {
+    "message": "0 fragt nie. Die Frage erscheint auf der Seite der gespeicherten Tabs, daher funktioniert sie gleich über das Popup, das Tastenkürzel und das Rechtsklickmenü."
+  },
+  "opt_tabs_at_once": {
+    "message": "Tabs auf einmal"
+  },
+  "opt_never_save_tabs_from_these": {
+    "message": "Tabs von diesen Websites nie speichern"
+  },
+  "opt_one_site_per_line_or": {
+    "message": "Eine Website pro Zeile oder durch Kommas getrennt. Gilt auch für Subdomains. Diese Tabs bleiben, wie sie sind — nicht gespeichert, nicht geschlossen."
+  },
+  "opt_reopening": {
+    "message": "Wiederöffnen"
+  },
+  "opt_reopen_each_list_as_a": {
+    "message": "Jede Liste als Browser-Tabgruppe öffnen"
+  },
+  "opt_remove_links_from_the_list": {
+    "message": "Links nach dem Öffnen aus der Liste entfernen"
+  },
+  "opt_off_reopening_leaves_the_list": {
+    "message": "Aus: Wiederöffnen lässt die Liste unverändert."
+  },
+  "opt_keep_the_saved_tabs_page": {
+    "message": "Seite der gespeicherten Tabs angeheftet lassen"
+  },
+  "opt_recently_deleted": {
+    "message": "Kürzlich gelöscht"
+  },
+  "opt_keep_a_deleted_list_around": {
+    "message": "Gelöschte Liste aufbewahren für"
+  },
+  "opt_after_that_it_s_gone": {
+    "message": "Danach ist sie endgültig weg."
+  },
+  "opt_days": {
+    "message": "Tage"
+  },
+  "opt_tab_backups_are_under_backups": {
+    "message": "Tab-Sicherungen finden Sie unter <a href=\"#backups\" data-go=\"backups\">Sicherungen</a>. Das Tastenkürzel unter <a href=\"#alerts\" data-go=\"alerts\">Benachrichtigungen &amp; Tastenkürzel</a>."
+  },
+  "opt_notifications_shortcuts_2": {
+    "message": "🔔 Benachrichtigungen & Tastenkürzel"
+  },
+  "opt_the_popup_always_shows_when": {
+    "message": "Das Popup zeigt immer an, wenn etwas nicht stimmt. Benachrichtigungen sind für die Zeit, in der es geschlossen ist."
+  },
+  "opt_desktop_notifications_only_for_problems": {
+    "message": "Desktop-Benachrichtigungen <small>nur bei Problemen, die Sie brauchen, nie wegen Offline-Sein</small>"
+  },
+  "opt_notify_me_if_bookmark_sync": {
+    "message": "Benachrichtigen, wenn der Lesezeichen-Sync fehlschlägt"
+  },
+  "opt_notify_me_if_tab_sync": {
+    "message": "Benachrichtigen, wenn der Tab-Sync fehlschlägt"
+  },
+  "opt_keyboard_shortcut": {
+    "message": "Tastenkürzel"
+  },
+  "opt_alt_shift_o_saves_every": {
+    "message": "Alt+Shift+O speichert alle Tabs im Fenster."
+  },
+  "opt_right_click_the_toolbar_icon": {
+    "message": "Rechtsklick auf das Symbol in der Symbolleiste für mehr (dieser Tab, die anderen, die links oder rechts davon). Ändern unter"
+  },
+  "opt_backups_2": {
+    "message": "💾 Sicherungen"
+  },
+  "opt_files_saved_to_your_computer": {
+    "message": "Dateien auf Ihrem Computer, unabhängig vom Sync. Wiederherstellen <b>ergänzt</b>, was Sie haben — es ersetzt nie Ihre Lesezeichen oder gespeicherten Tabs."
+  },
+  "opt_password_for_backup_files_optional": {
+    "message": "Passwort für Sicherungsdateien <small>optional</small>"
+  },
+  "opt_lock_the_files_below_with": {
+    "message": "Die Dateien unten mit einem Passwort sperren"
+  },
+  "opt_only_for_these_files_not": {
+    "message": "Nur für diese Dateien, nicht für die Passwortsperre unter Sync. Sie brauchen es zum Wiederherstellen. Leer lassen für unverschlüsselte Dateien."
+  },
+  "opt_a_password_for_backup_files": {
+    "message": "ein Passwort für Sicherungsdateien"
+  },
+  "opt_use_a_different_password_for": {
+    "message": "Für jede Art von Datei ein anderes Passwort verwenden"
+  },
+  "opt_off_one_password_for_every": {
+    "message": "Aus: ein Passwort für alle Arten von Dateien."
+  },
+  "opt_a_file_any_browser_can": {
+    "message": "Eine Datei, die jeder Browser importieren kann. Mit Passwort stattdessen eine gesperrte Datei. Wiederherstellen führt nach Webadresse zusammen, ohne Duplikate, und synchronisiert dann."
+  },
+  "opt_save_a_backup": {
+    "message": "Sicherung speichern"
+  },
+  "opt_restore": {
+    "message": "Wiederherstellen…"
+  },
+  "opt_password_for_bookmark_backups": {
+    "message": "Passwort für Lesezeichen-Sicherungen"
+  },
+  "opt_empty_for_a_plain_file": {
+    "message": "leer für eine unverschlüsselte Datei"
+  },
+  "opt_every_saved_list_restoring_merges": {
+    "message": "Alle gespeicherten Listen. Wiederherstellen führt nach Webadresse zusammen und synchronisiert dann. Eine einfache Liste von Webadressen funktioniert auch — eine Leerzeile beginnt eine neue Liste."
+  },
+  "opt_password_for_tab_backups": {
+    "message": "Passwort für Tab-Sicherungen"
+  },
+  "opt_these_settings": {
+    "message": "⚙️ Diese Einstellungen"
+  },
+  "opt_where_you_sync_your_profile": {
+    "message": "Wohin Sie synchronisieren, Ihr Profilname und jede Option auf dieser Seite. Ohne Zugangscode und Passwortsperre, daher kann sie überall aufbewahrt werden — diese beiden geben Sie nach dem Wiederherstellen erneut ein."
+  },
+  "opt_save_settings": {
+    "message": "Einstellungen speichern"
+  },
+  "opt_settings_and_sign_in_details": {
+    "message": "🔐 Einstellungen und Anmeldedaten"
+  },
+  "opt_also_your_access_code_and": {
+    "message": "Zusätzlich Ihr Zugangscode und Ihre Passwortsperre, sodass ein neuer Computer nichts erneut eintippen muss. Immer gesperrt: braucht ein Sicherungspasswort mit mindestens 8 Zeichen. Wiederherstellen mit „Wiederherstellen…“ oben."
+  },
+  "opt_save_everything": {
+    "message": "Alles speichern…"
+  },
+  "opt_password_for_settings_backups": {
+    "message": "Passwort für Einstellungssicherungen"
+  },
+  "opt_at_least_8_characters_forget": {
+    "message": "Mindestens 8 Zeichen. Wenn Sie es vergessen, lässt sich die Datei nicht öffnen — es gibt kein Zurücksetzen."
+  },
+  "opt_at_least_8_characters": {
+    "message": "mindestens 8 Zeichen"
+  },
+  "opt_advanced_2": {
+    "message": "⚠️ Erweitert"
+  },
+  "opt_deleting_synced_data_and_starting": {
+    "message": "Synchronisierte Daten löschen und neu anfangen. Geben Sie <code>DELETE</code> ein, um die Schaltflächen zu aktivieren; jede fragt noch einmal nach, bevor sie etwas tut."
+  },
+  "opt_this_permanently_deletes_your_synced": {
+    "message": "<b>Damit werden Ihre synchronisierten Daten dort, wo sie liegen, endgültig gelöscht</b> — auf Ihrer eigenen Website, bei GitHub oder beim kostenlosen Speicherdienst. Die Lesezeichen und Tabs in diesem Browser bleiben <b>unberührt</b>, nur die Kopie, mit der TabbySync synchronisiert hat. Es gibt kein Rückgängig."
+  },
+  "opt_type_delete_to_switch_the": {
+    "message": "Geben Sie <code>DELETE</code> ein, um die Schaltflächen zu aktivieren"
+  },
+  "opt_delete_synced_data": {
+    "message": "Synchronisierte Daten löschen"
+  },
+  "opt_what_s_on_my_website": {
+    "message": "Was auf meiner Website liegt"
+  },
+  "opt_delete_what_s_on_my": {
+    "message": "Daten auf meiner Website löschen"
+  },
+  "opt_what_s_on_github": {
+    "message": "Was bei GitHub liegt"
+  },
+  "opt_delete_what_s_on_github": {
+    "message": "Daten bei GitHub löschen"
+  },
+  "opt_what_s_on_jsonbin_io": {
+    "message": "Was bei JSONBin.io liegt"
+  },
+  "opt_delete_what_s_on_jsonbin": {
+    "message": "Daten bei JSONBin.io löschen"
+  },
+  "opt_start_over_from_scratch": {
+    "message": "Ganz von vorn beginnen"
+  },
+  "opt_delete_everything_and_start_over": {
+    "message": "Alles löschen und neu beginnen"
+  },
+  "opt_deletes_the_synced_data_everywhere": {
+    "message": "Löscht die synchronisierten Daten überall, wo Sie hier je etwas eingerichtet haben, entfernt jede TabbySync-Einstellung in diesem Browser, einschließlich der hier gespeicherten Tab-Listen, und beginnt neu wie frisch installiert. Ihre Lesezeichen und offenen Tabs bleiben, und die Erweiterung wird nicht deinstalliert."
+  },
+  "opt_start_over": {
+    "message": "Neu beginnen"
+  },
+  "opt_back": {
+    "message": "← Zurück"
+  },
+  "opt_step_1_of_4": {
+    "message": "Schritt 1 von 4"
+  },
+  "opt_next": {
+    "message": "Weiter →"
+  },
+  "opt_tabbysync_collects_no_analytics_and": {
+    "message": "TabbySync sammelt keine Analysedaten und kontaktiert nie einen Server von uns. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a>"
+  },
+  "opt_setting_this_up": {
+    "message": "Einrichtung"
+  },
+  "opt_close": {
+    "message": "Schließen"
+  },
+  "opt_github_gives_every_account_a": {
+    "message": "GitHub bietet jedem Konto einen Ort für kleine private Dateien, einen sogenannten <b>Gist</b>. TabbySync legt einen für Sie an und speichert darin Ihre Lesezeichen und Tabs. Sie brauchen ein kostenloses GitHub-Konto und ein „Zugriffstoken“ — ein Passwort, mit dem TabbySync nur diese Dateien anfassen darf und sonst nichts."
+  },
+  "opt_worth_knowing_first_a_private": {
+    "message": "<b>Vorab gut zu wissen.</b> Ein privater Gist ist <i>nicht gelistet</i>, aber nicht wirklich gesperrt: Wer seinen direkten Link oder Ihr Token hat, kann ihn lesen. Auch GitHub kann ihn lesen. Deshalb ist die Passwortsperre — unter Sync auf der Einstellungsseite — hier viel wichtiger als auf Ihrer eigenen Website. Schalten Sie sie ein."
+  },
+  "opt_make_the_token": {
+    "message": "Token erstellen"
+  },
+  "opt_sign_in_at_github_com": {
+    "message": "Melden Sie sich bei <b>github.com</b> an. Ohne Konto legen Sie eines an — es ist kostenlos."
+  },
+  "opt_go_to_github_com_settings": {
+    "message": "Öffnen Sie <a href=\"https://github.com/settings/personal-access-tokens/new\" target=\"_blank\" rel=\"noopener\">github.com/settings/personal-access-tokens/new</a>. (Der lange Weg: oben rechts auf Ihr Bild klicken → <b>Settings</b> → unten im linken Menü zu <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.)"
+  },
+  "opt_token_name_type_anything_you": {
+    "message": "<b>Token name</b> — etwas, das Sie später wiedererkennen, z. B. <code>TabbySync</code>."
+  },
+  "opt_expiration_choose_no_expiration_tabbysyn": {
+    "message": "<b>Expiration</b> — wählen Sie <b>No expiration</b>. TabbySync kann ein Token nicht selbst erneuern; ein ablaufendes Token heißt, dass der Sync an diesem Tag still aufhört, bis Sie ein neues erstellen."
+  },
+  "opt_repository_access_leave_it_exactly": {
+    "message": "<b>Repository access</b> — lassen Sie es genau so. Gists sind keine Repositories, diese Einstellung wirkt sich also nicht aus."
+  },
+  "opt_permissions_this_is_the_only": {
+    "message": "<b>Permissions</b> — nur dieser Teil ist wichtig. Suchen Sie den Abschnitt <b>Account permissions</b>, klicken Sie auf <b>Gists</b> und stellen Sie <b>Read and write</b> ein. Erteilen Sie sonst nichts; TabbySync braucht nichts anderes."
+  },
+  "opt_click_generate_token_at_the": {
+    "message": "Klicken Sie unten auf <b>Generate token</b>."
+  },
+  "opt_github_shows_the_token_once": {
+    "message": "GitHub zeigt das Token <b>nur einmal</b> an, als lange Zeile, die mit <code>github_pat_</code> beginnt. Kopieren Sie es jetzt — Sie können es nicht noch einmal sehen, nur ersetzen."
+  },
+  "opt_put_it_into_tabbysync": {
+    "message": "In TabbySync eintragen"
+  },
+  "opt_back_on_this_page_paste": {
+    "message": "Fügen Sie es zurück auf dieser Seite unter <b>GitHub-Zugriffstoken</b> ein."
+  },
+  "opt_fill_in_profile_name_any": {
+    "message": "Tragen Sie einen <b>Profilnamen</b> ein — ein beliebiges Wort, z. B. <code>home</code>. Verwenden Sie auf Ihren anderen Computern dasselbe Wort, um dieselben Daten zu teilen."
+  },
+  "opt_turn_on_the_password_lock": {
+    "message": "Schalten Sie die <b>Passwortsperre</b> ein — unter Sync auf der Einstellungsseite — und wählen Sie ein Passwort. GitHub speichert dann nur verschlüsselten Text, den es nicht lesen kann."
+  },
+  "opt_click_save_and_connect_then": {
+    "message": "Klicken Sie auf <b>Speichern und verbinden</b>, dann auf <b>Funktion prüfen</b>. TabbySync legt den privaten Gist beim ersten Speichern an — Sie müssen keinen selbst erstellen."
+  },
+  "opt_if_something_goes_wrong": {
+    "message": "Wenn etwas schiefgeht"
+  },
+  "opt_github_rejected_the_token_the": {
+    "message": "<b>„GitHub hat das Token abgelehnt“</b> — die Berechtigung <b>Gists</b> fehlt oder steht auf nur lesen. Erstellen Sie ein neues Token mit <b>Read and write</b>."
+  },
+  "opt_sync_stopped_after_a_while": {
+    "message": "<b>Der Sync hat nach einer Weile aufgehört</b> — das Token ist abgelaufen. Erstellen Sie ein neues und fügen Sie es ein."
+  },
+  "opt_you_want_it_gone_delete": {
+    "message": "<b>Sie wollen alles entfernen</b> — löschen Sie das Token auf github.com auf derselben Settings-Seite und nutzen Sie <b>Erweitert</b> in der Liste links auf der Einstellungsseite, um die Daten zu entfernen."
+  },
+  "opt_jsonbin_io_is_a_free": {
+    "message": "JSONBin.io ist ein kostenloser Dienst, der kleine Dateien speichert, sogenannte <b>Bins</b>. TabbySync legt die Bins für Sie an; Sie brauchen nur einen Schlüssel. Es gibt keinen Server zu betreiben und nichts hochzuladen."
+  },
+  "opt_worth_knowing_first_this_is": {
+    "message": "<b>Vorab gut zu wissen.</b> Das ist die am wenigsten private der drei Möglichkeiten: Ihre Daten liegen bei einem kostenlosen Drittanbieter ohne Zusagen, wie lange er sie behält, und kostenlose Bins können gedrosselt oder entfernt werden. Schalten Sie die <b>Passwortsperre</b> ein — unter Sync auf der Einstellungsseite —, damit JSONBin nur verschlüsselten Text hat, und nutzen Sie diese Option nicht für Sensibles."
+  },
+  "opt_get_the_key": {
+    "message": "Schlüssel holen"
+  },
+  "opt_go_to_jsonbin_io_and": {
+    "message": "Öffnen Sie <a href=\"https://jsonbin.io/login\" target=\"_blank\" rel=\"noopener\">jsonbin.io</a> und registrieren Sie sich oder melden Sie sich an, wenn Sie schon ein Konto haben. Der kostenlose Tarif reicht."
+  },
+  "opt_click_your_account_name_in": {
+    "message": "Klicken Sie oben rechts auf Ihren Kontonamen und wählen Sie <b>API Keys</b>."
+  },
+  "opt_you_ll_see_a_key": {
+    "message": "Sie sehen einen Schlüssel namens <b>X-Master-Key</b>. Klicken Sie, um ihn anzuzeigen, und kopieren Sie ihn. Gibt es noch keinen, erstellen Sie ihn zuerst."
+  },
+  "opt_back_on_this_page_paste_2": {
+    "message": "Fügen Sie ihn zurück auf dieser Seite unter <b>JSONBin-API-Schlüssel</b> ein."
+  },
+  "opt_profile_name_is_only_a": {
+    "message": "Der <b>Profilname</b> ist nur eine Bezeichnung für Sie — er ändert nicht, wo etwas gespeichert wird. Diese Methode richtet alles nach dem API-Schlüssel aus, ein Schlüssel heißt also ein Profil; nutzen Sie Ihre eigene Website oder GitHub, wenn Sie getrennte Sätze wie <code>work</code> und <code>home</code> wollen."
+  },
+  "opt_turn_on_the_password_lock_2": {
+    "message": "Schalten Sie die <b>Passwortsperre</b> ein — unter Sync auf der Einstellungsseite — und wählen Sie ein Passwort."
+  },
+  "opt_click_save_and_connect_the": {
+    "message": "Klicken Sie auf <b>Speichern und verbinden</b>. Die Bins werden beim ersten Speichern angelegt, und erst dann wird der Schlüssel wirklich geprüft — „Funktion prüfen“ hat bis dahin nichts zu testen."
+  },
+  "opt_saving_fails_right_after_you": {
+    "message": "<b>Speichern schlägt direkt nach dem Einfügen fehl</b> — der Schlüssel ist falsch oder wurde mit einem Leerzeichen am Ende kopiert. Kopieren Sie ihn erneut von der Seite API Keys."
+  },
+  "opt_it_worked_and_then_stopped": {
+    "message": "<b>Es hat funktioniert und dann aufgehört</b> — kostenlose Konten haben Anfragelimits. Wenn Sie „Nach Änderungen suchen alle“ unter Lesezeichen und Tabs erhöhen, fragt TabbySync viel seltener."
+  },
+  "opt_your_own_website_is_the": {
+    "message": "Ihre eigene Website ist die privateste Wahl: Die Daten berühren nie den Computer eines anderen. Die vollständige Anleitung steht schon auf dieser Seite — siehe <b>Sie haben die Datei noch nicht?</b>, das die Datei mit einem Zugangscode darin für Sie erstellt."
+  },
+  "opt_start_fresh": {
+    "message": "Neu anfangen?"
+  },
+  "opt_is_another_computer_still_syncing": {
+    "message": "<b>Synchronisiert ein anderer Computer dieses Profil noch?</b> Dann brauchen Sie das hier nicht, und nichts geht verloren: Öffnen Sie auf jenem Computer die Einstellungen von TabbySync und gehen Sie zu Sync. Klicken Sie auf <b>Anzeigen</b>, um das Passwort zu lesen, oder speichern Sie dort ein neues und geben Sie es hier ein."
+  },
+  "opt_starting_fresh_anyway_if_another": {
+    "message": "<b>Trotzdem neu anfangen?</b> Wenn ein anderer Computer diese Lesezeichen hat, speichern Sie dort zuerst eine Sicherung (Sicherungen → Sicherung speichern). Wenn Sie später dort das neue Passwort eingeben, werden seine Lesezeichen und Tab-Listen wieder hinzugefügt — dort wird nichts gelöscht."
+  },
+  "opt_what_s_there_now_will": {
+    "message": "Was jetzt dort liegt, ist endgültig weg, selbst wenn Sie das Passwort später finden. <b>Es gibt kein Rückgängig.</b>"
+  },
+  "opt_your_address_access_code_and": {
+    "message": "Ihre Adresse, Ihr Zugangscode und Profilname bleiben, wie sie sind."
+  },
+  "opt_new_password_leave_empty_to": {
+    "message": "Neues Passwort <span class=\"opt\">— leer lassen, um ohne Sperre zu beginnen</span>"
+  },
+  "opt_type_replace_to_continue": {
+    "message": "Geben Sie <code>REPLACE</code> ein, um fortzufahren"
+  },
+  "opt_keep_the_locked_copy": {
+    "message": "Gesperrte Kopie behalten"
+  },
+  "opt_replace_it_and_start_fresh": {
+    "message": "Ersetzen und neu anfangen"
+  },
+  "lang_picker_title": {
+    "message": "Sprache"
+  },
+  "lang_auto": {
+    "message": "Browsersprache"
+  },
+  "theme_light": {
+    "message": "Hell"
+  },
+  "theme_dark": {
+    "message": "Dunkel"
+  },
+  "theme_system": {
+    "message": "System"
+  },
+  "theme_title": {
+    "message": "Design: Hell, Dunkel oder System"
+  },
+  "popup_never": {
+    "message": "nie"
+  },
+  "popup_off": {
+    "message": "aus"
+  },
+  "popup_will_retry": {
+    "message": "Neuer Versuch folgt."
+  },
+  "popup_same_problem_as_bookmarks": {
+    "message": "Gleiches Problem wie bei Lesezeichen."
+  },
+  "popup_n_bookmarks_one": {
+    "message": "$1 Lesezeichen"
+  },
+  "popup_n_bookmarks_other": {
+    "message": "$1 Lesezeichen"
+  },
+  "popup_in_n_folders_one": {
+    "message": "in $1 Ordner"
+  },
+  "popup_in_n_folders_other": {
+    "message": "in $1 Ordnern"
+  },
+  "popup_n_links_one": {
+    "message": "$1 Link"
+  },
+  "popup_n_links_other": {
+    "message": "$1 Links"
+  },
+  "popup_in_n_lists_one": {
+    "message": "in $1 Liste"
+  },
+  "popup_in_n_lists_other": {
+    "message": "in $1 Listen"
+  },
+  "popup_lock_on": {
+    "message": "🔒 Passwortsperre an"
+  },
+  "popup_lock_on_title": {
+    "message": "Ihre Daten werden verschlüsselt, bevor sie diesen Computer verlassen. Klicken, um das in den Einstellungen zu verwalten."
+  },
+  "popup_lock_off": {
+    "message": "⚠️ Keine Passwortsperre"
+  },
+  "popup_lock_off_title": {
+    "message": "Wer Ihre Daten speichert, kann sie lesen. Klicken, um die Passwortsperre in den Einstellungen einzuschalten."
+  },
+  "popup_syncing": {
+    "message": "Synchronisiere…"
+  },
+  "desk_tagline": {
+    "message": "Alle Sync-Profile in einem Fenster verwalten, ganz ohne Browser."
+  },
+  "desk_pitch": {
+    "message": "Mehr als ein Sync-Profil — Arbeit, privat, ein Heimserver? $1 ist eine kostenlose Windows-App, die alle nebeneinander öffnet, damit Sie Lesezeichen und gespeicherte Tab-Listen zwischen Profilen verschieben und kopieren können. Gleiche Ziele, gleiches Zusammenführen, gleiche Verschlüsselung wie diese Erweiterung. Völlig optional: Hier braucht nichts davon die App."
+  },
+  "desk_which_release": {
+    "message": "Wählen Sie das neueste Release mit dem Tag control-panel-v…"
+  },
+  "tl_expand_all": {
+    "message": "Alle ausklappen"
+  },
+  "tl_collapse_all_title": {
+    "message": "Alle Listen einklappen, um alle auf einmal zu sehen"
+  },
+  "tl_expand_all_title": {
+    "message": "Alle Listen wieder ausklappen"
+  },
+  "tl_profile": {
+    "message": "Profil"
+  },
+  "tl_no_lists_yet": {
+    "message": "noch keine Listen"
+  },
+  "tl_n_tabs_one": {
+    "message": "$1 Tab"
+  },
+  "tl_n_tabs_other": {
+    "message": "$1 Tabs"
+  },
+  "tl_in_n_lists_one": {
+    "message": "in $1 Liste"
+  },
+  "tl_in_n_lists_other": {
+    "message": "in $1 Listen"
+  },
+  "tl_saved_to_website": {
+    "message": "Auf Ihrer Website gespeichert"
+  },
+  "tl_saved_to_github": {
+    "message": "Auf Ihrem GitHub gespeichert"
+  },
+  "tl_saved_to_free_storage": {
+    "message": "Im kostenlosen Speicher gespeichert"
+  },
+  "tl_not_syncing_yet": {
+    "message": "Noch keine Synchronisierung."
+  },
+  "tl_everything_is_saved": {
+    "message": "Alles ist gespeichert."
+  },
+  "tl_last_save_failed": {
+    "message": "Das letzte Speichern hat nicht geklappt."
+  },
+  "tl_nothing_saved_yet": {
+    "message": "Noch nichts gespeichert."
+  },
+  "tl_only_on_this_computer": {
+    "message": "Ihre Listen sind nur auf diesem Computer, bis Sie festlegen, wo sie aufbewahrt werden sollen."
+  },
+  "tl_set_up_sync": {
+    "message": "Sync einrichten →"
+  },
+  "tl_shared_as": {
+    "message": "geteilt als „$1“"
+  },
+  "tl_lock_on": {
+    "message": "Passwortsperre an"
+  },
+  "tl_lock_off": {
+    "message": "keine Passwortsperre"
+  },
+  "tl_last_synced": {
+    "message": "zuletzt synchronisiert $1"
+  },
+  "tl_saving": {
+    "message": "Speichere…"
+  },
+  "tl_bulk_title_one": {
+    "message": "$1 Tab öffnen?"
+  },
+  "tl_bulk_title_other": {
+    "message": "$1 Tabs öffnen?"
+  },
+  "tl_bulk_msg_list_one": {
+    "message": "Diese Liste wieder zu öffnen, würde $1 Tab auf einmal öffnen. Das reicht, um die meisten Browser auszubremsen, und kann den Arbeitsspeicher erschöpfen. Aus Ihren Listen wird so oder so nichts entfernt."
+  },
+  "tl_bulk_msg_list_other": {
+    "message": "Diese Liste wieder zu öffnen, würde $1 Tabs auf einmal öffnen. Das reicht, um die meisten Browser auszubremsen, und kann den Arbeitsspeicher erschöpfen. Aus Ihren Listen wird so oder so nichts entfernt."
+  },
+  "tl_bulk_msg_all_one": {
+    "message": "Alles wieder zu öffnen, würde $1 Tab auf einmal öffnen. Das reicht, um die meisten Browser auszubremsen, und kann den Arbeitsspeicher erschöpfen. Aus Ihren Listen wird so oder so nichts entfernt."
+  },
+  "tl_bulk_msg_all_other": {
+    "message": "Alles wieder zu öffnen, würde $1 Tabs auf einmal öffnen. Das reicht, um die meisten Browser auszubremsen, und kann den Arbeitsspeicher erschöpfen. Aus Ihren Listen wird so oder so nichts entfernt."
+  },
+  "tl_bulk_some": {
+    "message": "Die ersten $1 öffnen"
+  },
+  "tl_bulk_all": {
+    "message": "Alle $1 öffnen"
+  },
+  "tl_bulk_count": {
+    "message": "$1 von $2 geöffnet…"
+  },
+  "tl_stash_title_one": {
+    "message": "$1 Tab speichern und schließen?"
+  },
+  "tl_stash_title_other": {
+    "message": "$1 Tabs speichern und schließen?"
+  },
+  "tl_stash_msg_one": {
+    "message": "Damit wird $1 Tab aus diesem Fenster als neue Liste gespeichert und danach geschlossen."
+  },
+  "tl_stash_msg_other": {
+    "message": "Damit werden $1 Tabs aus diesem Fenster als neue Liste gespeichert und danach geschlossen."
+  },
+  "tl_delete_unlocked_confirm_one": {
+    "message": "$1 nicht gesperrte Liste löschen?"
+  },
+  "tl_delete_unlocked_confirm_other": {
+    "message": "Alle $1 nicht gesperrten Listen löschen?"
+  },
+  "tl_kept_in_trash_for_one": {
+    "message": "Gesperrte Listen bleiben erhalten, und die gelöschten können Sie $1 Tag lang unter „Kürzlich gelöscht“ zurückholen."
+  },
+  "tl_kept_in_trash_for_other": {
+    "message": "Gesperrte Listen bleiben erhalten, und die gelöschten können Sie $1 Tage lang unter „Kürzlich gelöscht“ zurückholen."
+  },
+  "tl_no_saved_tabs_yet": {
+    "message": "Noch keine gespeicherten Tabs"
+  },
+  "tl_empty_click_icon": {
+    "message": "Klicken Sie in der Symbolleiste auf das TabbySync-Symbol und wählen Sie"
+  },
+  "tl_save_tabs": {
+    "message": "Tabs speichern"
+  },
+  "tl_empty_then": {
+    "message": ". Die Tabs in diesem Fenster werden geschlossen und landen hier, bereit zum Wiederöffnen auf jedem Ihrer Computer."
+  },
+  "tl_or_press": {
+    "message": ", oder drücken Sie"
+  },
+  "tl_pinned_to_top": {
+    "message": "📌 Oben angeheftet"
+  },
+  "tl_your_lists": {
+    "message": "Ihre Listen"
+  },
+  "tl_n_matches_for_one": {
+    "message": "$1 Treffer für „$2“"
+  },
+  "tl_n_matches_for_other": {
+    "message": "$1 Treffer für „$2“"
+  },
+  "tl_open_this_list": {
+    "message": "Diese Liste ausklappen"
+  },
+  "tl_fold_this_list": {
+    "message": "Diese Liste einklappen"
+  },
+  "tl_open_named": {
+    "message": "$1 ausklappen"
+  },
+  "tl_fold_named": {
+    "message": "$1 einklappen"
+  },
+  "tl_drag_list": {
+    "message": "Ziehen, um diese Liste nach oben oder unten zu verschieben"
+  },
+  "tl_unpin": {
+    "message": "Diese Liste lösen"
+  },
+  "tl_pin": {
+    "message": "Diese Liste oben anheften"
+  },
+  "tl_locked_title": {
+    "message": "Gesperrt, damit sie nicht versehentlich gelöscht wird — zum Entsperren klicken"
+  },
+  "tl_lock_title": {
+    "message": "Diese Liste sperren, damit sie nicht versehentlich gelöscht wird"
+  },
+  "tl_name_placeholder": {
+    "message": "Liste benennen…"
+  },
+  "tl_name_title": {
+    "message": "Geben Sie dieser Liste einen Namen, den Sie wiedererkennen"
+  },
+  "tl_locked": {
+    "message": "Gesperrt"
+  },
+  "tl_reopen": {
+    "message": "Öffnen"
+  },
+  "tl_reopen_and_clear": {
+    "message": "Diese Tabs wieder öffnen und die Liste leeren"
+  },
+  "tl_reopen_and_keep": {
+    "message": "Diese Tabs wieder öffnen und die Liste behalten"
+  },
+  "tl_more_for_list": {
+    "message": "Mehr für diese Liste"
+  },
+  "tl_reopen_as_group": {
+    "message": "Als Browser-Tabgruppe öffnen"
+  },
+  "tl_backup_this_list": {
+    "message": "Sicherung dieser Liste speichern…"
+  },
+  "tl_delete_this_list": {
+    "message": "Diese Liste löschen"
+  },
+  "tl_deleted_stay_for_one": {
+    "message": "Gelöschte Listen bleiben $1 Tag unter „Kürzlich gelöscht“"
+  },
+  "tl_deleted_stay_for_other": {
+    "message": "Gelöschte Listen bleiben $1 Tage unter „Kürzlich gelöscht“"
+  },
+  "tl_link_opens_and_removed": {
+    "message": "(öffnet in einem Hintergrund-Tab; wird wie beim Wiederherstellen aus der Liste entfernt)"
+  },
+  "tl_link_opens_and_stays": {
+    "message": "(öffnet in einem Hintergrund-Tab; bleibt in der Liste)"
+  },
+  "tl_link_not_opened": {
+    "message": "(nicht geöffnet: Skript- und Inline-Dokument-Links werden nie wiederhergestellt)"
+  },
+  "tl_drag_link": {
+    "message": "Ziehen, um diesen Link zu verschieben"
+  },
+  "tl_remove_link": {
+    "message": "Diesen Link aus der Liste entfernen"
+  },
+  "tl_all_your_lists": {
+    "message": "alle Ihre Listen"
+  },
+  "tl_backup_of": {
+    "message": "Sicherung von $1"
+  },
+  "tl_saved": {
+    "message": "Gespeichert"
+  },
+  "tl_copied": {
+    "message": "Kopiert!"
+  },
+  "tl_backup_encrypted_help": {
+    "message": "Mit Ihrer Passphrase verschlüsselt — zum Wiederherstellen brauchen Sie dieselbe Passphrase."
+  },
+  "tl_encrypting": {
+    "message": "Verschlüssele…"
+  },
+  "tl_backup_all_help": {
+    "message": "Alle Listen als Datei zum Aufbewahren. Stellen Sie sie hier oder in einem anderen Profil mit „Aus Sicherung wiederherstellen…“ wieder her."
+  },
+  "tl_backup_one_help": {
+    "message": "Nur diese eine Liste als Datei. In einem anderen Profil „Aus Sicherung wiederherstellen…“ wählen und sie öffnen — oder kopieren und einfügen."
+  },
+  "tl_restore_from_backup": {
+    "message": "Aus Sicherung wiederherstellen"
+  },
+  "tl_restore_help": {
+    "message": "Öffnen Sie eine Sicherungsdatei oder fügen Sie eine ein (oder eine einfache Liste von URLs, eine pro Zeile, optional „url | Titel“; eine Leerzeile beginnt eine neue Liste). Die Listen werden oben in diesem Profil hinzugefügt."
+  },
+  "tl_could_not_restore": {
+    "message": "Wiederherstellen fehlgeschlagen: $1"
+  },
+  "tl_open_a_file": {
+    "message": "Datei öffnen…"
+  },
+  "tl_file_too_big": {
+    "message": "Diese Datei ist zu groß für eine TabbySync-Sicherung."
+  },
+  "tl_could_not_read_file": {
+    "message": "Die Datei konnte nicht gelesen werden."
+  },
+  "tl_restore_pasted": {
+    "message": "Eingefügten Text wiederherstellen"
+  },
+  "tl_nothing_pasted": {
+    "message": "Es wurde noch nichts eingefügt."
+  },
+  "tl_just_now": {
+    "message": "gerade eben"
+  },
+  "tl_trash_help_one": {
+    "message": "Alles, was Sie löschen, bleibt hier $1 Tag lang erhalten, auf jedem Computer, mit dem Sie teilen. Zurückholen fügt es wieder zu Ihren Listen hinzu."
+  },
+  "tl_trash_help_other": {
+    "message": "Alles, was Sie löschen, bleibt hier $1 Tage lang erhalten, auf jedem Computer, mit dem Sie teilen. Zurückholen fügt es wieder zu Ihren Listen hinzu."
+  },
+  "tl_nothing_deleted": {
+    "message": "In letzter Zeit wurde nichts gelöscht."
+  },
+  "tl_kind_link": {
+    "message": "Link"
+  },
+  "tl_kind_list": {
+    "message": "Liste"
+  },
+  "tl_untitled": {
+    "message": "(ohne Titel)"
+  },
+  "tl_n_links_one": {
+    "message": "$1 Link"
+  },
+  "tl_n_links_other": {
+    "message": "$1 Links"
+  },
+  "tl_from": {
+    "message": "aus $1"
+  },
+  "tl_deleted_when": {
+    "message": "gelöscht $1"
+  },
+  "tl_restore": {
+    "message": "Zurückholen"
+  },
+  "tl_remove": {
+    "message": "Entfernen"
+  },
+  "tl_delete_permanently": {
+    "message": "Endgültig löschen"
+  },
+  "tl_empty_trash_confirm": {
+    "message": "Alles unter „Kürzlich gelöscht“ endgültig löschen? Das kann nicht rückgängig gemacht werden."
+  },
+  "opt_err_url_not_full": {
+    "message": "Die Server-URL muss eine vollständige Adresse sein, z. B. https://example.com/tabbysync/tabbysync.php"
+  },
+  "opt_err_url_http": {
+    "message": "Die Server-URL muss https:// verwenden — Ihr Token wird bei jeder Anfrage gesendet und würde sonst unverschlüsselt durchs Netz gehen. http:// ist nur für localhost erlaubt."
+  },
+  "opt_err_url_protocol": {
+    "message": "Die Server-URL muss https:// verwenden (diese verwendet „$1“)."
+  },
+  "opt_access_not_granted_why": {
+    "message": "der Zugriff wurde nicht gewährt ($1)"
+  },
+  "opt_access_not_granted": {
+    "message": "der Zugriff wurde nicht gewährt"
+  },
+  "opt_saved_to_custom": {
+    "message": "Auf Ihrer eigenen Website gespeichert"
+  },
+  "opt_saved_to_gist": {
+    "message": "In Ihrem GitHub-Konto gespeichert"
+  },
+  "opt_saved_to_jsonbin": {
+    "message": "Beim kostenlosen Speicherdienst gespeichert"
+  },
+  "opt_connected_to_custom": {
+    "message": "Mit Ihrer eigenen Website verbunden"
+  },
+  "opt_connected_to_gist": {
+    "message": "Mit Ihrem GitHub-Konto verbunden"
+  },
+  "opt_connected_to_jsonbin": {
+    "message": "Mit dem kostenlosen Speicherdienst verbunden"
+  },
+  "opt_never": {
+    "message": "nie"
+  },
+  "opt_just_now": {
+    "message": "gerade eben"
+  },
+  "opt_brake_what_one": {
+    "message": "Der letzte Sync hätte $1 von Ihrem $2 Lesezeichen gelöscht und $3 übrig gelassen. Das sah falsch aus, deshalb wurde er angehalten."
+  },
+  "opt_brake_what_other": {
+    "message": "Der letzte Sync hätte $1 von Ihren $2 Lesezeichen gelöscht und $3 übrig gelassen. Das sah falsch aus, deshalb wurde er angehalten."
+  },
+  "opt_brake_keep_confirm": {
+    "message": "Die Lesezeichen in diesem Browser über die gespeicherte Kopie hochladen?\n\nIhre Lesezeichen hier bleiben genau so, wie sie sind. Die gespeicherte Kopie wird durch sie ersetzt."
+  },
+  "opt_brake_uploading": {
+    "message": "Lade Ihre Lesezeichen hoch…"
+  },
+  "opt_brake_done": {
+    "message": "Fertig — Ihre Lesezeichen sind sicher und werden wieder synchronisiert."
+  },
+  "opt_did_not_work": {
+    "message": "Das hat nicht geklappt: $1"
+  },
+  "opt_unknown_error": {
+    "message": "unbekannter Fehler"
+  },
+  "opt_brake_accept_confirm_one": {
+    "message": "$1 Lesezeichen aus diesem Browser löschen?"
+  },
+  "opt_brake_accept_confirm_other": {
+    "message": "$1 Lesezeichen aus diesem Browser löschen?"
+  },
+  "opt_brake_accept_confirm_unknown": {
+    "message": "Viele Lesezeichen aus diesem Browser löschen?"
+  },
+  "opt_brake_accept_confirm_2": {
+    "message": "Damit wird die angehaltene Löschung ausgeführt. Das lässt sich hier nicht rückgängig machen."
+  },
+  "opt_applying": {
+    "message": "Wird ausgeführt…"
+  },
+  "opt_shared_as": {
+    "message": "geteilt als „$1“"
+  },
+  "opt_not_synced_yet": {
+    "message": "noch nicht synchronisiert"
+  },
+  "opt_band_not_set_up": {
+    "message": "Noch nicht eingerichtet — etwa zwei Minuten bis zum Ziel."
+  },
+  "opt_band_not_set_up_2": {
+    "message": "Wählen Sie unten, wohin synchronisiert wird, oder nutzen Sie links „Geführte Einrichtung starten“."
+  },
+  "opt_band_nothing_on": {
+    "message": "Verbunden, aber es wird nichts synchronisiert."
+  },
+  "opt_band_nothing_on_2": {
+    "message": "Schalten Sie Lesezeichen, Tabs oder beides ein — jedes hat links in der Liste einen eigenen Bereich."
+  },
+  "opt_band_brake": {
+    "message": "Ein Sync wurde angehalten, um Ihre Lesezeichen zu schützen."
+  },
+  "opt_band_brake_2": {
+    "message": "Es wurde nichts geändert. Wählen Sie unten, was geschehen soll."
+  },
+  "opt_last_sync_unfinished": {
+    "message": "der letzte Sync wurde nicht abgeschlossen"
+  },
+  "opt_band_failed": {
+    "message": "Der letzte Sync hat nicht geklappt."
+  },
+  "opt_band_ok": {
+    "message": "Alles wird synchronisiert."
+  },
+  "opt_last_synced": {
+    "message": "zuletzt synchronisiert $1"
+  },
+  "opt_tag_no_lock": {
+    "message": "keine Sperre"
+  },
+  "opt_tag_set_up": {
+    "message": "einrichten"
+  },
+  "opt_two_bins": {
+    "message": "zwei Bins bei JSONBin.io"
+  },
+  "opt_chip_on": {
+    "message": "🔒 an"
+  },
+  "opt_chip_off_warn": {
+    "message": "⚠ aus"
+  },
+  "opt_cred_custom": {
+    "message": "Zugangscode"
+  },
+  "opt_cred_custom_hint": {
+    "message": "Der lange Code in der hochgeladenen Datei. Nur auf diesem Computer gespeichert und bei jeder Anfrage an Ihren eigenen Server gesendet."
+  },
+  "opt_cred_gist": {
+    "message": "GitHub-Zugriffstoken"
+  },
+  "opt_cred_gist_hint": {
+    "message": "Erstellen Sie eines auf github.com → Settings → Developer settings → Personal access tokens, mit der Berechtigung „Gists“ auf Lesen und Schreiben. Nur auf diesem Computer gespeichert — behandeln Sie es wie ein Passwort."
+  },
+  "opt_cred_jsonbin": {
+    "message": "JSONBin-API-Schlüssel"
+  },
+  "opt_cred_jsonbin_hint": {
+    "message": "Aus Ihrem JSONBin-Kontomenü → API Keys (dort X-Master-Key genannt). Nur auf diesem Computer gespeichert — behandeln Sie ihn wie ein Passwort."
+  },
+  "opt_summary_gist": {
+    "message": "Braucht ein kostenloses GitHub-Konto und ein Zugriffstoken, das in etwa zwei Minuten erstellt ist. TabbySync legt die private Datei beim ersten Speichern für Sie an."
+  },
+  "opt_summary_jsonbin": {
+    "message": "Braucht ein kostenloses JSONBin.io-Konto und einen API-Schlüssel. TabbySync legt den Speicher beim ersten Speichern für Sie an — es gibt nichts hochzuladen."
+  },
+  "opt_preview_fill_in": {
+    "message": "Füllen Sie die Felder oben aus, um zu sehen, wohin Ihre Dateien kommen."
+  },
+  "opt_preview_gist_bm": {
+    "message": "eine Datei namens $1 in Ihrem privaten Gist"
+  },
+  "opt_preview_gist_tabs": {
+    "message": "eine Datei namens $1 im selben Gist"
+  },
+  "opt_preview_created_first_save": {
+    "message": "(wird beim ersten Speichern automatisch angelegt)"
+  },
+  "opt_preview_jsonbin": {
+    "message": "$1 und $2 bekommen jeweils ein eigenes JSONBin-Bin"
+  },
+  "opt_preview_jsonbin_hint": {
+    "message": "(wird beim ersten Speichern automatisch angelegt — ein Profil pro API-Schlüssel)"
+  },
+  "opt_url_required": {
+    "message": "Die Server-URL ist erforderlich."
+  },
+  "opt_x_required": {
+    "message": "$1 ist erforderlich."
+  },
+  "opt_profile_required": {
+    "message": "Ein Profilname ist erforderlich (Buchstaben, Ziffern, Punkte, Binde- und Unterstriche)."
+  },
+  "opt_rename_confirm": {
+    "message": "Damit wird Ihr Profil von „$1“ in „$2“ umbenannt.\n\nDas beginnt ein separates, leeres Profil unter dem neuen Namen — Ihre bestehenden Daten bleiben unter „$1“, wo sie sind, und werden weder verschoben noch zusammengeführt. Wenn Sie stattdessen zu einem bestehenden Profil zurückwechseln wollten, achten Sie darauf, dass der Name genau übereinstimmt, einschließlich Groß- und Kleinschreibung.\n\nMit „$2“ fortfahren?"
+  },
+  "opt_rename_cancelled": {
+    "message": "Nicht gespeichert — der Profilname bleibt unverändert."
+  },
+  "opt_saved_syncing": {
+    "message": "Gespeichert — die aktivierten Werkzeuge werden jetzt synchronisiert."
+  },
+  "opt_saved_but": {
+    "message": "Gespeichert, aber $1 — der Sync schlägt fehl, bis Sie es erlauben."
+  },
+  "opt_fill_url_first": {
+    "message": "Tragen Sie zuerst die Server-URL ein."
+  },
+  "opt_fill_x_first": {
+    "message": "Tragen Sie zuerst „$1“ ein."
+  },
+  "opt_cant_test": {
+    "message": "Test nicht möglich — $1. Klicken Sie erneut auf „Funktion prüfen“ und wählen Sie Zulassen."
+  },
+  "opt_testing": {
+    "message": "Teste…"
+  },
+  "opt_test_404": {
+    "message": "Erreichbar — für diesen Profilnamen sind noch keine Daten gespeichert (das ist normal)."
+  },
+  "opt_test_auth": {
+    "message": "Server erreicht, aber das Token wurde abgelehnt (Anmeldung fehlgeschlagen)."
+  },
+  "opt_test_found": {
+    "message": "Verbunden — für diesen Profilnamen gibt es bereits Daten."
+  },
+  "opt_test_http": {
+    "message": "Der Server antwortete mit HTTP $1."
+  },
+  "opt_test_works_but": {
+    "message": "Es funktioniert, aber: $1"
+  },
+  "opt_test_unreachable": {
+    "message": "Server nicht erreichbar: $1 (prüfen Sie URL, Token und ob Sie den Zugriff erlaubt haben)."
+  },
+  "opt_test_gh_auth": {
+    "message": "GitHub hat das Token abgelehnt — prüfen Sie, ob es die Berechtigung „Gists“ hat."
+  },
+  "opt_test_gh_ok": {
+    "message": "Das Token funktioniert. Speichern Sie, um Ihren TabbySync-Gist anzulegen (oder weiterzuverwenden)."
+  },
+  "opt_test_gh_http": {
+    "message": "GitHub antwortete mit HTTP $1."
+  },
+  "opt_test_gh_unreachable": {
+    "message": "GitHub nicht erreichbar: $1"
+  },
+  "opt_test_jsonbin": {
+    "message": "Noch nichts zu prüfen — klicken Sie auf „Speichern und verbinden“; der Schlüssel wird geprüft, wenn Ihre Bins angelegt werden."
+  },
+  "opt_err_tabs_no_sync": {
+    "message": "die Tab-Listen wurden nicht synchronisiert"
+  },
+  "opt_err_bm_no_sync": {
+    "message": "die Lesezeichen wurden nicht synchronisiert"
+  },
+  "opt_err_sync_running": {
+    "message": "es läuft noch ein anderer Sync"
+  },
+  "opt_err_bm_not_sent": {
+    "message": "die Lesezeichen wurden nicht gesendet"
+  },
+  "opt_engine_bm": {
+    "message": "Lesezeichen"
+  },
+  "opt_engine_tab": {
+    "message": "Tab-Listen"
+  },
+  "opt_lock_nothing_changed_bm": {
+    "message": "Es wurde nichts geändert: Die Lesezeichen konnten vorher nicht synchronisiert werden ($1). Versuchen Sie es erneut."
+  },
+  "opt_lock_nothing_changed_tab": {
+    "message": "Es wurde nichts geändert: Die Tab-Listen konnten vorher nicht synchronisiert werden ($1). Versuchen Sie es erneut."
+  },
+  "opt_lock_saved_but": {
+    "message": "Das Passwort ist gespeichert, aber $1."
+  },
+  "opt_still_safe_on_custom": {
+    "message": "Es wurde nichts geändert: Die gesperrte Kopie liegt weiterhin sicher auf Ihrer eigenen Website und öffnet sich, sobald das richtige Passwort eingegeben wird."
+  },
+  "opt_still_safe_on_gist": {
+    "message": "Es wurde nichts geändert: Die gesperrte Kopie liegt weiterhin sicher in Ihrem GitHub-Konto und öffnet sich, sobald das richtige Passwort eingegeben wird."
+  },
+  "opt_still_safe_on_jsonbin": {
+    "message": "Es wurde nichts geändert: Die gesperrte Kopie liegt weiterhin sicher beim kostenlosen Speicherdienst und öffnet sich, sobald das richtige Passwort eingegeben wird."
+  },
+  "opt_on_another_computer": {
+    "message": "Öffnen Sie auf einem Computer, auf dem der Sync noch funktioniert, die Einstellungen von TabbySync und gehen Sie zu Sync: Klicken Sie auf Anzeigen, um das Passwort zu lesen, oder speichern Sie dort ein neues und geben Sie es hier ein."
+  },
+  "opt_off_refused_custom": {
+    "message": "Das Passwort auf diesem Computer öffnet die Kopie auf Ihrer eigenen Website nicht; die Sperre auszuschalten würde sie durch die Daten dieses Browsers ersetzen. Es wurde wahrscheinlich auf einem anderen Computer geändert."
+  },
+  "opt_off_refused_gist": {
+    "message": "Das Passwort auf diesem Computer öffnet die Kopie in Ihrem GitHub-Konto nicht; die Sperre auszuschalten würde sie durch die Daten dieses Browsers ersetzen. Es wurde wahrscheinlich auf einem anderen Computer geändert."
+  },
+  "opt_off_refused_jsonbin": {
+    "message": "Das Passwort auf diesem Computer öffnet die Kopie beim kostenlosen Speicherdienst nicht; die Sperre auszuschalten würde sie durch die Daten dieses Browsers ersetzen. Es wurde wahrscheinlich auf einem anderen Computer geändert."
+  },
+  "opt_can_start_fresh": {
+    "message": "Wenn kein Computer es mehr hat, können Sie stattdessen neu anfangen."
+  },
+  "opt_n_tries": {
+    "message": "Das waren $1 Versuche, also ist das wahrscheinlich nicht das richtige Passwort."
+  },
+  "opt_wrong_password_custom": {
+    "message": "Dieses Passwort öffnet die Kopie auf Ihrer eigenen Website nicht."
+  },
+  "opt_wrong_password_gist": {
+    "message": "Dieses Passwort öffnet die Kopie in Ihrem GitHub-Konto nicht."
+  },
+  "opt_wrong_password_jsonbin": {
+    "message": "Dieses Passwort öffnet die Kopie beim kostenlosen Speicherdienst nicht."
+  },
+  "opt_use_other_password": {
+    "message": "Verwenden Sie das Passwort von Ihren anderen Computern."
+  },
+  "opt_case_sensitive": {
+    "message": "Bei Passwörtern zählt Groß- und Kleinschreibung, prüfen Sie also die Feststelltaste — und wenn es je geändert wurde, verwenden Sie das neueste."
+  },
+  "opt_start_fresh_instead": {
+    "message": "Stattdessen neu anfangen…"
+  },
+  "opt_fresh_saved_but": {
+    "message": "Das neue Passwort ist gespeichert, aber $1. Versuchen Sie „Neu anfangen“ noch einmal."
+  },
+  "opt_fresh_lead": {
+    "message": "Damit werden endgültig ersetzt:"
+  },
+  "opt_fresh_lead_gist": {
+    "message": "Damit werden ersetzt:"
+  },
+  "opt_fresh_replaces_custom_bm": {
+    "message": "$1 die Lesezeichen auf Ihrer eigenen Website, durch die dieses Browsers."
+  },
+  "opt_fresh_replaces_custom_tab": {
+    "message": "$1 die Tab-Listen auf Ihrer eigenen Website, durch die dieses Browsers."
+  },
+  "opt_fresh_replaces_custom_both": {
+    "message": "$1 die Lesezeichen und Tab-Listen auf Ihrer eigenen Website, durch die dieses Browsers."
+  },
+  "opt_fresh_replaces_gist_bm": {
+    "message": "$1 die Lesezeichen in Ihrem GitHub-Konto, durch die dieses Browsers."
+  },
+  "opt_fresh_replaces_gist_tab": {
+    "message": "$1 die Tab-Listen in Ihrem GitHub-Konto, durch die dieses Browsers."
+  },
+  "opt_fresh_replaces_gist_both": {
+    "message": "$1 die Lesezeichen und Tab-Listen in Ihrem GitHub-Konto, durch die dieses Browsers."
+  },
+  "opt_fresh_replaces_jsonbin_bm": {
+    "message": "$1 die Lesezeichen beim kostenlosen Speicherdienst, durch die dieses Browsers."
+  },
+  "opt_fresh_replaces_jsonbin_tab": {
+    "message": "$1 die Tab-Listen beim kostenlosen Speicherdienst, durch die dieses Browsers."
+  },
+  "opt_fresh_replaces_jsonbin_both": {
+    "message": "$1 die Lesezeichen und Tab-Listen beim kostenlosen Speicherdienst, durch die dieses Browsers."
+  },
+  "opt_fresh_profile": {
+    "message": "(Profil „$1“)"
+  },
+  "opt_fresh_keeps_custom": {
+    "message": "Ihre Adresse, Ihr Zugangscode und Profilname bleiben, wie sie sind."
+  },
+  "opt_fresh_keeps_gist": {
+    "message": "Ihr GitHub-Token, Gist und Profilname bleiben, wie sie sind."
+  },
+  "opt_fresh_keeps_jsonbin": {
+    "message": "Ihr JSONBin-Schlüssel und Ihre Bins bleiben, wie sie sind."
+  },
+  "opt_fresh_cant_undo": {
+    "message": "TabbySync kann das nicht rückgängig machen."
+  },
+  "opt_fresh_gist_history": {
+    "message": "GitHub bewahrt frühere Versionen des Gists auf, die alte Kopie lässt sich also noch von Hand im Versionsverlauf auf github.com finden — sie bleibt aber mit dem alten Passwort gesperrt und nützt nur, wenn Sie dieses Passwort später finden."
+  },
+  "opt_fresh_no_undo": {
+    "message": "Es gibt kein Rückgängig."
+  },
+  "opt_fresh_gone": {
+    "message": "Was jetzt dort liegt, ist endgültig weg, selbst wenn Sie das Passwort später finden."
+  },
+  "opt_fresh_nolock_gist": {
+    "message": "Ohne Passwort kann GitHub Ihre Lesezeichen und Tabs lesen."
+  },
+  "opt_fresh_nolock_jsonbin": {
+    "message": "Ohne Passwort kann der Speicherdienst Ihre Lesezeichen und Tabs lesen."
+  },
+  "opt_passwords_dont_match": {
+    "message": "Die beiden Passwörter stimmen nicht überein."
+  },
+  "opt_fresh_replacing": {
+    "message": "Ersetze die Kopie auf dem Server…"
+  },
+  "opt_fresh_done_locked": {
+    "message": "Neu angefangen, gesperrt mit Ihrem neuen Passwort."
+  },
+  "opt_fresh_done_plain": {
+    "message": "Neu angefangen, ohne Passwortsperre."
+  },
+  "opt_fresh_done_others": {
+    "message": "Geben Sie auf Ihren anderen Computern das neue Passwort unter Passwortsperre ein: Deren Lesezeichen und Tab-Listen werden hinzugefügt, nichts wird gelöscht."
+  },
+  "opt_error": {
+    "message": "Fehler: $1"
+  },
+  "opt_hide": {
+    "message": "Verbergen"
+  },
+  "opt_lock_advice_gist": {
+    "message": "Für GitHub empfohlen: Ohne Passwort kann GitHub Ihre Lesezeichen und Tabs lesen."
+  },
+  "opt_lock_advice_jsonbin": {
+    "message": "Für JSONBin dringend empfohlen: Ohne Passwort kann der Speicherdienst Ihre Lesezeichen und Tabs lesen."
+  },
+  "opt_already_locked_on_custom": {
+    "message": "Auf Ihrer eigenen Website liegt bereits eine mit Passwort gesperrte Kopie. Geben Sie das Passwort Ihrer anderen Computer ein und speichern Sie es — es wird mit dieser Kopie geprüft, ein falsches ändert also nichts."
+  },
+  "opt_already_locked_on_gist": {
+    "message": "In Ihrem GitHub-Konto liegt bereits eine mit Passwort gesperrte Kopie. Geben Sie das Passwort Ihrer anderen Computer ein und speichern Sie es — es wird mit dieser Kopie geprüft, ein falsches ändert also nichts."
+  },
+  "opt_already_locked_on_jsonbin": {
+    "message": "Beim kostenlosen Speicherdienst liegt bereits eine mit Passwort gesperrte Kopie. Geben Sie das Passwort Ihrer anderen Computer ein und speichern Sie es — es wird mit dieser Kopie geprüft, ein falsches ändert also nichts."
+  },
+  "opt_lock_is_on": {
+    "message": "Passwortsperre ist an"
+  },
+  "opt_lock_type_other": {
+    "message": "Geben Sie das Passwort Ihrer anderen Computer ein"
+  },
+  "opt_lock_is_off": {
+    "message": "Passwortsperre ist aus"
+  },
+  "opt_lock_type_then_save": {
+    "message": "Passwort eingeben und dann speichern"
+  },
+  "opt_lock_off_confirm": {
+    "message": "Passwortsperre ausschalten? Ihre Daten werden dann am gewählten Ort wieder als lesbarer Text gespeichert."
+  },
+  "opt_lock_turning_off": {
+    "message": "Schalte die Sperre aus und lade als Klartext neu hoch…"
+  },
+  "opt_lock_is_off_done": {
+    "message": "Die Passwortsperre ist aus."
+  },
+  "opt_lock_type_first": {
+    "message": "Geben Sie zuerst ein Passwort ein, oder nutzen Sie „Sperre ausschalten“."
+  },
+  "opt_lock_mismatch": {
+    "message": "Die beiden Passwörter stimmen nicht überein. Geben Sie sie erneut ein — bei einem Tippfehler gibt es kein Zurücksetzen."
+  },
+  "opt_lock_type_twice": {
+    "message": "Geben Sie das Passwort ein zweites Mal im Feld darunter ein, damit ein Tippfehler Sie nicht aussperrt."
+  },
+  "opt_lock_checking": {
+    "message": "Prüfe es mit der gesperrten Kopie…"
+  },
+  "opt_lock_saving": {
+    "message": "Speichere und sperre die bereits gesendeten Kopien…"
+  },
+  "opt_lock_joined": {
+    "message": "Das öffnet sie. Die Passwortsperre ist an, und dieser Browser synchronisiert mit Ihren anderen Computern."
+  },
+  "opt_lock_on_done": {
+    "message": "Die Passwortsperre ist an. Geben Sie auf Ihren anderen Computern dasselbe Passwort ein."
+  },
+  "opt_guide_title_gist": {
+    "message": "GitHub-Sync einrichten"
+  },
+  "opt_guide_title_jsonbin": {
+    "message": "JSONBin.io-Sync einrichten"
+  },
+  "opt_guide_title_custom": {
+    "message": "Eigene Website einrichten"
+  },
+  "opt_guide_title": {
+    "message": "Einrichtung"
+  },
+  "opt_gen_new_token": {
+    "message": "Neues Token erzeugt. Laden Sie das Paket erneut herunter und hoch, und klicken Sie dann auf „Meinen Zugangscode eintragen“."
+  },
+  "opt_gen_downloaded": {
+    "message": "tabbysync-server.zip heruntergeladen — laden Sie den Inhalt auf Ihren Server und klicken Sie dann auf „Meinen Zugangscode eintragen“."
+  },
+  "opt_gen_failed": {
+    "message": "Das Paket konnte nicht erstellt werden: $1"
+  },
+  "opt_gen_first": {
+    "message": "Erzeugen Sie zuerst ein Token."
+  },
+  "opt_gen_filled": {
+    "message": "Zugangscode eingetragen. Tragen Sie auf der nächsten Karte die Webadresse ein, an die Sie hochgeladen haben, und klicken Sie auf „Speichern und verbinden“."
+  },
+  "opt_backup_locked_needs_pass": {
+    "message": "Diese Sicherung ist mit einem Passwort gesperrt. Geben Sie es oben in diesem Bereich unter „Passwort für Sicherungsdateien“ ein und wählen Sie dann erneut Wiederherstellen."
+  },
+  "opt_bm_saved_locked": {
+    "message": "Gesperrte Lesezeichen-Sicherung gespeichert. Zum Wiederherstellen brauchen Sie ihr Passwort."
+  },
+  "opt_bm_saved_html": {
+    "message": "Ihre Lesezeichen wurden als Datei gespeichert, die jeder Browser importieren kann."
+  },
+  "opt_backup_failed": {
+    "message": "Sicherung fehlgeschlagen: $1"
+  },
+  "opt_bm_not_backup": {
+    "message": "Diese Datei ist keine Lesezeichen-Sicherung — wählen Sie eine TabbySync-Sicherung oder einen Lesezeichen-Export eines Browsers (.html)."
+  },
+  "opt_bm_restore_confirm": {
+    "message": "Lesezeichen aus „$1“ wiederherstellen? Sie werden mit Ihren aktuellen Lesezeichen zusammengeführt (ohne Duplikate) und synchronisiert."
+  },
+  "opt_restoring": {
+    "message": "Stelle wieder her…"
+  },
+  "opt_bm_restored_one": {
+    "message": "Wiederhergestellt — $1 neues Lesezeichen hinzugefügt und synchronisiert."
+  },
+  "opt_bm_restored_other": {
+    "message": "Wiederhergestellt — $1 neue Lesezeichen hinzugefügt und synchronisiert."
+  },
+  "opt_restore_failed": {
+    "message": "Wiederherstellen fehlgeschlagen: $1"
+  },
+  "opt_dupes_removed_one": {
+    "message": "$1 doppelter Tab entfernt."
+  },
+  "opt_dupes_removed_other": {
+    "message": "$1 doppelte Tabs entfernt."
+  },
+  "opt_no_dupes": {
+    "message": "Keine Duplikate gefunden."
+  },
+  "opt_tab_saved_locked": {
+    "message": "Gesperrte Tab-Sicherung gespeichert. Zum Wiederherstellen brauchen Sie ihr Passwort."
+  },
+  "opt_tab_saved": {
+    "message": "Ihre Tab-Listen wurden gespeichert."
+  },
+  "opt_tab_restored_links_one": {
+    "message": "$1 Link wiederhergestellt"
+  },
+  "opt_tab_restored_links_other": {
+    "message": "$1 Links wiederhergestellt"
+  },
+  "opt_tab_restored_skipped_one": {
+    "message": "$1 Duplikat übersprungen"
+  },
+  "opt_tab_restored_skipped_other": {
+    "message": "$1 Duplikate übersprungen"
+  },
+  "opt_danger_one_confirm": {
+    "message": "Ihre Daten bei $1 endgültig löschen?\n\nDamit werden die synchronisierten Dateien bei $1 selbst entfernt und die Zugangsdaten gelöscht, die TabbySync hier dafür gespeichert hat. Jedes andere Gerät, das dieses Profil teilt, verliert den Zugriff auf diese Daten. Ihre Lesezeichen und offenen Tabs in DIESEM Browser bleiben unberührt — nur die entfernte Kopie.\n\nDas kann nicht rückgängig gemacht werden. Fortfahren?"
+  },
+  "opt_danger_deleting": {
+    "message": "Lösche Daten bei $1…"
+  },
+  "opt_danger_deleted": {
+    "message": "Gelöscht — die entfernten Daten bei $1 sind weg, und die hier gespeicherten Zugangsdaten wurden entfernt."
+  },
+  "opt_danger_nothing": {
+    "message": "Für $1 war nichts gespeichert — nichts zu löschen."
+  },
+  "opt_danger_failed": {
+    "message": "Löschen fehlgeschlagen — es wurde nichts geändert: $1"
+  },
+  "opt_wipe_confirm": {
+    "message": "ALLES löschen?\n\nDamit wird versucht, Ihre entfernten Daten bei jeder Sync-Methode zu löschen, für die Sie hier je Zugangsdaten gespeichert haben (Selbst gehostet, GitHub Gist, JSONBin.io — was zutrifft). Danach wird jede TabbySync-Einstellung in diesem Browser gelöscht und neu begonnen wie frisch installiert.\n\nDie Erweiterung wird NICHT deinstalliert, und Ihre eigentlichen Lesezeichen und offenen Tabs in diesem Browser bleiben unberührt — nur die Einstellungen von TabbySync und das, was es entfernt synchronisiert hat.\n\nDas kann nicht rückgängig gemacht werden. Fortfahren?"
+  },
+  "opt_wipe_confirm_2": {
+    "message": "Wirklich alles löschen? Es gibt kein Rückgängig."
+  },
+  "opt_wipe_clearing": {
+    "message": "Lösche lokale Einstellungen…"
+  },
+  "opt_wipe_deleting": {
+    "message": "Lösche entfernte Daten bei jedem eingerichteten Anbieter…"
+  },
+  "opt_wipe_partial_alert": {
+    "message": "Die lokalen Einstellungen sind gelöscht, aber einige entfernte Löschungen sind fehlgeschlagen — Sie müssen diese eventuell von Hand entfernen:"
+  },
+  "opt_wipe_partial": {
+    "message": "Lokale Einstellungen gelöscht, einige entfernte Löschungen fehlgeschlagen (siehe Meldung). Lade neu…"
+  },
+  "opt_wipe_done": {
+    "message": "Fertig — alles gelöscht und zurückgesetzt. Lade neu…"
+  },
+  "opt_set_pass_too_short": {
+    "message": "Geben Sie eine Passphrase mit mindestens $1 Zeichen ein — diese Datei enthält Ihren Zugangscode."
+  },
+  "opt_set_saved_full": {
+    "message": "Verschlüsselte Sicherung Ihrer Einstellungen und Zugangsdaten gespeichert."
+  },
+  "opt_set_saved_plain": {
+    "message": "Ihre Einstellungen wurden gespeichert. Zugangscode und Passwortsperre sind nicht in dieser Datei."
+  },
+  "opt_set_needs_pass": {
+    "message": "Diese Sicherung ist verschlüsselt — geben Sie ihre Passphrase oben ins Feld ein und versuchen Sie es erneut."
+  },
+  "opt_set_bad_pass": {
+    "message": "Diese Passphrase öffnet die Sicherung nicht."
+  },
+  "opt_set_cant_restore": {
+    "message": "Diese Sicherung kann nicht wiederhergestellt werden: $1"
+  },
+  "opt_set_unknown_date": {
+    "message": "einem unbekannten Datum"
+  },
+  "opt_set_no_credentials": {
+    "message": "Diese Sicherung enthält keine Zugangsdaten. Nach dem Wiederherstellen müssen Sie Zugangscode und Passwortsperre erneut eingeben."
+  },
+  "opt_set_lock_kept": {
+    "message": "Ihre hier gespeicherte Passwortsperre bleibt erhalten."
+  },
+  "opt_set_kept_not_blanked": {
+    "message": "Was hier schon gespeichert ist, bleibt erhalten und wird nicht geleert."
+  },
+  "opt_set_has_credentials": {
+    "message": "Sie enthält Ihre Zugangsdaten, der Sync sollte also sofort bereit sein."
+  },
+  "opt_set_restore_confirm_one": {
+    "message": "$1 Einstellung vom $2 wiederherstellen?"
+  },
+  "opt_set_restore_confirm_other": {
+    "message": "$1 Einstellungen vom $2 wiederherstellen?"
+  },
+  "opt_set_restore_confirm_ver_one": {
+    "message": "$1 Einstellung vom $2 (Version $3) wiederherstellen?"
+  },
+  "opt_set_restore_confirm_ver_other": {
+    "message": "$1 Einstellungen vom $2 (Version $3) wiederherstellen?"
+  },
+  "opt_set_destination": {
+    "message": "Sync-Ziel: $1"
+  },
+  "opt_set_sync_name": {
+    "message": "Sync-Name: $1"
+  },
+  "opt_set_replaces": {
+    "message": "Damit werden die Einstellungen auf dieser Seite ersetzt. Ihre gespeicherten Tab-Listen und Lesezeichen bleiben unberührt."
+  },
+  "opt_set_drops_code": {
+    "message": "Diese Sicherung verweist auf einen anderen Server als den hier eingerichteten, daher wird der hier gespeicherte Zugangscode gelöscht statt dorthin gesendet. Geben Sie nach dem Wiederherstellen den Zugangscode für den neuen Server ein."
+  },
+  "opt_nothing_changed": {
+    "message": "Es wurde nichts geändert."
+  },
+  "opt_set_restored": {
+    "message": "Einstellungen wiederhergestellt. Lade neu…"
+  },
+  "opt_wiz_finish": {
+    "message": "Fertig"
+  },
+  "opt_wiz_next": {
+    "message": "Weiter →"
+  },
+  "opt_wiz_step": {
+    "message": "Schritt $1 von $2"
+  },
+  "opt_wiz_skip_locked": {
+    "message": "Ohne Passwort fortfahren?\n\nDie Kopie auf Ihrem Server ist gesperrt, daher kann dieser Computer erst synchronisieren, wenn das Passwort eingegeben ist. Die gesperrte Kopie bleibt sicher; Sie können es später auf dieser Seite eingeben."
+  },
+  "opt_wiz_skip_lock_gist": {
+    "message": "Ohne Passwortsperre fortfahren?\n\nOhne sie kann GitHub Ihre Lesezeichen und Tabs lesen. Sie können sie später auf dieser Seite einschalten."
+  },
+  "opt_wiz_skip_lock_jsonbin": {
+    "message": "Ohne Passwortsperre fortfahren?\n\nOhne sie kann der Speicherdienst Ihre Lesezeichen und Tabs lesen. Sie können sie später auf dieser Seite einschalten."
+  },
+  "opt_shortcut_saves_all": {
+    "message": "$1 speichert alle Tabs im Fenster."
+  },
+  "opt_shortcut_none": {
+    "message": "Für das Speichern aller Tabs ist kein Tastenkürzel festgelegt."
+  },
+  "opt_pin_then": {
+    "message": "Dann ist alles, was TabbySync kann, nur einen Klick entfernt."
+  },
+  "help_shortcuts_firefox": {
+    "message": "about:addons → das ⚙-Zahnrad → Tastenkombinationen für Erweiterungen verwalten"
+  },
+  "help_pin_firefox": {
+    "message": "Klicken Sie in der Symbolleiste auf das Puzzleteil (Erweiterungen), dann auf das ⚙-Zahnrad neben TabbySync, und wählen Sie „An Symbolleiste anheften“."
+  },
+  "help_pin_chrome": {
+    "message": "Klicken Sie oben rechts im Browser auf das Puzzleteil-Symbol (Erweiterungen) und dann auf die Stecknadel neben TabbySync."
+  },
+  "bg_stash_msg_one": {
+    "message": "Damit wird $1 Tab aus diesem Fenster als neue Liste gespeichert und danach geschlossen."
+  },
+  "bg_stash_msg_other": {
+    "message": "Damit werden $1 Tabs aus diesem Fenster als neue Liste gespeichert und danach geschlossen."
+  },
+  "bg_save_and_close": {
+    "message": "Speichern & schließen"
+  },
+  "bg_cancel": {
+    "message": "Abbrechen"
+  },
+  "bg_menu_stash_all": {
+    "message": "Alle Tabs an TabbySync senden"
+  },
+  "bg_menu_stash_this": {
+    "message": "Nur diesen Tab an TabbySync senden"
+  },
+  "bg_menu_stash_others": {
+    "message": "Alle anderen Tabs an TabbySync senden"
+  },
+  "bg_menu_stash_left": {
+    "message": "Tabs links davon senden"
+  },
+  "bg_menu_stash_right": {
+    "message": "Tabs rechts davon senden"
+  },
+  "bg_menu_open_list": {
+    "message": "TabbySync-Tabliste öffnen"
+  },
+  "notify_tabs_failed": {
+    "message": "TabbySync — Tab-Sync fehlgeschlagen"
+  },
+  "notify_bookmarks_failed": {
+    "message": "TabbySync — Lesezeichen-Sync fehlgeschlagen"
+  },
+  "notify_see_popup": {
+    "message": "Details finden Sie im TabbySync-Popup."
+  },
+  "prov_custom_label": {
+    "message": "Selbst gehostet (empfohlen)"
+  },
+  "prov_custom_tokenlabel": {
+    "message": "Bearer-Token"
+  },
+  "prov_custom_tokenplaceholder": {
+    "message": "das Token in tabbysync.php"
+  },
+  "prov_custom_setuphint": {
+    "message": "Ihr eigener Webspace. Sie haben die Datei noch nicht? TabbySync erstellt sie für Sie, gleich darunter."
+  },
+  "prov_gist_label": {
+    "message": "GitHub Gist (kostenlos, kein Server)"
+  },
+  "prov_gist_tokenlabel": {
+    "message": "Persönliches GitHub-Zugriffstoken"
+  },
+  "prov_gist_disclaimer": {
+    "message": "⚠️ Weniger privat als selbst gehostet: Ihre Daten liegen auf den Servern von GitHub in einem „geheimen“ Gist. Das heißt, er ist nicht gelistet, aber nicht wirklich zugriffsgeschützt — wer den direkten Link oder Ihr Token hat, kann ihn lesen. Dringend empfohlen: Schalten Sie die Passwortsperre ein, damit GitHub nur verschlüsselten Text sieht."
+  },
+  "prov_jsonbin_label": {
+    "message": "JSONBin.io (kostenlos, kein Server)"
+  },
+  "prov_jsonbin_tokenlabel": {
+    "message": "JSONBin X-Master-Key"
+  },
+  "prov_jsonbin_tokenplaceholder": {
+    "message": "Ihr JSONBin-API-Schlüssel"
+  },
+  "prov_jsonbin_disclaimer": {
+    "message": "⚠️ Die am wenigsten private Option: Ihre Daten liegen bei einem kostenlosen Drittanbieter, der weder die Haltbarkeit noch die Zugriffskontrolle oder Langlebigkeit Ihres eigenen Servers oder eines GitHub-Kontos garantiert — kostenlose Bins können auch gedrosselt oder entfernt werden. Dringend empfohlen: Schalten Sie die Passwortsperre ein und nutzen Sie diese Option nicht für Sensibles."
+  },
+  "prov_place_website": {
+    "message": "Ihre Website"
+  },
+  "prov_place_github": {
+    "message": "GitHub"
+  },
+  "prov_place_jsonbin": {
+    "message": "JSONBin"
+  },
+  "prov_doing_read": {
+    "message": "Lesen Ihrer synchronisierten Daten"
+  },
+  "prov_doing_save": {
+    "message": "Speichern Ihrer synchronisierten Daten"
+  },
+  "prov_doing_delete": {
+    "message": "Löschen Ihrer synchronisierten Daten"
+  },
+  "prov_doing_create_gist": {
+    "message": "Anlegen des privaten Gists"
+  },
+  "prov_doing_delete_gist": {
+    "message": "Löschen des Gists"
+  },
+  "prov_doing_create_bin": {
+    "message": "Anlegen eines Speicher-Bins"
+  },
+  "prov_doing_delete_bin": {
+    "message": "Löschen eines Speicher-Bins"
+  },
+  "prov_err_server": {
+    "message": "Problem auf der Seite von $1 beim $2 (Fehler $3). TabbySync versucht es von selbst erneut."
+  },
+  "prov_err_429": {
+    "message": "Laut $1 synchronisiert TabbySync zu oft (Fehler 429). Es wird später von selbst erneut versucht."
+  },
+  "prov_err_413": {
+    "message": "Ihre synchronisierten Daten sind zu groß für $1 (Fehler 413)."
+  },
+  "prov_err_refused": {
+    "message": "$1 hat die Anfrage beim $2 abgelehnt (Fehler $3)."
+  },
+  "prov_err_said": {
+    "message": "Antwort von $1: $2"
+  },
+  "prov_custom_auth": {
+    "message": "Ihre Website hat den Zugangscode nicht akzeptiert. Prüfen Sie, ob der Zugangscode in den Optionen mit dem in tabbysync.php übereinstimmt."
+  },
+  "prov_no_url": {
+    "message": "Keine Server-URL eingerichtet (Basis-URL und Sync-Name erforderlich)."
+  },
+  "prov_no_delete": {
+    "message": "Ihr Serverskript unterstützt das Löschen noch nicht — laden Sie unter Optionen → Selbst hosten eine neue Kopie herunter und laden Sie sie erneut hoch (Token und Daten bleiben gültig), dann versuchen Sie es noch einmal."
+  },
+  "prov_bad_id": {
+    "message": "Die gespeicherte $1 ($2) ist keine gültige ID, daher wurde nichts gesendet. Falls Sie Einstellungen aus einer Sicherungsdatei wiederhergestellt haben, wurde diese Datei möglicherweise verändert."
+  },
+  "prov_gist_404": {
+    "message": "Gist nicht gefunden — er wurde vielleicht gelöscht, oder das Token kann ihn nicht sehen."
+  },
+  "prov_gist_auth": {
+    "message": "GitHub hat das Token abgelehnt (prüfen Sie, ob es die Berechtigung „Gists“ hat)."
+  },
+  "prov_jsonbin_auth": {
+    "message": "JSONBin hat den API-Schlüssel abgelehnt."
+  },
+  "prov_unknown": {
+    "message": "Unbekannter Anbieter."
+  },
+  "prov_offline": {
+    "message": "Sie sind offline. TabbySync synchronisiert wieder, sobald Sie online sind."
+  },
+  "prov_unreachable": {
+    "message": "$1 ist nicht erreichbar. Prüfen Sie Ihre Internetverbindung — TabbySync versucht es von selbst erneut."
+  },
+  "prov_not_data": {
+    "message": "Statt Ihrer synchronisierten Daten kam eine Webseite zurück. Meist will das WLAN eine Anmeldung, das Internet ist weg, oder $1 hat Probleme. Es wurde nichts geändert; TabbySync versucht es erneut."
+  },
+  "sync_bad_kdf": {
+    "message": "Diese verschlüsselte Datei verlangt eine ungewöhnliche Schlüsseleinstellung ($1 PBKDF2-Runden) und wurde nicht geöffnet. TabbySync schreibt so etwas nie, die Datei stammt also nicht von TabbySync oder wurde verändert."
+  },
+  "sync_tabs_need_pass": {
+    "message": "Ihre synchronisierten Tab-Listen sind mit einem Passwort gesperrt. Geben Sie es in den Optionen unter Passwortsperre ein, um sie zu öffnen."
+  },
+  "sync_tabs_bad_pass": {
+    "message": "Falsches Passwort: Es öffnet Ihre synchronisierten Tab-Listen nicht. Verwenden Sie das von Ihren anderen Computern. Die gesperrte Kopie ist unverändert."
+  },
+  "sync_plaintext_refused": {
+    "message": "Nicht gelesen: Die synchronisierte Kopie ist nicht verschlüsselt, aber hier ist die Passwortsperre an. Wenn Sie die Sperre auf einem anderen Computer ausgeschaltet haben, schalten Sie sie auch hier aus. Wenn nicht, hat vielleicht jemand anderes diese Datei geschrieben — speichern Sie Ihre Passwortsperre in den Optionen erneut, um sie durch eine verschlüsselte Kopie der Daten dieses Browsers zu ersetzen."
+  },
+  "sync_tabs_no_destination": {
+    "message": "Kein Sync-Ziel eingerichtet — wählen Sie eines in den Optionen."
+  },
+  "sync_tabs_not_configured": {
+    "message": "Noch nicht eingerichtet — wählen Sie in den Optionen eine Sync-Methode."
+  },
+  "sync_no_groups": {
+    "message": "Keine Listen in der Datei gefunden"
+  },
+  "sync_backup_needs_pass": {
+    "message": "Diese Sicherung ist verschlüsselt — legen Sie zuerst Ihre Passphrase in den Optionen fest."
+  },
+  "sync_backup_needs_backup_pass": {
+    "message": "Diese Sicherung ist verschlüsselt — geben Sie die Sicherungs-Passphrase ein und nutzen Sie „Verschlüsselte Sicherung importieren“."
+  },
+  "sync_backup_bad_pass": {
+    "message": "Falsche Passphrase für diese Sicherung."
+  },
+  "sync_net_read": {
+    "message": "Netzwerkfehler beim Abrufen vom Sync-Ziel: $1"
+  },
+  "sync_bad_json": {
+    "message": "Das Sync-Ziel hat ungültiges JSON geliefert."
+  },
+  "sync_bm_need_pass": {
+    "message": "Ihre synchronisierten Lesezeichen sind mit einem Passwort gesperrt. Geben Sie es in den Optionen unter Passwortsperre ein, um sie zu öffnen."
+  },
+  "sync_bm_bad_pass": {
+    "message": "Falsches Passwort: Es öffnet Ihre synchronisierten Lesezeichen nicht. Verwenden Sie das von Ihren anderen Computern. Die gesperrte Kopie ist unverändert."
+  },
+  "sync_net_write": {
+    "message": "Netzwerkfehler beim Schreiben zum Sync-Ziel: $1"
+  },
+  "sync_bm_busy": {
+    "message": "Es läuft bereits eine Synchronisierung."
+  },
+  "sync_bm_not_configured": {
+    "message": "Richten Sie in den Optionen eine Sync-Methode ein."
+  },
+  "sync_bm_brake": {
+    "message": "Sync angehalten: Dabei wären $1 von Ihren $2 Lesezeichen gelöscht worden und $3 übrig geblieben. Es wurde nichts geändert. Öffnen Sie die Optionen, um Ihre Lesezeichen zu behalten oder die Löschung zu übernehmen."
+  },
+  "exposure_token": {
+    "message": "Ihr Zugangscode ist öffentlich: $1 kann von jedem geöffnet werden und enthält ihn. Löschen Sie INSTALL.txt von Ihrem Server, erstellen Sie dann einen neuen Zugangscode (Optionen → „Sie haben die Datei noch nicht?“ → Neu erstellen), laden Sie die neue Datei hoch und verwenden Sie den neuen Code auf jedem Computer. Der alte wurde möglicherweise schon gelesen."
+  },
+  "exposure_data": {
+    "message": "Ihre synchronisierten Daten sind ohne Zugangscode lesbar: $1. Ihr Webserver ignoriert den .htaccess-Schutz (nginx, Caddy und IIS tun das immer). Sperren Sie den Ordner data/ in der Konfiguration Ihres Servers und schalten Sie die Passwortsperre ein, damit die Dateien selbst beim Abrufen unlesbar sind."
+  },
+  "exposure_token_title": {
+    "message": "TabbySync — Ihr Zugangscode ist öffentlich"
+  },
+  "exposure_data_title": {
+    "message": "TabbySync — Ihre synchronisierten Daten sind öffentlich"
+  },
+  "backup_needs_pass": {
+    "message": "Eine Sicherung mit Ihrem Zugangscode und Ihrer Passwortsperre muss mit einer Passphrase geschützt werden."
+  },
+  "backup_pass_short": {
+    "message": "Verwenden Sie eine Passphrase mit mindestens $1 Zeichen — diese Datei enthält echte Zugangsdaten."
+  },
+  "backup_not_backup": {
+    "message": "Diese Datei ist keine TabbySync-Sicherung."
+  },
+  "backup_not_settings": {
+    "message": "Diese Datei ist keine TabbySync-Einstellungssicherung. (Gespeicherte Tab-Listen werden auf der Seite der gespeicherten Tabs wiederhergestellt, nicht hier.)"
+  },
+  "backup_newer": {
+    "message": "Diese Sicherung stammt von einer neueren TabbySync-Version (Format $1, diese liest $2). Aktualisieren Sie die Erweiterung und versuchen Sie es erneut."
+  },
+  "backup_empty": {
+    "message": "Diese Sicherung enthält keine Einstellungen."
+  },
+  "backup_not_json": {
+    "message": "Diese Datei ist kein gültiges JSON und damit keine Sicherung dieser Erweiterung."
+  },
+  "backup_protected": {
+    "message": "Diese Sicherung ist mit einer Passphrase geschützt. Geben Sie die Passphrase ein, um sie zu öffnen."
+  },
+  "backup_bad_pass": {
+    "message": "Diese Passphrase öffnet die Sicherung nicht."
+  },
+  "server_bad_token": {
+    "message": "Dieser Zugangscode kann nicht in die Serverdatei geschrieben werden — er muss aus 16 bis 256 Buchstaben, Ziffern, - oder _ bestehen. Klicken Sie auf „Neu erstellen“, um einen neuen zu bekommen."
+  },
+  "opt_done_dot": {
+    "message": "Fertig."
+  },
+  "opt_saving_ellipsis": {
+    "message": "Speichere…"
+  },
+  "ext_description": {
+    "message": "Selbst gehostete Synchronisierung für Lesezeichen und offene Tabs — zwei Werkzeuge in einer Erweiterung, ein Server, ein Token."
+  },
+  "cmd_send_all_tabs": {
+    "message": "Alle Tabs dieses Fensters an TabbySync senden"
+  },
+  "cmd_open_tabbysync": {
+    "message": "TabbySync-Tabliste öffnen"
+  }
+}

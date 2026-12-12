@@ -5,9 +5,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TabbySync — Tabs</title>
+  <title data-i18n="tl_tabbysync_tabs">TabbySync — Tabs</title>
   <link rel="stylesheet" href="tablist.css">
   <script src="../shared/browser-compat.js"></script>
+  <script src="../shared/i18n.js"></script>
   <script src="../shared/theme.js"></script>
 </head>
 <body>
@@ -16,7 +17,7 @@
       <div class="brand">
         <img class="tlogo tlogo-light" src="../icons/logo-light.png" alt="TabbySync">
         <img class="tlogo tlogo-dark" src="../icons/logo-dark.png" alt="TabbySync">
-        <span class="brand-sub">· Tabs</span>
+        <span class="brand-sub" data-i18n="tl_tabs">· Tabs</span>
       </div>
       <div class="top-actions">
         <!-- Windows only, and unhidden by tablist.js rather than rendered
@@ -25,41 +26,42 @@
              mentioning unprompted. -->
         <div class="desktop-promo" id="desktop-link" hidden>
           <span class="desktop-promo-text" id="desktop-link-text"></span>
-          <button class="tbtn primary" id="desktop-link-btn" type="button">Download</button>
+          <button class="tbtn primary" id="desktop-link-btn" type="button" data-i18n="tl_download">Download</button>
         </div>
-        <button class="tbtn" id="sync-now" type="button">Sync Tabs</button>
+        <button class="tbtn" id="sync-now" type="button" data-i18n="tl_sync_tabs">Sync Tabs</button>
+        <span id="sl-lang" data-sl-lang></span>
         <span id="sl-theme"></span>
       </div>
     </header>
 
     <!-- Same status band as the settings page and the popup: what is
          happening, where it is going, and how much is here. -->
-    <div class="band" id="status-block" title="Sync status"></div>
+    <div class="band" id="status-block" title="Sync status" data-i18n-title="tl_sync_status"></div>
 
     <!-- Search first, because it is what this page is used for most; the one
          action people come here to take next to it; everything rarer behind a
          menu, so the page opens with three controls instead of nine. -->
     <div class="toolbar">
-      <input type="search" id="search" class="tsearch" placeholder="Search your saved tabs…" autocomplete="off" spellcheck="false">
-      <button class="tbtn primary" id="restore-all">Reopen everything</button>
+      <input type="search" id="search" class="tsearch" placeholder="Search your saved tabs…" autocomplete="off" spellcheck="false" data-i18n-placeholder="tl_search_your_saved_tabs">
+      <button class="tbtn primary" id="restore-all" data-i18n="tl_reopen_everything">Reopen everything</button>
       <!-- Folding lists up is how a long page stays navigable, so the control
            for it is on the toolbar rather than behind the menu. -->
-      <button class="tbtn" id="fold-all" type="button">Collapse all</button>
+      <button class="tbtn" id="fold-all" type="button" data-i18n="tl_collapse_all">Collapse all</button>
       <!-- Recently deleted is where you go when something has gone wrong, and
            the last place you want to be hunting through a menu. -->
-      <button class="tbtn" id="trash-link" type="button">🗑 Recently deleted</button>
+      <button class="tbtn" id="trash-link" type="button" data-i18n="tl_recently_deleted">🗑 Recently deleted</button>
       <details class="menu" id="more-menu">
-        <summary class="tbtn">More</summary>
+        <summary class="tbtn" data-i18n="tl_more">More</summary>
         <div class="menu-body">
-          <label class="menu-check" title="When on, reopening a link (or everything) also removes it from the list. Off keeps it.">
-            <input type="checkbox" id="remove-on-restore"> Remove links after opening
+          <label class="menu-check" title="When on, reopening a link (or everything) also removes it from the list. Off keeps it." data-i18n-title="tl_when_on_reopening_a_link">
+            <input type="checkbox" id="remove-on-restore"> <span data-i18n="tl_remove_links_after_opening">Remove links after opening</span>
           </label>
           <hr>
-          <button class="menu-item" id="export" type="button">Save a backup…</button>
-          <button class="menu-item" id="import" type="button">Restore from a backup…</button>
-          <button class="menu-item" id="options-link" type="button">Settings</button>
+          <button class="menu-item" id="export" type="button" data-i18n="tl_save_a_backup">Save a backup…</button>
+          <button class="menu-item" id="import" type="button" data-i18n="tl_restore_from_a_backup">Restore from a backup…</button>
+          <button class="menu-item" id="options-link" type="button" data-i18n="tl_settings">Settings</button>
           <hr>
-          <button class="menu-item danger" id="delete-all" type="button">Delete all my lists…</button>
+          <button class="menu-item danger" id="delete-all" type="button" data-i18n="tl_delete_all_my_lists">Delete all my lists…</button>
         </div>
       </details>
     </div>
@@ -69,16 +71,16 @@
 
   <div class="overlay" id="overlay">
     <div class="modal">
-      <h3 id="modal-title">Save a backup</h3>
+      <h3 id="modal-title" data-i18n="tl_save_a_backup_2">Save a backup</h3>
       <p id="modal-help" class="stats"></p>
       <label id="modal-encrypt-row" style="display:none;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;cursor:pointer">
-        <input type="checkbox" id="modal-encrypt"> Lock it with my password
+        <input type="checkbox" id="modal-encrypt"> <span data-i18n="tl_lock_it_with_my_password">Lock it with my password</span>
       </label>
       <textarea id="modal-text" spellcheck="false"></textarea>
       <div class="row">
-        <button class="btn" id="modal-primary" type="button">Save file</button>
-        <button class="btn ghost" id="modal-secondary" type="button">Copy</button>
-        <button class="btn ghost tabs-modal-btns" id="modal-close" type="button">Close</button>
+        <button class="btn" id="modal-primary" type="button" data-i18n="tl_save_file">Save file</button>
+        <button class="btn ghost" id="modal-secondary" type="button" data-i18n="tl_copy">Copy</button>
+        <button class="btn ghost tabs-modal-btns" id="modal-close" type="button" data-i18n="tl_close">Close</button>
       </div>
       <input type="file" id="modal-file" accept=".json,application/json,.txt,text/plain" style="display:none">
     </div>
@@ -89,16 +91,16 @@
        enough to be stopped. -->
   <div class="overlay" id="bulk-overlay">
     <div class="modal">
-      <h3 id="bulk-title">Reopen these tabs?</h3>
+      <h3 id="bulk-title" data-i18n="tl_reopen_these_tabs">Reopen these tabs?</h3>
       <p class="stats" id="bulk-msg"></p>
       <div class="row" id="bulk-choices">
-        <button class="btn" id="bulk-some">Open the first 25</button>
-        <button class="btn ghost" id="bulk-all">Open all of them</button>
-        <button class="btn ghost" id="bulk-cancel">Cancel</button>
+        <button class="btn" id="bulk-some" data-i18n="tl_open_the_first_25">Open the first 25</button>
+        <button class="btn ghost" id="bulk-all" data-i18n="tl_open_all_of_them">Open all of them</button>
+        <button class="btn ghost" id="bulk-cancel" data-i18n="tl_cancel">Cancel</button>
       </div>
       <div id="bulk-progress" hidden>
         <p class="stats" id="bulk-count"></p>
-        <div class="row"><button class="btn ghost" id="bulk-stop">Stop</button></div>
+        <div class="row"><button class="btn ghost" id="bulk-stop" data-i18n="tl_stop">Stop</button></div>
       </div>
     </div>
   </div>
@@ -112,29 +114,29 @@
       <div class="stash-confirm-head">
         <span class="stash-confirm-badge">🗂️</span>
         <div>
-          <h3 id="stash-confirm-title">Save and close tabs?</h3>
+          <h3 id="stash-confirm-title" data-i18n="tl_save_and_close_tabs">Save and close tabs?</h3>
           <p class="stats" id="stash-confirm-msg"></p>
         </div>
       </div>
       <label class="stash-confirm-remember">
         <input type="checkbox" id="stash-confirm-remember">
-        <span>Don't ask me again — change this anytime in Options &gt; Tabs.</span>
+        <span data-i18n="tl_don_t_ask_me_again">Don't ask me again — change this anytime in Options &gt; Tabs.</span>
       </label>
       <div class="row">
-        <button class="btn ghost" id="stash-confirm-cancel">Cancel</button>
-        <button class="btn tabs-modal-btns" id="stash-confirm-save">Save &amp; close</button>
+        <button class="btn ghost" id="stash-confirm-cancel" data-i18n="tl_cancel">Cancel</button>
+        <button class="btn tabs-modal-btns" id="stash-confirm-save" data-i18n="tl_save_close">Save &amp; close</button>
       </div>
     </div>
   </div>
 
   <div class="overlay" id="trash-overlay">
     <div class="modal">
-      <h3>Recently deleted</h3>
+      <h3 data-i18n="tl_recently_deleted_2">Recently deleted</h3>
       <p class="stats" id="trash-help"></p>
       <div id="trash-list"></div>
       <div class="row">
-        <button class="btn ghost" id="trash-empty">Delete these permanently</button>
-        <button class="btn ghost tabs-modal-btns" id="trash-close">Close</button>
+        <button class="btn ghost" id="trash-empty" data-i18n="tl_delete_these_permanently">Delete these permanently</button>
+        <button class="btn ghost tabs-modal-btns" id="trash-close" data-i18n="tl_close">Close</button>
       </div>
     </div>
   </div>

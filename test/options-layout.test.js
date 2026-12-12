@@ -11,7 +11,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const html = read('options.html');
+// The markup's translation keys (data-i18n…) aren't part of the layout under test.
+const html = read('options.html').replace(/ data-i18n(?:-[a-z-]+)?="[^"]*"/g, '');
 const js = read('options.js');
 
 const ids = new Set([...html.matchAll(/\bid="([\w-]+)"/g)].map((m) => m[1]));

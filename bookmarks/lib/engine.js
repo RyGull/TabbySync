@@ -11,6 +11,13 @@ import { getRemote, putRemote } from './sync.js';
 import { threeWayMerge } from './merge.js';
 import { emptyTree, stats } from './tree.js';
 
+// In the language the user chose (shared/i18n.js); English without it.
+function tr(key, en, subs = []) {
+  const I = globalThis.self && self.TabbySyncI18n;
+  if (I) return I.t(key, subs);
+  return en.replace(/\$([1-9])/g, (m, d) => (subs[d - 1] != null ? String(subs[d - 1]) : ''));
+}
+
 let busy = false;
 let suppressUntil = 0; // ignore bookmark-change events until this time (our own writes)
 
@@ -86,11 +93,11 @@ function errorSince(state) {
 }
 
 export async function runSync(trigger = 'manual', { allowLargeDeletion = false } = {}) {
-  if (busy) return { ok: false, status: 'busy', message: 'A sync is already running.' };
+  if (busy) return { ok: false, status: 'busy', message: tr('sync_bm_busy', 'A sync is already running.') };
   const cfg = await getConfig();
   if (!isConfigured(cfg)) {
     await setState({ lastStatus: 'not configured', lastError: '' });
-    return { ok: false, status: 'not configured', message: 'Set up a sync method in Options.' };
+    return { ok: false, status: 'not configured', message: tr('sync_bm_not_configured', 'Set up a sync method in Options.') };
   }
 
   busy = true;
@@ -134,8 +141,8 @@ export async function runSync(trigger = 'manual', { allowLargeDeletion = false }
       // has, and the destination keeps what it has, until someone says which
       // one is right. Options offers that choice; the message says what the
       // numbers are, because "sync blocked" on its own tells you nothing.
-      const message = `Sync stopped: this would have deleted ${had - keeps} of your ${had} bookmarks, ` +
-        `leaving ${keeps}. Nothing was changed. Open Options to keep your bookmarks or accept the deletion.`;
+      const message = tr('sync_bm_brake', 'Sync stopped: this would have deleted $1 of your $2 bookmarks, ' +
+        'leaving $3. Nothing was changed. Open Options to keep your bookmarks or accept the deletion.', [had - keeps, had, keeps]);
       console.warn('[TabbySync] ' + message);
       await setState({
         lastStatus: 'error',

@@ -23,18 +23,21 @@
     catch (e) { return false; }
   }
 
+  // In the language the page chose (shared/i18n.js), English without it.
+  function tr(key, en) { return self.TabbySyncI18n ? self.TabbySyncI18n.t(key) : en; }
+
   function shortcutsPlace() {
     return isFirefox()
-      ? "about:addons → the ⚙ gear → Manage Extension Shortcuts"
+      ? tr("help_shortcuts_firefox", "about:addons → the ⚙ gear → Manage Extension Shortcuts")
       : "chrome://extensions/shortcuts";
   }
 
   function pinSteps() {
     return isFirefox()
-      ? "Click the puzzle-piece (Extensions) button in the toolbar, then the ⚙ gear next to TabbySync, " +
-        "and choose “Pin to Toolbar”."
-      : "Click the puzzle-piece (Extensions) icon at the top right of the browser, then the pin next " +
-        "to TabbySync.";
+      ? tr("help_pin_firefox", "Click the puzzle-piece (Extensions) button in the toolbar, then the ⚙ gear next to TabbySync, " +
+        "and choose “Pin to Toolbar”.")
+      : tr("help_pin_chrome", "Click the puzzle-piece (Extensions) icon at the top right of the browser, then the pin next " +
+        "to TabbySync.");
   }
 
   // "Alt+Shift+O" as the browser has it now, or "" if the user removed it.

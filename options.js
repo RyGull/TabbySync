@@ -18,6 +18,12 @@ import {
   summarizeSettingsBackup, settingsToApply, accessCodeDroppedBy, MIN_PASSPHRASE_LENGTH,
 } from './shared/settings-backup.js';
 
+// Every string below is looked up in the chosen language, and the markup is
+// swapped before anything else touches the page.
+await self.TabbySyncI18n.ready;
+self.TabbySyncI18n.apply();
+const T = self.TabbySyncI18n.t, TN = self.TabbySyncI18n.tn, LOCALE = self.TabbySyncI18n.locale();
+
 const SL = self.TabbySyncConfig;
 const SF = self.TabbySyncServerFiles;
 const SP = self.TabbySyncProviders;
@@ -32,6 +38,14 @@ function send(msg) {
     return Promise.resolve(null);
   }
 }
+// A message with pieces that aren't plain text (a <code>, a key, a node) in
+// it: `$1`, `$2`… in the translation mark where they go, so each language
+// can put them where its own word order wants them.
+function withParts(key, ...pieces) {
+  const msg = T(key, pieces.map((_, i) => `\u0000${i}\u0000`));
+  return msg.split(/\u0000(\d+)\u0000/).map((s, i) => (i % 2 ? pieces[+s] : s)).filter((s) => s !== '');
+}
+
 function status(id, msg, cls) {
   const el = $(id); el.textContent = msg || ''; el.className = 'status' + (cls ? ' ' + cls : '');
 }
@@ -81,15 +95,14 @@ const LOOPBACK_HOSTS = ['localhost', '127.0.0.1'];
 function serverUrlProblem(url) {
   let u;
   try { u = new URL(url); } catch {
-    return 'Server URL must be a full address, e.g. https://example.com/tabbysync/tabbysync.php';
+    return T('opt_err_url_not_full');
   }
   if (u.protocol === 'https:') return '';
   if (u.protocol === 'http:' && LOOPBACK_HOSTS.includes(u.hostname)) return '';
   if (u.protocol === 'http:') {
-    return 'Server URL must use https:// — your token is sent on every request and would ' +
-           'cross the network in the clear. http:// is accepted only for localhost.';
+    return T('opt_err_url_http');
   }
-  return `Server URL must use https:// (this one uses "${u.protocol}").`;
+  return T('opt_err_url_protocol', u.protocol);
 }
 // Host access: which origins a provider needs, and how to ask for them.
 //
@@ -133,7 +146,7 @@ async function settleAccess(asked, origins) {
 // The reason, when the browser gave one. A bare "it didn't work" is what made
 // a refused permission request look like a broken server.
 function accessProblem(res) {
-  return res.error ? `access wasn't granted (${res.error})` : "access wasn't granted";
+  return res.error ? T('opt_access_not_granted_why', res.error) : T('opt_access_not_granted');
 }
 function fileUrl(base, name) {
   base = (base || '').replace(/\/+$/, '');
@@ -206,14 +219,17 @@ $('changeToggle').addEventListener('click', () => {
 // working — you set six fields and then went to the popup to find out. Both
 // engines already answer a status message for the popup; this asks the same
 // two questions and puts the answer at the top, in a sentence.
-const DEST_NAME = { custom: 'your own website', gist: 'your GitHub account', jsonbin: 'the free storage service' };
+// Where the data goes, as a whole phrase per use: the preposition and case
+// around a place name differ from language to language.
+const DEST_KEY = (use, p) => `opt_${use}_${['custom', 'gist', 'jsonbin'].includes(p) ? p : 'custom'}`;
+const DEST = (use, p) => T(DEST_KEY(use, p));
 
 function fmtWhen(ts) {
-  if (!ts) return 'never';
+  if (!ts) return T('opt_never');
   const mins = Math.round((Date.now() - ts) / 60000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins} minute${mins === 1 ? '' : 's'} ago`;
-  return new Date(ts).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  if (mins < 1) return T('opt_just_now');
+  if (mins < 60) return new Intl.RelativeTimeFormat(LOCALE).format(-mins, 'minute');
+  return new Date(ts).toLocaleString(LOCALE, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 function setBand(kind, mark, line1, line2) {
   $('statusBand').className = 'band' + (kind ? ' ' + kind : '');
@@ -229,8 +245,7 @@ function setBand(kind, mark, line1, line2) {
 
 function fmtBrake(b) {
   const gone = b.had - b.keeps;
-  return `The last sync would have deleted ${gone} of your ${b.had} bookmark${b.had === 1 ? '' : 's'}, ` +
-    `leaving ${b.keeps}. That looked wrong, so it was stopped.`;
+  return TN('opt_brake_what', b.had, [gone, b.had, b.keeps]);
 }
 
 function showBrake(blocked) {
@@ -242,17 +257,16 @@ function showBrake(blocked) {
 // This is the safe answer and it is offered first, because it cannot lose
 // anything — the copy it overwrites is the one that looked wrong.
 $('brakeKeep').addEventListener('click', async () => {
-  if (!confirm('Upload the bookmarks in this browser over the saved copy?\n\n' +
-    'Your bookmarks here stay exactly as they are. The saved copy is replaced with them.')) return;
-  status('brakeStatus', 'Uploading your bookmarks…');
+  if (!confirm(T('opt_brake_keep_confirm'))) return;
+  status('brakeStatus', T('opt_brake_uploading'));
   const r = await send({ type: 'bmOverwrite' });
   if (r && r.ok) {
     // The push already made both sides agree, so a normal sync now has
     // nothing large to delete and will clear the block by succeeding.
     await send({ type: 'syncNow' });
-    status('brakeStatus', 'Done — your bookmarks are safe and syncing again.', 'ok');
+    status('brakeStatus', T('opt_brake_done'), 'ok');
   } else {
-    status('brakeStatus', 'That did not work: ' + ((r && r.message) || 'unknown error'), 'bad');
+    status('brakeStatus', T('opt_did_not_work', (r && r.message) || T('opt_unknown_error')), 'bad');
   }
   await refreshBand();
 });
@@ -260,12 +274,12 @@ $('brakeKeep').addEventListener('click', async () => {
 // "Accept the deletion": run the same sync again with the brake lifted, once.
 $('brakeAccept').addEventListener('click', async () => {
   const b = (await send({ type: 'getStatus' }) || {}).blockedDeletion;
-  const gone = b ? b.had - b.keeps : 'many';
-  if (!confirm(`Delete ${gone} bookmark${gone === 1 ? '' : 's'} from this browser?\n\n` +
-    'This applies the deletion that was stopped. It cannot be undone from here.')) return;
-  status('brakeStatus', 'Applying…');
+  const gone = b ? b.had - b.keeps : 0;
+  if (!confirm((b ? TN('opt_brake_accept_confirm', gone) : T('opt_brake_accept_confirm_unknown')) + '\n\n' +
+    T('opt_brake_accept_confirm_2'))) return;
+  status('brakeStatus', T('opt_applying'));
   const r = await send({ type: 'syncNow', allowLargeDeletion: true });
-  status('brakeStatus', r && r.ok ? 'Done.' : 'That did not work: ' + ((r && r.message) || 'unknown error'),
+  status('brakeStatus', r && r.ok ? T('opt_done_dot') : T('opt_did_not_work', (r && r.message) || T('opt_unknown_error')),
     r && r.ok ? 'ok' : 'bad');
   await refreshBand();
 });
@@ -278,31 +292,28 @@ async function refreshBand() {
   const configured = SP.isConfigured({ ...cfg, baseUrl: cfg.serverUrl });
   drawSyncSummary(cfg, configured);
   const anyOn = cfg.bookmarks.enabled || cfg.tabs.enabled;
-  const where = DEST_NAME[cfg.provider] || DEST_NAME.custom;
-  const shared = cfg.syncName ? ` · shared as “${cfg.syncName}”` : '';
+  const shared = cfg.syncName ? ' · ' + T('opt_shared_as', cfg.syncName) : '';
 
   // Per-engine one-liners, reused under each switch below.
   if (bm) {
     // The count is of the last copy synced, so before the first one there is
     // nothing to count — "0 bookmarks" there reads as if they were lost.
-    $('bm-summary').textContent = !cfg.bookmarks.enabled ? 'off'
-      : !bm.lastSync ? 'not synced yet'
-      : `${bm.bookmarks} bookmark${bm.bookmarks === 1 ? '' : 's'} in ${bm.folders} folder${bm.folders === 1 ? '' : 's'}`;
+    $('bm-summary').textContent = !cfg.bookmarks.enabled ? T('opt_off')
+      : !bm.lastSync ? T('opt_not_synced_yet')
+      : TN('popup_n_bookmarks', bm.bookmarks) + ' ' + TN('popup_in_n_folders', bm.folders);
   }
   if (tb) {
     $('tab-summary').textContent = cfg.tabs.enabled
-      ? `${tb.links} link${tb.links === 1 ? '' : 's'} in ${tb.groups} list${tb.groups === 1 ? '' : 's'}`
-      : 'off';
+      ? TN('popup_n_links', tb.links) + ' ' + TN('popup_in_n_lists', tb.groups)
+      : T('opt_off');
   }
 
   if (!configured) {
-    setBand('setup', '!', 'Not set up yet — about two minutes to finish.',
-      'Choose where it syncs below, or use “Run guided setup” on the left to be walked through it.');
+    setBand('setup', '!', T('opt_band_not_set_up'), T('opt_band_not_set_up_2'));
     return;
   }
   if (!anyOn) {
-    setBand('setup', '!', 'Connected, but nothing is being synced.',
-      'Turn on Bookmarks, Tabs, or both — each has its own section in the list on the left.');
+    setBand('setup', '!', T('opt_band_nothing_on'), T('opt_band_nothing_on_2'));
     return;
   }
 
@@ -311,22 +322,21 @@ async function refreshBand() {
   if (bm && bm.blockedDeletion) {
     // The detail is in the card immediately below; repeating it here twice
     // just makes both harder to read.
-    setBand('bad', '!', 'A sync was stopped to protect your bookmarks.',
-      'Nothing was changed. Choose what to do below.');
+    setBand('bad', '!', T('opt_band_brake'), T('opt_band_brake_2'));
     return;
   }
 
   const bmBad = cfg.bookmarks.enabled && bm && bm.lastStatus === 'error';
   const tbBad = cfg.tabs.enabled && tb && tb.lastStatus === 'error';
   if (bmBad || tbBad) {
-    const why = (bmBad && bm.lastError) || (tbBad && tb.lastError) || 'the last sync did not finish';
-    setBand('bad', '!', "Last sync didn't work.", String(why));
+    const why = (bmBad && bm.lastError) || (tbBad && tb.lastError) || T('opt_last_sync_unfinished');
+    setBand('bad', '!', T('opt_band_failed'), String(why));
     return;
   }
 
   const last = Math.max(bm && bm.lastSync ? bm.lastSync : 0, tb && tb.lastAt ? tb.lastAt : 0);
-  setBand('ok', '✓', 'Everything is syncing.',
-    `Saved to ${where}${shared} · last synced ${fmtWhen(last)}`);
+  setBand('ok', '✓', T('opt_band_ok'),
+    DEST('saved_to', cfg.provider) + shared + ' · ' + T('opt_last_synced', fmtWhen(last)));
 }
 
 // ---- Sync: what is saved -----------------------------------------------------
@@ -349,19 +359,19 @@ function drawSyncSummary(cfg, configured) {
   const tag = $('navTagSync');
   const noLock = configured && !cfg.passphrase && p !== 'custom';
   tag.hidden = configured && !noLock;
-  tag.textContent = configured ? 'no lock' : 'set up';
+  tag.textContent = configured ? T('opt_tag_no_lock') : T('opt_tag_set_up');
   if (!configured) return;
 
   $('sum-icon').textContent = DEST_ICON[p] || DEST_ICON.custom;
-  $('sum-title').textContent = 'Connected to ' + (DEST_NAME[p] || DEST_NAME.custom);
+  $('sum-title').textContent = DEST('connected_to', p);
   const name = p === 'jsonbin' ? cfg.profileLabel : cfg.syncName;
   $('sum-profile').textContent = name || '—';
   const suffix = cfg.syncName ? '-' + cfg.syncName : '';
   $('sum-files').textContent = p === 'jsonbin'
-    ? 'two bins on JSONBin.io'
+    ? T('opt_two_bins')
     : `bookmarks${suffix}.json, tabs${suffix}.json`;
   const lock = $('sum-lock');
-  lock.textContent = cfg.passphrase ? '🔒 on' : (noLock ? '⚠ off' : 'off');
+  lock.textContent = cfg.passphrase ? T('opt_chip_on') : (noLock ? T('opt_chip_off_warn') : T('opt_off'));
   lock.className = 'chip' + (cfg.passphrase ? ' ok' : noLock ? ' warn' : '');
 }
 
@@ -429,19 +439,16 @@ function updateProviderUI() {
   // GitHub's own settings page can find it, rather than in the label.
   const CRED = {
     custom: {
-      label: 'Access code',
-      hint: 'The long code inside the file you uploaded. Stored on this computer only, and sent to your ' +
-            'own server with every request.',
+      label: T('opt_cred_custom'),
+      hint: T('opt_cred_custom_hint'),
     },
     gist: {
-      label: 'GitHub access token',
-      hint: 'Create one at github.com → Settings → Developer settings → Personal access tokens, with the ' +
-            '“Gists” permission set to read and write. Stored on this computer only — treat it like a password.',
+      label: T('opt_cred_gist'),
+      hint: T('opt_cred_gist_hint'),
     },
     jsonbin: {
-      label: 'JSONBin API key',
-      hint: 'From your JSONBin account menu → API Keys (it calls this the X-Master-Key). Stored on this ' +
-            'computer only — treat it like a password.',
+      label: T('opt_cred_jsonbin'),
+      hint: T('opt_cred_jsonbin_hint'),
     },
   };
   const cred = CRED[currentProvider()] || CRED.custom;
@@ -454,10 +461,8 @@ function updateProviderUI() {
   // its one-liner; the two account-based destinations get a short summary and
   // a button to the full walk-through in the dialog at the bottom of the page.
   const SUMMARY = {
-    gist: 'Needs a free GitHub account and one access token, which takes about two minutes to create. ' +
-          'TabbySync makes the private file for you the first time it saves.',
-    jsonbin: 'Needs a free JSONBin.io account and one API key. TabbySync creates the storage for you the ' +
-             'first time it saves — there is nothing to upload.',
+    gist: T('opt_summary_gist'),
+    jsonbin: T('opt_summary_jsonbin'),
   };
   const summary = SUMMARY[currentProvider()];
   // textContent, not innerHTML: every string that reaches this line is plain
@@ -544,26 +549,26 @@ function preview() {
   const name = SL.sanitizeSyncName($('srv-name').value);
   if (provider === 'custom') {
     const base = $('srv-url').value.trim();
-    if (!base || !name) { out.textContent = 'Fill in the boxes above to see where your files will go.'; return; }
+    if (!base || !name) { out.textContent = T('opt_preview_fill_in'); return; }
     out.replaceChildren(
-      previewLine('Bookmarks', fileUrl(base, 'bookmarks-' + name + '.json')),
-      previewLine('Tabs', fileUrl(base, 'tabs-' + name + '.json')),
+      previewLine(T('opt_bookmarks'), fileUrl(base, 'bookmarks-' + name + '.json')),
+      previewLine(T('opt_tabs'), fileUrl(base, 'tabs-' + name + '.json')),
     );
   } else if (provider === 'gist') {
     const suffix = name ? `-${name}` : '';
     out.replaceChildren(
-      previewLine('Bookmarks', 'a file named ', { tag: 'code', text: `bookmarks${suffix}.json` }, ' in your private gist'),
-      previewLine('Tabs', 'a file named ', { tag: 'code', text: `tabs${suffix}.json` }, ' in the same gist ',
-        { tag: 'span', cls: 'hint', text: '(created automatically on first save)' }),
+      previewLine(T('opt_bookmarks'), ...withParts('opt_preview_gist_bm', { tag: 'code', text: `bookmarks${suffix}.json` })),
+      previewLine(T('opt_tabs'), ...withParts('opt_preview_gist_tabs', { tag: 'code', text: `tabs${suffix}.json` }), ' ',
+        { tag: 'span', cls: 'hint', text: T('opt_preview_created_first_save') }),
     );
   } else if (provider === 'jsonbin') {
     const line = document.createElement('div');
-    const bm = document.createElement('b'); bm.textContent = 'Bookmarks';
-    const tb = document.createElement('b'); tb.textContent = 'Tabs';
+    const bm = document.createElement('b'); bm.textContent = T('opt_bookmarks');
+    const tb = document.createElement('b'); tb.textContent = T('opt_tabs');
     const hint = document.createElement('span');
     hint.className = 'hint';
-    hint.textContent = '(created automatically on first save — one profile per API key)';
-    line.append(bm, ' and ', tb, ' each get their own JSONBin bin ', hint);
+    hint.textContent = T('opt_preview_jsonbin_hint');
+    line.append(...withParts('opt_preview_jsonbin', bm, tb), ' ', hint);
     out.replaceChildren(line);
   }
 }
@@ -630,14 +635,14 @@ $('srv-save').addEventListener('click', async () => {
   $('srv-name').value = syncName;
   const profileLabel = $('srv-profile-label').value.trim();
 
-  if (meta.needsUrl && !serverUrl) { status('srv-status', 'Server URL is required.', 'bad'); return; }
+  if (meta.needsUrl && !serverUrl) { status('srv-status', T('opt_url_required'), 'bad'); return; }
   if (meta.needsUrl) {
     const problem = serverUrlProblem(serverUrl);
     if (problem) { status('srv-status', problem, 'bad'); return; }
   }
-  if (!token) { status('srv-status', `${meta.tokenLabel} is required.`, 'bad'); return; }
+  if (!token) { status('srv-status', T('opt_x_required', meta.tokenLabel), 'bad'); return; }
   if (provider === 'custom' && !syncName) {
-    status('srv-status', 'Profile name is required (letters, numbers, dots, dashes and underscores).', 'bad');
+    status('srv-status', T('opt_profile_required'), 'bad');
     return;
   }
 
@@ -661,18 +666,12 @@ $('srv-save').addEventListener('click', async () => {
     const sameDestination = prior.provider === provider &&
       (provider !== 'custom' || prior.serverUrl === serverUrl);
     if (sameDestination && prior.syncName && syncName && prior.syncName !== syncName) {
-      const ok = confirm(
-        `This renames your profile from "${prior.syncName}" to "${syncName}".\n\n` +
-        `That starts a separate, empty profile under the new name — your existing data stays ` +
-        `right where it is under "${prior.syncName}", not moved or merged. If you meant to switch ` +
-        `back to an existing profile instead, make sure the name matches exactly, including ` +
-        `capitalization.\n\nContinue with "${syncName}"?`
-      );
-      if (!ok) { status('srv-status', 'Not saved — profile name left unchanged.', ''); return; }
+      const ok = confirm(T('opt_rename_confirm', [prior.syncName, syncName]));
+      if (!ok) { status('srv-status', T('opt_rename_cancelled'), ''); return; }
     }
   }
 
-  status('srv-status', 'Saving…');
+  status('srv-status', T('opt_saving_ellipsis'));
   await SL.setConfig({ provider, serverUrl, token, syncName, profileLabel });
   // Refresh the cache so switching providers afterward (without reloading
   // the page) restores what was just saved, not stale pre-save values.
@@ -692,8 +691,8 @@ $('srv-save').addEventListener('click', async () => {
   refreshBand();
   lockCheck = checkServerLock();
   status('srv-status', access.granted
-    ? 'Saved — syncing the enabled tools now.'
-    : `Saved, but ${accessProblem(access)} — sync will fail until you allow it.`,
+    ? T('opt_saved_syncing')
+    : T('opt_saved_but', accessProblem(access)),
     access.granted ? 'ok' : 'bad');
 });
 
@@ -715,12 +714,12 @@ $('srv-test').addEventListener('click', async () => {
   const syncName = SL.sanitizeSyncName($('srv-name').value);
   $('srv-name').value = syncName;
 
-  if (meta.needsUrl && !serverUrl) { status(out, 'Fill in the Server URL first.', 'bad'); return; }
+  if (meta.needsUrl && !serverUrl) { status(out, T('opt_fill_url_first'), 'bad'); return; }
   if (meta.needsUrl) {
     const problem = serverUrlProblem(serverUrl);
     if (problem) { status(out, problem, 'bad'); return; }
   }
-  if (!token) { status(out, `Fill in the ${meta.tokenLabel} first.`, 'bad'); return; }
+  if (!token) { status(out, T('opt_fill_x_first', meta.tokenLabel), 'bad'); return; }
 
   // Same rule as Save: the request has to reach the browser before this
   // handler awaits anything. See requestAccess().
@@ -728,19 +727,19 @@ $('srv-test').addEventListener('click', async () => {
   const access = await settleAccess(requestAccess(origins), origins);
   if (!access.granted) {
     status(out,
-      `Can't test — ${accessProblem(access)}. Click “Check it works” again and choose Allow.`, 'bad');
+      T('opt_cant_test', accessProblem(access)), 'bad');
     return;
   }
-  status(out, 'Testing…');
+  status(out, T('opt_testing'));
 
   if (provider === 'custom') {
     try {
       const res = await fetch(fileUrl(serverUrl, 'bookmarks-' + syncName + '.json'),
         { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
-      if (res.status === 404) status(out, "Reachable — no data stored yet for this profile name (that's expected).", 'ok');
-      else if (res.status === 401 || res.status === 403) status(out, 'Reached the server but the token was rejected (auth failed).', 'bad');
-      else if (res.ok) status(out, 'Connected — existing data found for this profile name.', 'ok');
-      else status(out, `Server responded HTTP ${res.status}.`, 'bad');
+      if (res.status === 404) status(out, T('opt_test_404'), 'ok');
+      else if (res.status === 401 || res.status === 403) status(out, T('opt_test_auth'), 'bad');
+      else if (res.ok) status(out, T('opt_test_found'), 'ok');
+      else status(out, T('opt_test_http', res.status), 'bad');
       // Working is not the same as private. Ask for INSTALL.txt and the data
       // files with no token, the way a stranger would — see
       // shared/server-exposure.js. A warning replaces the "connected" line,
@@ -748,25 +747,25 @@ $('srv-test').addEventListener('click', async () => {
       if (res.ok || res.status === 404) {
         const exposure = await self.TabbySyncServerExposure.checkServerExposure({ serverUrl, token, syncName });
         const warnings = self.TabbySyncServerExposure.describe(exposure, serverUrl);
-        if (warnings.length) status(out, 'It works, but: ' + warnings.join(' '), 'bad');
+        if (warnings.length) status(out, T('opt_test_works_but', warnings.join(' ')), 'bad');
       }
     } catch (e) {
-      status(out, `Could not reach server: ${e.message} (check URL, token, and that you granted access).`, 'bad');
+      status(out, T('opt_test_unreachable', e.message), 'bad');
     }
   } else if (provider === 'gist') {
     try {
       const res = await fetch('https://api.github.com/gists?per_page=1',
         { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } });
-      if (res.status === 401 || res.status === 403) status(out, 'GitHub rejected the token — check it has the “Gists” scope.', 'bad');
-      else if (res.ok) status(out, 'Token works. Save to create (or reuse) your TabbySync gist.', 'ok');
-      else status(out, `GitHub responded HTTP ${res.status}.`, 'bad');
+      if (res.status === 401 || res.status === 403) status(out, T('opt_test_gh_auth'), 'bad');
+      else if (res.ok) status(out, T('opt_test_gh_ok'), 'ok');
+      else status(out, T('opt_test_gh_http', res.status), 'bad');
     } catch (e) {
-      status(out, `Could not reach GitHub: ${e.message}`, 'bad');
+      status(out, T('opt_test_gh_unreachable', e.message), 'bad');
     }
   } else if (provider === 'jsonbin') {
     // JSONBin has no side-effect-free "check this key" endpoint — the key is
     // actually verified the first time you Save (which creates the bins).
-    status(out, 'Nothing to verify yet — click “Save & grant access”; the key is checked when your bins are created.', 'ok');
+    status(out, T('opt_test_jsonbin'), 'ok');
   }
 });
 
@@ -806,26 +805,26 @@ function lockEngines(c) {
 async function syncEngine(engine) {
   if (engine === 'tab') {
     const r = await send({ type: 'tabbysync-sync' });
-    return r && r.ok ? null : ((r && r.error) || 'the tab lists did not sync');
+    return r && r.ok ? null : ((r && r.error) || T('opt_err_tabs_no_sync'));
   }
   for (let i = 0; i < 40; i++) {
     const r = await send({ type: 'syncNow' });
     if (r && r.ok) return null;
-    if (!(r && r.status === 'busy')) return (r && r.message) || 'the bookmarks did not sync';
+    if (!(r && r.status === 'busy')) return (r && r.message) || T('opt_err_bm_no_sync');
     await new Promise((res) => setTimeout(res, 500));
   }
-  return 'another sync is still running';
+  return T('opt_err_sync_running');
 }
 
 async function overwriteEngine(engine) {
   if (engine === 'bm') {
     const r = await send({ type: 'bmOverwrite' });
-    return r && r.ok ? null : ((r && r.message) || 'the bookmarks were not sent');
+    return r && r.ok ? null : ((r && r.message) || T('opt_err_bm_not_sent'));
   }
   try { await self.TabbySync.pushLocalOverwrite(); return null; } catch (e) { return e.message || String(e); }
 }
 
-const ENGINE_WORD = { bm: 'bookmarks', tab: 'tab lists' };
+const ENGINE_WORD = { bm: 'opt_engine_bm', tab: 'opt_engine_tab' };
 
 // Turns the lock on, changes it, joins it, or turns it off — whichever the
 // server copy says this is, read before anything is written:
@@ -863,7 +862,7 @@ async function applyPassphrase(newPass) {
   for (const p of plan) {
     if (p.join || (oldPass && p.state === 'plain')) continue;
     const err = await syncEngine(p.engine);
-    if (err) throw new Error(`Nothing was changed: the ${ENGINE_WORD[p.engine]} couldn't sync first (${err}). Try again.`);
+    if (err) throw new Error(T(p.engine === 'bm' ? 'opt_lock_nothing_changed_bm' : 'opt_lock_nothing_changed_tab', err));
   }
 
   // Joining a copy this computer couldn't read: merge it as a first sync, so
@@ -881,9 +880,9 @@ async function applyPassphrase(newPass) {
   const failed = [];
   for (const p of plan) {
     const err = p.join ? await syncEngine(p.engine) : await overwriteEngine(p.engine);
-    if (err) failed.push(`${ENGINE_WORD[p.engine]}: ${err}`);
+    if (err) failed.push(`${T(ENGINE_WORD[p.engine])}: ${err}`);
   }
-  if (failed.length) throw new Error(`The password is saved, but ${failed.join('; ')}.`);
+  if (failed.length) throw new Error(T('opt_lock_saved_but', failed.join('; ')));
   return { joined: plan.some((p) => p.join) };
 }
 
@@ -917,27 +916,23 @@ async function checkServerLock() {
 // than a broken lock. From the third try — and when turning the lock off is
 // refused — "Start fresh" is offered, after the way that loses nothing.
 let wrongTries = 0;
-const ON_ANOTHER_COMPUTER = 'On a computer where sync still works, open TabbySync\'s settings and go to Sync: ' +
-  'press Show to read the password, or save a new one there and type that here.';
 function showLockRefused(kind) {
-  const where = DEST_NAME[currentProvider()] || DEST_NAME.custom;
-  const safe = `Nothing was changed: the locked copy is still on ${where}, safe, and opens whenever the right password is typed.`;
+  const p = currentProvider();
+  const safe = DEST('still_safe_on', p);
+  const elsewhere = T('opt_on_another_computer');
   const el = $('enc-status');
   el.className = 'status bad';
   let offer = true;
   if (kind === 'off') {
-    el.textContent = `The password on this computer doesn't open the copy on ${where}, so turning the lock off ` +
-      `would replace it with this browser's data. It was probably changed on another computer. ${safe} ` +
-      `${ON_ANOTHER_COMPUTER} If no computer has it any more, you can start fresh instead.`;
+    el.textContent = `${DEST('off_refused', p)} ${safe} ${elsewhere} ${T('opt_can_start_fresh')}`;
   } else {
     wrongTries++;
     if (wrongTries >= 3) {
-      el.textContent = `That's ${wrongTries} tries, so this is probably not the right password. ${safe} ` +
-        `${ON_ANOTHER_COMPUTER} If no computer has it any more, you can start fresh instead.`;
+      el.textContent = `${T('opt_n_tries', wrongTries)} ${safe} ${elsewhere} ${T('opt_can_start_fresh')}`;
     } else {
       offer = false;
-      el.textContent = `That password doesn't open the copy already on ${where}. ${safe} Use the password from your other computers.` +
-        (wrongTries === 2 ? ' Passwords are case-sensitive, so check Caps Lock — and if it was ever changed, use the newest one.' : '');
+      el.textContent = `${DEST('wrong_password', p)} ${safe} ${T('opt_use_other_password')}` +
+        (wrongTries === 2 ? ' ' + T('opt_case_sensitive') : '');
     }
   }
   if (!offer) return;
@@ -945,7 +940,7 @@ function showLockRefused(kind) {
   b.type = 'button';
   b.className = 'btn danger';
   b.id = 'fresh-open';
-  b.textContent = 'Start fresh instead…';
+  b.textContent = T('opt_start_fresh_instead');
   b.addEventListener('click', openFresh);
   el.append(document.createElement('br'), b);
 }
@@ -962,37 +957,31 @@ async function startFresh(newPass) {
   const failed = [];
   for (const engine of lockEngines(c)) {
     const err = await overwriteEngine(engine);
-    if (err) failed.push(`${ENGINE_WORD[engine]}: ${err}`);
+    if (err) failed.push(`${T(ENGINE_WORD[engine])}: ${err}`);
   }
-  if (failed.length) throw new Error(`The new password is saved, but ${failed.join('; ')}. Try Start fresh again.`);
+  if (failed.length) throw new Error(T('opt_fresh_saved_but', failed.join('; ')));
 }
 
 // What Start fresh leaves alone, in each destination's own words.
-const FRESH_KEEPS = {
-  custom: 'Your address, access code and profile name stay as they are.',
-  gist: 'Your GitHub token, gist and profile name stay as they are.',
-  jsonbin: 'Your JSONBin key and bins stay as they are.',
-};
 async function openFresh() {
   const c = await SL.getConfig();
-  const words = lockEngines(c).map((e) => ENGINE_WORD[e]);
-  $('fresh-what').textContent = words.length ? words.join(' and ') : 'bookmarks and tab lists';
-  $('fresh-where').textContent = DEST_NAME[c.provider] || DEST_NAME.custom;
-  $('fresh-profile').textContent = c.syncName ? ` for the profile “${c.syncName}”` : '';
+  const engines = lockEngines(c);
+  const what = engines.length === 1 ? engines[0] : 'both';
   // GitHub keeps every earlier version of a gist (TabbySync edits it, never
   // remakes it), so there it isn't quite gone — but the old version is still
   // locked with the old password. Elsewhere, nothing keeps it.
-  $('fresh-lead').textContent = c.provider === 'gist' ? 'This replaces' : 'This permanently replaces';
-  $('fresh-keep').textContent = FRESH_KEEPS[c.provider] || FRESH_KEEPS.custom;
+  const lead = document.createElement('b');
+  lead.textContent = T(c.provider === 'gist' ? 'opt_fresh_lead_gist' : 'opt_fresh_lead');
+  $('fresh-what').replaceChildren(...withParts(DEST_KEY('fresh_replaces', c.provider) + '_' + what, lead),
+    c.syncName ? ' ' + T('opt_fresh_profile', c.syncName) : '');
+  $('fresh-keep').textContent = DEST('fresh_keeps', c.provider);
   const b = document.createElement('b');
   if (c.provider === 'gist') {
-    b.textContent = "TabbySync can't undo this.";
-    $('fresh-loss').replaceChildren(b, ' GitHub keeps earlier versions of the gist, so the old copy can still be ' +
-      "found by hand in its revision history on github.com — but it stays locked with the old password, so it's " +
-      'only any use if you find that password later.');
+    b.textContent = T('opt_fresh_cant_undo');
+    $('fresh-loss').replaceChildren(b, ' ' + T('opt_fresh_gist_history'));
   } else {
-    b.textContent = 'There is no undo.';
-    $('fresh-loss').replaceChildren("What's there now will be gone for good, even if you find the password later. ", b);
+    b.textContent = T('opt_fresh_no_undo');
+    $('fresh-loss').replaceChildren(T('opt_fresh_gone') + ' ', b);
   }
   ['fresh-pass', 'fresh-pass2', 'fresh-confirm'].forEach((id) => { $(id).value = ''; });
   $('fresh-status').textContent = '';
@@ -1010,12 +999,11 @@ function closeFresh() {
 function freshReady() {
   const pass = $('fresh-pass').value;
   const match = pass === $('fresh-pass2').value;
-  const reader = { gist: 'GitHub', jsonbin: 'the storage service' }[currentProvider()];
-  const advice = !pass && reader && `Without a password, ${reader} can read your bookmarks and tabs.`;
+  const advice = !pass && { gist: T('opt_fresh_nolock_gist'), jsonbin: T('opt_fresh_nolock_jsonbin') }[currentProvider()];
   $('fresh-nolock').textContent = advice || '';
   $('fresh-nolock').hidden = !advice;
   $('fresh-go').disabled = !(match && $('fresh-confirm').value.trim().toUpperCase() === 'REPLACE');
-  status('fresh-status', pass && $('fresh-pass2').value && !match ? "The two passwords don't match." : '', 'bad');
+  status('fresh-status', pass && $('fresh-pass2').value && !match ? T('opt_passwords_dont_match') : '', 'bad');
 }
 ['fresh-pass', 'fresh-pass2', 'fresh-confirm'].forEach((id) => $(id).addEventListener('input', freshReady));
 $('fresh-cancel').addEventListener('click', closeFresh);
@@ -1023,7 +1011,7 @@ $('fresh-close').addEventListener('click', closeFresh);
 $('fresh-go').addEventListener('click', async () => {
   const pass = $('fresh-pass').value;
   $('fresh-go').disabled = true;
-  status('fresh-status', 'Replacing the copy on the server…');
+  status('fresh-status', T('opt_fresh_replacing'));
   try {
     await startFresh(pass);
     savedPassphrase = pass;
@@ -1033,13 +1021,11 @@ $('fresh-go').addEventListener('click', async () => {
     syncConfirmField();
     updateEncryptionUI();
     closeFresh();
-    status('enc-status', (pass
-      ? 'Started fresh, locked with your new password. '
-      : 'Started fresh, without a password lock. ') +
-      'On your other computers, type the new password under Password lock: their bookmarks and tab lists are added in, nothing is deleted.', 'ok');
+    status('enc-status', (pass ? T('opt_fresh_done_locked') : T('opt_fresh_done_plain')) + ' ' +
+      T('opt_fresh_done_others'), 'ok');
     refreshBand();
   } catch (e) {
-    status('fresh-status', 'Error: ' + e.message, 'bad');
+    status('fresh-status', T('opt_error', e.message), 'bad');
     freshReady();
   }
 });
@@ -1065,28 +1051,23 @@ $('enc-show').addEventListener('click', () => {
   const show = $('enc-pass').type === 'password';
   $('enc-pass').type = show ? 'text' : 'password';
   $('enc-pass2').type = show ? 'text' : 'password';
-  $('enc-show').textContent = show ? 'Hide' : 'Show';
+  $('enc-show').textContent = show ? T('opt_hide') : T('opt_show');
   $('enc-show').setAttribute('aria-pressed', String(show));
 });
 
 // GitHub and JSONBin hold the file themselves; without the lock they can
 // read it. Said right where the switch is, not only up in step 1.
-const LOCK_ADVICE = {
-  gist: 'Recommended for GitHub: without a password, GitHub can read your bookmarks and tabs.',
-  jsonbin: 'Strongly recommended for JSONBin: without a password, the storage service can read your bookmarks and tabs.',
-};
+const LOCK_ADVICE = { gist: 'opt_lock_advice_gist', jsonbin: 'opt_lock_advice_jsonbin' };
 function updateEncryptionUI() {
-  const where = DEST_NAME[currentProvider()] || DEST_NAME.custom;
   const advice = serverLocked
-    ? `There's already a copy on ${where} locked with a password. Type the password you use on your other ` +
-      "computers and save it — it's checked against that copy, so a wrong one changes nothing."
-    : !savedPassphrase && LOCK_ADVICE[currentProvider()];
+    ? DEST('already_locked_on', currentProvider())
+    : !savedPassphrase && LOCK_ADVICE[currentProvider()] && T(LOCK_ADVICE[currentProvider()]);
   $('enc-recommend').textContent = advice || '';
   $('enc-recommend').hidden = !advice;
   const on = !!($('enc-pass').value);
   $('enc-switch').checked = on || serverLocked;
-  $('enc-state').textContent = on && !serverLocked ? 'Password lock is on'
-    : serverLocked ? 'Type the password from your other computers' : 'Password lock is off';
+  $('enc-state').textContent = on && !serverLocked ? T('opt_lock_is_on')
+    : serverLocked ? T('opt_lock_type_other') : T('opt_lock_is_off');
   $('enc-body').hidden = false;
   // Nothing to turn off when it is already off — an always-visible "Turn the
   // lock off" next to a lock that is off reads as if something is wrong.
@@ -1096,7 +1077,7 @@ function updateEncryptionUI() {
 $('enc-switch').addEventListener('change', async () => {
   if ($('enc-switch').checked) {
     // Nothing to turn on yet — show where to type it, and let Save do the work.
-    $('enc-state').textContent = 'Type a password, then save it';
+    $('enc-state').textContent = T('opt_lock_type_then_save');
     $('enc-pass').focus();
     return;
   }
@@ -1105,37 +1086,37 @@ $('enc-switch').addEventListener('change', async () => {
 });
 
 async function turnEncryptionOff() {
-  if (!confirm('Turn the password lock off? Your data will be stored where you chose as readable text again.')) {
+  if (!confirm(T('opt_lock_off_confirm'))) {
     updateEncryptionUI();
     return;
   }
-  status('enc-status', 'Turning the lock off and re-uploading as plain text…');
+  status('enc-status', T('opt_lock_turning_off'));
   try {
     await applyPassphrase('');
     savedPassphrase = '';
     $('enc-pass').value = '';
     syncConfirmField();
-    status('enc-status', 'Password lock is off.', 'ok');
+    status('enc-status', T('opt_lock_is_off_done'), 'ok');
     refreshBand();
   } catch (e) {
     if (e.lockRefused) showLockRefused('off');
-    else status('enc-status', 'Error: ' + e.message, 'bad');
+    else status('enc-status', T('opt_error', e.message), 'bad');
   }
   updateEncryptionUI();
 }
 
 $('enc-save').addEventListener('click', async () => {
   const p = $('enc-pass').value;
-  if (!p) { status('enc-status', 'Type a password first, or use “Turn the lock off”.', 'bad'); return; }
+  if (!p) { status('enc-status', T('opt_lock_type_first'), 'bad'); return; }
   // Not when joining a locked copy: the copy itself checks the password.
   if (p !== savedPassphrase && !serverLocked && p !== $('enc-pass2').value) {
     status('enc-status', $('enc-pass2').value
-      ? "The two passwords don't match. Type them again — there's no reset if one has a typo."
-      : "Type the password a second time, in the box below it, so a typo can't lock you out.", 'bad');
+      ? T('opt_lock_mismatch')
+      : T('opt_lock_type_twice'), 'bad');
     $('enc-pass2').focus();
     return;
   }
-  status('enc-status', serverLocked ? 'Checking it against the locked copy…' : 'Saving, and locking the copies already sent…');
+  status('enc-status', serverLocked ? T('opt_lock_checking') : T('opt_lock_saving'));
   try {
     const { joined } = await applyPassphrase(p);
     savedPassphrase = p;
@@ -1143,12 +1124,12 @@ $('enc-save').addEventListener('click', async () => {
     serverLocked = false;
     syncConfirmField();
     status('enc-status', joined
-      ? 'That opens it. Password lock is on, and this browser is syncing with your other computers.'
-      : 'Password lock is on. Type the same password on your other computers.', 'ok');
+      ? T('opt_lock_joined')
+      : T('opt_lock_on_done'), 'ok');
     refreshBand();
   } catch (e) {
     if (e.lockRefused) showLockRefused('wrong');
-    else status('enc-status', 'Error: ' + e.message, 'bad');
+    else status('enc-status', T('opt_error', e.message), 'bad');
   }
   updateEncryptionUI();
 });
@@ -1161,16 +1142,16 @@ $('enc-clear').addEventListener('click', turnEncryptionOff);
 // about, instead of either a wall of text on the page or a link that sends
 // people off to hunt through documentation.
 const GUIDE_TITLES = {
-  gist: 'Setting up GitHub sync',
-  jsonbin: 'Setting up JSONBin.io sync',
-  custom: 'Setting up your own website',
+  gist: 'opt_guide_title_gist',
+  jsonbin: 'opt_guide_title_jsonbin',
+  custom: 'opt_guide_title_custom',
 };
 
 function openGuide(provider) {
   document.querySelectorAll('.guide-sec').forEach((sec) => {
     sec.hidden = sec.dataset.guide !== provider;
   });
-  $('guide-title').textContent = GUIDE_TITLES[provider] || 'Setting this up';
+  $('guide-title').textContent = T(GUIDE_TITLES[provider] || 'opt_guide_title');
   const dlg = $('guideDialog');
   dlg.querySelector('.guide-body').scrollTop = 0;
   // showModal gives focus trapping and Escape-to-close for free; show() is the
@@ -1194,7 +1175,7 @@ $('gen-regen').addEventListener('click', async () => {
   const t = SF.randomToken();
   $('gen-token').value = t;
   await SL.setConfig({ genToken: t });
-  flash('gen-status', 'New token generated. Re-download the bundle and upload it, then click “Use this token above”.', 'ok');
+  flash('gen-status', T('opt_gen_new_token'), 'ok');
 });
 $('gen-download').addEventListener('click', async () => {
   try {
@@ -1207,8 +1188,8 @@ $('gen-download').addEventListener('click', async () => {
     a.href = url; a.download = 'tabbysync-server.zip';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-    flash('gen-status', 'Downloaded tabbysync-server.zip — upload its contents to your server, then click “Use this token above”.', 'ok');
-  } catch (e) { flash('gen-status', 'Could not build the bundle: ' + e.message, 'bad'); }
+    flash('gen-status', T('opt_gen_downloaded'), 'ok');
+  } catch (e) { flash('gen-status', T('opt_gen_failed', e.message), 'bad'); }
 });
 
 // Already on the server (a second computer, a reinstall): skip making the
@@ -1227,15 +1208,15 @@ $('gen-skip').addEventListener('click', () => {
 $('srv-token-show').addEventListener('click', () => {
   const show = $('srv-token').type === 'password';
   $('srv-token').type = show ? 'text' : 'password';
-  $('srv-token-show').textContent = show ? 'Hide' : 'Show';
+  $('srv-token-show').textContent = show ? T('opt_hide') : T('opt_show');
   $('srv-token-show').setAttribute('aria-pressed', String(show));
 });
 
 $('gen-use').addEventListener('click', async () => {
   const t = $('gen-token').value.trim();
-  if (!t) { flash('gen-status', 'Generate a token first.', 'bad'); return; }
+  if (!t) { flash('gen-status', T('opt_gen_first'), 'bad'); return; }
   $('srv-token').value = t;
-  flash('gen-status', 'Access code filled in. On the next card, add the web address you uploaded to and click “Save and connect”.', 'ok');
+  flash('gen-status', T('opt_gen_filled'), 'ok');
 });
 
 // ---------------------------------------------------------------------------
@@ -1302,8 +1283,7 @@ $('bk-separate').addEventListener('change', async () => {
   syncBackupPassUI();
 });
 
-const LOCKED_NEEDS_PASS = 'This backup is locked with a password. Type it under “Password for backup files” ' +
-  'at the top of this section, then choose Restore again.';
+const LOCKED_NEEDS_PASS = T('opt_backup_locked_needs_pass');
 
 // Save: a plain bookmarks file any browser can import, or — once a password is
 // set — a locked one only TabbySync can open.
@@ -1314,12 +1294,12 @@ $('bm-save').addEventListener('click', async () => {
     if (pass) {
       const env = await encryptJSON(model, pass);
       download(`tabbysync-bookmarks-${await bmSlug()}-backup-${todayStamp()}.enc.json`, JSON.stringify(env), 'application/json');
-      flash('bm-io-status', 'Saved a locked bookmark backup. You need its password to restore it.', 'ok');
+      flash('bm-io-status', T('opt_bm_saved_locked'), 'ok');
     } else {
       download(`tabbysync-bookmarks-${await bmSlug()}-${todayStamp()}.html`, buildHtml(model), 'text/html');
-      flash('bm-io-status', 'Saved your bookmarks as a file any browser can import.', 'ok');
+      flash('bm-io-status', T('opt_bm_saved_html'), 'ok');
     }
-  } catch (e) { status('bm-io-status', 'Backup failed: ' + e.message, 'bad'); }
+  } catch (e) { status('bm-io-status', T('opt_backup_failed', e.message), 'bad'); }
 });
 
 // Restore: whichever kind of file it is. A browser's bookmarks export is
@@ -1335,7 +1315,7 @@ $('bm-restore').addEventListener('click', async () => {
     } else {
       const payload = jsonOrNull(text);
       if (!payload || typeof payload !== 'object') {
-        status('bm-io-status', "That file isn't a bookmarks backup — choose a TabbySync backup or a browser's bookmarks export (.html).", 'bad');
+        status('bm-io-status', T('opt_bm_not_backup'), 'bad');
         return;
       }
       const pass = $('bm-backup-pass').value;
@@ -1345,12 +1325,12 @@ $('bm-restore').addEventListener('click', async () => {
         return model.children || model;
       };
     }
-    if (!confirm(`Restore bookmarks from "${file.name}"? They'll be merged into your current bookmarks (no duplicates) and synced.`)) return;
-    status('bm-io-status', 'Restoring…');
+    if (!confirm(T('opt_bm_restore_confirm', file.name))) return;
+    status('bm-io-status', T('opt_restoring'));
     const added = await importTopLevel(await roots());
     await bmSyncAfterImport();
-    flash('bm-io-status', `Restored — added ${added} new bookmark${added === 1 ? '' : 's'} and synced.`, 'ok');
-  } catch (e) { status('bm-io-status', 'Restore failed: ' + (e.message || e), 'bad'); }
+    flash('bm-io-status', TN('opt_bm_restored', added), 'ok');
+  } catch (e) { status('bm-io-status', T('opt_restore_failed', e.message || e), 'bad'); }
 });
 
 // ---------------------------------------------------------------------------
@@ -1404,9 +1384,9 @@ $('tab-dedupe-now').addEventListener('click', async () => {
     await TabbySync.saveState(state);
     const removed = before - after;
     flash('tab-dedupe-status', removed
-      ? `Removed ${removed} duplicate tab${removed === 1 ? '' : 's'}.`
-      : 'No duplicates found.', 'ok');
-  } catch (e) { status('tab-dedupe-status', 'Error: ' + e.message, 'bad'); }
+      ? TN('opt_dupes_removed', removed)
+      : T('opt_no_dupes'), 'ok');
+  } catch (e) { status('tab-dedupe-status', T('opt_error', e.message), 'bad'); }
 });
 
 // Save: locked when there is a password, plain otherwise — the same rule as
@@ -1420,12 +1400,12 @@ $('tab-save').addEventListener('click', async () => {
     if (pass) {
       const env = await TabbySync.encryptString(pass, plaintext);
       download(`tabbysync-tabs-${name}-backup-${todayStamp()}.enc.json`, JSON.stringify(env, null, 2), 'application/json');
-      flash('tab-io-status', 'Saved a locked tab backup. You need its password to restore it.', 'ok');
+      flash('tab-io-status', T('opt_tab_saved_locked'), 'ok');
     } else {
       download(`tabbysync-tabs-${name}-${todayStamp()}.json`, plaintext, 'application/json');
-      flash('tab-io-status', 'Saved your tab lists.', 'ok');
+      flash('tab-io-status', T('opt_tab_saved'), 'ok');
     }
-  } catch (e) { status('tab-io-status', 'Backup failed: ' + e.message, 'bad'); }
+  } catch (e) { status('tab-io-status', T('opt_backup_failed', e.message), 'bad'); }
 });
 
 $('tab-restore').addEventListener('click', () => $('tab-file').click());
@@ -1442,10 +1422,10 @@ $('tab-file').addEventListener('change', async () => {
       const res = await TabbySync.importBackupMerge(state, text, pass);
       await TabbySync.saveState(state);
       flash('tab-io-status',
-        `Restored ${res.added} link${res.added === 1 ? '' : 's'} into ${res.groups} list${res.groups === 1 ? '' : 's'}` +
-        (res.skipped ? ` · skipped ${res.skipped} duplicate${res.skipped === 1 ? '' : 's'}` : '') + '.', 'ok');
+        TN('opt_tab_restored_links', res.added) + ' ' + TN('popup_in_n_lists', res.groups) +
+        (res.skipped ? ' · ' + TN('opt_tab_restored_skipped', res.skipped) : '') + '.', 'ok');
     }
-  } catch (e) { status('tab-io-status', 'Restore failed: ' + e.message, 'bad'); }
+  } catch (e) { status('tab-io-status', T('opt_restore_failed', e.message), 'bad'); }
   $('tab-file').value = '';
 });
 
@@ -1498,15 +1478,9 @@ async function restoreProviderLocal(providerId, cfg) {
 
 async function deleteOneProvider(providerId) {
   const label = DANGER_LABELS[providerId];
-  const sure = confirm(
-    `Permanently delete your ${label} data?\n\n` +
-    `This removes the synced file(s) from ${label} itself and clears the credentials TabbySync has saved ` +
-    `for it here. Any other device sharing this profile will lose access to that data. Your bookmarks and ` +
-    `open tabs in THIS browser are not touched — only the remote copy.\n\n` +
-    `This can't be undone. Continue?`
-  );
+  const sure = confirm(T('opt_danger_one_confirm', label));
   if (!sure) return;
-  status('danger-status', `Deleting ${label} data…`);
+  status('danger-status', T('opt_danger_deleting', label));
   const cfg = await SL.getConfig();
   try {
     // Clear local credentials FIRST, before the remote delete even starts.
@@ -1523,14 +1497,14 @@ async function deleteOneProvider(providerId) {
     const had = await SP.deleteProviderData(cfg, providerId);
     await load();
     status('danger-status', had
-      ? `Deleted — ${label}'s remote data is gone, and its saved credentials here were cleared.`
-      : `Nothing was saved for ${label} — nothing to delete.`, 'ok');
+      ? T('opt_danger_deleted', label)
+      : T('opt_danger_nothing', label), 'ok');
   } catch (e) {
     // The delete failed — put back what we cleared so a failed attempt
     // doesn't silently disconnect you from a provider that's still fine.
     await restoreProviderLocal(providerId, cfg);
     await load();
-    status('danger-status', `Delete failed — nothing was changed: ${e.message}`, 'bad');
+    status('danger-status', T('opt_danger_failed', e.message), 'bad');
   } finally {
     relockDanger();
   }
@@ -1540,19 +1514,11 @@ $('danger-gist').addEventListener('click', () => deleteOneProvider('gist'));
 $('danger-jsonbin').addEventListener('click', () => deleteOneProvider('jsonbin'));
 
 $('danger-wipe-all').addEventListener('click', async () => {
-  const sure1 = confirm(
-    'Wipe EVERYTHING?\n\n' +
-    'This attempts to delete your remote data on every sync method you have ever saved credentials for here ' +
-    '(Self-Hosted, GitHub Gist, JSONBin.io — whichever apply), then erases every TabbySync setting stored in ' +
-    'this browser and starts over as if freshly installed.\n\n' +
-    "This does NOT uninstall the extension, and does not touch your actual bookmarks or open tabs in this " +
-    'browser — only TabbySync\'s own settings and whatever it synced remotely.\n\n' +
-    'This cannot be undone. Continue?'
-  );
+  const sure1 = confirm(T('opt_wipe_confirm'));
   if (!sure1) return;
   // The single most destructive action in the app gets one more, more
   // deliberate confirmation on top of the usual one.
-  const sure2 = confirm('Really wipe everything? There is no undo.');
+  const sure2 = confirm(T('opt_wipe_confirm_2'));
   if (!sure2) { relockDanger(); return; }
 
   const cfg = await SL.getConfig();
@@ -1563,10 +1529,10 @@ $('danger-wipe-all').addEventListener('click', async () => {
   // propagate that onto your ACTUAL local bookmarks (then push the emptied
   // result back up). Clearing first means every provider reads as
   // unconfigured immediately, so nothing can sync during the window below.
-  status('danger-wipe-status', 'Clearing local settings…');
+  status('danger-wipe-status', T('opt_wipe_clearing'));
   await chrome.storage.local.clear();
 
-  status('danger-wipe-status', 'Deleting remote data on every configured provider…');
+  status('danger-wipe-status', T('opt_wipe_deleting'));
   const order = ['custom', 'gist', 'jsonbin'];
   const results = await Promise.allSettled(order.map((p) => SP.deleteProviderData(cfg, p)));
   const failures = results
@@ -1575,13 +1541,13 @@ $('danger-wipe-all').addEventListener('click', async () => {
 
   if (failures.length) {
     alert(
-      'Local settings are cleared, but some remote deletes failed — you may need to remove these manually:\n\n' +
+      T('opt_wipe_partial_alert') + '\n\n' +
       failures.map((f) => `• ${f.name}: ${f.r.reason && f.r.reason.message ? f.r.reason.message : f.r.reason}`).join('\n')
     );
   }
   status('danger-wipe-status', failures.length
-    ? 'Local settings cleared, with some remote deletes failed (see the popup). Reloading…'
-    : 'Done — everything deleted and reset. Reloading…', failures.length ? 'bad' : 'ok');
+    ? T('opt_wipe_partial')
+    : T('opt_wipe_done'), failures.length ? 'bad' : 'ok');
   setTimeout(() => location.reload(), 1200);
 });
 
@@ -1603,7 +1569,7 @@ async function settingsExport(includeSecrets) {
   const pass = $('set-backup-pass').value;
   if (includeSecrets && pass.length < MIN_PASSPHRASE_LENGTH) {
     status('set-io-status',
-      `Enter a passphrase of at least ${MIN_PASSPHRASE_LENGTH} characters — this file holds your access code.`, 'bad');
+      T('opt_set_pass_too_short', MIN_PASSPHRASE_LENGTH), 'bad');
     return;
   }
   try {
@@ -1617,8 +1583,8 @@ async function settingsExport(includeSecrets) {
     const suffix = includeSecrets ? 'full' : 'settings';
     download(`tabbysync-${suffix}-${todayStamp()}.json`, text, 'application/json');
     flash('set-io-status', includeSecrets
-      ? 'Saved an encrypted backup of your settings and credentials.'
-      : 'Saved your settings. Your access code and password lock are not in this file.', 'ok');
+      ? T('opt_set_saved_full')
+      : T('opt_set_saved_plain'), 'ok');
   } catch (e) {
     status('set-io-status', e.message, 'bad');
   }
@@ -1641,11 +1607,11 @@ async function restoreSettingsFile(file, passInputId, statusId) {
       // Say which of the two it is. "Import failed" for a locked file that
       // just needs its passphrase typed in the box above is not an answer.
       if (e.code === 'PASSPHRASE_REQUIRED') {
-        status(statusId, 'That backup is encrypted — put its passphrase in the box above and try again.', 'bad');
+        status(statusId, T('opt_set_needs_pass'), 'bad');
         return;
       }
       if (e.code === 'BAD_PASSPHRASE') {
-        status(statusId, 'That passphrase does not open this backup.', 'bad');
+        status(statusId, T('opt_set_bad_pass'), 'bad');
         return;
       }
       throw e;
@@ -1658,7 +1624,7 @@ async function restoreSettingsFile(file, passInputId, statusId) {
     if (incomingUrl) {
       const problem = serverUrlProblem(incomingUrl);
       if (problem) {
-        status(statusId, `This backup can't be restored: ${problem}`, 'bad');
+        status(statusId, T('opt_set_cant_restore', problem), 'bad');
         return;
       }
     }
@@ -1668,31 +1634,25 @@ async function restoreSettingsFile(file, passInputId, statusId) {
     // Nothing has been written yet. Say what is about to change, and what will
     // still need typing afterwards, BEFORE overwriting a working setup.
     const s = summarizeSettingsBackup(payload);
-    const when = s.createdAt ? new Date(s.createdAt).toLocaleString() : 'an unknown date';
+    const when = s.createdAt ? new Date(s.createdAt).toLocaleString(LOCALE) : T('opt_set_unknown_date');
     const missing = s.omittedSecrets.length
-      ? '\n\nThis backup has no credentials in it, so after restoring you will need to re-enter ' +
-        'your access code and password lock. ' +
-        (dropsCode ? 'Your password lock saved here is kept.' : 'Anything already saved here is kept, not blanked.')
-      : '\n\nIt carries your credentials, so this should be ready to sync straight away.';
+      ? '\n\n' + T('opt_set_no_credentials') + ' ' +
+        (dropsCode ? T('opt_set_lock_kept') : T('opt_set_kept_not_blanked'))
+      : '\n\n' + T('opt_set_has_credentials');
     const ok = confirm(
-      `Restore ${s.settingCount} setting${s.settingCount === 1 ? '' : 's'} saved on ${when}` +
-      (s.appVersion ? ` by version ${s.appVersion}` : '') + '?' +
-      (s.serverUrl ? `\n\nSync destination: ${s.serverUrl}` : '') +
-      (s.syncName ? `\nSync name: ${s.syncName}` : '') +
-      '\n\nThis replaces the settings on this page. Your saved tab lists and your bookmarks ' +
-      'are not touched.' + missing +
-      (dropsCode
-        ? '\n\nThis backup points to a different server than the one set up here, so the access ' +
-          'code saved here will be cleared rather than sent there. Enter the access code for ' +
-          'the new server after restoring.'
-        : ''));
-    if (!ok) { status(statusId, 'Nothing was changed.', ''); return; }
+      TN(s.appVersion ? 'opt_set_restore_confirm_ver' : 'opt_set_restore_confirm', s.settingCount,
+        [s.settingCount, when, s.appVersion]) +
+      (s.serverUrl ? '\n\n' + T('opt_set_destination', s.serverUrl) : '') +
+      (s.syncName ? '\n' + T('opt_set_sync_name', s.syncName) : '') +
+      '\n\n' + T('opt_set_replaces') + missing +
+      (dropsCode ? '\n\n' + T('opt_set_drops_code') : ''));
+    if (!ok) { status(statusId, T('opt_nothing_changed'), ''); return; }
 
     await chrome.storage.local.set(settingsToApply(payload, current));
-    flash(statusId, 'Settings restored. Reloading…', 'ok');
+    flash(statusId, T('opt_set_restored'), 'ok');
     setTimeout(() => location.reload(), 1200);
   } catch (e) {
-    status(statusId, 'Restore failed: ' + e.message, 'bad');
+    status(statusId, T('opt_restore_failed', e.message), 'bad');
   }
 }
 
@@ -1870,10 +1830,10 @@ function initWizard() {
     // connection in between redraws the lock card from storage.
     if (steps[stepIndex] === 'encCard' && suggestLock && !savedPassphrase && !$('enc-pass').value) {
       $('enc-switch').checked = true;
-      $('enc-state').textContent = 'Type a password, then save it';
+      $('enc-state').textContent = T('opt_lock_type_then_save');
     }
-    $('wizardNext').textContent = stepIndex === steps.length - 1 ? 'Finish' : 'Next →';
-    $('wizardStepLabel').textContent = `Step ${stepIndex + 1} of ${steps.length}`;
+    $('wizardNext').textContent = stepIndex === steps.length - 1 ? T('opt_wiz_finish') : T('opt_wiz_next');
+    $('wizardStepLabel').textContent = T('opt_wiz_step', [stepIndex + 1, steps.length]);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -1900,14 +1860,11 @@ function initWizard() {
       if (!await waitForOutcome('enc-status')) return;
     } else if (id === 'encCard' && serverLocked) {
       // Allowed, but this computer won't sync a thing until it has the password.
-      if (!confirm('Continue without the password?\n\nThe copy on your server is locked, so this computer ' +
-        "can't sync until the password is typed. The locked copy stays safe; you can type it later on this page.")) return;
+      if (!confirm(T('opt_wiz_skip_locked'))) return;
     } else if (id === 'encCard' && !savedPassphrase && LOCK_ADVICE[currentProvider()]) {
       // Skipping is allowed — it's their data — but not by accident on a
       // destination that can read everything without it.
-      const who = currentProvider() === 'gist' ? 'GitHub' : 'the storage service';
-      if (!confirm(`Continue without a password lock?\n\nWithout one, ${who} can read your bookmarks ` +
-        'and tabs. You can turn it on later from this page.')) return;
+      if (!confirm(T(currentProvider() === 'gist' ? 'opt_wiz_skip_lock_gist' : 'opt_wiz_skip_lock_jsonbin'))) return;
     }
     if (stepIndex >= visibleSteps().length - 1) { showDone(); return; }
     stepIndex++;
@@ -1990,9 +1947,9 @@ function initWizard() {
   if (keys) {
     const k = document.createElement('span');
     H.renderKeys(k, keys);
-    now.append(k, ' saves every tab in the window.');
+    now.append(...withParts('opt_shortcut_saves_all', k));
   } else {
-    now.textContent = 'No shortcut is set for saving every tab.';
+    now.textContent = T('opt_shortcut_none');
   }
 })();
 
@@ -2008,7 +1965,7 @@ try {
 } catch { /* storage blocked: shown on the first load only */ }
 if (welcome) {
   $('pinTipSteps').textContent = self.TabbySyncBrowserHelp.pinSteps() +
-    ' Then everything TabbySync does is one click away.';
+    ' ' + T('opt_pin_then');
   $('pinTipCard').hidden = false;
   $('pinTipDone').addEventListener('click', () => {
     $('pinTipCard').hidden = true;

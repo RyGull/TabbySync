@@ -2,8 +2,12 @@
 // Personal, non-commercial use only. No redistribution. See LICENSE.
 
 /* TabbySync — tab-list page (single list per install). */
-(function () {
+// Waits for the chosen language: every string below is looked up in it, and
+// the markup is swapped before anything else touches the page.
+self.TabbySyncI18n.ready.then(function () {
   "use strict";
+  self.TabbySyncI18n.apply();
+  var T = self.TabbySyncI18n.t, TN = self.TabbySyncI18n.tn, LOCALE = self.TabbySyncI18n.locale();
 
   var state = TabbySync.emptyState();
   var settings = null;
@@ -26,8 +30,8 @@
   }
   function formatDate(ts) {
     var d = new Date(ts);
-    return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) +
-      " · " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    return d.toLocaleDateString(LOCALE, { month: "short", day: "numeric", year: "numeric" }) +
+      " · " + d.toLocaleTimeString(LOCALE, { hour: "numeric", minute: "2-digit" });
   }
   function totals() {
     var tabs = 0;
@@ -82,10 +86,10 @@
     if (!b) return;
     b.disabled = !state.groups.length;
     var fold = !allCollapsed();
-    b.textContent = fold ? "Collapse all" : "Expand all";
+    b.textContent = fold ? T("tl_collapse_all") : T("tl_expand_all");
     b.title = fold
-      ? "Fold every list up so you can see them all at once"
-      : "Open every list back up";
+      ? T("tl_collapse_all_title")
+      : T("tl_expand_all_title");
   }
 
   // ---- status block (profile / encryption / sync status) -------------------
@@ -98,20 +102,19 @@
     // back to naming the sync method instead of showing a blank name.
     if (settings && settings.profileLabel) return settings.profileLabel;
     try { return self.TabbySyncProviders.providerMeta(settings && settings.provider).label; }
-    catch (e) { return "Profile"; }
+    catch (e) { return T("tl_profile"); }
   }
   function countsLabel() {
     var t = totals();
-    return t.tabs === 0 ? "no lists yet" :
-      t.tabs + " tab" + (t.tabs === 1 ? "" : "s") + " in " +
-      t.groups + " list" + (t.groups === 1 ? "" : "s");
+    return t.tabs === 0 ? T("tl_no_lists_yet") :
+      TN("tl_n_tabs", t.tabs) + " " + TN("tl_in_n_lists", t.groups);
   }
 
   // Where the data goes, named the way the settings page asks the question.
-  var DEST_NAME = { custom: "your website", gist: "your GitHub", jsonbin: "free storage" };
-  function destName() {
-    try { return DEST_NAME[settings && settings.provider] || DEST_NAME.custom; }
-    catch (e) { return DEST_NAME.custom; }
+  var DEST_NAME = { custom: "tl_saved_to_website", gist: "tl_saved_to_github", jsonbin: "tl_saved_to_free_storage" };
+  function savedTo() {
+    try { return T(DEST_NAME[settings && settings.provider] || DEST_NAME.custom); }
+    catch (e) { return T(DEST_NAME.custom); }
   }
   function isSyncConfigured() {
     try { return !!(settings && self.TabbySyncProviders && self.TabbySyncProviders.isConfigured(settings)); }
@@ -133,10 +136,10 @@
       // reads as if the data were already safe somewhere else.
       var configured = isSyncConfigured();
       var kind = st.status === "ok" ? "ok" : st.status === "error" ? "err" : "setup";
-      var headline = !configured && st.status !== "error" ? "Not syncing yet."
-        : st.status === "ok" ? "Everything is saved."
-          : st.status === "error" ? "The last save didn't work."
-            : "Nothing has been saved yet.";
+      var headline = !configured && st.status !== "error" ? T("tl_not_syncing_yet")
+        : st.status === "ok" ? T("tl_everything_is_saved")
+          : st.status === "error" ? T("tl_last_save_failed")
+            : T("tl_nothing_saved_yet");
 
       statusEl.className = "band " + kind;
       statusEl.title = (st.status === "error" && st.error) ? st.error : "";
@@ -156,16 +159,16 @@
         line2.textContent = st.error;
       } else if (!configured) {
         line2.appendChild(document.createTextNode(
-          "Your lists are only on this computer until you choose where to keep them. "));
-        var setup = el("a", "band-link", "Set up sync →");
+          T("tl_only_on_this_computer") + " "));
+        var setup = el("a", "band-link", T("tl_set_up_sync"));
         setup.href = chrome.runtime.getURL("options.html?wizard=1");
         setup.target = "_blank";
         line2.appendChild(setup);
       } else {
-        var bits = ["Saved to " + destName()];
-        if (settings && settings.syncKey) bits.push("shared as “" + settings.syncKey + "”");
-        bits.push(encryptionOn() ? "password lock on" : "no password lock");
-        if (st.at) bits.push("last synced " + formatDate(st.at));
+        var bits = [savedTo()];
+        if (settings && settings.syncKey) bits.push(T("tl_shared_as", settings.syncKey));
+        bits.push(encryptionOn() ? T("tl_lock_on") : T("tl_lock_off"));
+        if (st.at) bits.push(T("tl_last_synced", formatDate(st.at)));
         line2.textContent = bits.join(" · ");
       }
       text.appendChild(line2);
@@ -183,7 +186,7 @@
     if (!on) { renderStatusBlock(); return; }
     statusEl.classList.add("busy");
     var line = statusEl.querySelector(".band-line1");
-    if (line) line.textContent = "Saving…";
+    if (line) line.textContent = T("tl_saving");
   }
 
   // ---- actions -------------------------------------------------------------
@@ -212,13 +215,10 @@
     if (total <= BULK_WARN_AT) return Promise.resolve(total);
     return new Promise(function (resolve) {
       var some = Math.min(BULK_FIRST_N, total);
-      document.getElementById("bulk-title").textContent = "Open " + total + " tabs?";
-      document.getElementById("bulk-msg").textContent =
-        what + " would open " + total + " tabs at once. That is enough to make most " +
-        "browsers crawl, and can run the machine out of memory. Nothing is removed from " +
-        "your lists either way.";
-      document.getElementById("bulk-some").textContent = "Open the first " + some;
-      document.getElementById("bulk-all").textContent = "Open all " + total;
+      document.getElementById("bulk-title").textContent = TN("tl_bulk_title", total);
+      document.getElementById("bulk-msg").textContent = TN(what, total);
+      document.getElementById("bulk-some").textContent = T("tl_bulk_some", some);
+      document.getElementById("bulk-all").textContent = T("tl_bulk_all", total);
       document.getElementById("bulk-choices").hidden = false;
       document.getElementById("bulk-progress").hidden = true;
       bulkOverlay.classList.add("show");
@@ -266,7 +266,7 @@
         }
         if (showProgress) {
           document.getElementById("bulk-count").textContent =
-            "Opened " + i + " of " + urls.length + "…";
+            T("tl_bulk_count", [i, urls.length]);
         }
         setTimeout(tick, BATCH_PAUSE);
       })();
@@ -296,9 +296,8 @@
     // question that's already been answered.
     history.replaceState(null, "", location.pathname);
 
-    document.getElementById("stash-confirm-title").textContent = "Save and close " + count + " tabs?";
-    document.getElementById("stash-confirm-msg").textContent =
-      "This saves " + count + " tabs from that window as a new list, then closes them.";
+    document.getElementById("stash-confirm-title").textContent = TN("tl_stash_title", count);
+    document.getElementById("stash-confirm-msg").textContent = TN("tl_stash_msg", count);
     document.getElementById("stash-confirm-remember").checked = false;
     stashConfirmOverlay.classList.add("show");
 
@@ -396,7 +395,7 @@
       ? asGroupOverride
       : !!(settings && settings.restoreAsGroup);
 
-    return askHowMany(urls.length, "Reopening this list").then(function (limit) {
+    return askHowMany(urls.length, "tl_bulk_msg_list").then(function (limit) {
       if (!limit) return;
       var take = urls.slice(0, limit);
       if (asGroup) return openTabsGrouped(take, groupLabel(g)).then(function (r) { finish(r); });
@@ -454,7 +453,7 @@
     var total = 0;
     groups.forEach(function (g) { total += g.tabs.length; });
 
-    return askHowMany(total, "Reopening everything").then(function (limit) {
+    return askHowMany(total, "tl_bulk_msg_all").then(function (limit) {
       if (!limit) return;
 
       var asGroup = !!(settings && settings.restoreAsGroup);
@@ -492,8 +491,8 @@
   function deleteAllUnlocked() {
     var unlocked = state.groups.filter(function (g) { return !g.locked; });
     if (!unlocked.length) return;
-    if (!confirm("Delete all " + unlocked.length + " unlocked list" + (unlocked.length === 1 ? "" : "s") +
-      "? Locked lists are kept, and you can get these back from “Recently deleted” for " + trashDaysLabel() + " days.")) return;
+    if (!confirm(TN("tl_delete_unlocked_confirm", unlocked.length) + " " +
+      TN("tl_kept_in_trash_for", trashDaysLabel()))) return;
     TabbySync.trashAdd(state, unlocked.map(function (g) {
       return { kind: "group", name: groupLabelSafe(g), tabs: g.tabs.map(copyTab) };
     }), settings && settings.trashDays);
@@ -632,21 +631,20 @@
     listEl.innerHTML = "";
     if (!state.groups.length) {
       var empty = el("div", "empty");
-      empty.appendChild(el("h2", null, "No saved tabs yet"));
+      empty.appendChild(el("h2", null, T("tl_no_saved_tabs_yet")));
       var p = el("p");
       // Name the button as it actually reads in the popup — an instruction
       // that names a button nobody can find is worse than no instruction.
       // The same goes for the shortcut: it's read from the browser, so it's
       // the one that actually works here, and left out if there isn't one.
-      p.appendChild(document.createTextNode("Click the TabbySync icon in your toolbar and choose "));
-      p.appendChild(el("b", null, "Save Tabs"));
+      p.appendChild(document.createTextNode(T("tl_empty_click_icon") + " "));
+      p.appendChild(el("b", null, T("tl_save_tabs")));
       var keys = el("span", "shortcut-keys");
       p.appendChild(keys);
-      p.appendChild(document.createTextNode(
-        ". The tabs in that window close and land here, ready to reopen on any of your computers."));
+      p.appendChild(document.createTextNode(T("tl_empty_then")));
       self.TabbySyncBrowserHelp.saveAllShortcut().then(function (shortcut) {
         if (!shortcut) return;
-        keys.appendChild(document.createTextNode(", or press "));
+        keys.appendChild(document.createTextNode(T("tl_or_press") + " "));
         var k = el("span");
         self.TabbySyncBrowserHelp.renderKeys(k, shortcut);
         keys.appendChild(k);
@@ -661,9 +659,9 @@
     var rest = groups.filter(function (g) { return !g.pinned; });
 
     if (pinned.length) {
-      listEl.appendChild(sectionLabel("📌 Pinned to the top"));
+      listEl.appendChild(sectionLabel(T("tl_pinned_to_top")));
       pinned.forEach(function (g) { listEl.appendChild(renderGroup(g)); });
-      if (rest.length) listEl.appendChild(sectionLabel("Your lists"));
+      if (rest.length) listEl.appendChild(sectionLabel(T("tl_your_lists")));
     }
     rest.forEach(function (g) { listEl.appendChild(renderGroup(g)); });
     applyFilter();
@@ -703,8 +701,7 @@
       // saved fold state, so clearing the box puts everything back.
       setSearchOpen(g, any);
     });
-    countsOverride = shown + " match" + (shown === 1 ? "" : "es") +
-      " for “" + searchQuery.trim() + "”";
+    countsOverride = TN("tl_n_matches_for", shown, [shown, searchQuery.trim()]);
     setCountsDisplay(countsOverride);
   }
 
@@ -738,15 +735,15 @@
     // travels in aria-expanded instead of only in the arrow's shape.
     var twisty = el("button", "twisty", folded ? "\u25b8" : "\u25be");
     twisty.type = "button";
-    twisty.title = folded ? "Open this list" : "Fold this list up";
+    twisty.title = folded ? T("tl_open_this_list") : T("tl_fold_this_list");
     twisty.setAttribute("aria-expanded", folded ? "false" : "true");
-    twisty.setAttribute("aria-label", (folded ? "Open" : "Fold up") + " " + groupLabelSafe(g));
+    twisty.setAttribute("aria-label", T(folded ? "tl_open_named" : "tl_fold_named", groupLabelSafe(g)));
     twisty.addEventListener("click", function (e) { e.stopPropagation(); toggleCollapsed(g.id); });
     head.appendChild(twisty);
 
     // group drag handle (reorder whole group)
     var ghandle = el("span", "group-handle", "⠿");
-    ghandle.title = "Drag to move this list up or down";
+    ghandle.title = T("tl_drag_list");
     ghandle.draggable = true;
     ghandle.addEventListener("dragstart", function (e) { onGroupDragStart(e, g.id); });
     ghandle.addEventListener("dragend", onDragEnd);
@@ -754,14 +751,14 @@
 
     // pin toggle
     var pin = el("span", "pin" + (g.pinned ? " on" : ""), "📌");
-    pin.title = g.pinned ? "Unpin this list" : "Pin this list to the top";
+    pin.title = g.pinned ? T("tl_unpin") : T("tl_pin");
     pin.addEventListener("click", function () { togglePin(g.id); });
     head.appendChild(pin);
 
     var star = el("span", "star" + (g.locked ? " on" : ""), g.locked ? "🔒" : "🔓");
     star.title = g.locked
-      ? "Locked, so it can't be deleted by accident — click to unlock"
-      : "Lock this list so it can't be deleted by accident";
+      ? T("tl_locked_title")
+      : T("tl_lock_title");
     star.addEventListener("click", function () { toggleLock(g.id); });
     head.appendChild(star);
 
@@ -770,8 +767,8 @@
     // out which list you are looking at is backwards.
     var name = el("input", "group-name");
     name.value = g.name || "";
-    name.placeholder = "Name this list…";
-    name.title = "Give this list a name you'll recognise";
+    name.placeholder = T("tl_name_placeholder");
+    name.title = T("tl_name_title");
     name.addEventListener("change", function () { renameGroup(g.id, name.value.trim()); });
     name.addEventListener("keydown", function (e) { if (e.key === "Enter") name.blur(); });
     head.appendChild(name);
@@ -780,16 +777,15 @@
     // list's identity, so it folds too — the twisty is small, and people
     // aim at the words.
     var meta = el("span", "group-meta",
-      g.tabs.length + " tab" + (g.tabs.length === 1 ? "" : "s") + " · " + formatDate(g.createdAt));
-    meta.title = folded ? "Open this list" : "Fold this list up";
+      TN("tl_n_tabs", g.tabs.length) + " · " + formatDate(g.createdAt));
+    meta.title = folded ? T("tl_open_this_list") : T("tl_fold_this_list");
     meta.addEventListener("click", function () { toggleCollapsed(g.id); });
     head.appendChild(meta);
 
-    if (g.locked) head.appendChild(el("span", "lock-note", "Locked"));
+    if (g.locked) head.appendChild(el("span", "lock-note", T("tl_locked")));
 
-    var restore = el("button", "gbtn restore", "Reopen");
-    restore.title = "Reopen these tabs" + (removeOnRestore() && !g.locked
-      ? " and clear this list" : " and keep this list");
+    var restore = el("button", "gbtn restore", T("tl_reopen"));
+    restore.title = removeOnRestore() && !g.locked ? T("tl_reopen_and_clear") : T("tl_reopen_and_keep");
     restore.addEventListener("click", function () { restoreGroup(g.id, false); });
     head.appendChild(restore);
 
@@ -798,21 +794,21 @@
     var menu = el("details", "gmenu");
     var sum = el("summary", "gbtn more");
     sum.textContent = "⋯";
-    sum.title = "More for this list";
+    sum.title = T("tl_more_for_list");
     menu.appendChild(sum);
     var body = el("div", "gmenu-body");
 
-    var asGroup = el("button", "menu-item", "Reopen as a browser tab group");
+    var asGroup = el("button", "menu-item", T("tl_reopen_as_group"));
     asGroup.addEventListener("click", function () { menu.open = false; restoreGroup(g.id, true); });
     body.appendChild(asGroup);
 
-    var exp = el("button", "menu-item", "Save a backup of this list…");
+    var exp = el("button", "menu-item", T("tl_backup_this_list"));
     exp.addEventListener("click", function () { menu.open = false; openExportScope(g.id); });
     body.appendChild(exp);
 
     if (!g.locked) {
-      var del = el("button", "menu-item danger", "Delete this list");
-      del.title = "Deleted lists stay in “Recently deleted” for " + trashDaysLabel() + " days";
+      var del = el("button", "menu-item danger", T("tl_delete_this_list"));
+      del.title = TN("tl_deleted_stay_for", trashDaysLabel());
       del.addEventListener("click", function () { menu.open = false; deleteGroup(g.id); });
       body.appendChild(del);
     }
@@ -838,12 +834,12 @@
     li.draggable = true; // reordering allowed; locked lists only reorder in place
 
     var dh = el("span", "drag-handle", "⠿");
-    dh.title = "Drag to move this link";
+    dh.title = T("tl_drag_link");
     li.appendChild(dh);
 
     if (!g.locked) {
       var close = el("span", "close", "✕");
-      close.title = "Remove this link from the list";
+      close.title = T("tl_remove_link");
       close.addEventListener("click", function (e) { e.stopPropagation(); deleteTab(g.id, index); });
       li.appendChild(close);
     } else {
@@ -866,9 +862,9 @@
     var a = el("a", "title", tab.title || tab.url);
     if (TabbySync.openableUrl(tab.url)) {
       a.href = tab.url;
-      a.title = tab.url + (removeOnRestore() && !g.locked
-        ? "  (opens in a background tab; removed from the list, like Restore)"
-        : "  (opens in a background tab; stays in the list)");
+      a.title = tab.url + "  " + (removeOnRestore() && !g.locked
+        ? T("tl_link_opens_and_removed")
+        : T("tl_link_opens_and_stays"));
       a.addEventListener("click", function (e) {
         // Left click with no modifiers: open in background, keep list open so
         // several can be launched in a row (the link itself is removed below
@@ -893,7 +889,7 @@
       // No href and no handlers: a ctrl or middle-click would otherwise hand
       // it to the browser's own navigation, around the check, and "remove
       // after restore" would drop it from the list unopened.
-      a.title = tab.url + "  (not opened: script and inline-document links are never restored)";
+      a.title = tab.url + "  " + T("tl_link_not_opened");
     }
     li.appendChild(a);
 
@@ -961,7 +957,7 @@
     var groups, titleName, baseName;
     if (scope === "all") {
       groups = sortedGroups();
-      titleName = "all your lists";
+      titleName = T("tl_all_your_lists");
       baseName = "tabbysync-tabs-" + (TabbySync.slugify(settings && settings.syncKey) || "lists");
     } else {
       var g = groupById(scope);
@@ -978,30 +974,30 @@
     var ready = Promise.resolve(plaintext);
     var encrypted = false;
 
-    modalTitle.textContent = "Backup of " + titleName;
+    modalTitle.textContent = T("tl_backup_of", titleName);
     modalText.readOnly = true;
-    modalPrimary.textContent = "Save file";
+    modalPrimary.textContent = T("tl_save_file");
     modalPrimary.onclick = function () {
       ready.then(function (text) {
         saveFile(baseName + "-" + todayStamp() + (encrypted ? ".enc.json" : ".json"), text);
-        flashButton(modalPrimary, "Save file", "Saved");
+        flashButton(modalPrimary, T("tl_save_file"), T("tl_saved"));
       });
     };
     modalSecondary.style.display = "";
-    modalSecondary.textContent = "Copy";
+    modalSecondary.textContent = T("tl_copy");
     modalSecondary.onclick = function () {
       ready.then(function (text) {
         modalText.select();
         navigator.clipboard.writeText(text).catch(function () { document.execCommand("copy"); });
-        flashButton(modalSecondary, "Copy", "Copied!");
+        flashButton(modalSecondary, T("tl_copy"), T("tl_copied"));
       });
     };
 
     function renderText() {
       if (hasPass && modalEncrypt.checked) {
         encrypted = true;
-        modalHelp.textContent = "Encrypted with your passphrase — restoring it needs the same passphrase.";
-        modalText.value = "Encrypting…";
+        modalHelp.textContent = T("tl_backup_encrypted_help");
+        modalText.value = T("tl_encrypting");
         ready = TabbySync.encryptString(settings.passphrase, plaintext).then(function (env) {
           var text = JSON.stringify(env, null, 2);
           modalText.value = text;
@@ -1010,8 +1006,8 @@
       } else {
         encrypted = false;
         modalHelp.textContent = scope === "all"
-          ? "Every list, as a file you can keep. Restore it here or in another profile with “Restore from a backup…”."
-          : "This one list, as a file. In another profile, use “Restore from a backup…” and open it — or copy and paste it.";
+          ? T("tl_backup_all_help")
+          : T("tl_backup_one_help");
         modalText.value = plaintext;
         ready = Promise.resolve(plaintext);
       }
@@ -1034,10 +1030,9 @@
   var MAX_IMPORT_BYTES = 20 * 1024 * 1024;
 
   function openImport() {
-    modalTitle.textContent = "Restore from a backup";
+    modalTitle.textContent = T("tl_restore_from_backup");
     modalEncryptRow.style.display = "none";
-    var help = "Open a backup file, or paste one (or a plain list of URLs, one per line, optionally 'url | title'; " +
-      "a blank line starts a new list). The lists are added to the top of this profile.";
+    var help = T("tl_restore_help");
     modalHelp.textContent = help;
     modalText.value = ""; modalText.readOnly = false;
 
@@ -1047,10 +1042,10 @@
       TabbySync.importBackup(state, text, settings).then(function () {
         persist(); render();
         overlay.classList.remove("show");
-      }).catch(function (e) { modalHelp.textContent = "Could not restore: " + e.message; });
+      }).catch(function (e) { modalHelp.textContent = T("tl_could_not_restore", e.message); });
     }
 
-    modalPrimary.textContent = "Open a file…";
+    modalPrimary.textContent = T("tl_open_a_file");
     modalPrimary.onclick = function () {
       modalFile.value = "";
       modalFile.click();
@@ -1059,18 +1054,18 @@
       var file = modalFile.files && modalFile.files[0];
       if (!file) return;
       if (file.size > MAX_IMPORT_BYTES) {
-        modalHelp.textContent = "That file is too big to be a TabbySync backup.";
+        modalHelp.textContent = T("tl_file_too_big");
         return;
       }
       file.text().then(function (text) {
         modalText.value = text;
         runImport(text);
-      }, function () { modalHelp.textContent = "Could not read that file."; });
+      }, function () { modalHelp.textContent = T("tl_could_not_read_file"); });
     };
     modalSecondary.style.display = "";
-    modalSecondary.textContent = "Restore pasted text";
+    modalSecondary.textContent = T("tl_restore_pasted");
     modalSecondary.onclick = function () {
-      if (!modalText.value.trim()) { modalHelp.textContent = help + " Nothing has been pasted yet."; return; }
+      if (!modalText.value.trim()) { modalHelp.textContent = help + " " + T("tl_nothing_pasted"); return; }
       runImport(modalText.value);
     };
     overlay.classList.add("show");
@@ -1089,21 +1084,22 @@
 
   function relTime(ts) {
     var s = Math.floor((Date.now() - ts) / 1000);
-    if (s < 60) return "just now";
-    var m = Math.floor(s / 60); if (m < 60) return m + " min ago";
-    var h = Math.floor(m / 60); if (h < 24) return h + " hr ago";
-    var d = Math.floor(h / 24); if (d < 30) return d + " day" + (d === 1 ? "" : "s") + " ago";
-    return new Date(ts).toLocaleDateString();
+    if (s < 60) return T("tl_just_now");
+    var rtf = new Intl.RelativeTimeFormat(LOCALE, { style: "short" });
+    var m = Math.floor(s / 60); if (m < 60) return rtf.format(-m, "minute");
+    var h = Math.floor(m / 60); if (h < 24) return rtf.format(-h, "hour");
+    var d = Math.floor(h / 24); if (d < 30) return rtf.format(-d, "day");
+    return new Date(ts).toLocaleDateString(LOCALE);
   }
 
   function renderTrashList() {
     var list = (state.trash || []).slice();
     trashListEl.innerHTML = "";
     trashHelp.textContent = list.length
-      ? "Anything you delete is kept here for " + trashDaysLabel() + " days, on every computer you share with. Putting one back adds it to your lists again."
+      ? TN("tl_trash_help", trashDaysLabel())
       : "";
     if (!list.length) {
-      trashListEl.appendChild(el("div", "trash-empty-note", "Nothing has been deleted recently."));
+      trashListEl.appendChild(el("div", "trash-empty-note", T("tl_nothing_deleted")));
     } else {
       list.forEach(function (entry) { trashListEl.appendChild(renderTrashEntry(entry)); });
     }
@@ -1116,21 +1112,21 @@
 
   function renderTrashEntry(entry) {
     var row = el("div", "trash-entry");
-    row.appendChild(el("span", "trash-kind", entry.kind === "tab" ? "link" : "list"));
+    row.appendChild(el("span", "trash-kind", entry.kind === "tab" ? T("tl_kind_link") : T("tl_kind_list")));
 
     var info = el("div", "trash-info");
-    var nm = entry.name || (entry.tabs[0] && entry.tabs[0].url) || "(untitled)";
+    var nm = entry.name || (entry.tabs[0] && entry.tabs[0].url) || T("tl_untitled");
     info.appendChild(el("div", "trash-name", nm));
-    var count = entry.tabs.length + " link" + (entry.tabs.length === 1 ? "" : "s");
-    var src = entry.kind === "tab" && entry.sourceName ? " · from " + entry.sourceName : "";
-    info.appendChild(el("div", "trash-meta", count + " · deleted " + relTime(entry.deletedAt) + src));
+    var count = TN("tl_n_links", entry.tabs.length);
+    var src = entry.kind === "tab" && entry.sourceName ? " · " + T("tl_from", entry.sourceName) : "";
+    info.appendChild(el("div", "trash-meta", count + " · " + T("tl_deleted_when", relTime(entry.deletedAt)) + src));
     row.appendChild(info);
 
     var actions = el("div", "trash-actions");
-    var restore = el("button", "btn", "Restore");
+    var restore = el("button", "btn", T("tl_restore"));
     restore.addEventListener("click", function () { restoreFromTrash(entry); });
-    var rm = el("button", "btn ghost", "Remove");
-    rm.title = "Delete this permanently";
+    var rm = el("button", "btn ghost", T("tl_remove"));
+    rm.title = T("tl_delete_permanently");
     rm.addEventListener("click", function () {
       TabbySync.trashRemove(state, entry.tid); persist(); renderTrashList();
     });
@@ -1152,7 +1148,7 @@
     if (e.target === trashOverlay) trashOverlay.classList.remove("show");
   });
   document.getElementById("trash-empty").addEventListener("click", function () {
-    if (!confirm("Permanently delete everything in “Recently deleted”? This can't be undone.")) return;
+    if (!confirm(T("tl_empty_trash_confirm"))) return;
     TabbySync.trashEmpty(state); persist(); renderTrashList();
   });
 
@@ -1275,4 +1271,4 @@
   // button and the background timer, not on opening this page.
   reload();
   maybeShowStashConfirm();
-})();
+});

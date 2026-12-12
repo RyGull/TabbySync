@@ -5,9 +5,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TabbySync — Options</title>
+  <title data-i18n="opt_tabbysync_options">TabbySync — Options</title>
   <link rel="stylesheet" href="options.css">
   <script src="shared/browser-compat.js"></script>
+  <script src="shared/i18n.js"></script>
   <script src="shared/theme.js"></script>
 </head>
 <body>
@@ -20,8 +21,9 @@
              here. Wording and URL: shared/desktop-app.js. -->
         <div class="desktop-promo" id="desktop-link" hidden>
           <span class="desktop-promo-text" id="desktop-link-text"></span>
-          <button class="btn primary" id="desktop-link-btn" type="button">Download</button>
+          <button class="btn primary" id="desktop-link-btn" type="button" data-i18n="opt_download">Download</button>
         </div>
+        <span id="sl-lang" data-sl-lang></span>
         <span id="sl-theme"></span>
       </div>
     </div>
@@ -33,7 +35,7 @@
     <div class="band" id="statusBand">
       <span class="band-mark" id="bandMark">·</span>
       <span class="band-text">
-        <span class="band-line1" id="bandLine1">Checking…</span>
+        <span class="band-line1" id="bandLine1" data-i18n="opt_checking">Checking…</span>
         <span class="band-line2" id="bandLine2"></span>
       </span>
     </div>
@@ -43,16 +45,16 @@
          deleted most of the bookmarks in this browser. Above the sections for
          the same reason as the band: it needs answering wherever you are. -->
     <section class="card brake" id="brakeCard" hidden>
-      <h2><span class="ic">🛑</span> A sync was stopped to protect your bookmarks</h2>
+      <h2><span class="ic">🛑</span> <span data-i18n="opt_a_sync_was_stopped_to">A sync was stopped to protect your bookmarks</span></h2>
       <p class="say" id="brakeWhat"></p>
-      <p class="say">Nothing has been changed — not in this browser, and not where your data is
+      <p class="say" data-i18n="opt_nothing_has_been_changed_not">Nothing has been changed — not in this browser, and not where your data is
         saved. This happens when the two copies disagree by a lot, which is usually a sign
         something went wrong rather than something you meant. Tell TabbySync which one is right:</p>
       <div class="row">
-        <button class="btn primary" id="brakeKeep">Keep what's in this browser</button>
-        <button class="btn danger" id="brakeAccept">Accept the deletion</button>
+        <button class="btn primary" id="brakeKeep" data-i18n="opt_keep_what_s_in_this">Keep what's in this browser</button>
+        <button class="btn danger" id="brakeAccept" data-i18n="opt_accept_the_deletion">Accept the deletion</button>
       </div>
-      <p class="hint" id="brakeHint">“Keep what's in this browser” uploads your current bookmarks over
+      <p class="hint" id="brakeHint" data-i18n="opt_keep_what_s_in_this_2">“Keep what's in this browser” uploads your current bookmarks over
         the saved copy. “Accept the deletion” lets the sync go ahead and removes them here too.
         If you're not sure, choose the first one — it can't lose anything.</p>
       <div class="status" id="brakeStatus"></div>
@@ -62,10 +64,10 @@
          browsers tuck a new extension behind a puzzle-piece button, which is
          where people who don't know to look there lose it. -->
     <section class="card welcome" id="pinTipCard" hidden>
-      <h2><span class="ic">📌</span> First, keep TabbySync where you can see it</h2>
+      <h2><span class="ic">📌</span> <span data-i18n="opt_first_keep_tabbysync_where_you">First, keep TabbySync where you can see it</span></h2>
       <p class="say" id="pinTipSteps"></p>
       <div class="row">
-        <button class="btn outline" id="pinTipDone" type="button">Done</button>
+        <button class="btn outline" id="pinTipDone" type="button" data-i18n="opt_done">Done</button>
       </div>
     </section>
 
@@ -75,15 +77,15 @@
          one long column. Guided setup (?wizard=1) hides the list and steps
          through the setup cards one at a time — see options.css. -->
     <div class="layout">
-      <nav class="side" id="sideNav" aria-label="Settings sections">
-        <a href="#sync" data-sec-link="sync"><span class="ic">🔄</span> Sync <span class="tag warn" id="navTagSync" hidden></span></a>
-        <a href="#bookmarks" data-sec-link="bookmarks"><span class="ic">📑</span> Bookmarks <span class="tag" id="navTagBm" hidden>off</span></a>
-        <a href="#tabs" data-sec-link="tabs"><span class="ic">🗂️</span> Tabs <span class="tag" id="navTagTab" hidden>off</span></a>
-        <a href="#alerts" data-sec-link="alerts"><span class="ic">🔔</span> Notifications &amp; shortcuts</a>
-        <a href="#backups" data-sec-link="backups"><span class="ic">💾</span> Backups</a>
+      <nav class="side" id="sideNav" aria-label="Settings sections" data-i18n-aria-label="opt_settings_sections">
+        <a href="#sync" data-sec-link="sync"><span class="ic">🔄</span> <span data-i18n="opt_sync">Sync</span> <span class="tag warn" id="navTagSync" hidden></span></a>
+        <a href="#bookmarks" data-sec-link="bookmarks"><span class="ic">📑</span> <span data-i18n="opt_bookmarks">Bookmarks</span> <span class="tag" id="navTagBm" hidden data-i18n="opt_off">off</span></a>
+        <a href="#tabs" data-sec-link="tabs"><span class="ic">🗂️</span> <span data-i18n="opt_tabs">Tabs</span> <span class="tag" id="navTagTab" hidden data-i18n="opt_off">off</span></a>
+        <a href="#alerts" data-sec-link="alerts"><span class="ic">🔔</span> <span data-i18n="opt_notifications_shortcuts">Notifications &amp; shortcuts</span></a>
+        <a href="#backups" data-sec-link="backups"><span class="ic">💾</span> <span data-i18n="opt_backups">Backups</span></a>
         <div class="sep" role="presentation"></div>
-        <a href="#advanced" data-sec-link="advanced"><span class="ic">⚠️</span> Advanced</a>
-        <p class="navfoot">Need a hand? <a href="options.html?wizard=1" id="nav-wizard">Run guided setup</a></p>
+        <a href="#advanced" data-sec-link="advanced"><span class="ic">⚠️</span> <span data-i18n="opt_advanced">Advanced</span></a>
+        <p class="navfoot"><span data-i18n="opt_need_a_hand">Need a hand?</span> <a href="options.html?wizard=1" id="nav-wizard" data-i18n="opt_run_guided_setup">Run guided setup</a></p>
       </nav>
 
       <main>
@@ -94,16 +96,16 @@
         <section class="card wizard-done" id="wizardDoneCard" hidden>
           <div class="card-cols">
             <div class="card-main">
-              <h2><span class="ic">🎉</span> You're all set</h2>
-              <p class="say">TabbySync is syncing. Take a look at the rest of the settings whenever you like — a
+              <h2><span class="ic">🎉</span> <span data-i18n="opt_you_re_all_set">You're all set</span></h2>
+              <p class="say" data-i18n="opt_tabbysync_is_syncing_take_a">TabbySync is syncing. Take a look at the rest of the settings whenever you like — a
                 password lock if you skipped it, backups, and (on Windows) the Control Panel app for juggling
                 more than one profile. None of it is required.</p>
-              <p class="say"><b>Setting up another computer next?</b> “Save everything” under Backups makes one
+              <p class="say" data-i18n-html="opt_setting_up_another_computer_next"><b>Setting up another computer next?</b> “Save everything” under Backups makes one
                 locked file with your access code, profile name and password lock already in it — restore it at
                 the start of the next computer's setup and there's nothing left to retype.</p>
               <div class="row">
-                <button class="btn primary" id="wizardFinish" type="button">Show me the rest of the settings</button>
-                <button class="btn outline" id="wizardSaveBackup" type="button">Save settings for my next computer</button>
+                <button class="btn primary" id="wizardFinish" type="button" data-i18n="opt_show_me_the_rest_of">Show me the rest of the settings</button>
+                <button class="btn outline" id="wizardSaveBackup" type="button" data-i18n="opt_save_settings_for_my_next">Save settings for my next computer</button>
               </div>
             </div>
             <div class="card-aside" aria-hidden="true">
@@ -130,8 +132,8 @@
         <!-- ============================ SYNC ============================ -->
         <section class="sec" data-sec="sync" id="sec-sync">
           <div class="sec-head">
-            <h1>🔄 Sync</h1>
-            <p class="lede">Where your bookmarks and tabs are kept, and the password that locks them.</p>
+            <h1 data-i18n="opt_sync_2">🔄 Sync</h1>
+            <p class="lede" data-i18n="opt_where_your_bookmarks_and_tabs">Where your bookmarks and tabs are kept, and the password that locks them.</p>
           </div>
 
           <!-- Guided setup only, and only before anything is set up: one plain
@@ -140,17 +142,17 @@
                have neither, and shouldn't have to work that out from the card
                text. -->
           <section class="card server wiz-step" id="hostQuestionCard" hidden>
-            <h2><span class="ic">🏠</span> Do you have your own website?</h2>
-            <p class="say">Somewhere you can upload files, like web hosting with cPanel or FTP. If you're not
+            <h2><span class="ic">🏠</span> <span data-i18n="opt_do_you_have_your_own">Do you have your own website?</span></h2>
+            <p class="say" data-i18n="opt_somewhere_you_can_upload_files">Somewhere you can upload files, like web hosting with cPanel or FTP. If you're not
               sure, you don't — and that's fine: there's a free option that works just as well.</p>
-            <div class="choices" id="hostChoices" role="group" aria-label="Do you have your own website?">
+            <div class="choices" id="hostChoices" role="group" aria-label="Do you have your own website?" data-i18n-aria-label="opt_do_you_have_your_own">
               <button type="button" class="choice own" id="hostYes">
-                <span class="t">Yes, I have web hosting</span>
-                <span class="d">Your data stays on your own website. Nobody else can read it.</span>
+                <span class="t" data-i18n="opt_yes_i_have_web_hosting">Yes, I have web hosting</span>
+                <span class="d" data-i18n="opt_your_data_stays_on_your">Your data stays on your own website. Nobody else can read it.</span>
               </button>
               <button type="button" class="choice gh" id="hostNo">
-                <span class="t">No, or I'm not sure</span>
-                <span class="d">Use a free GitHub account instead. You'll lock it with a password so GitHub
+                <span class="t" data-i18n="opt_no_or_i_m_not">No, or I'm not sure</span>
+                <span class="d" data-i18n="opt_use_a_free_github_account">Use a free GitHub account instead. You'll lock it with a password so GitHub
                   can't read it.</span>
               </button>
             </div>
@@ -162,47 +164,47 @@
           <div class="card summary" id="syncSummary" hidden>
             <span class="sum-ic" id="sum-icon" aria-hidden="true">🔄</span>
             <div class="sum-main">
-              <div class="sum-title" id="sum-title">Connected</div>
+              <div class="sum-title" id="sum-title" data-i18n="opt_connected">Connected</div>
               <div class="facts">
-                <span>Profile name <b id="sum-profile"></b></span>
-                <span>Files <b id="sum-files"></b></span>
-                <span>Password lock <span class="chip" id="sum-lock"></span></span>
+                <span><span data-i18n="opt_profile_name">Profile name</span> <b id="sum-profile"></b></span>
+                <span><span data-i18n="opt_files">Files</span> <b id="sum-files"></b></span>
+                <span><span data-i18n="opt_password_lock">Password lock</span> <span class="chip" id="sum-lock"></span></span>
               </div>
               <div class="status" id="sum-status"></div>
             </div>
-            <button class="btn" id="sum-test" type="button">Check it works</button>
+            <button class="btn" id="sum-test" type="button" data-i18n="opt_check_it_works">Check it works</button>
           </div>
 
           <!-- ================= PASSWORD LOCK ================= -->
           <section class="card enc wiz-step" id="encCard">
-            <h2><span class="step-n">3</span> Lock it with a password</h2>
-            <p class="say">Scrambles your data on this computer <b>before</b> it's sent, so whoever stores it
+            <h2 data-i18n-html="opt_3_lock_it_with_a"><span class="step-n">3</span> Lock it with a password</h2>
+            <p class="say" data-i18n-html="opt_scrambles_your_data_on_this">Scrambles your data on this computer <b>before</b> it's sent, so whoever stores it
               can't read it. Type the same password on your other computers.</p>
 
             <div class="enc-row">
               <div class="engine-top">
-                <label class="sw" title="Lock my data with a password">
-                  <input type="checkbox" id="enc-switch" aria-label="Password lock"><span class="track"></span>
+                <label class="sw" title="Lock my data with a password" data-i18n-title="opt_lock_my_data_with_a">
+                  <input type="checkbox" id="enc-switch" aria-label="Password lock" data-i18n-aria-label="opt_password_lock"><span class="track"></span>
                 </label>
-                <span class="engine-name" id="enc-state">Password lock is off</span>
+                <span class="engine-name" id="enc-state" data-i18n="opt_password_lock_is_off">Password lock is off</span>
               </div>
               <div class="engine-body" id="enc-body">
                 <div class="callout" id="enc-recommend" hidden></div>
-                <label class="field" for="enc-pass">Password</label>
+                <label class="field" for="enc-pass" data-i18n="opt_password">Password</label>
                 <div class="pass-row">
-                  <input type="password" id="enc-pass" placeholder="a phrase only you know" spellcheck="false" autocomplete="new-password">
-                  <button class="btn outline" id="enc-show" type="button" aria-pressed="false">Show</button>
+                  <input type="password" id="enc-pass" placeholder="a phrase only you know" spellcheck="false" autocomplete="new-password" data-i18n-placeholder="opt_a_phrase_only_you_know">
+                  <button class="btn outline" id="enc-show" type="button" aria-pressed="false" data-i18n="opt_show">Show</button>
                 </div>
                 <!-- There's no reset, so a new password is typed twice: one typo
                      otherwise becomes a lock nobody can open. Hidden until the box
                      above holds something other than the password already saved. -->
-                <label class="field" for="enc-pass2" id="enc-pass2-label" hidden>Type it again</label>
-                <input type="password" id="enc-pass2" placeholder="the same password again" spellcheck="false" autocomplete="new-password" hidden>
-                <p class="hint"><b>There is no reset.</b> This password never leaves this computer, so if you
+                <label class="field" for="enc-pass2" id="enc-pass2-label" hidden data-i18n="opt_type_it_again">Type it again</label>
+                <input type="password" id="enc-pass2" placeholder="the same password again" spellcheck="false" autocomplete="new-password" hidden data-i18n-placeholder="opt_the_same_password_again">
+                <p class="hint" data-i18n-html="opt_there_is_no_reset_this"><b>There is no reset.</b> This password never leaves this computer, so if you
                   forget it, the locked data can't be recovered by anyone — including us. Write it down somewhere safe.</p>
                 <div class="row">
-                  <button class="btn primary" id="enc-save">Save password</button>
-                  <button class="btn outline" id="enc-clear">Turn the lock off</button>
+                  <button class="btn primary" id="enc-save" data-i18n="opt_save_password">Save password</button>
+                  <button class="btn outline" id="enc-clear" data-i18n="opt_turn_the_lock_off">Turn the lock off</button>
                 </div>
               </div>
             </div>
@@ -215,14 +217,14 @@
                while nothing is set up yet. Guided setup shows each of the
                three cards inside as a step of its own. -->
           <div class="card change wiz-step collapsed" id="changeDest">
-            <button class="change-toggle" id="changeToggle" type="button" aria-expanded="false" aria-controls="changeBody">
+            <button class="change-toggle" id="changeToggle" type="button" aria-expanded="false" aria-controls="changeBody" data-i18n="opt_change_where_it_syncs_or">
               Change where it syncs, or the profile name</button>
             <div class="change-body" id="changeBody">
 
               <!-- ---------- 1. where the data lives ---------- -->
               <section class="card inset server wiz-step" id="serverCard">
-                <h2><span class="step-n">1</span> Where should your bookmarks and tabs live?</h2>
-                <p class="say">TabbySync keeps no copy of its own and runs no server. You pick the destination,
+                <h2 data-i18n-html="opt_1_where_should_your_bookmarks"><span class="step-n">1</span> Where should your bookmarks and tabs live?</h2>
+                <p class="say" data-i18n-html="opt_tabbysync_keeps_no_copy_of">TabbySync keeps no copy of its own and runs no server. You pick the destination,
                   and your data goes only there. <a href="privacy.html" target="_blank" rel="noopener">Read the privacy policy →</a></p>
 
                 <!-- A shortcut around all of this for a second (or third)
@@ -230,14 +232,14 @@
                      already has everything below. Restoring writes it straight
                      to storage and reloads. -->
                 <details class="more quick-restore" id="quickRestoreDetails">
-                  <summary>Already set up on another computer? Restore your backup instead</summary>
+                  <summary data-i18n="opt_already_set_up_on_another">Already set up on another computer? Restore your backup instead</summary>
                   <div class="inner">
-                    <p class="hint">From “Save everything” under Backups on that computer. Skips everything
+                    <p class="hint" data-i18n="opt_from_save_everything_under_backups">From “Save everything” under Backups on that computer. Skips everything
                       below — type the backup's password, pick the file, and you're syncing.</p>
-                    <label class="field" for="qr-pass">Backup password</label>
-                    <input type="password" id="qr-pass" placeholder="the backup's password" spellcheck="false" autocomplete="off">
+                    <label class="field" for="qr-pass" data-i18n="opt_backup_password">Backup password</label>
+                    <input type="password" id="qr-pass" placeholder="the backup's password" spellcheck="false" autocomplete="off" data-i18n-placeholder="opt_the_backup_s_password">
                     <div class="row">
-                      <button class="btn primary" id="qr-restore" type="button">Restore from a file…</button>
+                      <button class="btn primary" id="qr-restore" type="button" data-i18n="opt_restore_from_a_file">Restore from a file…</button>
                     </div>
                     <input type="file" id="qr-file" accept=".json,application/json">
                     <div class="status" id="qr-status"></div>
@@ -248,34 +250,34 @@
                      Keeping the select means every provider lookup, save path
                      and test path in options.js reads exactly the same value it
                      always did. -->
-                <label class="sr-only" for="sync-provider">Sync method</label>
+                <label class="sr-only" for="sync-provider" data-i18n="opt_sync_method">Sync method</label>
                 <select id="sync-provider" class="sr-only" tabindex="-1" aria-hidden="true"></select>
 
-                <div class="choices" id="providerChoices" role="group" aria-label="Where your data is stored">
+                <div class="choices" id="providerChoices" role="group" aria-label="Where your data is stored" data-i18n-aria-label="opt_where_your_data_is_stored">
                   <button type="button" class="choice own" data-provider="custom" aria-pressed="false">
-                    <span class="t"><span class="tick">✓</span> My own website</span>
-                    <span class="d">You upload one small file to your web space. Nobody else can read your data —
+                    <span class="t" data-i18n-html="opt_my_own_website"><span class="tick">✓</span> My own website</span>
+                    <span class="d" data-i18n="opt_you_upload_one_small_file">You upload one small file to your web space. Nobody else can read your data —
                       not even us.</span>
-                    <span class="tagline">Most private · recommended</span>
+                    <span class="tagline" data-i18n="opt_most_private_recommended">Most private · recommended</span>
                   </button>
                   <button type="button" class="choice gh" data-provider="gist" aria-pressed="false">
-                    <span class="t"><span class="tick">✓</span> My GitHub account</span>
-                    <span class="d">Free, no server needed. GitHub holds the file, so turn on the password
+                    <span class="t" data-i18n-html="opt_my_github_account"><span class="tick">✓</span> My GitHub account</span>
+                    <span class="d" data-i18n="opt_free_no_server_needed_github">Free, no server needed. GitHub holds the file, so turn on the password
                       lock.</span>
-                    <span class="tagline">Free · less private</span>
+                    <span class="tagline" data-i18n="opt_free_less_private">Free · less private</span>
                   </button>
                   <button type="button" class="choice easy" data-provider="jsonbin" aria-pressed="false">
-                    <span class="t"><span class="tick">✓</span> Just get me going</span>
-                    <span class="d">A free storage service holds it. Quickest to set up, least private of the
+                    <span class="t" data-i18n-html="opt_just_get_me_going"><span class="tick">✓</span> Just get me going</span>
+                    <span class="d" data-i18n="opt_a_free_storage_service_holds">A free storage service holds it. Quickest to set up, least private of the
                       three — use the password lock.</span>
-                    <span class="tagline">Easiest · least private</span>
+                    <span class="tagline" data-i18n="opt_easiest_least_private">Easiest · least private</span>
                   </button>
                 </div>
 
                 <div class="callout" id="provider-disclaimer" hidden></div>
                 <div class="hint" id="provider-hint"></div>
                 <div class="row" id="guide-row" hidden>
-                  <button class="btn primary" id="guide-open" type="button">Show me how, step by step →</button>
+                  <button class="btn primary" id="guide-open" type="button" data-i18n="opt_show_me_how_step_by">Show me how, step by step →</button>
                 </div>
               </section>
 
@@ -284,8 +286,8 @@
                    the access code and web address don't exist yet, so this
                    card creates them first. -->
               <section class="card inset selfhost wiz-step" id="selfhostCard">
-                <h2><span class="step-n">2</span> Don't have that file yet?</h2>
-                <p class="say">TabbySync writes it for you, with a fresh access code already inside. Takes about
+                <h2 data-i18n-html="opt_2_don_t_have_that"><span class="step-n">2</span> Don't have that file yet?</h2>
+                <p class="say" data-i18n="opt_tabbysync_writes_it_for_you">TabbySync writes it for you, with a fresh access code already inside. Takes about
                   three minutes, and you only do it once.</p>
 
                 <!-- A second computer (or a reinstall) has nothing to upload:
@@ -293,45 +295,45 @@
                      would also make a new access code, which the file on the
                      server wouldn't accept. -->
                 <div class="callout already" id="gen-already">
-                  <b>Already uploaded it from another computer?</b> Skip this step and use the same web address,
+                  <span data-i18n-html="opt_already_uploaded_it_from_another"><b>Already uploaded it from another computer?</b> Skip this step and use the same web address,
                   access code and profile name as that computer. Don't make a new file — it would come with a
                   different access code. The code is in <code>tabbysync.php</code> on your server, on the line
                   <code>const TOKEN = '…';</code>, or under Sync on the other computer (click <b>Show</b> next
-                  to Access code).
+                  to Access code).</span>
                   <div class="row">
-                    <button class="btn outline" id="gen-skip" type="button">Skip — it's already on my server</button>
+                    <button class="btn outline" id="gen-skip" type="button" data-i18n="opt_skip_it_s_already_on">Skip — it's already on my server</button>
                   </div>
                 </div>
 
                 <ol class="howto">
                   <li>
-                    <b>Download it.</b>
+                    <b data-i18n="opt_download_it">Download it.</b>
                     <div class="row">
-                      <button class="btn primary" id="gen-download" type="button">Make my file →</button>
+                      <button class="btn primary" id="gen-download" type="button" data-i18n="opt_make_my_file">Make my file →</button>
                     </div>
                   </li>
-                  <li><b>Upload the whole <code>tabbysync</code> folder</b> to your web space — the same place your
+                  <li data-i18n-html="opt_upload_the_whole_tabbysync_folder"><b>Upload the whole <code>tabbysync</code> folder</b> to your web space — the same place your
                     website's pages live (on cPanel that's usually <code>public_html/</code>). Your web address must
                     start with <code>https://</code>.</li>
-                  <li><b>Fill in the access code</b> — it's already generated, just needs copying into the
-                    boxes below.
+                  <li><span data-i18n-html="opt_fill_in_the_access_code"><b>Fill in the access code</b> — it's already generated, just needs copying into the
+                    boxes below.</span>
                     <div class="row">
-                      <button class="btn" id="gen-use" type="button">Fill in my access code</button>
+                      <button class="btn" id="gen-use" type="button" data-i18n="opt_fill_in_my_access_code">Fill in my access code</button>
                     </div>
                   </li>
-                  <li>Then, below: paste the web address you uploaded to, and click <b>“Save and
+                  <li data-i18n-html="opt_then_below_paste_the_web">Then, below: paste the web address you uploaded to, and click <b>“Save and
                     connect”</b>, then <b>“Check it works”</b>. Repeat the same address, code and profile name on
                     your other computers.</li>
                 </ol>
 
                 <details class="more">
-                  <summary>The access code TabbySync generated</summary>
+                  <summary data-i18n="opt_the_access_code_tabbysync_generated">The access code TabbySync generated</summary>
                   <div class="inner">
-                    <p class="hint">This is baked into the file you download. Generating a new one means uploading the
+                    <p class="hint" data-i18n="opt_this_is_baked_into_the">This is baked into the file you download. Generating a new one means uploading the
                       file again.</p>
                     <div class="row">
                       <input type="text" id="gen-token" spellcheck="false" autocomplete="off" readonly style="flex:1;min-width:220px">
-                      <button class="btn" id="gen-regen" type="button">Make a new one</button>
+                      <button class="btn" id="gen-regen" type="button" data-i18n="opt_make_a_new_one">Make a new one</button>
                     </div>
                   </div>
                 </details>
@@ -340,40 +342,40 @@
 
               <!-- ---------- connect to it ---------- -->
               <section class="card inset server-fields wiz-step" id="serverFieldsCard">
-                <h2><span class="step-n">2</span> Connect to it</h2>
+                <h2 data-i18n-html="opt_2_connect_to_it"><span class="step-n">2</span> Connect to it</h2>
 
                 <div class="fields">
-                  <label class="field" for="srv-url" id="srv-url-label">Web address of the file you uploaded</label>
-                  <input type="url" id="srv-url" placeholder="https://example.com/tabbysync/tabbysync.php" spellcheck="false">
-                  <p class="hint" id="srv-url-hint">It ends in <code>tabbysync.php</code>. It must start with
+                  <label class="field" for="srv-url" id="srv-url-label" data-i18n="opt_web_address_of_the_file">Web address of the file you uploaded</label>
+                  <input type="url" id="srv-url" placeholder="https://example.com/tabbysync/tabbysync.php" spellcheck="false" data-i18n-placeholder="opt_https_example_com_tabbysync_tabbysync">
+                  <p class="hint" id="srv-url-hint" data-i18n-html="opt_it_ends_in_tabbysync_php">It ends in <code>tabbysync.php</code>. It must start with
                     <code>https://</code>: your access code is sent with every request, so a plain
                     <code>http://</code> address would expose it to anyone on the network (<code>localhost</code> excepted).</p>
 
-                  <label class="field" for="srv-token" id="srv-token-label">Access code</label>
+                  <label class="field" for="srv-token" id="srv-token-label" data-i18n="opt_access_code">Access code</label>
                   <div class="pass-row">
-                    <input type="password" id="srv-token" placeholder="the code inside tabbysync.php" spellcheck="false" autocomplete="off">
-                    <button class="btn outline" id="srv-token-show" type="button" aria-pressed="false" aria-label="Show the access code">Show</button>
+                    <input type="password" id="srv-token" placeholder="the code inside tabbysync.php" spellcheck="false" autocomplete="off" data-i18n-placeholder="opt_the_code_inside_tabbysync_php">
+                    <button class="btn outline" id="srv-token-show" type="button" aria-pressed="false" aria-label="Show the access code" data-i18n="opt_show" data-i18n-aria-label="opt_show_the_access_code">Show</button>
                   </div>
-                  <p class="hint" id="srv-token-hint">Stored on this computer only.</p>
+                  <p class="hint" id="srv-token-hint" data-i18n="opt_stored_on_this_computer_only">Stored on this computer only.</p>
 
-                  <label class="field" for="srv-profile-label" id="srv-profile-label-label">Profile name</label>
-                  <input type="text" id="srv-profile-label" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="60">
-                  <p class="hint" id="srv-profile-label-hint">Just a label for you, shown in the popup and here. It's
+                  <label class="field" for="srv-profile-label" id="srv-profile-label-label" data-i18n="opt_profile_name">Profile name</label>
+                  <input type="text" id="srv-profile-label" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="60" data-i18n-placeholder="opt_e_g_home_work">
+                  <p class="hint" id="srv-profile-label-hint" data-i18n="opt_just_a_label_for_you">Just a label for you, shown in the popup and here. It's
                     never sent anywhere and doesn't affect where your data goes — this method keys everything off the
                     API key above, so it can only hold one profile.</p>
 
-                  <label class="field" for="srv-name" id="srv-name-label">Profile name</label>
-                  <input type="text" id="srv-name" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="40">
-                  <p class="hint" id="srv-name-hint">Type the same word on every computer you want to share with —
+                  <label class="field" for="srv-name" id="srv-name-label" data-i18n="opt_profile_name">Profile name</label>
+                  <input type="text" id="srv-name" placeholder="e.g. Home, Work" spellcheck="false" autocomplete="off" maxlength="40" data-i18n-placeholder="opt_e_g_home_work">
+                  <p class="hint" id="srv-name-hint" data-i18n-html="opt_type_the_same_word_on">Type the same word on every computer you want to share with —
                     <code>work</code>, <code>home</code>, <code>laptops</code>. A different word keeps them separate.
                     Letters, numbers, dots, dashes and underscores only.</p>
                 </div>
 
-                <div class="preview" id="srv-preview">Fill in the boxes above to see where your files will go.</div>
+                <div class="preview" id="srv-preview" data-i18n="opt_fill_in_the_boxes_above">Fill in the boxes above to see where your files will go.</div>
 
                 <div class="row">
-                  <button class="btn primary" id="srv-save">Save and connect</button>
-                  <button class="btn" id="srv-test">Check it works</button>
+                  <button class="btn primary" id="srv-save" data-i18n="opt_save_and_connect">Save and connect</button>
+                  <button class="btn" id="srv-test" data-i18n="opt_check_it_works">Check it works</button>
                 </div>
                 <div class="status" id="srv-status"></div>
               </section>
@@ -385,12 +387,12 @@
                moves those same two cards in here for the step and back out
                at Finish, so there is one switch each, not two. -->
           <section class="card what wiz-step" id="whatCard">
-            <h2><span class="step-n">4</span> What should it keep in sync?</h2>
-            <p class="say">Use one, or both. They share everything you set before this.</p>
+            <h2 data-i18n-html="opt_4_what_should_it_keep"><span class="step-n">4</span> What should it keep in sync?</h2>
+            <p class="say" data-i18n="opt_use_one_or_both_they">Use one, or both. They share everything you set before this.</p>
             <div class="what-slot" id="whatSlot"></div>
           </section>
 
-          <p class="sec-note">Setting up another computer?
+          <p class="sec-note" data-i18n-html="opt_setting_up_another_computer_restore">Setting up another computer?
             <a href="#backups" data-go="backups">Restore your settings from a backup file →</a></p>
 
           <!-- Windows only; options.js unhides it. On the section the page
@@ -400,16 +402,16 @@
               <div class="card-main">
                 <h2><span class="ic">🖥️</span> <span id="desktopName"></span></h2>
                 <p class="say" id="desktopPitch"></p>
-                <p><button class="btn" id="desktopBtn" type="button">Get it from GitHub Releases</button></p>
+                <p><button class="btn" id="desktopBtn" type="button" data-i18n="opt_get_it_from_github_releases">Get it from GitHub Releases</button></p>
                 <p class="hint" id="desktopWhich"></p>
               </div>
               <div class="card-aside">
                 <!-- Swaps with the effective theme, same pattern as the header
                      logo (.olo-light/.olo-dark) — see options.css. -->
                 <img class="card-aside-shot cp-light" src="icons/control-panel-preview-light.png"
-                  alt="TabbySync Control Panel, showing a profile's bookmarks">
+                  alt="TabbySync Control Panel, showing a profile's bookmarks" data-i18n-alt="opt_tabbysync_control_panel_showing_a">
                 <img class="card-aside-shot cp-dark" src="icons/control-panel-preview-dark.png"
-                  alt="TabbySync Control Panel, showing a profile's bookmarks">
+                  alt="TabbySync Control Panel, showing a profile's bookmarks" data-i18n-alt="opt_tabbysync_control_panel_showing_a">
               </div>
             </div>
           </section>
@@ -417,154 +419,154 @@
 
         <!-- ========================== BOOKMARKS ========================== -->
         <section class="sec" data-sec="bookmarks" id="sec-bookmarks" hidden>
-          <div class="sec-head"><h1>📑 Bookmarks</h1></div>
+          <div class="sec-head"><h1 data-i18n="opt_bookmarks_2">📑 Bookmarks</h1></div>
 
           <div class="card engine bm" id="bmCard">
             <div class="engine-top">
               <span class="eng-ic" aria-hidden="true">📑</span>
               <span class="eng-t">
-                <span class="engine-name">Bookmarks</span>
-                <span class="engine-what">Keeps your bookmarks the same on every computer. Changes made in two
+                <span class="engine-name" data-i18n="opt_bookmarks">Bookmarks</span>
+                <span class="engine-what" data-i18n="opt_keeps_your_bookmarks_the_same">Keeps your bookmarks the same on every computer. Changes made in two
                   places are combined, not overwritten, so nothing is quietly lost.</span>
               </span>
               <span class="engine-count" id="bm-summary"></span>
-              <label class="sw" title="Sync bookmarks">
-                <input type="checkbox" id="bm-enable" aria-label="Sync bookmarks"><span class="track"></span>
+              <label class="sw" title="Sync bookmarks" data-i18n-title="opt_sync_bookmarks">
+                <input type="checkbox" id="bm-enable" aria-label="Sync bookmarks" data-i18n-aria-label="opt_sync_bookmarks"><span class="track"></span>
               </label>
             </div>
           </div>
 
           <div class="card opts tint-bm" id="bmOpts">
-            <h2>When it syncs</h2>
+            <h2 data-i18n="opt_when_it_syncs">When it syncs</h2>
             <div class="opt-row">
-              <span class="lab"><label for="bm-interval">Check for changes every</label>
-                <span class="hint">How often it looks for changes made on your other computers.</span></span>
-              <span class="ctl"><input type="number" id="bm-interval" min="1" max="1440" step="1" value="5"> minutes</span>
+              <span class="lab"><label for="bm-interval" data-i18n="opt_check_for_changes_every">Check for changes every</label>
+                <span class="hint" data-i18n="opt_how_often_it_looks_for">How often it looks for changes made on your other computers.</span></span>
+              <span class="ctl"><input type="number" id="bm-interval" min="1" max="1440" step="1" value="5"> <span data-i18n="opt_minutes">minutes</span></span>
             </div>
             <div class="opt-row">
-              <span class="lab"><label for="bm-autosync">Sync right after I add or change a bookmark</label></span>
+              <span class="lab"><label for="bm-autosync" data-i18n="opt_sync_right_after_i_add">Sync right after I add or change a bookmark</label></span>
               <span class="ctl"><label class="sw"><input type="checkbox" id="bm-autosync"><span class="track"></span></label></span>
             </div>
 
-            <h2>When two computers disagree</h2>
+            <h2 data-i18n="opt_when_two_computers_disagree">When two computers disagree</h2>
             <div class="opt-row">
-              <span class="lab"><label for="bm-deletewins">Deleted on one computer, edited on another: delete it</label>
-                <span class="hint">Off: the edit wins, so nothing disappears by surprise.</span></span>
+              <span class="lab"><label for="bm-deletewins" data-i18n="opt_deleted_on_one_computer_edited">Deleted on one computer, edited on another: delete it</label>
+                <span class="hint" data-i18n="opt_off_the_edit_wins_so">Off: the edit wins, so nothing disappears by surprise.</span></span>
               <span class="ctl"><label class="sw"><input type="checkbox" id="bm-deletewins"><span class="track"></span></label></span>
             </div>
           </div>
-          <p class="sec-note">Bookmark backups are under <a href="#backups" data-go="backups">Backups</a>.
+          <p class="sec-note" data-i18n-html="opt_bookmark_backups_are_under_backups">Bookmark backups are under <a href="#backups" data-go="backups">Backups</a>.
             Notifications are under <a href="#alerts" data-go="alerts">Notifications &amp; shortcuts</a>.</p>
         </section>
 
         <!-- ============================ TABS ============================ -->
         <section class="sec" data-sec="tabs" id="sec-tabs" hidden>
-          <div class="sec-head"><h1>🗂️ Tabs</h1></div>
+          <div class="sec-head"><h1 data-i18n="opt_tabs_2">🗂️ Tabs</h1></div>
 
           <div class="card engine tab" id="tabCard">
             <div class="engine-top">
               <span class="eng-ic" aria-hidden="true">🗂️</span>
               <span class="eng-t">
-                <span class="engine-name">Tabs</span>
-                <span class="engine-what">Closes the tabs you're done with and saves them as a list you can reopen
+                <span class="engine-name" data-i18n="opt_tabs">Tabs</span>
+                <span class="engine-what" data-i18n="opt_closes_the_tabs_you_re">Closes the tabs you're done with and saves them as a list you can reopen
                   on any of your computers — one link, one list, or all of them.</span>
               </span>
               <span class="engine-count" id="tab-summary"></span>
-              <label class="sw" title="Sync tabs">
-                <input type="checkbox" id="tab-enable" aria-label="Sync tabs"><span class="track"></span>
+              <label class="sw" title="Sync tabs" data-i18n-title="opt_sync_tabs">
+                <input type="checkbox" id="tab-enable" aria-label="Sync tabs" data-i18n-aria-label="opt_sync_tabs"><span class="track"></span>
               </label>
             </div>
           </div>
 
           <div class="card opts tint-tab" id="tabOpts">
-            <h2>When it syncs</h2>
+            <h2 data-i18n="opt_when_it_syncs">When it syncs</h2>
             <div class="opt-row">
-              <span class="lab"><label for="tab-interval">Check for changes every</label>
-                <span class="hint">0 stops checking in the background — you can still sync any time from the popup.</span></span>
-              <span class="ctl"><input type="number" id="tab-interval" min="0" max="1440" step="1" value="5"> minutes</span>
+              <span class="lab"><label for="tab-interval" data-i18n="opt_check_for_changes_every">Check for changes every</label>
+                <span class="hint" data-i18n="opt_0_stops_checking_in_the">0 stops checking in the background — you can still sync any time from the popup.</span></span>
+              <span class="ctl"><input type="number" id="tab-interval" min="0" max="1440" step="1" value="5"> <span data-i18n="opt_minutes">minutes</span></span>
             </div>
 
-            <h2>Saving</h2>
+            <h2 data-i18n="opt_saving">Saving</h2>
             <div class="opt-row">
-              <span class="lab"><label for="tab-dedupe">If a tab is already saved</label>
-                <span class="hint">A skipped tab still closes — it just isn't saved twice. “Don't save it twice”
+              <span class="lab"><label for="tab-dedupe" data-i18n="opt_if_a_tab_is_already">If a tab is already saved</label>
+                <span class="hint" data-i18n="opt_a_skipped_tab_still_closes">A skipped tab still closes — it just isn't saved twice. “Don't save it twice”
                   checks everything already saved; “in the same action” only checks the tabs in that one save.</span></span>
               <span class="ctl">
                 <select id="tab-dedupe">
-                  <option value="all">Don't save it twice</option>
-                  <option value="group">Don't save it twice in the same action</option>
-                  <option value="allow">Save it again anyway</option>
+                  <option value="all" data-i18n="opt_don_t_save_it_twice">Don't save it twice</option>
+                  <option value="group" data-i18n="opt_don_t_save_it_twice_2">Don't save it twice in the same action</option>
+                  <option value="allow" data-i18n="opt_save_it_again_anyway">Save it again anyway</option>
                 </select>
               </span>
             </div>
             <div class="opt-row">
-              <span class="lab"><b>Duplicates already saved</b>
+              <span class="lab"><b data-i18n="opt_duplicates_already_saved">Duplicates already saved</b>
                 <span class="status" id="tab-dedupe-status"></span></span>
-              <span class="ctl"><button class="btn" id="tab-dedupe-now">Clean up duplicates</button></span>
+              <span class="ctl"><button class="btn" id="tab-dedupe-now" data-i18n="opt_clean_up_duplicates">Clean up duplicates</button></span>
             </div>
             <div class="opt-row">
-              <span class="lab"><label for="tab-stash-warn">Ask before saving &amp; closing more than</label>
-                <span class="hint">0 never asks. The question shows on the saved-tabs page, so it works the same
+              <span class="lab"><label for="tab-stash-warn" data-i18n="opt_ask_before_saving_closing_more">Ask before saving &amp; closing more than</label>
+                <span class="hint" data-i18n="opt_0_never_asks_the_question">0 never asks. The question shows on the saved-tabs page, so it works the same
                   from the popup, the keyboard shortcut and the right-click menu.</span></span>
-              <span class="ctl"><input type="number" id="tab-stash-warn" min="0" max="9999" step="1" value="15"> tabs at once</span>
+              <span class="ctl"><input type="number" id="tab-stash-warn" min="0" max="9999" step="1" value="15"> <span data-i18n="opt_tabs_at_once">tabs at once</span></span>
             </div>
             <div class="opt-row stack">
-              <span class="lab"><label for="tab-blocklist">Never save tabs from these sites</label>
-                <span class="hint">One site per line, or separated by commas. Covers its subdomains too. Those tabs
+              <span class="lab"><label for="tab-blocklist" data-i18n="opt_never_save_tabs_from_these">Never save tabs from these sites</label>
+                <span class="hint" data-i18n="opt_one_site_per_line_or">One site per line, or separated by commas. Covers its subdomains too. Those tabs
                   are left exactly as they are — not saved, not closed.</span></span>
               <textarea id="tab-blocklist" placeholder="example.com&#10;mail.example.com" spellcheck="false"></textarea>
             </div>
 
-            <h2>Reopening</h2>
+            <h2 data-i18n="opt_reopening">Reopening</h2>
             <div class="opt-row">
-              <span class="lab"><label for="tab-restore-group">Reopen each list as a browser tab group</label></span>
+              <span class="lab"><label for="tab-restore-group" data-i18n="opt_reopen_each_list_as_a">Reopen each list as a browser tab group</label></span>
               <span class="ctl"><label class="sw"><input type="checkbox" id="tab-restore-group"><span class="track"></span></label></span>
             </div>
             <div class="opt-row">
-              <span class="lab"><label for="tab-remove-restore">Remove links from the list once I reopen them</label>
-                <span class="hint">Off: reopening leaves the list as it was.</span></span>
+              <span class="lab"><label for="tab-remove-restore" data-i18n="opt_remove_links_from_the_list">Remove links from the list once I reopen them</label>
+                <span class="hint" data-i18n="opt_off_reopening_leaves_the_list">Off: reopening leaves the list as it was.</span></span>
               <span class="ctl"><label class="sw"><input type="checkbox" id="tab-remove-restore"><span class="track"></span></label></span>
             </div>
             <div class="opt-row">
-              <span class="lab"><label for="tab-pin-list">Keep the saved-tabs page pinned</label></span>
+              <span class="lab"><label for="tab-pin-list" data-i18n="opt_keep_the_saved_tabs_page">Keep the saved-tabs page pinned</label></span>
               <span class="ctl"><label class="sw"><input type="checkbox" id="tab-pin-list"><span class="track"></span></label></span>
             </div>
 
-            <h2>Recently deleted</h2>
+            <h2 data-i18n="opt_recently_deleted">Recently deleted</h2>
             <div class="opt-row">
-              <span class="lab"><label for="tab-trash-days">Keep a deleted list around for</label>
-                <span class="hint">After that it's gone for good.</span></span>
-              <span class="ctl"><input type="number" id="tab-trash-days" min="1" max="365" step="1" value="30"> days</span>
+              <span class="lab"><label for="tab-trash-days" data-i18n="opt_keep_a_deleted_list_around">Keep a deleted list around for</label>
+                <span class="hint" data-i18n="opt_after_that_it_s_gone">After that it's gone for good.</span></span>
+              <span class="ctl"><input type="number" id="tab-trash-days" min="1" max="365" step="1" value="30"> <span data-i18n="opt_days">days</span></span>
             </div>
           </div>
-          <p class="sec-note">Tab backups are under <a href="#backups" data-go="backups">Backups</a>. The keyboard
+          <p class="sec-note" data-i18n-html="opt_tab_backups_are_under_backups">Tab backups are under <a href="#backups" data-go="backups">Backups</a>. The keyboard
             shortcut is under <a href="#alerts" data-go="alerts">Notifications &amp; shortcuts</a>.</p>
         </section>
 
         <!-- ================== NOTIFICATIONS & SHORTCUTS ================== -->
         <section class="sec" data-sec="alerts" id="sec-alerts" hidden>
           <div class="sec-head">
-            <h1>🔔 Notifications &amp; shortcuts</h1>
-            <p class="lede">The popup always shows when something's wrong. Notifications are for when it's closed.</p>
+            <h1 data-i18n="opt_notifications_shortcuts_2">🔔 Notifications &amp; shortcuts</h1>
+            <p class="lede" data-i18n="opt_the_popup_always_shows_when">The popup always shows when something's wrong. Notifications are for when it's closed.</p>
           </div>
           <div class="card opts">
-            <h2>Desktop notifications <small>only for problems that need you, never for being offline</small></h2>
+            <h2 data-i18n-html="opt_desktop_notifications_only_for_problems">Desktop notifications <small>only for problems that need you, never for being offline</small></h2>
             <div class="opt-row tint-bm">
-              <span class="lab"><label for="bm-notify-errors">Notify me if bookmark sync fails</label></span>
+              <span class="lab"><label for="bm-notify-errors" data-i18n="opt_notify_me_if_bookmark_sync">Notify me if bookmark sync fails</label></span>
               <span class="ctl"><label class="sw"><input type="checkbox" id="bm-notify-errors"><span class="track"></span></label></span>
             </div>
             <div class="opt-row tint-tab">
-              <span class="lab"><label for="tab-notify-errors">Notify me if tab sync fails</label></span>
+              <span class="lab"><label for="tab-notify-errors" data-i18n="opt_notify_me_if_tab_sync">Notify me if tab sync fails</label></span>
               <span class="ctl"><label class="sw"><input type="checkbox" id="tab-notify-errors"><span class="track"></span></label></span>
             </div>
 
-            <h2>Keyboard shortcut</h2>
+            <h2 data-i18n="opt_keyboard_shortcut">Keyboard shortcut</h2>
             <!-- Filled in by options.js from the browser itself: the shortcut
                  that's really set, and where THIS browser lets you change it. -->
             <div class="opt-row">
-              <span class="lab"><b id="shortcut-now">Alt+Shift+O saves every tab in the window.</b>
-                <span class="hint">Right-click the toolbar icon for more (this tab, the others, the ones to the left
-                  or right). Change it at <code id="shortcut-place">chrome://extensions/shortcuts</code>.</span></span>
+              <span class="lab"><b id="shortcut-now" data-i18n="opt_alt_shift_o_saves_every">Alt+Shift+O saves every tab in the window.</b>
+                <span class="hint"><span data-i18n="opt_right_click_the_toolbar_icon">Right-click the toolbar icon for more (this tab, the others, the ones to the left
+                  or right). Change it at</span> <code id="shortcut-place">chrome://extensions/shortcuts</code>.</span></span>
             </div>
           </div>
         </section>
@@ -577,55 +579,55 @@
              below reads the same box it always did. -->
         <section class="sec" data-sec="backups" id="sec-backups" hidden>
           <div class="sec-head">
-            <h1>💾 Backups</h1>
-            <p class="lede">Files saved to your computer, separate from sync. Restoring <b>adds</b> to what you
+            <h1 data-i18n="opt_backups_2">💾 Backups</h1>
+            <p class="lede" data-i18n-html="opt_files_saved_to_your_computer">Files saved to your computer, separate from sync. Restoring <b>adds</b> to what you
               have — it never replaces your bookmarks or saved tabs.</p>
           </div>
 
           <div class="card opts">
-            <h2>Password for backup files <small>optional</small></h2>
+            <h2 data-i18n-html="opt_password_for_backup_files_optional">Password for backup files <small>optional</small></h2>
             <div class="opt-row" id="bk-pass-row">
-              <span class="lab"><label for="bk-pass">Lock the files below with a password</label>
-                <span class="hint">Only for these files, not the password lock under Sync. You'll need it again to
+              <span class="lab"><label for="bk-pass" data-i18n="opt_lock_the_files_below_with">Lock the files below with a password</label>
+                <span class="hint" data-i18n="opt_only_for_these_files_not">Only for these files, not the password lock under Sync. You'll need it again to
                   restore them. Leave it empty for plain files.</span></span>
-              <span class="ctl"><input type="password" id="bk-pass" class="wide" placeholder="a password for backup files" spellcheck="false" autocomplete="new-password"></span>
+              <span class="ctl"><input type="password" id="bk-pass" class="wide" placeholder="a password for backup files" spellcheck="false" autocomplete="new-password" data-i18n-placeholder="opt_a_password_for_backup_files"></span>
             </div>
             <div class="opt-row">
-              <span class="lab"><label for="bk-separate">Use a different password for each kind of file</label>
-                <span class="hint">Off: one password for every kind of file.</span></span>
+              <span class="lab"><label for="bk-separate" data-i18n="opt_use_a_different_password_for">Use a different password for each kind of file</label>
+                <span class="hint" data-i18n="opt_off_one_password_for_every">Off: one password for every kind of file.</span></span>
               <span class="ctl"><label class="sw"><input type="checkbox" id="bk-separate"><span class="track"></span></label></span>
             </div>
           </div>
 
           <div class="card opts">
             <div class="opt-row backup-row">
-              <span class="lab"><b>📑 Bookmarks</b>
-                <span class="hint">A file any browser can import. With a password, a locked file instead.
+              <span class="lab"><b data-i18n="opt_bookmarks_2">📑 Bookmarks</b>
+                <span class="hint" data-i18n="opt_a_file_any_browser_can">A file any browser can import. With a password, a locked file instead.
                   Restoring merges by web address, with no duplicates, then syncs.</span></span>
               <span class="ctl">
-                <button class="btn outline" id="bm-save" type="button">Save a backup</button>
-                <button class="btn outline" id="bm-restore" type="button">Restore…</button>
+                <button class="btn outline" id="bm-save" type="button" data-i18n="opt_save_a_backup">Save a backup</button>
+                <button class="btn outline" id="bm-restore" type="button" data-i18n="opt_restore">Restore…</button>
               </span>
             </div>
             <div class="opt-row sep-pass" hidden>
-              <span class="lab"><label for="bm-backup-pass">Password for bookmark backups</label></span>
-              <span class="ctl"><input type="password" id="bm-backup-pass" class="wide" placeholder="empty for a plain file" spellcheck="false" autocomplete="new-password"></span>
+              <span class="lab"><label for="bm-backup-pass" data-i18n="opt_password_for_bookmark_backups">Password for bookmark backups</label></span>
+              <span class="ctl"><input type="password" id="bm-backup-pass" class="wide" placeholder="empty for a plain file" spellcheck="false" autocomplete="new-password" data-i18n-placeholder="opt_empty_for_a_plain_file"></span>
             </div>
             <input type="file" id="bm-file" accept=".html,.htm,.json,text/html,application/json">
             <div class="status" id="bm-io-status"></div>
 
             <div class="opt-row backup-row">
-              <span class="lab"><b>🗂️ Tabs</b>
-                <span class="hint">Every saved list. Restoring merges by web address, then syncs. A plain list of
+              <span class="lab"><b data-i18n="opt_tabs_2">🗂️ Tabs</b>
+                <span class="hint" data-i18n="opt_every_saved_list_restoring_merges">Every saved list. Restoring merges by web address, then syncs. A plain list of
                   web addresses works too — a blank line starts a new list.</span></span>
               <span class="ctl">
-                <button class="btn outline" id="tab-save" type="button">Save a backup</button>
-                <button class="btn outline" id="tab-restore" type="button">Restore…</button>
+                <button class="btn outline" id="tab-save" type="button" data-i18n="opt_save_a_backup">Save a backup</button>
+                <button class="btn outline" id="tab-restore" type="button" data-i18n="opt_restore">Restore…</button>
               </span>
             </div>
             <div class="opt-row sep-pass" hidden>
-              <span class="lab"><label for="tab-backup-pass">Password for tab backups</label></span>
-              <span class="ctl"><input type="password" id="tab-backup-pass" class="wide" placeholder="empty for a plain file" spellcheck="false" autocomplete="new-password"></span>
+              <span class="lab"><label for="tab-backup-pass" data-i18n="opt_password_for_tab_backups">Password for tab backups</label></span>
+              <span class="ctl"><input type="password" id="tab-backup-pass" class="wide" placeholder="empty for a plain file" spellcheck="false" autocomplete="new-password" data-i18n-placeholder="opt_empty_for_a_plain_file"></span>
             </div>
             <input type="file" id="tab-file" accept=".json,.txt,application/json,text/plain">
             <div class="status" id="tab-io-status"></div>
@@ -634,25 +636,25 @@
                  from a hand-loaded copy to the store one, starts empty even
                  though nothing on the server is touched. -->
             <div class="opt-row backup-row" id="settingsIoCard">
-              <span class="lab"><b>⚙️ These settings</b>
-                <span class="hint">Where you sync, your profile name and every option on this page. No access code
+              <span class="lab"><b data-i18n="opt_these_settings">⚙️ These settings</b>
+                <span class="hint" data-i18n="opt_where_you_sync_your_profile">Where you sync, your profile name and every option on this page. No access code
                   or password lock in it, so it's safe to keep anywhere — you type those two again after restoring.</span></span>
               <span class="ctl">
-                <button class="btn outline" id="set-exp" type="button">Save settings</button>
-                <button class="btn outline" id="set-imp" type="button">Restore…</button>
+                <button class="btn outline" id="set-exp" type="button" data-i18n="opt_save_settings">Save settings</button>
+                <button class="btn outline" id="set-imp" type="button" data-i18n="opt_restore">Restore…</button>
               </span>
             </div>
             <div class="opt-row backup-row">
-              <span class="lab"><b>🔐 Settings and sign-in details</b>
-                <span class="hint">Also your access code and password lock, so a new computer has nothing to
+              <span class="lab"><b data-i18n="opt_settings_and_sign_in_details">🔐 Settings and sign-in details</b>
+                <span class="hint" data-i18n="opt_also_your_access_code_and">Also your access code and password lock, so a new computer has nothing to
                   retype. Always locked: needs a backup password of at least 8 characters. Restore it with
                   “Restore…” above.</span></span>
-              <span class="ctl"><button class="btn outline" id="set-exp-enc" type="button">Save everything…</button></span>
+              <span class="ctl"><button class="btn outline" id="set-exp-enc" type="button" data-i18n="opt_save_everything">Save everything…</button></span>
             </div>
             <div class="opt-row sep-pass" hidden>
-              <span class="lab"><label for="set-backup-pass">Password for settings backups</label>
-                <span class="hint">At least 8 characters. Forget it and the file can't be opened — there's no reset.</span></span>
-              <span class="ctl"><input type="password" id="set-backup-pass" class="wide" placeholder="at least 8 characters" spellcheck="false" autocomplete="new-password"></span>
+              <span class="lab"><label for="set-backup-pass" data-i18n="opt_password_for_settings_backups">Password for settings backups</label>
+                <span class="hint" data-i18n="opt_at_least_8_characters_forget">At least 8 characters. Forget it and the file can't be opened — there's no reset.</span></span>
+              <span class="ctl"><input type="password" id="set-backup-pass" class="wide" placeholder="at least 8 characters" spellcheck="false" autocomplete="new-password" data-i18n-placeholder="opt_at_least_8_characters"></span>
             </div>
             <input type="file" id="set-file" accept=".json,application/json">
             <div class="status" id="set-io-status"></div>
@@ -662,41 +664,41 @@
         <!-- =========================== ADVANCED =========================== -->
         <section class="sec" data-sec="advanced" id="sec-advanced" hidden>
           <div class="sec-head">
-            <h1>⚠️ Advanced</h1>
-            <p class="lede">Deleting synced data and starting over. Type <code>DELETE</code> to switch the buttons
+            <h1 data-i18n="opt_advanced_2">⚠️ Advanced</h1>
+            <p class="lede" data-i18n-html="opt_deleting_synced_data_and_starting">Deleting synced data and starting over. Type <code>DELETE</code> to switch the buttons
               on; each one asks again before it does anything.</p>
           </div>
           <div class="card opts danger-card" id="dangerCard">
-            <p class="danger-what"><b>This permanently deletes your synced data from wherever it's stored</b> —
+            <p class="danger-what" data-i18n-html="opt_this_permanently_deletes_your_synced"><b>This permanently deletes your synced data from wherever it's stored</b> —
               your own website, GitHub, or the free storage service. It does <b>not</b> touch the bookmarks and
               tabs in this browser, only the copy TabbySync has been syncing to. There's no undo.</p>
             <div class="opt-row">
-              <span class="lab"><label for="danger-unlock">Type <code>DELETE</code> to switch the buttons on</label></span>
+              <span class="lab"><label for="danger-unlock" data-i18n-html="opt_type_delete_to_switch_the">Type <code>DELETE</code> to switch the buttons on</label></span>
               <span class="ctl"><input type="text" id="danger-unlock" placeholder="DELETE" spellcheck="false" autocomplete="off"></span>
             </div>
 
-            <h2>Delete synced data</h2>
+            <h2 data-i18n="opt_delete_synced_data">Delete synced data</h2>
             <div class="opt-row">
-              <span class="lab"><b>What's on my website</b></span>
-              <span class="ctl"><button class="btn danger" id="danger-custom" type="button" disabled>Delete what's on my website</button></span>
+              <span class="lab"><b data-i18n="opt_what_s_on_my_website">What's on my website</b></span>
+              <span class="ctl"><button class="btn danger" id="danger-custom" type="button" disabled data-i18n="opt_delete_what_s_on_my">Delete what's on my website</button></span>
             </div>
             <div class="opt-row">
-              <span class="lab"><b>What's on GitHub</b></span>
-              <span class="ctl"><button class="btn danger" id="danger-gist" type="button" disabled>Delete what's on GitHub</button></span>
+              <span class="lab"><b data-i18n="opt_what_s_on_github">What's on GitHub</b></span>
+              <span class="ctl"><button class="btn danger" id="danger-gist" type="button" disabled data-i18n="opt_delete_what_s_on_github">Delete what's on GitHub</button></span>
             </div>
             <div class="opt-row">
-              <span class="lab"><b>What's on JSONBin.io</b></span>
-              <span class="ctl"><button class="btn danger" id="danger-jsonbin" type="button" disabled>Delete what's on JSONBin.io</button></span>
+              <span class="lab"><b data-i18n="opt_what_s_on_jsonbin_io">What's on JSONBin.io</b></span>
+              <span class="ctl"><button class="btn danger" id="danger-jsonbin" type="button" disabled data-i18n="opt_delete_what_s_on_jsonbin">Delete what's on JSONBin.io</button></span>
             </div>
             <div class="status" id="danger-status"></div>
 
-            <h2>Start over from scratch</h2>
+            <h2 data-i18n="opt_start_over_from_scratch">Start over from scratch</h2>
             <div class="opt-row">
-              <span class="lab"><b>Delete everything and start over</b>
-                <span class="hint">Deletes the synced data everywhere you've ever set up here, erases every
+              <span class="lab"><b data-i18n="opt_delete_everything_and_start_over">Delete everything and start over</b>
+                <span class="hint" data-i18n="opt_deletes_the_synced_data_everywhere">Deletes the synced data everywhere you've ever set up here, erases every
                   TabbySync setting in this browser, including the tab lists saved here, and starts fresh as if just
                   installed. Your bookmarks and open tabs stay, and the extension isn't uninstalled.</span></span>
-              <span class="ctl"><button class="btn danger solid" id="danger-wipe-all" type="button" disabled>Start over</button></span>
+              <span class="ctl"><button class="btn danger solid" id="danger-wipe-all" type="button" disabled data-i18n="opt_start_over">Start over</button></span>
             </div>
             <div class="status" id="danger-wipe-status"></div>
           </div>
@@ -707,12 +709,12 @@
              guided setup. Sticks to the bottom of the window when a step is
              taller than the screen, so Next is never scrolled out of reach. -->
         <div class="wizardNav" id="wizardNav" hidden>
-          <button class="btn outline" id="wizardBack" type="button" hidden>← Back</button>
-          <span class="wizardStepLabel" id="wizardStepLabel">Step 1 of 4</span>
-          <button class="btn primary" id="wizardNext" type="button">Next →</button>
+          <button class="btn outline" id="wizardBack" type="button" hidden data-i18n="opt_back">← Back</button>
+          <span class="wizardStepLabel" id="wizardStepLabel" data-i18n="opt_step_1_of_4">Step 1 of 4</span>
+          <button class="btn primary" id="wizardNext" type="button" data-i18n="opt_next">Next →</button>
         </div>
 
-        <p class="footnote">TabbySync collects no analytics and contacts no server of ours, ever.
+        <p class="footnote" data-i18n-html="opt_tabbysync_collects_no_analytics_and">TabbySync collects no analytics and contacts no server of ours, ever.
           <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
       </main>
     </div>
@@ -725,106 +727,106 @@
        metadata loaded by every page in the extension. -->
   <dialog id="guideDialog" class="guide">
     <div class="guide-head">
-      <h2 id="guide-title">Setting this up</h2>
-      <button class="btn" id="guide-close" type="button" aria-label="Close">Close</button>
+      <h2 id="guide-title" data-i18n="opt_setting_this_up">Setting this up</h2>
+      <button class="btn" id="guide-close" type="button" aria-label="Close" data-i18n="opt_close" data-i18n-aria-label="opt_close">Close</button>
     </div>
     <div class="guide-body">
 
       <div class="guide-sec" data-guide="gist" hidden>
-        <p class="say">GitHub gives every account a place to keep small private files, called a
+        <p class="say" data-i18n-html="opt_github_gives_every_account_a">GitHub gives every account a place to keep small private files, called a
           <b>gist</b>. TabbySync makes one for you and keeps your bookmarks and tabs in it. You need a
           free GitHub account and one “access token”, which is a password that only lets TabbySync touch
           those files and nothing else.</p>
 
-        <div class="callout warn"><b>Worth knowing first.</b> A private gist is <i>unlisted</i>, not truly
+        <div class="callout warn" data-i18n-html="opt_worth_knowing_first_a_private"><b>Worth knowing first.</b> A private gist is <i>unlisted</i>, not truly
           locked: anyone who gets its direct link, or your token, can read it. GitHub can read it too.
           That's why the password lock — under Sync on the settings page — matters much more
           here than it does on your own website. Turn it on.</div>
 
-        <h3>Make the token</h3>
+        <h3 data-i18n="opt_make_the_token">Make the token</h3>
         <ol class="howto">
-          <li>Sign in at <b>github.com</b>. If you don't have an account, make one — it's free.</li>
-          <li>Go to
+          <li data-i18n-html="opt_sign_in_at_github_com">Sign in at <b>github.com</b>. If you don't have an account, make one — it's free.</li>
+          <li data-i18n-html="opt_go_to_github_com_settings">Go to
             <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.
             (The long way round: click your picture, top right → <b>Settings</b> → scroll to
             <b>Developer settings</b> at the bottom of the left menu → <b>Personal access tokens</b> →
             <b>Fine-grained tokens</b> → <b>Generate new token</b>.)</li>
-          <li><b>Token name</b> — type anything you'll recognise later, like <code>TabbySync</code>.</li>
-          <li><b>Expiration</b> — choose <b>No expiration</b>. TabbySync can't renew a token by itself, so
+          <li data-i18n-html="opt_token_name_type_anything_you"><b>Token name</b> — type anything you'll recognise later, like <code>TabbySync</code>.</li>
+          <li data-i18n-html="opt_expiration_choose_no_expiration_tabbysyn"><b>Expiration</b> — choose <b>No expiration</b>. TabbySync can't renew a token by itself, so
             an expiring one means sync quietly stops working on the day it lapses until you make a new one.</li>
-          <li><b>Repository access</b> — leave it exactly as it is. Gists aren't repositories, so this
+          <li data-i18n-html="opt_repository_access_leave_it_exactly"><b>Repository access</b> — leave it exactly as it is. Gists aren't repositories, so this
             setting has no effect either way.</li>
-          <li><b>Permissions</b> — this is the only part that matters. Find the <b>Account permissions</b>
+          <li data-i18n-html="opt_permissions_this_is_the_only"><b>Permissions</b> — this is the only part that matters. Find the <b>Account permissions</b>
             section, click <b>Gists</b>, and set it to <b>Read and write</b>. Don't grant anything else;
             TabbySync needs nothing else.</li>
-          <li>Click <b>Generate token</b> at the bottom.</li>
-          <li>GitHub shows the token <b>once</b>, as a long line starting <code>github_pat_</code>. Copy it
+          <li data-i18n-html="opt_click_generate_token_at_the">Click <b>Generate token</b> at the bottom.</li>
+          <li data-i18n-html="opt_github_shows_the_token_once">GitHub shows the token <b>once</b>, as a long line starting <code>github_pat_</code>. Copy it
             now — you can't see it again, only replace it.</li>
         </ol>
 
-        <h3>Put it into TabbySync</h3>
+        <h3 data-i18n="opt_put_it_into_tabbysync">Put it into TabbySync</h3>
         <ol class="howto">
-          <li>Back on this page, paste it into <b>GitHub access token</b>.</li>
-          <li>Fill in <b>Profile name</b> — any word, e.g. <code>home</code>. Use the
+          <li data-i18n-html="opt_back_on_this_page_paste">Back on this page, paste it into <b>GitHub access token</b>.</li>
+          <li data-i18n-html="opt_fill_in_profile_name_any">Fill in <b>Profile name</b> — any word, e.g. <code>home</code>. Use the
             same word on your other computers to share the same data.</li>
-          <li>Turn on the <b>password lock</b> — under Sync on the settings page — and pick a password.
+          <li data-i18n-html="opt_turn_on_the_password_lock">Turn on the <b>password lock</b> — under Sync on the settings page — and pick a password.
             GitHub then only ever stores scrambled text it cannot read.</li>
-          <li>Click <b>Save and connect</b>, then <b>Check it works</b>. TabbySync creates the private gist
+          <li data-i18n-html="opt_click_save_and_connect_then">Click <b>Save and connect</b>, then <b>Check it works</b>. TabbySync creates the private gist
             the first time it saves — you don't need to make one yourself.</li>
         </ol>
 
-        <h3>If something goes wrong</h3>
+        <h3 data-i18n="opt_if_something_goes_wrong">If something goes wrong</h3>
         <ul class="howto">
-          <li><b>“GitHub rejected the token”</b> — the <b>Gists</b> permission is missing or set to
+          <li data-i18n-html="opt_github_rejected_the_token_the"><b>“GitHub rejected the token”</b> — the <b>Gists</b> permission is missing or set to
             read-only. Make a new token with it set to <b>Read and write</b>.</li>
-          <li><b>Sync stopped after a while</b> — the token expired. Make a new one and paste it in.</li>
-          <li><b>You want it gone</b> — delete the token at github.com under the same Settings page, and
+          <li data-i18n-html="opt_sync_stopped_after_a_while"><b>Sync stopped after a while</b> — the token expired. Make a new one and paste it in.</li>
+          <li data-i18n-html="opt_you_want_it_gone_delete"><b>You want it gone</b> — delete the token at github.com under the same Settings page, and
             use <b>Advanced</b>, in the list on the left of the settings page, to remove the data.</li>
         </ul>
       </div>
 
       <div class="guide-sec" data-guide="jsonbin" hidden>
-        <p class="say">JSONBin.io is a free service that stores small files, called <b>bins</b>. TabbySync
+        <p class="say" data-i18n-html="opt_jsonbin_io_is_a_free">JSONBin.io is a free service that stores small files, called <b>bins</b>. TabbySync
           makes the bins for you; all you have to fetch is one key. There is no server to run and nothing
           to upload.</p>
 
-        <div class="callout warn"><b>Worth knowing first.</b> This is the least private of the three
+        <div class="callout warn" data-i18n-html="opt_worth_knowing_first_this_is"><b>Worth knowing first.</b> This is the least private of the three
           choices: your data sits on a free third-party service with no promises about how long it keeps
           things, and free bins can be rate-limited or reclaimed. Turn on the <b>password lock</b> —
           under Sync on the settings page — so JSONBin only ever holds scrambled text, and don't use
           this option for anything sensitive.</div>
 
-        <h3>Get the key</h3>
+        <h3 data-i18n="opt_get_the_key">Get the key</h3>
         <ol class="howto">
-          <li>Go to <a href="https://jsonbin.io/login" target="_blank" rel="noopener">jsonbin.io</a> and
+          <li data-i18n-html="opt_go_to_jsonbin_io_and">Go to <a href="https://jsonbin.io/login" target="_blank" rel="noopener">jsonbin.io</a> and
             sign up, or log in if you already have an account. The free plan is enough.</li>
-          <li>Click your account name in the top-right corner and choose <b>API Keys</b>.</li>
-          <li>You'll see a key labelled <b>X-Master-Key</b>. Click to reveal it, then copy it. If there
+          <li data-i18n-html="opt_click_your_account_name_in">Click your account name in the top-right corner and choose <b>API Keys</b>.</li>
+          <li data-i18n-html="opt_you_ll_see_a_key">You'll see a key labelled <b>X-Master-Key</b>. Click to reveal it, then copy it. If there
             isn't one yet, click to create it first.</li>
         </ol>
 
-        <h3>Put it into TabbySync</h3>
+        <h3 data-i18n="opt_put_it_into_tabbysync">Put it into TabbySync</h3>
         <ol class="howto">
-          <li>Back on this page, paste it into <b>JSONBin API key</b>.</li>
-          <li><b>Profile name</b> is only a label for you — it doesn't change where anything is
+          <li data-i18n-html="opt_back_on_this_page_paste_2">Back on this page, paste it into <b>JSONBin API key</b>.</li>
+          <li data-i18n-html="opt_profile_name_is_only_a"><b>Profile name</b> is only a label for you — it doesn't change where anything is
             stored. This method keys everything off the API key itself, so one key means one profile; use
             your own website or GitHub if you want separate <code>work</code> and <code>home</code> sets.</li>
-          <li>Turn on the <b>password lock</b> — under Sync on the settings page — and pick a password.</li>
-          <li>Click <b>Save and connect</b>. The bins are created the first time it saves, which is also
+          <li data-i18n-html="opt_turn_on_the_password_lock_2">Turn on the <b>password lock</b> — under Sync on the settings page — and pick a password.</li>
+          <li data-i18n-html="opt_click_save_and_connect_the">Click <b>Save and connect</b>. The bins are created the first time it saves, which is also
             when the key is really checked — so “Check it works” has nothing to test until then.</li>
         </ol>
 
-        <h3>If something goes wrong</h3>
+        <h3 data-i18n="opt_if_something_goes_wrong">If something goes wrong</h3>
         <ul class="howto">
-          <li><b>Saving fails right after you paste the key</b> — the key is wrong, or it was copied with a
+          <li data-i18n-html="opt_saving_fails_right_after_you"><b>Saving fails right after you paste the key</b> — the key is wrong, or it was copied with a
             space on the end. Copy it again from the API Keys page.</li>
-          <li><b>It worked and then stopped</b> — free accounts have request limits. Raising the “check for
+          <li data-i18n-html="opt_it_worked_and_then_stopped"><b>It worked and then stopped</b> — free accounts have request limits. Raising the “check for
             changes every” minutes under Bookmarks and Tabs makes TabbySync ask far less often.</li>
         </ul>
       </div>
 
       <div class="guide-sec" data-guide="custom" hidden>
-        <p class="say">Your own website is the most private choice: the data never touches anyone else's
+        <p class="say" data-i18n-html="opt_your_own_website_is_the">Your own website is the most private choice: the data never touches anyone else's
           computer. The full walk-through is on this page already — see <b>Don't have that file yet?</b>, which
           makes the file for you with an access code already inside.</p>
       </div>
@@ -839,36 +841,36 @@
        behind typing REPLACE, because it can't be undone. -->
   <dialog id="freshDialog" class="guide fresh" aria-labelledby="fresh-title">
     <div class="guide-head">
-      <h2 id="fresh-title">Start fresh?</h2>
-      <button class="btn" id="fresh-close" type="button" aria-label="Close">Close</button>
+      <h2 id="fresh-title" data-i18n="opt_start_fresh">Start fresh?</h2>
+      <button class="btn" id="fresh-close" type="button" aria-label="Close" data-i18n="opt_close" data-i18n-aria-label="opt_close">Close</button>
     </div>
     <div class="guide-body">
-      <div class="callout">
+      <div class="callout" data-i18n-html="opt_is_another_computer_still_syncing">
         <b>Is another computer still syncing this profile?</b> Then you don't need this, and nothing is lost:
         on that computer, open TabbySync's settings and go to Sync. Press <b>Show</b> to read the password,
         or save a new one there, then type it here.
       </div>
-      <p class="say"><b>Starting fresh anyway?</b> If another computer has these bookmarks, save a backup there
+      <p class="say" data-i18n-html="opt_starting_fresh_anyway_if_another"><b>Starting fresh anyway?</b> If another computer has these bookmarks, save a backup there
         first (Backups → Save a backup). When you type the new password on it later, its bookmarks and tab lists
         are added back in — nothing on it is deleted.</p>
       <div class="callout warn" id="fresh-warning">
-        <b id="fresh-lead">This permanently replaces</b> the <span id="fresh-what">bookmarks and tab lists</span> stored on
-        <span id="fresh-where">your own website</span><span id="fresh-profile"></span> with this browser's.
-        <span id="fresh-loss">What's there now will be gone for good, even if you find the password later.
+        <!-- Filled in by openFresh(): what is replaced, where, and for which profile. -->
+        <span id="fresh-what"></span>
+        <span id="fresh-loss" data-i18n-html="opt_what_s_there_now_will">What's there now will be gone for good, even if you find the password later.
         <b>There is no undo.</b></span>
-        <span id="fresh-keep">Your address, access code and profile name stay as they are.</span>
+        <span id="fresh-keep" data-i18n="opt_your_address_access_code_and">Your address, access code and profile name stay as they are.</span>
       </div>
-      <label class="field" for="fresh-pass">New password <span class="opt">— leave empty to start without the lock</span></label>
-      <input type="password" id="fresh-pass" placeholder="a phrase only you know" spellcheck="false" autocomplete="new-password">
-      <label class="field" for="fresh-pass2">Type it again</label>
-      <input type="password" id="fresh-pass2" placeholder="the same password again" spellcheck="false" autocomplete="new-password">
+      <label class="field" for="fresh-pass" data-i18n-html="opt_new_password_leave_empty_to">New password <span class="opt">— leave empty to start without the lock</span></label>
+      <input type="password" id="fresh-pass" placeholder="a phrase only you know" spellcheck="false" autocomplete="new-password" data-i18n-placeholder="opt_a_phrase_only_you_know">
+      <label class="field" for="fresh-pass2" data-i18n="opt_type_it_again">Type it again</label>
+      <input type="password" id="fresh-pass2" placeholder="the same password again" spellcheck="false" autocomplete="new-password" data-i18n-placeholder="opt_the_same_password_again">
       <p class="hint" id="fresh-nolock" hidden></p>
-      <label class="field" for="fresh-confirm">Type <code>REPLACE</code> to continue</label>
+      <label class="field" for="fresh-confirm" data-i18n-html="opt_type_replace_to_continue">Type <code>REPLACE</code> to continue</label>
       <input type="text" id="fresh-confirm" placeholder="REPLACE" spellcheck="false" autocomplete="off">
       <div class="status" id="fresh-status"></div>
       <div class="row fresh-buttons">
-        <button class="btn outline" id="fresh-cancel" type="button">Keep the locked copy</button>
-        <button class="btn danger solid" id="fresh-go" type="button" disabled>Replace it and start fresh</button>
+        <button class="btn outline" id="fresh-cancel" type="button" data-i18n="opt_keep_the_locked_copy">Keep the locked copy</button>
+        <button class="btn danger solid" id="fresh-go" type="button" disabled data-i18n="opt_replace_it_and_start_fresh">Replace it and start fresh</button>
       </div>
     </div>
   </dialog>

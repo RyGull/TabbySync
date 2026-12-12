@@ -36,10 +36,17 @@
   // One sentence for a menu, one paragraph for somewhere with room. Kept here
   // rather than in three templates so the pitch cannot say different things in
   // different places.
+  // The words are looked up when read, in the language the page chose
+  // (shared/i18n.js); English wherever that isn't loaded.
+  function tr(key, en, subs) {
+    var I = self.TabbySyncI18n;
+    return I ? I.t(key, subs) : en.replace(/\$1/g, subs);
+  }
+
   var TAGLINE = "Manage every sync profile from one window, without a browser.";
   var PITCH =
     "Juggling more than one sync profile — work, personal, a home server? " +
-    NAME + " is a free Windows app that opens all of them side by side, so you " +
+    "$1 is a free Windows app that opens all of them side by side, so you " +
     "can move and copy bookmarks and saved tab lists between profiles. Same " +
     "destinations, same merge, same encryption as this extension. Entirely " +
     "optional: nothing here needs it.";
@@ -81,9 +88,9 @@
   self.TabbySyncDesktopApp = {
     NAME: NAME,
     URL: URL,
-    TAGLINE: TAGLINE,
-    PITCH: PITCH,
-    WHICH_RELEASE: WHICH_RELEASE,
+    get TAGLINE() { return tr("desk_tagline", TAGLINE); },
+    get PITCH() { return tr("desk_pitch", PITCH, NAME); },
+    get WHICH_RELEASE() { return tr("desk_which_release", WHICH_RELEASE); },
     isWindows: isWindows,
     open: open,
   };

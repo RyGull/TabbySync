@@ -92,22 +92,30 @@
 
   // Plain-language warnings for a result, most urgent first. Empty when
   // there is nothing to say.
+  // In the language the user chose (shared/i18n.js); English without it.
+  function tr(key, en, subs) {
+    var I = self.TabbySyncI18n;
+    if (I) return I.t(key, subs);
+    if (subs != null && !Array.isArray(subs)) subs = [subs];
+    return en.replace(/\$([1-9])/g, function (m, d) { return subs && subs[d - 1] != null ? String(subs[d - 1]) : ""; });
+  }
+
   function describe(result, serverUrl) {
     var out = [];
     if (!result || !result.checked) return out;
     var urls = probeUrls(serverUrl, "") || { install: "INSTALL.txt" };
     if (result.installLeaksToken) {
-      out.push("Your access code is public: " + urls.install + " can be opened by anyone and " +
+      out.push(tr("exposure_token", "Your access code is public: $1 can be opened by anyone and " +
         "contains it. Delete INSTALL.txt from your server, then make a new access code " +
         "(Options → “Don't have that file yet?” → Make a new one), upload the new file " +
-        "and use the new code on every computer. The old one may already have been read.");
+        "and use the new code on every computer. The old one may already have been read.", urls.install));
     }
     if (result.readableData.length) {
-      out.push("Your synced data can be read without the access code: " +
-        result.readableData.join(", ") + ". Your web server is ignoring the .htaccess guard " +
+      out.push(tr("exposure_data", "Your synced data can be read without the access code: $1. " +
+        "Your web server is ignoring the .htaccess guard " +
         "(nginx, Caddy and IIS always do). Block the data/ folder in your server's own " +
         "configuration, and turn on the password lock so the files are unreadable even if " +
-        "they are fetched.");
+        "they are fetched.", result.readableData.join(", ")));
     }
     return out;
   }
@@ -128,8 +136,8 @@
         if (warnings.length) {
           console.warn("[TabbySync] " + warnings.join(" "));
           notify(result.installLeaksToken
-            ? "TabbySync — your access code is public"
-            : "TabbySync — your synced data is public", warnings[0]);
+            ? tr("exposure_token_title", "TabbySync — your access code is public")
+            : tr("exposure_data_title", "TabbySync — your synced data is public"), warnings[0]);
         }
         return result;
       });
