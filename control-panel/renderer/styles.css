@@ -447,7 +447,7 @@ button, input, select { font: inherit; color: inherit; }
   justify-content: space-between;
   align-items: center;
 }
-.modal-header .close-x { cursor: pointer; color: var(--text-dim); background: none; border: none; font-size: 16px; }
+.modal-header .close-x, .toast .close-x { cursor: pointer; color: var(--text-dim); background: none; border: none; font-size: 16px; }
 .modal-body { padding: 18px 20px; overflow-y: auto; }
 .modal-body p { line-height: 1.5; color: var(--text-dim); margin-top: 0; }
 .modal-footer {
@@ -608,7 +608,11 @@ button, input, select { font: inherit; color: inherit; }
   font-size: 13px;
   line-height: 1.4;
   box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
 }
+.toast-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .toast.success { border-left-color: var(--success); }
 .toast.error { border-left-color: var(--danger); }
 .toast.warning { border-left-color: var(--warning); }

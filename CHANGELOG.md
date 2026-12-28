@@ -6,6 +6,20 @@ can see it belongs in this file.
 
 Versions before 1.3.0 predate this changelog; their history is in the git log.
 
+### Control Panel, not released yet
+
+- **Control Panel: a failed sync no longer fills the window with the same
+  message.** Error messages stayed until clicked, with nothing on them to say
+  so, and every profile opened added two more. A message now has a × to close
+  it, goes away by itself after 12 seconds (not while the pointer is on it),
+  and is never shown twice at once.
+- **Control Panel: sync requests now go out the way the extension's do.** The
+  app used Node's networking, which calls itself "node", and a firewall in
+  front of a self-hosted server can refuse that while letting the browser
+  through. It now uses Chromium's, which names Chrome and the app, and which
+  follows the system proxy settings. No cookies are stored or sent. Being
+  offline is now explained in plain words in the app too.
+
 ## 1.7.0 — 2026-12-07
 
 - **Fixed: joining a second computer to a locked profile could empty it.**

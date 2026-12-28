@@ -8,7 +8,7 @@
 
 const path = require('node:path');
 const fs = require('node:fs/promises');
-const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, Menu, Tray, nativeTheme, Notification, clipboard } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, Menu, Tray, nativeTheme, Notification, clipboard, net } = require('electron');
 const { autoUpdater } = require('electron-updater');
 
 const ICON_PATH = path.join(__dirname, 'build', 'icon.ico');
@@ -612,6 +612,8 @@ async function main() {
   // paints is already the right one — locked, or the app.
   await refreshLockRequirement();
 
+  // Before any sync request can be made: see src/core/app-fetch.js.
+  globalThis.fetch = core.createAppFetch((url, init) => net.fetch(url, init));
   await core.loadVendored(); // fail fast at startup rather than on the first click
   const sessions = core.createSessionManager(profileStore);
 
@@ -1247,7 +1249,7 @@ async function loadCore() {
   const [
     profileStoreMod, sessionsMod, providerShimMod, bmOpsMod, tabOpsMod,
     remoteBookmarksMod, remoteTabsMod, cfgMapMod, appSettingsMod,
-    pinLockMod, backupMod, helloMod, externalUrlMod, ipcSenderMod,
+    pinLockMod, backupMod, helloMod, externalUrlMod, ipcSenderMod, appFetchMod,
   ] = await Promise.all([
     import('./src/core/profile-store.js'),
     import('./src/core/sessions.js'),
@@ -1263,6 +1265,7 @@ async function loadCore() {
     import('./src/core/hello.js'),
     import('./src/core/external-url.js'),
     import('./src/core/ipc-sender.js'),
+    import('./src/core/app-fetch.js'),
   ]);
   const bookmarksIoMod = await import('./vendor/bookmarks-lib/bookmarks-io.js');
   const treeMod = await import('./vendor/bookmarks-lib/tree.js');
@@ -1274,6 +1277,7 @@ async function loadCore() {
     createHelloGate: helloMod.createHelloGate,
     checkExternalUrl: externalUrlMod.checkExternalUrl,
     isTrustedSender: ipcSenderMod.isTrustedSender,
+    createAppFetch: appFetchMod.createAppFetch,
     buildBackup: backupMod.buildBackup,
     serializeBackup: backupMod.serializeBackup,
     parseBackup: backupMod.parseBackup,

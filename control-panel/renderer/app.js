@@ -47,22 +47,40 @@ function fmtWhen(ts) {
 // toasts
 // ---------------------------------------------------------------------------
 
+const TOAST_MS = 5000;
+const ERROR_TOAST_MS = 12000;
+const MAX_TOASTS = 4;
+
+/**
+ * Shows a message in the corner. Every toast has a × and leaves by itself;
+ * the pointer resting on it holds it there. A message that is already on
+ * screen is shown again in place of the old copy, not as a second one, and
+ * the oldest goes when there would be more than MAX_TOASTS.
+ */
 function showToast(message, type, opts) {
   opts = opts || {};
   const root = $('#toasts');
-  const node = h('div', { class: `toast ${type || ''}` }, message);
-  root.appendChild(node);
-  if (!opts.sticky) setTimeout(() => node.remove(), opts.duration || 5000);
-  else {
-    node.style.cursor = 'pointer';
-    node.title = 'Click to dismiss';
-    node.addEventListener('click', () => node.remove());
+  const cls = `toast ${type || ''}`;
+  for (const old of [...root.children]) {
+    if (old.className === cls && old.firstChild.textContent === message) old.remove();
   }
+  const node = h('div', { class: cls }, [
+    h('span', { class: 'toast-text' }, message),
+    h('button', { class: 'close-x', type: 'button', title: 'Dismiss', 'aria-label': 'Dismiss', onclick: () => node.remove() }, '✕'),
+  ]);
+  let timer = null;
+  const hold = () => clearTimeout(timer);
+  const release = () => { hold(); timer = setTimeout(() => node.remove(), opts.duration || TOAST_MS); };
+  node.addEventListener('mouseenter', hold);
+  node.addEventListener('mouseleave', release);
+  root.appendChild(node);
+  while (root.children.length > MAX_TOASTS) root.firstElementChild.remove();
+  release();
   return node;
 }
 function showError(err, fallback) {
   const message = (err && err.message) || fallback || 'Something went wrong.';
-  showToast(message, 'error', { sticky: true });
+  showToast(message, 'error', { duration: ERROR_TOAST_MS });
   console.error(err);
 }
 
