@@ -6,6 +6,12 @@ can see it belongs in this file.
 
 Versions before 1.3.0 predate this changelog; their history is in the git log.
 
+### Control Panel, not released yet
+
+- **A failed update check is explained in one sentence.** The Updates popup
+  showed the raw error, headers and all. A release whose files are still
+  being built, the usual reason, now says to try again in about 10 minutes.
+
 ### Control Panel 1.7.3 — 2026-12-28
 
 - **Control Panel: a failed sync no longer fills the window with the same

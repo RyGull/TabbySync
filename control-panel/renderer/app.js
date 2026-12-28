@@ -781,7 +781,7 @@ function describeUpdateStatus(status, currentVersion) {
         ? `Downloading version ${status.version}… ${Math.round(status.percent)}%`
         : `Found version ${status.version} — starting the download…`;
     case 'downloaded': return `Version ${status.version} is downloaded and ready.`;
-    case 'error': return `Couldn't check for updates: ${status.message || 'unknown error'}`;
+    case 'error': return status.message;
     default: return 'Updates download automatically in the background and ask before installing.';
   }
 }

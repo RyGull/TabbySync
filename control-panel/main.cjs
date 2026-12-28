@@ -522,13 +522,13 @@ async function runUpdateCheck(settingsStore) {
  * it to update in place. app:checkForUpdates (main.cjs's IPC handler) has
  * this same guard for the manual button, independently of this function.
  */
-async function setupAutoUpdate(settingsStore) {
+async function setupAutoUpdate(settingsStore, updateErrorMessage) {
   autoUpdater.autoDownload = true;
 
   autoUpdater.on('checking-for-update', () => setUpdateStatus({ state: 'checking' }));
   autoUpdater.on('update-not-available', () => setUpdateStatus({ state: 'not-available' }));
   autoUpdater.on('error', (err) => {
-    setUpdateStatus({ state: 'error', message: err && err.message });
+    setUpdateStatus({ state: 'error', message: updateErrorMessage(err) });
     console.error('[TabbySync Control Panel] update check failed:', err && err.message);
   });
   autoUpdater.on('update-available', (info) => {
@@ -645,7 +645,7 @@ async function main() {
 
   createTray(settingsStore);
   await createWindow(settingsStore, core);
-  setupAutoUpdate(settingsStore).catch((e) => console.error('[TabbySync Control Panel] setupAutoUpdate failed:', e));
+  setupAutoUpdate(settingsStore, core.updateErrorMessage).catch((e) => console.error('[TabbySync Control Panel] setupAutoUpdate failed:', e));
 
   app.on('activate', () => {
     if (mainWindow) { mainWindow.show(); return; }
@@ -1249,7 +1249,7 @@ async function loadCore() {
   const [
     profileStoreMod, sessionsMod, providerShimMod, bmOpsMod, tabOpsMod,
     remoteBookmarksMod, remoteTabsMod, cfgMapMod, appSettingsMod,
-    pinLockMod, backupMod, helloMod, externalUrlMod, ipcSenderMod, appFetchMod,
+    pinLockMod, backupMod, helloMod, externalUrlMod, ipcSenderMod, appFetchMod, updateErrorMod,
   ] = await Promise.all([
     import('./src/core/profile-store.js'),
     import('./src/core/sessions.js'),
@@ -1266,6 +1266,7 @@ async function loadCore() {
     import('./src/core/external-url.js'),
     import('./src/core/ipc-sender.js'),
     import('./src/core/app-fetch.js'),
+    import('./src/core/update-error.js'),
   ]);
   const bookmarksIoMod = await import('./vendor/bookmarks-lib/bookmarks-io.js');
   const treeMod = await import('./vendor/bookmarks-lib/tree.js');
@@ -1278,6 +1279,7 @@ async function loadCore() {
     checkExternalUrl: externalUrlMod.checkExternalUrl,
     isTrustedSender: ipcSenderMod.isTrustedSender,
     createAppFetch: appFetchMod.createAppFetch,
+    updateErrorMessage: updateErrorMod.updateErrorMessage,
     buildBackup: backupMod.buildBackup,
     serializeBackup: backupMod.serializeBackup,
     parseBackup: backupMod.parseBackup,
