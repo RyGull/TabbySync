@@ -6,7 +6,7 @@ can see it belongs in this file.
 
 Versions before 1.3.0 predate this changelog; their history is in the git log.
 
-### Control Panel, not released yet
+### Control Panel 1.7.3 — 2026-12-28
 
 - **Control Panel: a failed sync no longer fills the window with the same
   message.** Error messages stayed until clicked, with nothing on them to say
